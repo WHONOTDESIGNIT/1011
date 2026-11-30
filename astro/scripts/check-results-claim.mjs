@@ -22,6 +22,9 @@ const claim = JSON.parse(readFileSync(claimPath, 'utf8')).hairReduction;
 const scannedFiles = [
   'src/components/BeforeAfterResults.astro',
   'src/pages/index.astro',
+  'src/pages/products/index.astro',
+  'src/pages/products/[slug].astro',
+  'src/pages/blog/[slug].astro',
 ];
 
 const text = scannedFiles

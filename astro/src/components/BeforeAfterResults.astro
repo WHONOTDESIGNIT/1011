@@ -70,6 +70,8 @@ const headingId = 'real-results-title';
               data-ba-frame
               data-position={pos}
               data-aria-label={item.ariaLabel}
+              data-before-label={beforeLabel}
+              data-after-label={afterLabel}
               style={`--ba-pos: ${pos}%`}
             >
               <img
@@ -173,6 +175,7 @@ const headingId = 'real-results-title';
     display: flex;
     align-items: center;
     justify-content: space-between;
+    direction: ltr;
     padding: 2px 4px 9px;
     color: var(--color-gray-500, #6b7280);
     font-family: Manrope, sans-serif;
@@ -362,10 +365,12 @@ const headingId = 'real-results-title';
       let dragging = false;
       let rect = null;
 
+      const beforeLabel = frame.getAttribute('data-before-label') || 'Before';
+      const afterLabel = frame.getAttribute('data-after-label') || 'After';
+
       const valueText = (p) => {
         const n = Math.round(p);
-        if (n === 50) return 'Before and after shown equally';
-        return `${n}% before, ${100 - n}% after`;
+        return `${n}% ${beforeLabel}, ${100 - n}% ${afterLabel}`;
       };
 
       const set = (p) => {

@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../lib/i18n';
 import { getLocalizedPath } from '../../lib/breadcrumbs';
+import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import { getResultsContent } from '../../lib/results-content';
 
 const locale = Astro.currentLocale ?? 'en';
 
@@ -419,6 +421,8 @@ const siteBaseUrl = (
         </div>
       </div>
     </section>
+
+    <BeforeAfterResults {...getResultsContent(locale)} />
 
     {/* ═══ 4. The IPL Specification Atlas — by Channel ═══ */}
     <section class="mx-auto max-w-6xl space-y-12 px-6">

@@ -10,6 +10,8 @@ import { getSuitability } from '../../lib/skin-hair-suitability';
 import { LED_PRODUCT_PATHS } from '../../lib/faq-recommendations';
 import { getLumi2Technology, LUMI2_REFERENCES } from '../../lib/lumi2-skin-sensing';
 import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows } from '../../lib/payment-solutions';
+import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import { getResultsContent } from '../../lib/results-content';
 
 const locale = Astro.currentLocale ?? 'en'; const { slug } = Astro.params;
 // 肤色 / 毛发适配性文案（22 语种，见 src/lib/skin-hair-suitability.ts）
@@ -1003,6 +1005,8 @@ const productSchema = {
         </div>
       </section>
     )}
+
+    {!isLedProduct && <BeforeAfterResults {...getResultsContent(locale)} />}
 
     {/* Lumi 2 技术区块：IGBT 快速闪光 + 肤色感应五档状态 + 权威来源。
         仅 slug === 'lumi-2' 渲染；文案（22 语种）见 src/lib/lumi2-skin-sensing.ts。 */}
