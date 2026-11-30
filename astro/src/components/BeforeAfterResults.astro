@@ -1,0 +1,490 @@
+---
+interface ResultImage {
+  src: string;
+  srcSet: string;
+  alt: string;
+}
+
+interface ResultItem {
+  id: string;
+  label: string;
+  view?: string;
+  ariaLabel: string;
+  before: ResultImage;
+  after: ResultImage;
+  width: number;
+  height: number;
+  initialPosition?: number;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  note: string;
+  beforeLabel: string;
+  afterLabel: string;
+  items: ResultItem[];
+}
+
+const { eyebrow, heading, lede, note, beforeLabel, afterLabel, items } = Astro.props;
+
+if (items.length !== 3) {
+  throw new Error('BeforeAfterResults expects exactly 3 comparison items.');
+}
+
+const ids = new Set<string>();
+for (const item of items) {
+  if (!item.id || ids.has(item.id)) throw new Error(`BeforeAfterResults duplicate or empty id: ${item.id}`);
+  ids.add(item.id);
+  if (!item.before?.src || !item.after?.src) throw new Error(`BeforeAfterResults missing image for: ${item.id}`);
+  if (!item.before.alt || !item.after.alt) throw new Error(`BeforeAfterResults missing alt text for: ${item.id}`);
+  if (!item.width || !item.height) throw new Error(`BeforeAfterResults missing dimensions for: ${item.id}`);
+  const pos = item.initialPosition ?? 50;
+  if (!Number.isFinite(pos) || pos < 4 || pos > 96) throw new Error(`BeforeAfterResults invalid initialPosition for: ${item.id}`);
+}
+
+const sizes = '(min-width: 1024px) 30vw, 100vw';
+const headingId = 'real-results-title';
+---
+
+<section class="results" id="real-results" aria-labelledby={headingId}>
+  <div class="results__inner">
+    <header class="results__head">
+      <p class="results__eyebrow">{eyebrow}</p>
+      <h2 class="results__title" id={headingId}>{heading}</h2>
+      <p class="results__lede">{lede}</p>
+    </header>
+
+    <div class="results__grid">
+      {items.map((item) => {
+        const pos = item.initialPosition ?? 50;
+        return (
+          <figure class="ba" data-ba>
+            <div class="ba__labels" aria-hidden="true">
+              <span>{beforeLabel}</span>
+              <span>{afterLabel}</span>
+            </div>
+            <div
+              class="ba__frame"
+              data-ba-frame
+              data-position={pos}
+              data-aria-label={item.ariaLabel}
+              style={`--ba-pos: ${pos}%`}
+            >
+              <img
+                class="ba__before"
+                src={item.before.src}
+                srcset={item.before.srcSet}
+                sizes={sizes}
+                alt={item.before.alt}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="ba__after"
+                src={item.after.src}
+                srcset={item.after.srcSet}
+                sizes={sizes}
+                alt={item.after.alt}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="ba__line" aria-hidden="true"></div>
+              <div class="ba__handle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 6 4 12l5 6"></path>
+                  <path d="m15 6 5 6-5 6"></path>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="ba__caption">
+              <strong>{item.label}</strong>
+              {item.view ? <span>{item.view}</span> : null}
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+
+    <p class="results__note">{note}</p>
+  </div>
+</section>
+
+<style>
+  .results {
+    background: var(--color-cream-50, #f8f2e8);
+    padding: 72px 0;
+  }
+  .results__inner {
+    max-width: var(--max-w-content);
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .results__head {
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+  .results__eyebrow {
+    margin: 0 0 14px;
+    color: var(--color-primary, #563cfa);
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .results__title {
+    margin: 0;
+    color: var(--color-ink-900, #0f172a);
+    font-family: Syne, sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 52px;
+    letter-spacing: -.02em;
+  }
+  .results__lede {
+    margin: 16px 0 0;
+    max-width: 620px;
+    color: var(--color-gray-700, #374151);
+    font-family: Manrope, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .results__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .ba {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 20px;
+    background: var(--color-white, #fff);
+    padding: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px rgba(15, 23, 42, .06);
+  }
+  .ba__labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px 9px;
+    color: var(--color-gray-500, #6b7280);
+    font-family: Manrope, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .ba__labels span:last-child {
+    color: var(--color-ink-900, #0f172a);
+  }
+  .ba__labels span:last-child::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--color-primary, #563cfa);
+    vertical-align: 1px;
+  }
+  .ba__frame {
+    --ba-pos: 50%;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f3ede4;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .ba__frame img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .ba__after {
+    clip-path: inset(0 0 0 var(--ba-pos));
+  }
+  .ba__line {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: var(--ba-pos);
+    width: 2px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .72), #fff 14%, #fff 86%, rgba(255, 255, 255, .72));
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, .22), 0 0 16px rgba(15, 23, 42, .18);
+    pointer-events: none;
+  }
+  .ba__handle {
+    position: absolute;
+    top: 50%;
+    left: var(--ba-pos);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(15, 23, 42, .12);
+    border-radius: 999px;
+    background: var(--color-white, #fff);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .12);
+    color: var(--color-primary, #563cfa);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .ba__handle svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .ba__frame[data-ready="true"] {
+    cursor: ew-resize;
+  }
+  .ba__frame[data-ready="true"] .ba__handle {
+    opacity: 1;
+    visibility: visible;
+  }
+  .ba__frame[data-failed="true"] .ba__handle {
+    display: none;
+  }
+  .ba__frame[data-ready="true"]:hover .ba__handle {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  .ba__frame[data-ready="true"]:focus-visible .ba__handle {
+    box-shadow: 0 0 0 4px rgba(86, 60, 250, .22), 0 6px 18px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .12);
+  }
+  .ba__frame[data-dragging="true"] .ba__handle {
+    transform: translate(-50%, -50%) scale(.98);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .24), 0 1px 2px rgba(15, 23, 42, .12);
+  }
+  .ba__caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 4px 3px;
+  }
+  .ba__caption strong {
+    color: var(--color-ink-900, #0f172a);
+    font-family: Manrope, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ba__caption span {
+    color: var(--color-gray-500, #6b7280);
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+  }
+  .results__note {
+    margin: 28px 0 0;
+    color: var(--color-gray-500, #6b7280);
+    font-family: Manrope, sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  @media (max-width: 1023px) {
+    .results {
+      padding: 56px 0;
+    }
+    .results__inner {
+      padding: 0 22px;
+    }
+    .results__title {
+      font-size: 36px;
+      line-height: 42px;
+    }
+    .results__grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+  @media (max-width: 767px) {
+    .results {
+      padding: 44px 0;
+    }
+    .results__inner {
+      padding: 0 16px;
+    }
+    .results__head {
+      margin-bottom: 26px;
+    }
+    .results__title {
+      font-size: 32px;
+      line-height: 38px;
+    }
+    .results__lede {
+      font-size: 16px;
+      line-height: 26px;
+    }
+    .ba__handle {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ba__handle {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const clamp = (value) => Math.max(4, Math.min(96, value));
+
+    document.querySelectorAll('[data-ba]').forEach((root) => {
+      const frame = root.querySelector('[data-ba-frame]');
+      if (!frame) return;
+      const before = frame.querySelector('.ba__before');
+      const after = frame.querySelector('.ba__after');
+      if (!before || !after) return;
+
+      let pos = clamp(Number(frame.getAttribute('data-position') || 50));
+      let dragging = false;
+      let rect = null;
+
+      const valueText = (p) => {
+        const n = Math.round(p);
+        if (n === 50) return 'Before and after shown equally';
+        return `${n}% before, ${100 - n}% after`;
+      };
+
+      const set = (p) => {
+        pos = clamp(p);
+        frame.style.setProperty('--ba-pos', `${pos}%`);
+        if (frame.getAttribute('role') === 'slider') {
+          frame.setAttribute('aria-valuenow', String(Math.round(pos)));
+          frame.setAttribute('aria-valuetext', valueText(pos));
+        }
+      };
+
+      const fromEvent = (event) => {
+        if (!rect) rect = frame.getBoundingClientRect();
+        return ((event.clientX - rect.left) / rect.width) * 100;
+      };
+
+      const enable = () => {
+        frame.dataset.ready = 'true';
+        frame.setAttribute('role', 'slider');
+        frame.setAttribute('tabindex', '0');
+        frame.setAttribute('aria-valuemin', '0');
+        frame.setAttribute('aria-valuemax', '100');
+        frame.setAttribute('aria-valuenow', String(Math.round(pos)));
+        frame.setAttribute('aria-valuetext', valueText(pos));
+        frame.setAttribute('aria-label', frame.getAttribute('data-aria-label') || 'Before and after comparison');
+        frame.setAttribute('aria-orientation', 'horizontal');
+      };
+
+      const fail = () => {
+        root.dataset.failed = 'true';
+        frame.dataset.failed = 'true';
+        frame.removeAttribute('role');
+        frame.removeAttribute('tabindex');
+      };
+
+      let remaining = 2;
+      let failed = false;
+      const done = () => {
+        remaining -= 1;
+        if (remaining === 0 && !failed) enable();
+      };
+      for (const image of [before, after]) {
+        if (image.complete && image.naturalWidth) {
+          done();
+        } else {
+          image.addEventListener('load', done, { once: true });
+          image.addEventListener('error', () => {
+            failed = true;
+            fail();
+            done();
+          }, { once: true });
+        }
+      }
+
+      set(pos);
+
+      const end = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        rect = null;
+        root.dataset.dragging = 'false';
+        frame.dataset.dragging = 'false';
+        if (event && frame.hasPointerCapture && frame.hasPointerCapture(event.pointerId)) {
+          try { frame.releasePointerCapture(event.pointerId); } catch {}
+        }
+      };
+
+      frame.addEventListener('pointerdown', (event) => {
+        if (frame.dataset.ready !== 'true') return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        rect = frame.getBoundingClientRect();
+        root.dataset.dragging = 'true';
+        frame.dataset.dragging = 'true';
+        try { frame.setPointerCapture(event.pointerId); } catch {}
+        set(fromEvent(event));
+        if (typeof frame.focus === 'function') frame.focus({ preventScroll: true });
+        event.preventDefault();
+      });
+
+      frame.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        set(fromEvent(event));
+      });
+
+      frame.addEventListener('pointerup', end);
+      frame.addEventListener('pointercancel', end);
+      frame.addEventListener('lostpointercapture', () => {
+        dragging = false;
+        rect = null;
+        root.dataset.dragging = 'false';
+        frame.dataset.dragging = 'false';
+      });
+
+      frame.addEventListener('keydown', (event) => {
+        if (frame.dataset.ready !== 'true') return;
+        const step = event.shiftKey ? 10 : 2;
+        if (event.key === 'ArrowLeft') {
+          set(pos - step);
+          event.preventDefault();
+        } else if (event.key === 'ArrowRight') {
+          set(pos + step);
+          event.preventDefault();
+        } else if (event.key === 'PageUp') {
+          set(pos + 10);
+          event.preventDefault();
+        } else if (event.key === 'PageDown') {
+          set(pos - 10);
+          event.preventDefault();
+        } else if (event.key === 'Home') {
+          set(4);
+          event.preventDefault();
+        } else if (event.key === 'End') {
+          set(96);
+          event.preventDefault();
+        }
+      });
+
+      frame.addEventListener('dblclick', () => set(50));
+    });
+  })();
+</script>
