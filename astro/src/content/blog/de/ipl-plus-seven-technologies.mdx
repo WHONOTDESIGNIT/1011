@@ -1,0 +1,130 @@
+---
+title: "IPL + 7 Technologien: Was den Prototyp wirklich verdient"
+description: "Acht IPL-Kombinationen, geprüft wie ein Hersteller prüft: was wir behalten, was wir neu aufbauen und was nicht in den Gerätekopf gehört."
+citableSummary: "Wir haben acht IPL-Technologiekombinationen so geprüft, wie es ein Hersteller tut: Erfüllt die zweite Technologie eine Aufgabe, die IPL nicht kann, will sie dieselbe Hautoberfläche, verändert sie die Aussage oder die Sicherheitsklasse, und wer bezahlt dafür. Sieben haben ihren Platz in einer Produktarchitektur. IPL plus Rasur nicht: Rasieren ist Vorbereitung, und IPL setzt sie ohnehin voraus. Der Rest verteilt sich auf Teilsysteme, die das Gerät bereits hat (Kontaktkühlung, Hauterkennung), auf Firmware-Modi (Rotlicht, blaues und gelbes LED), auf zweite Aufsätze (RF, Ultraschall) und auf eine eigene SKU (Mikrostrom). Ein funktionsfähiger Prototyp auf einer bestehenden Plattform dauert 45 bis 60 Tage; die Zertifizierung im letzten Programm mit vollem Ablauf dauerte 124 Tage innerhalb von 253 Tagen bis zur Produktion."
+pubDate: "2026-12-03"
+author: "iShine Team"
+category: "Technology"
+heroImage: "/images/blog/blog-ipl-plus-seven-technologies.webp"
+slug: "ipl-plus-seven-technologies"
+translationKey: "ipl-plus-seven-technologies"
+readTime: "9 min"
+faqs:
+  - question: "Warum keinen Rasierer ins IPL-Gerät einbauen?"
+    answer: "Weil Rasieren und Blitzen zu unterschiedlichen Zeitpunkten stattfinden und unterschiedliche Oberflächen brauchen. Ein separater Rasierer im Lieferumfang gibt dem Kunden die vollständige Routine, ohne Wasser, Haare und Gel neben das optische Fenster zu bringen."
+  - question: "Lassen sich IPL und RF in einem Heimgerät kombinieren?"
+    answer: "Ja, und in der Klinik heißt diese Kombination ELOS. Zuhause ändern sich sowohl das thermische Budget als auch die Aussage, deshalb landet sie meist als zweiter Aufsatz für das Gesicht."
+  - question: "Ist ein zweiter Behandlungsaufsatz die zusätzlichen Kosten wert?"
+    answer: "Wenn er ein zweites Anwendungsszenario eröffnet, ja. Wenn er nur einen Modus ergänzt, ist ein zusätzlicher Taster günstiger."
+  - question: "Hilft Rotlicht nach der IPL-Behandlung?"
+    answer: "Für Komfort und Erholung ist es plausibel, die Beleglage bleibt aber bescheiden. Ordnen Sie es als beruhigenden Modus ein."
+---
+
+Wenn eine Marke ein neues IPL-Gerät plant, bleibt das Gespräch selten bei der Haarentfernung.
+
+Jemand schlägt Rotlicht für die Erholung vor. Ein anderer will RF für straffere Haut. Dann blaues LED für Akne, bessere Kühlung, Mikrostrom, Ultraschall. Irgendwann fragt jemand, warum das Gerät nicht auch noch einen Rasierer enthalten kann, um dem Kunden einen Arbeitsschritt zu sparen.
+
+Das klingt nach einer einfachen Möglichkeit, sich abzuheben. Beim Hinzufügen einer Technologie geht es selten darum, im Gehäuse Platz zu finden. Jede bringt eigene Anforderungen an den Hautkontakt mit, eigene Wärmelast, eigene Firmware, eigene Sicherheitsprüfungen und manchmal eine andere Anwendung. Manche Kombinationen ergeben ein besseres Produkt. Andere überzeugen in der Präsentation und lassen sich kaum noch rechtfertigen, sobald die Entwicklung beginnt.
+
+Wir haben die acht Kombinationen, die wir am häufigsten hören, durch dasselbe Sieb geschickt. Sieben haben ihren Platz in einer Produktarchitektur. Eine ist deutlich schwerer zu verteidigen.
+
+Hier steht, was wir behalten würden, was wir neu aufbauen würden und was wir aus Ihrem nächsten Gerät weglassen würden.
+
+## Vier Fragen, die wir vor jeder Ergänzung stellen
+
+**Gibt es eine Aufgabe, die IPL nicht erfüllt?** Nicht „Mehrwert“. Eine Aufgabe. Wenn Sie sie nicht in einem Satz benennen können, ist die Kombination noch nicht reif für die Zeichnung.
+
+**Wollen beide Technologien dieselbe Haut?** IPL will trockene, rasierte, glatte Haut und ein sauberes Fenster. Ein Rasierer will Rasierschaum und Gleitfähigkeit. Ein Ultraschallkopf will Gel. Am Ende streiten sie um denselben Aufsatz.
+
+**Ändert das die Aussage oder die Sicherheitsklasse?** Haarentfernung und Hautstraffung sind unterschiedliche Zulassungen. Ein zweiter Modus kann die Testmatrix verdoppeln.
+
+**Wer bezahlt dafür?** Jeder Modus kostet Geld, einen Test, eine Fehlerquelle und ein Support-Ticket. Wenn der Kunde ihn nicht auf der Verpackung sieht oder in Woche zwei nicht spürt, ist er ein Kostenfaktor ohne Preis.
+
+Die Reihenfolge zählt. Wir haben Konzepte bei Frage zwei beendet, die bei Frage eins noch gut aussahen.
+
+| Kombination | Aufgabe, die IPL nicht erfüllt | Gleiche Kontaktgeometrie | Urteil |
+|---|---|---|---|
+| Rotlicht, 630–660 nm | Erholung, Komfort | ja | Firmware-Modus |
+| Blaues / gelbes LED | Akne, Rötungen | ja | zweiter Modus |
+| Kontaktkühlung | Oberflächenwärme beherrschen | ja | bereits in Serie |
+| RF | Wärme ohne Melanin | nein | zweiter Aufsatz |
+| Mikrostrom / EMS | Arbeit an der Gesichtsmuskulatur | nein | eigene SKU |
+| Ultraschall / Infusion | Wirkstoffe einbringen | nein, braucht Gel | separater Aufsatz |
+| Hauterkennung | Hautton einordnen, Fluence setzen | ja | bereits in Serie |
+| Rasur | keine | nein | fällt durch |
+
+## Die eine, die wir weglassen würden: IPL + Rasur
+
+Nutzer rasieren sich ohnehin vor der Behandlung – warum also nicht den Rasierer ins Gerät integrieren und einen Arbeitsschritt sparen? Die Frage ist berechtigt. Die technische Umsetzung ist der leichte Teil. Die Anwendung macht es unangenehm.
+
+Rasieren und Blitzen passieren zu unterschiedlichen Zeitpunkten: rasieren, reinigen, trocknen, dann behandeln. Ein in den Aufsatz integrierter Rasierer spart keinen Arbeitsschritt, er verschiebt ihn an eine schlechtere Stelle. Die Klinge will Gleitmittel und Führung. Das IPL-Fenster will trockenen, flächigen Kontakt und muss sauber bleiben, denn ein trüber oder zerkratzter Filter verändert, was aus der Lampe kommt. Deshalb bekommen der Schutz des optischen Fensters und die thermische Stabilität im IPL-Design so viel Aufmerksamkeit. Beim Lumi gibt es den doppelten Luftstrom genau dafür, das Fenster sauber und die Optik stabil zu halten.
+
+Eine Klinge im selben Aufsatz bringt außerdem Feuchtigkeit, Haare und Gel in die Nähe des optischen Fensters und der Elektronik, und das Reinigen wird zum Ritual, das nach Woche zwei niemand mehr durchhält. Klingen werden stumpf, Gel verstopft den Spalt. Stoppeln zerkratzen das Fenster, und das kostet mehr, als der Rasierer einspart.
+
+Bei den meisten Heimgeräten ist ein separater Rasierer im Lieferumfang die sinnvollere Lösung.
+
+Ein Bundle kann einen Rasierer ergänzen. Ein Behandlungsaufsatz kann das nicht.
+
+## Die sieben, die Bestand haben
+
+Bei den meisten ist der Grund enger, als es die Präsentation vermuten lässt.
+
+### Kühlung und Sensorik: die beiden, die schon in IPL stecken
+
+Bei der Kontaktkühlung würden wir argumentieren, dass sie gar keine Kombination ist. Sie ist ein Teilsystem, und sie bringt für die Ergebnisse mehr als jede weitere Modalität. Ein TEC-gekühltes Saphirfenster beherrscht die Wärme an der Behandlungsfläche. Für das Datenblatt zählt das weniger als für die Anwendung: Eine Kur über 12 Wochen funktioniert nur, wenn die Sitzungen so angenehm bleiben, dass man dranbleibt. Die meisten IPL-Kuren scheitern in Woche drei, nicht in Woche zwölf.
+
+Beim [Venus Pro](/products/venus) haben wir den Lampenkreis von Parallel- auf Reihenschaltung mit zwei Lampen umgestellt. Das verändert, wie sich der Kondensatorblock lädt, und es erlaubte uns, den Puls auf 5–10 ms zu strecken. Ziel war mehr Kontrolle über die Abgabe und eine angenehmere Sitzung, nicht eine größere Zahl auf der Verpackung.
+
+Die Hauterkennung ist die andere Hälfte. Ein Sensor liest das reflektierte Licht, die Firmware ordnet den Hautton ein und setzt die Fluence. Beim [Lumi 2](/products/lumi-2) ist sie verbaut. Der Sensor ist der günstige Teil. Die Arbeit steckt im Algorithmus, denn ein Sensor, der nur „zu dunkel, stopp“ sagt, ist eine Sperre und keine Funktion.
+
+### RF, Mikrostrom, Rotlicht: die Plattform fürs Gesicht
+
+Wenn wir ein Konzept aus IPL und RF prüfen, ist die Frage nicht, ob beides ins Gehäuse passt. Es passt. Die schwierigere Frage ist, was passiert, wenn zwei Wärmequellen auf demselben Quadratzentimeter Haut arbeiten.
+
+RF verdient seinen Platz auf dem Papier, weil es Wärmeenergie über einen anderen Mechanismus einbringt und damit nicht so von der Melaninabsorption abhängt wie IPL. Das macht es zu einer interessanten Ergänzung. Es erledigt die Sicherheitsfragen aber nicht: Ausgangsleistung, Kontaktgestaltung und thermisches Verhalten entscheiden weiterhin darüber, was auf der Haut passiert, und die Aussage verschiebt sich von Haarentfernung zu Hautstraffung, was Zulassung und Testmatrix verändert.
+
+Unsere Präferenz ist RF als eigener Aufsatz für das Gesicht. Die Idee ist nicht falsch. Sie braucht einen stärkeren technischen und kaufmännischen Grund, bevor sie einen Prototyp verdient.
+
+Beim Mikrostrom wird es begrifflich unklar. Mikrostrom heißt Mikroampere, ein Kribbeln und viel Marketing. EMS heißt Milliampere, und der Muskel bewegt sich sichtbar. Beides wird unter einem Namen verkauft, und nach unserer Erfahrung wissen die meisten Einkäufer nicht, welches der beiden sie bestellt haben. So oder so erfüllt es keine Aufgabe der Haarentfernung: Es ist ein Gesichtsprodukt, das sich Akku und Gehäuse mit einem IPL-Gerät teilt.
+
+Rotlicht bei 630–660 nm ist von den dreien das am meisten überverkaufte und das nützlichste. Die Beleglage ist bescheiden und uneinheitlich, die ehrliche Aussage lautet daher Komfort- und Erholungsunterstützung, nicht Heilung. Was es bringt, ist ein Grund, das Gerät zwischen den Sitzungen auf der Haut zu lassen. Das ist einen Firmware-Modus wert.
+
+### LED und Ultraschall: neue Aufgaben, andere Hardware
+
+Blaues Licht bei 415 nm zielt auf die Porphyrine, die Aknebakterien bilden. Gelbes Licht um 580 nm richtet sich gegen Rötungen. Beides ist auf Hardware-Ebene relativ einfach zu integrieren. Ob es auch einfach auf den Markt zu bringen ist, hängt vom Verwendungszweck und den Aussagen auf der Verpackung ab, und das ist ein eigenes Thema. Sinnvoll sind beide nur im Gesicht, wo die Geschichte von zwei Sorgen und einem Gerät konkret wird: Haare über der Lippe, Akne auf der Wange, ein Handgerät.
+
+Die Frage, die sich lohnt, ist, ob mehr LED-Farben ein Gerät wettbewerbsfähiger machen. Meist nicht. Ein Körpergerät mit Blaulicht-Modus ist eine Zeile im Datenblatt. Ein Gesichtsgerät mit Blaulicht-Modus beantwortet eine Sorge, die der Kunde schon hat.
+
+Ultraschall ist der Gegenfall. Sonophorese braucht ein Koppelgel, einen glatten Schallkopf und eine durchgehende Bewegung, also genau die Geometrie, die IPL ablehnt. Zuhause ist es außerdem am wenigsten belegt, und seine Aussage, dass Wirkstoffe die Hautbarriere überwinden, ist am schwersten zu verteidigen. Als eigenständiges Gerät oder als eigener Aufsatz ergibt es möglicherweise mehr Sinn. Es hat eigene Kontaktanforderungen und eine eigene Anwendung, und es in einen IPL-Aufsatz zu quetschen macht das Produkt nicht automatisch besser.
+
+## Was 45 bis 60 Tage tatsächlich bringen
+
+Marken fragen, wie schnell aus einem neuen IPL-Konzept ein funktionsfähiger Prototyp wird. Die Antwort hängt weniger davon ab, wie viele Technologien Sie hinzufügen, als davon, was bereits vorhanden ist.
+
+Von null an ist die Plattform der Zeitplan: Optik, Lampe, Kondensatorblock, Treiber, Akku, PCBA und Firmware müssen zusammenarbeiten, und jedes einzelne davon kann den Termin verschieben. Auf einer Plattform, die wir bereits bauen, sind ein neuer Aufsatz oder ein neuer Modus eine andere Art von Projekt. Dort sind 45 bis 60 Tage realistisch.
+
+- **Tag 1–5. Definition.** Zielmarkt, Funktionen, Konfiguration, zentrale Anforderungen. Der Punkt ist, zu verhindern, dass sich die Richtung in Woche fünf noch ändert.
+- **Woche 1–2. Architektur.** Aufsatzdesign, Wärmepfad, elektrische Schnittstelle, Sicherheits-Vorprüfung gegen IEC 60335-2-27. Hier verliert ein Konzept meist ein Feature.
+- **Woche 3–6. Aufbau.** Erste Geräte, optische Justage auf dem Prüfstand, gemessene statt berechnete Leistung. Hier tauchen auch die kleinen Probleme auf: eine Dichtung, die die Reinigung nicht übersteht, ein Halter, der die Optik verschiebt.
+- **Woche 4–7. Firmware.** Modi, Leistungsregelung, Sensorlogik, Verriegelungen.
+- **Woche 6–9. Verifikation.** Fluence, Pulsform, thermische Dauerprüfung, mechanische Prüfungen, die Sicherheitsfunktionen, nach denen ein Labor zuerst fragt.
+
+Die Phasen überlappen sich, dadurch wird der Zeitplan kürzer. Drei Dinge müssen stimmen, damit die schnelle Spur frei wird: Die Spezifikation steht am ersten Tag, die Plattform existiert, und der neue Aufsatz braucht kein neues Werkzeug.
+
+Ein funktionsfähiger Prototyp ist kein zertifiziertes Produkt. In unserem letzten Programm mit vollem Ablauf dauerte die Prototypenentwicklung 59 Tage und die Zertifizierung 124, innerhalb von 253 Tagen bis zur Serienproduktion. Ein Prototyp sagt Ihnen, ob das Konzept funktioniert. Zertifizierung, Werkzeuge und Produktionsvalidierung sagen Ihnen, ob Sie es verkaufen können.
+
+Wir übergeben lieber einen Zeitplan, den die Entwicklung halten kann, als einen Marktstart, den sie nicht halten kann.
+
+## Bevor Sie sich festlegen
+
+Mehr Technologie allein macht ein Gerät nicht wettbewerbsfähiger. Jeder Modus bringt eine Aussage, einen Test, eine Fehlerquelle und ein Support-Ticket mit, und der Kunde sieht am Ende nur die Verpackung.
+
+Nichts davon gilt allgemein. Eine Kombination, die in einem Markt und einer Preisklasse Sinn ergibt, kann in einem anderen die falsche Entscheidung sein, und das sagen wir lieber vor der Werkzeugbestellung als danach.
+
+Fangen Sie bei der Frage an, warum Ihr Kunde aufhört. Ist es der Schmerz, gewinnt die Kühlung. Ist es die Angst, dunklere Haut zu verbrennen, gewinnt die Sensorik. Ist es Akne, verdient blaues Licht seinen Platz. Ist es eine zweite Sorge an einer zweiten Körperstelle, bekommt RF oder Mikrostrom eine eigene SKU.
+
+Bauen Sie zuerst den Antrieb. Ergänzen Sie das Modul, das den Grund für den Abbruch beantwortet. Beweisen Sie es auf dem Prüfstand, bevor es ins Regal kommt.
+
+Wenn Sie ein neues IPL-Produkt planen, sind das die Fragen, die vor dem Entwicklungsstart geklärt sein sollten. Unser Team für [kundenspezifische IPL-Geräteentwicklung](/services/build-a-new-ipl) bewertet das Konzept, wählt die Plattform und arbeitet die technischen Anforderungen durch. Wenn Sie lieber mit etwas beginnen, das bereits existiert, deckt das [Private-Label-IPL-Programm](/services/private-label) die Plattformen ab, die wir bauen.
+
+Bevor Sie die Aussagen festlegen, lesen Sie, [warum IPL sicher ist](/ipl-hair-removal-is-safe) und was das für das Gerät bedeutet, das Sie planen.
