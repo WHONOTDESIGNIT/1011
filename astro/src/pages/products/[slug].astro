@@ -156,9 +156,10 @@ const LED_TIER_QUANTITY_KEYS = [
   'productDetail.ledTierQuantities.tier2',
   'productDetail.ledTierQuantities.tier3',
   'productDetail.ledTierQuantities.tier4',
+  'productDetail.ledTierQuantities.tier5',
 ];
 
-// LED 品类的商用基线两行：批量 MOQ 统一 500 台，但对外说明可谈 200 台首单。
+// LED 品类的商用基线两行：批量 MOQ 统一 500 台，但对外说明可谈 100 台首单。
 // IPL 沿用全站共用键（Sample MOQ: 1 unit / Bulk MOQ: 500 units），LED 需要额外那句"可谈首单"。
 const LED_COMMERCIAL_KEYS = ['productDetail.ledSampleMoq', 'productDetail.ledBulkMoq'];
 
@@ -196,7 +197,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi/ROSESKIN_0436_4.webp',
     ],
     colorCount: 2,
-    priceTiers: [28.90, 26.80, 25.50, 23.20],
+    priceTiers: [28.90, 26.80, 25.50, 25.50, 23.20],
   },
   'lumi-2': {
     heroImage: '/images/products/lumi-2/lumi-2-images-1.webp',
@@ -208,7 +209,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi-2/lumi-2-images (1).jpg',
     ],
     colorCount: 1,
-    priceTiers: [58.00, 49.90, 47.60, 42.60],
+    priceTiers: [58.00, 49.90, 47.60, 47.60, 42.60],
   },
   'venus': {
     heroImage: '/images/products/Venus/purple-venus-sapphire-ipl.webp',
@@ -221,7 +222,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 4,
     badge: true,
-    priceTiers: [46.0, 39.99, 37.99, 35.99],
+    priceTiers: [46.0, 39.99, 37.99, 37.99, 35.99],
   },
   'hestia': {
     heroImage: '/images/products/Hestia/hestia-smart-app-ipl-device-12pro-2.png',
@@ -234,7 +235,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 4,
     badge: true,
-    priceTiers: [30.90, 28.90, 27.80, 25.80],
+    priceTiers: [30.90, 28.90, 27.80, 27.80, 25.80],
   },
   'alpha': {
     heroImage: '/images/products/Alpha/alpha-ipl-device-front-view.jpg',
@@ -248,7 +249,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [28.90, 26.80, 25.50, 23.20],
+    priceTiers: [28.90, 26.80, 25.50, 25.50, 23.20],
   },
   'emerald': {
     heroImage: '/images/products/Emerald/emerald%20ipl%20white%20color.webp',
@@ -263,7 +264,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [30.90, 28.80, 27.50, 25.20],
+    priceTiers: [30.90, 28.80, 27.50, 27.50, 25.20],
   },
   'euno': {
     heroImage: '/images/products/Euno/euno%20ipl%20white%20color.webp',
@@ -278,7 +279,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [26.29, 26.19, 26.09, 25.99],
+    priceTiers: [26.29, 26.19, 26.09, 26.09, 25.99],
     priceNote: true,
   },
   'themis': {
@@ -290,7 +291,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [32.90, 30.90, 29.80, 28.50],
+    priceTiers: [32.90, 30.90, 29.80, 29.80, 28.50],
     priceNote: true,
   },
   'hebe': {
@@ -304,7 +305,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [32.90, 30.90, 29.80, 28.50],
+    priceTiers: [32.90, 30.90, 29.80, 29.80, 28.50],
   },
   'helix': {
     heroImage: '/images/products/Helix/helix-ipl-front-view.jpg',
@@ -317,7 +318,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [36.50, 32.00, 28.59, 26.59],
+    priceTiers: [36.50, 32.00, 28.59, 28.59, 26.59],
   },
   'eirene': {
     heroImage: '/images/products/Eirene/battery-built-in%20ipl%20device%20front%20view.jpg',
@@ -363,7 +364,7 @@ const PRODUCT_ASSETS: Record<
     colorCount: 1,
     badge: true,
     // 工厂 B2B 阶梯价（USD/台，2026-10-13 由甲方给定，前台展示）
-    priceTiers: [70.0, 67.5, 64.5, 59.5],
+    priceTiers: [70.0, 67.5, 64.5, 64.5, 59.5],
     tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 199–229',
@@ -379,7 +380,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 1,
     badge: true,
-    priceTiers: [59.2, 56.5, 53.5, 48.5],
+    priceTiers: [59.2, 56.5, 53.5, 53.5, 48.5],
     tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 189–219',
@@ -397,7 +398,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 1,
     badge: true,
-    priceTiers: [45.2, 43.5, 40.5, 36.5],
+    priceTiers: [45.2, 43.5, 40.5, 40.5, 36.5],
     tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 169–199',
@@ -406,7 +407,7 @@ const PRODUCT_ASSETS: Record<
 };
 
 const HIDDEN_SPEC_KEYS = new Set(['maxOpticalPowerDensity', 'deviceSize', 'netWeight', 'bulkMoq']);
-const TIER_KEYS = ['tier1', 'tier2', 'tier3', 'tier4'];
+const TIER_KEYS = ['tier1', 'tier2', 'tier3', 'tier4', 'tier5'];
 
 /** 读取可选品牌故事（story）——仅当 en 消息中存在该产品的 story 时才渲染 */
 function getStory(slug: string): ProductData['story'] | undefined {
