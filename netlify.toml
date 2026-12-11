@@ -37,7 +37,7 @@
   ignore = "bash -c 'if [ -z \"$CACHED_COMMIT_REF\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; root=$(git rev-parse --show-toplevel); git -C \"$root\" diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- astro netlify.toml'"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
   # 多语言站点构建（9 语言 × 51 核心页 + 博客）堆内存需求高，
   # 默认 ~2GB 上限会导致 V8 OOM（FATAL ERROR: Ineffective mark-compacts near heap limit）；
   # 4096 在部分套餐上仍 OOM，已提高到 8192（注意需套餐内存上限 ≥ 8GB）
