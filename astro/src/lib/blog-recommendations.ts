@@ -21,9 +21,9 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
 
   // ── 产品总览 / 单机型（按卖点选题）───────────────────────
   '/products': [
-    '09-latest-advances-in-ipl-research',
-    '13-sapphire-cooling-technology-benefits-and-applications',
-    '12-smart-ipl-devices-the-app-connected-revolution',
+    'ipl-brand-unit-economics',
+    'ipl-device-bundle-vs-single',
+    '02-oem-vs-odm-choosing-the-right-manufacturing-model',
   ],
   '/products/lumi': ['what-is-ipl', 'is-ipl-hair-removal-permanent', 'best-ipl-hair-removal-device'],
   '/products/lumi-2': [
@@ -84,8 +84,8 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
   ],
   '/services/oem-odm': [
     '02-oem-vs-odm-choosing-the-right-manufacturing-model',
-    'zero-to-one-beauty-brand',
     'you-design-it-we-build-it-box-it',
+    'ipl-brand-unit-economics',
   ],
   '/services/private-label': [
     'zero-to-one-beauty-brand',
@@ -100,8 +100,8 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
   ],
   '/services/production-assembly': [
     '06-quality-control-in-ipl-manufacturing-best-practices',
+    'ipl-quality-agreement',
     '07-sustainable-manufacturing-practices-in-beauty-tech',
-    'the-truth-about-ipl-energy',
   ],
   '/services/packaging-logistics': [
     'you-design-it-we-build-it-box-it',
@@ -129,8 +129,8 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
     '06-quality-control-in-ipl-manufacturing-best-practices',
   ],
   '/services/build-a-new-ipl': [
+    'you-design-it-we-build-it-box-it',
     'ipl-hair-removal-device-development-timeline',
-    '01-the-future-of-ipl-technology-trends-for-2025',
     '14-fda-cleared-ipl-device-manufacturer-guide',
   ],
   '/services/find-a-technology-partner': [
@@ -142,6 +142,18 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
     'ipl-hair-removal-device-development-timeline',
     'ugly-truth-ipl-manufacturers-energy-adapter-fda',
     '02-oem-vs-odm-choosing-the-right-manufacturing-model',
+  ],
+
+  // ── 合规交接 / 首次进入品类（2026-12-11 新增页面）────────────
+  '/services/compliance-handover': [
+    'ipl-validation-services',
+    'eu-gpsr-ipl-devices',
+    '50-private-label-ipl-gudid-registration-and-responsibility',
+  ],
+  '/services/new-category-entry': [
+    'equipment-brands-home-ipl-line',
+    'ipl-portfolio-math-brand-moat',
+    'how-regulators-classify-home-ipl',
   ],
 
   // ── About 系列 ───────────────────────────────────────────
@@ -156,9 +168,9 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
     '27-our-ipl-hair-removal-factory-is-increasingly-being-selected-by-chatgpt',
   ],
   '/about/company-profile': [
+    'equipment-brands-home-ipl-line',
     '27-our-ipl-hair-removal-factory-is-increasingly-being-selected-by-chatgpt',
     '06-quality-control-in-ipl-manufacturing-best-practices',
-    '07-sustainable-manufacturing-practices-in-beauty-tech',
   ],
   '/about/manufacturing-capabilities': [
     '06-quality-control-in-ipl-manufacturing-best-practices',
@@ -173,29 +185,29 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
 
   // ── Clients / 案例 ───────────────────────────────────────
   '/clients': [
+    'distributor-adding-device-sku',
     'ipl-niche-kings-3000-units-per-month',
     '27-our-ipl-hair-removal-factory-is-increasingly-being-selected-by-chatgpt',
-    '26-the-ulike-question-consumer-insight-home-ipl-market',
   ],
   '/clients/roseskin-ipl': [
+    'equipment-brands-home-ipl-line',
     '16-abm-meta-ads-ipl-manufacturer-guide',
     '10-marketing-strategies-for-ipl-devices',
-    'best-ipl-hair-removal-device',
   ],
   '/clients/happyskinco-ipl': [
+    'ipl-niche-kings-3000-units-per-month',
     '10-marketing-strategies-for-ipl-devices',
     '16-abm-meta-ads-ipl-manufacturer-guide',
-    '26-the-ulike-question-consumer-insight-home-ipl-market',
   ],
   '/clients/costco-canada-ipl': [
-    '24-the-data-doesnt-lie-3-categories-still-printing-money-2026',
+    'distributor-adding-device-sku',
     'ipl-niche-kings-3000-units-per-month',
-    '08-global-regulatory-landscape-for-ipl-devices',
+    '24-the-data-doesnt-lie-3-categories-still-printing-money-2026',
   ],
   '/clients/ku2-ipl': [
+    'ipl-portfolio-math-brand-moat',
     'ipl-niche-kings-3000-units-per-month',
     '10-marketing-strategies-for-ipl-devices',
-    '27-our-ipl-hair-removal-factory-is-increasingly-being-selected-by-chatgpt',
   ],
 
   // ── Components ───────────────────────────────────────────
@@ -226,7 +238,7 @@ const PAGE_RECOMMENDATIONS: Record<string, string[]> = {
   ],
 
   // ── 目录 / FAQ / 联系 / 团队 / 安全 / 市场 ────────────────
-  '/catalogue': ['best-ipl-hair-removal-device', 'cooling-ipl-hair-remover-buying-guide', '09-latest-advances-in-ipl-research'],
+  '/catalogue': ['ipl-portfolio-math-brand-moat', 'distributor-adding-device-sku', 'best-ipl-hair-removal-device'],
   '/faq': ['what-is-ipl', 'is-ipl-hair-removal-permanent', 'is-ipl-hair-removal-safe-fda-studies'],
   '/contact': [
     '27-our-ipl-hair-removal-factory-is-increasingly-being-selected-by-chatgpt',
