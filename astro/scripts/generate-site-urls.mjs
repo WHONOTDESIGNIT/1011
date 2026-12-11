@@ -31,6 +31,8 @@ const STATIC_PATHS = [
   '/services/production-assembly',
   '/services/packaging-logistics',
   '/services/no-moq',
+  '/services/compliance-handover',
+  '/services/new-category-entry',
   '/services/logo-printing',
   '/services/box-custom',
   '/services/user-manual-guide-custom',
