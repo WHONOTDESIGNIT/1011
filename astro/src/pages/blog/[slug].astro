@@ -5,6 +5,7 @@ import ArticleVote from '../../components/ArticleVote.astro';
 import MdxImage from '../../components/MdxImage.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import StageRouteMap from '../../components/StageRouteMap.astro';
+import ProductRail from '../../components/ProductRail.astro';
 import { getAllArticleVersions, getPostBySlug, getPostTranslations, getRelatedPosts, getRouteStages, postHref, categoryHref } from '../../lib/blog';
 import { t } from '../../lib/i18n';
 import { getLocalizedPath, buildBreadcrumbs } from '../../lib/breadcrumbs';
@@ -87,13 +88,23 @@ const routeMapStages = isTimelineArticle ? await getRouteStages(locale, postSlug
 // h2 < 3 不渲染（全站 5 篇 h2 <= 2）；timeline 篇已有阶段导图，避免同页双导航。
 const tocHeadings = post.headings;
 const showToc = !isTimelineArticle && tocHeadings.filter((h) => h.depth === 2).length >= 3;
-// 有目录时正文区在 >=1280px 走两栏 grid：目录卡槽 264 + gap 40 + 正文列（max-w-3xl = 922）≈ 1226，
-// 恰好落在 max-w-5xl（1229）内。原先目录卡是 fixed 悬浮，而正文列两侧只剩 153px 空档，
-// 1280–1330px 视口下卡片会压到正文 —— 改在流内的 grid 后不再可能重叠。
-// 目录固定在正文左侧（col-start-1）；RTL 下 grid 列号沿行内轴计数，自动镜像到右侧。
-const layoutClass = showToc ? 'xl:grid xl:grid-cols-[264px_minmax(0,1fr)] xl:items-start xl:gap-x-10' : '';
+// 本篇专文右栏：三款平台推荐（Lumi 2 / Venus / Helix）。只在这篇文章渲染，
+// 其余文章保持原来的「目录 + 正文」两栏，避免改变全站版式。
+const showProductRail = post.meta.translationKey === 'braun-ipl-vs-philips-lumea-long-term-hair-reduction';
+// 有目录时正文区在 >=1280px 走 grid。带右栏的本篇：目录 240 + gap 20 + 正文 + gap 20 + 右栏 224 = 1228，
+// 恰好落在 max-w-5xl（1229）内，正文列约 725px（比原来的 922px 更适合长文阅读）。
+// 目录固定在正文左侧（col-start-1）；RTL 下 grid 列号沿行内轴计数，自动镜像到另一侧。
+const layoutClass = showProductRail
+  ? (showToc
+      ? 'xl:grid xl:grid-cols-[240px_minmax(0,1fr)_224px] xl:items-start xl:gap-x-5'
+      : 'xl:grid xl:grid-cols-[minmax(0,1fr)_224px] xl:items-start xl:gap-x-5')
+  : (showToc
+      ? 'xl:grid xl:grid-cols-[264px_minmax(0,1fr)] xl:items-start xl:gap-x-10'
+      : '');
 const mainColClass = showToc ? 'xl:col-start-2 xl:row-start-1 xl:mx-0' : '';
 const tocColClass = 'xl:col-start-1 xl:row-start-1';
+const railColClass = showToc ? 'xl:col-start-3 xl:row-start-1' : 'xl:col-start-2 xl:row-start-1';
+const mainWidthClass = showProductRail ? 'mx-auto max-w-3xl xl:max-w-none' : 'mx-auto max-w-3xl';
 
 const breadcrumbs = buildBreadcrumbs(locale, [
   { label: t(locale, 'common.home'), path: '/' },
@@ -245,6 +256,15 @@ const faqSchema = post.faqs.length
     <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     {faqSchema ? <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} /> : null}
+    {showProductRail
+      ? (
+        <>
+          <link rel="preload" as="image" href="/images/products/rail/lumi-2.webp" type="image/webp" />
+          <link rel="preload" as="image" href="/images/products/rail/venus.webp" type="image/webp" />
+          <link rel="preload" as="image" href="/images/products/rail/helix.webp" type="image/webp" />
+        </>
+      )
+      : null}
   </Fragment>
 
   <article class="mx-auto max-w-5xl space-y-42">
@@ -321,13 +341,18 @@ const faqSchema = post.faqs.length
       )
       : null}
 
-    {/* 正文区：有目录时 >=1280px 两栏（264px 目录卡槽 + 正文列），<1280px 均为单栏 */}
+    {/* 正文区：>=1280px 有目录时两栏；本篇再加右栏（目录 + 正文 + 推荐栏），<1280px 均为单栏 */}
     <div class={layoutClass}>
       {showToc
-        ? <ArticleToc class={tocColClass} headings={tocHeadings} label={t(locale, 'blog.post.tocTitle')} />
+        ? <ArticleToc
+            class={tocColClass}
+            headings={tocHeadings}
+            label={t(locale, 'blog.post.tocTitle')}
+            width={showProductRail ? 240 : undefined}
+          />
         : null}
 
-      <div class={`mx-auto max-w-3xl min-w-0 ${mainColClass}`.trim()}>
+      <div class={`min-w-0 ${mainWidthClass} ${mainColClass}`.trim()}>
         <StageRouteMap stages={routeMapStages} />
         <div class="blog-content">
           <Content components={{ img: MdxImage }} />
@@ -382,7 +407,15 @@ const faqSchema = post.faqs.length
 
         <ArticleVote slug={post.meta.translationKey} lang={locale} />
       </div>
+
+      {showProductRail
+        ? <ProductRail locale={locale} class={`hidden xl:block ${railColClass}`} />
+        : null}
     </div>
+
+    {showProductRail
+      ? <ProductRail locale={locale} variant="inline" class="mt-16 xl:hidden" />
+      : null}
 
     {related.length
       ? (
