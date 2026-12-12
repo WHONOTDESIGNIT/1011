@@ -1,0 +1,130 @@
+---
+title: "IPL+7 technologieën: welke combinaties halen het prototype"
+description: "Acht IPL-combinaties, beoordeeld zoals een fabrikant dat doet. Wat we zouden houden, wat we zouden herontwerpen en wat we uit de kop laten."
+citableSummary: "We hebben acht IPL-technologiecombinaties doorgelicht zoals een fabrikant dat doet: doet de tweede technologie werk dat IPL niet kan, wil ze hetzelfde huidoppervlak, verandert ze de claim of de veiligheidsklasse, en wie betaalt ervoor. Zeven daarvan hebben een plek in een productarchitectuur. IPL plus scheren niet: scheren is voorbereiding, en IPL gaat daar al van uit. De rest valt uiteen in subsystemen die het apparaat al heeft (contactkoeling, huidmeting), firmwaremodi (rood licht, blauwe en gele LED), tweede koppen (RF, ultrageluid) en een aparte SKU (microstroom). Een functioneel prototype op een bestaand platform kost 45 tot 60 dagen; certificering duurde bij ons laatste volledige traject 124 dagen binnen een doorlooptijd van 253 dagen naar productie."
+pubDate: "2026-12-03"
+author: "iShine Team"
+category: "Technology"
+heroImage: "/images/blog/blog-ipl-plus-seven-technologies.webp"
+slug: "ipl-plus-seven-technologies"
+translationKey: "ipl-plus-seven-technologies"
+readTime: "9 min"
+faqs:
+  - question: "Waarom geen scheerblad in een IPL-apparaat?"
+    answer: "Omdat scheren en flitsen op verschillende momenten gebeuren en een ander oppervlak vragen. Een apart scheerapparaat in de doos geeft de klant de volledige routine, zonder water, haar en gel naast het optische venster te brengen."
+  - question: "Kunnen IPL en RF in één apparaat voor thuis worden gecombineerd?"
+    answer: "Ja, en klinieken doen het als ELOS. Thuis veranderen zowel het thermische budget als de claim, dus het komt meestal neer op een tweede kop voor het gezicht."
+  - question: "Is een tweede behandelkop de meerprijs waard?"
+    answer: "Als het een tweede toepassing opent, ja. Voegt het alleen een modus toe, dan is een knop goedkoper."
+  - question: "Helpt rood licht na IPL?"
+    answer: "Aannemelijk voor comfort en herstel, en het bewijs is bescheiden. Zie het als een verzachtende modus."
+---
+
+Als een merk een nieuw IPL-apparaat gaat plannen, blijft het gesprek zelden bij ontharing.
+
+De een stelt rood licht voor om de huid te laten herstellen. De ander wil RF voor huidversteviging. Dan blauwe LED tegen acne, betere koeling, microstroom, ultrageluid. Uiteindelijk vraagt iemand waarom het apparaat geen scheerblad kan bevatten, zodat de klant een stap bespaart.
+
+Het klinkt als een eenvoudige manier om je te onderscheiden. Een technologie toevoegen gaat zelden over ruimte vinden in de behuizing. Elke technologie brengt eigen contacteisen, warmtebelasting, firmware, veiligheidstests en soms een andere routine mee. Sommige combinaties maken een beter product. Andere overtuigen in een presentatie en zijn nauwelijks te verantwoorden zodra de engineering begint.
+
+We hebben de acht combinaties die we het vaakst horen door dezelfde zeef gehaald. Zeven hebben een plek in een productarchitectuur. Eén is veel lastiger te verdedigen.
+
+Dit is wat we zouden houden, wat we zouden herontwerpen en wat we uit je volgende apparaat zouden laten.
+
+## Vier vragen die we stellen voordat we iets toevoegen
+
+**Is er werk dat IPL niet kan?** Geen “toegevoegde waarde”. Werk. Kun je het niet in één zin benoemen, dan is de combinatie nog niet klaar om uitgetekend te worden.
+
+**Willen beide technologieën dezelfde huid?** IPL wil droge, geschoren, vlakke huid en een schoon venster. Een scheerblad wil schuim en glijden. Een ultrageluidstransducer wil gel. Ze vechten uiteindelijk om dezelfde kop.
+
+**Verandert het de claim of de veiligheidsklasse?** Ontharing en huidversteviging zijn verschillende aanvragen. Een tweede modus kan de testmatrix verdubbelen.
+
+**Wie betaalt ervoor?** Elke modus voegt kosten, een test, een faalwijze en een supportticket toe. Als de klant het niet op de doos ziet of in week twee voelt, is het een kostenpost zonder prijs.
+
+De volgorde is belangrijk. We hebben concepten bij vraag twee al afgeschoten die bij vraag één prima leken.
+
+| Combinatie | Werk dat IPL niet kan | Zelfde contactgeometrie | Oordeel |
+|---|---|---|---|
+| Rood licht, 630–660 nm | herstel, comfort | ja | firmwaremodus |
+| Blauwe / gele LED | acne, roodheid | ja | tweede modus |
+| Contactkoeling | warmte aan het oppervlak beheersen | ja | al in het product |
+| RF | warmte zonder melanine | nee | tweede kop |
+| Microstroom / EMS | werk op de gezichtsspieren | nee | aparte SKU |
+| Ultrageluid / infusie | werkzame stoffen naar binnen brengen | nee, vraagt gel | aparte kop |
+| Huiddetectie | huidtint bepalen, fluence instellen | ja | al in het product |
+| Scheren | geen | nee | valt af |
+
+## De enige die we laten vallen: IPL + scheren
+
+Gebruikers scheren zich toch al voor de behandeling, dus waarom zou je het scheerblad niet in het apparaat bouwen en een stap besparen? Een terechte vraag. De techniek is het makkelijkste deel. De routine maakt het lastig.
+
+Scheren en flitsen gebeuren op verschillende momenten: scheren, reinigen, drogen en dan behandelen. Een scheerblad dat in de kop is ingebouwd schrapt geen stap, maar verplaatst er een naar een slechtere plek. Het mes wil smering en glijden. Het IPL-venster wil droog, vlak contact en moet schoon blijven, want een wazig of bekrast filter verandert wat er uit de lamp komt. Daarom krijgen de bescherming van het optische venster en de thermische stabiliteit zoveel aandacht in het IPL-ontwerp. Bij de Lumi bestaat het dubbele luchtkanaal juist om dat venster schoon en de optiek stabiel te houden.
+
+Een mes in dezelfde kop brengt bovendien vocht, haar en gel dicht bij het optische venster en de elektronica, en schoonmaken wordt een ritueel dat na week twee niemand volhoudt. Messen worden bot en gel verstopt de spleet. Stoppels krassen het venster, en dat kost meer dan het scheerblad bespaart.
+
+In de meeste ontwerpen voor thuisgebruik is een apart scheerapparaat in de doos zinvoller.
+
+Een bundel kan een scheerapparaat toevoegen. Een behandelkop kan dat niet.
+
+## De zeven die standhouden
+
+De meeste houden stand om een smallere reden dan de verkooppraat suggereert.
+
+### Koeling en huidmeting: de twee die al in IPL zitten
+
+Contactkoeling is wat ons betreft helemaal geen combinatie. Het is een subsysteem, en het doet meer voor het resultaat dan welke tweede modaliteit ook. Een met TEC gekoeld saffiervenster beheerst de warmte aan het behandeloppervlak. Dat is minder belangrijk voor het specblad dan voor de routine: een kuur van 12 weken werkt alleen als de sessies comfortabel genoeg blijven om vol te houden. De meeste IPL-kuren stranden in week drie, niet in week twaalf.
+
+Bij de [Venus Pro](/products/venus) hebben we het lampcircuit van parallel naar een serieopstelling met twee lampen gebracht. Dat verandert de manier waarop de condensatorbank laadt, en het stelde ons in staat de puls op te rekken naar 5–10 ms. Het doel was meer controle over de afgifte en een comfortabelere sessie, niet een groter getal op de doos.
+
+Huidmeting is de andere helft. Een sensor leest gereflecteerd licht, en de firmware bepaalt de huidtint en stelt de fluence in. De [Lumi 2](/products/lumi-2) heeft hem aan boord. De sensor is het goedkope deel. Het algoritme is waar het werk zit, want een sensor die alleen “te donker, stoppen” zegt, is een slot en geen functie.
+
+### RF, microstroom en rood licht: het gezichtsplatform
+
+Als we naar een IPL + RF-concept kijken, is de vraag niet of beide in de behuizing passen. Dat passen ze. De moeilijkere vraag is wat er gebeurt als twee warmtebronnen op dezelfde vierkante centimeter huid werken.
+
+RF verdient op papier een plek omdat het thermische energie via een ander mechanisme afgeeft en dus niet afhankelijk is van melanineabsorptie zoals IPL. Dat maakt het een interessant complement. De veiligheidsvragen zijn daarmee niet weg: uitgangsregeling, contactontwerp en thermisch gedrag bepalen nog steeds wat er op de huid gebeurt, en de claim verschuift van ontharing naar huidversteviging, wat de aanvraag en de testmatrix verandert.
+
+Onze voorkeur is RF als eigen kop, gericht op het gezicht. Het idee is niet verkeerd. Het vraagt een sterker technisch en commercieel argument voordat het een prototype verdient.
+
+Bij microstroom breekt de woordenschat. Microstroom betekent microampère, een tinteling en veel marketing. EMS betekent milliampère, en de spier beweegt zichtbaar. Beide worden onder één naam verkocht, en in onze ervaring weten de meeste kopers niet welke van de twee ze hebben besteld. Hoe dan ook doet het geen ontharingswerk: het is een gezichtsproduct dat een accu en een behuizing deelt.
+
+Rood licht op 630–660 nm is van de drie het meest oververkocht en het meest nuttig. Het bewijs is bescheiden en wisselend, dus de eerlijke claim is ondersteuning van comfort en herstel, niet genezing. Wat het oplevert, is een reden om het apparaat tussen sessies op de huid te houden. Dat is een firmwaremodus waard.
+
+### LED en ultrageluid: nieuwe taken, andere hardware
+
+Blauw licht op 415 nm richt zich op de porfyrinen die acnebacteriën produceren. Geel, rond 580 nm, is gericht op roodheid. Beide zijn op hardwareniveau relatief eenvoudig te integreren. Of ze eenvoudig te lanceren zijn, hangt af van het beoogde gebruik en de claims op de doos; dat is een apart gesprek. Beide zijn alleen zinvol in het gezicht, waar het verhaal van twee zorgen en één apparaat echt wordt: haar op de lip, acne op de wang, één handset.
+
+De vraag die de moeite waard is: maken meer LED-kleuren een apparaat concurrerender? Meestal niet. Een lichaamsapparaat met een blauwe modus is een regel op het specblad. Een gezichtsapparaat met een blauwe modus beantwoordt een zorg die de klant al heeft.
+
+Ultrageluid is het omgekeerde geval. Sonoforese vraagt een koppelgel, een gladde transducer en continue beweging, precies de geometrie die IPL afwijst. Het is thuis ook het minst bewezen, en de claim dat werkzame stoffen de huidbarrière passeren, is het moeilijkst te verdedigen. Als losstaand apparaat of als aparte kop is het misschien zinvoller. Het heeft eigen contacteisen en een eigen routine, en het in een IPL-kop onderbrengen maakt het product niet automatisch beter.
+
+## Wat 45 tot 60 dagen je werkelijk opleveren
+
+Merken vragen hoe snel een nieuw IPL-concept een werkend prototype kan worden. Het antwoord hangt minder af van hoeveel technologieën je toevoegt dan van wat er al bestaat.
+
+Vanaf nul bepaalt het platform de planning: optisch systeem, lamp, condensatorbank, driver, accu, PCBA en firmware moeten allemaal samenwerken, en elk onderdeel kan de datum verschuiven. Op een platform dat we al bouwen, is een nieuwe kop of een nieuwe modus een ander soort project. Daar is 45 tot 60 dagen realistisch.
+
+- **Dag 1–5. Definitie.** Doelmarkt, functies, configuratie, belangrijkste eisen. Het doel is te voorkomen dat de richting in week vijf nog verandert.
+- **Week 1–2. Architectuur.** Kopontwerp, warmtepad, elektrische interface, veiligheidstoets vooraf tegen IEC 60335-2-27. Hier verliest een concept meestal een functie.
+- **Week 3–6. Bouw.** Eerste units, optische uitlijning op de testbank, gemeten uitgang in plaats van berekende uitgang. Hier komen ook de kleine problemen boven: een afdichting die reiniging niet overleeft, een beugel die de optiek verschuift.
+- **Week 4–7. Firmware.** Modi, uitgangsregeling, sensorlogica, beveiligingsfuncties.
+- **Week 6–9. Verificatie.** Fluence, pulsvorm, thermische verzadiging, mechanische controles, de veiligheidsfuncties waar een lab het eerst naar vraagt.
+
+De fasen overlappen elkaar, en daardoor krimpt de planning. Drie dingen moeten kloppen om de snelle route te openen: de spec ligt op dag één vast, het platform bestaat, en de nieuwe kop vraagt geen matrijs.
+
+Een werkend prototype is geen gecertificeerd product. In ons laatste volledige traject kostte de prototypeontwikkeling 59 dagen en de certificering 124, binnen 253 dagen tot massaproductie. Een prototype vertelt je of het concept werkt. Certificering, matrijzen en productievalidatie vertellen je of je het kunt verkopen.
+
+We geven liever een planning die de engineering kan waarmaken dan een lanceerdatum die dat niet kan.
+
+## Voordat je je vastlegt
+
+Meer technologie maakt een apparaat op zichzelf niet concurrerender. Elke modus voegt een claim, een test, een faalwijze en een supportticket toe, en de klant ziet alleen de doos.
+
+Niets hiervan is universeel. Een combinatie die in de ene markt en prijsklasse logisch is, kan in een andere de verkeerde keuze zijn, en dat zeggen we liever voor een matrijsorder dan erna.
+
+Begin bij de reden waarom je klant stopt. Is het pijn, dan wint koeling. Is het angst om donkere huid te verbranden, dan wint de sensor. Is het acne, dan verdient blauw licht zijn plek. Is het een tweede zorg op een tweede lichaamsdeel, dan krijgt RF of microstroom een eigen SKU.
+
+Bouw eerst de motor. Voeg de module toe die het antwoord is op de reden om te stoppen. Bewijs het op de testbank voordat het in de schappen ligt.
+
+Plan je een nieuw IPL-product, dan zijn dit de vragen die je beter beslecht voordat de ontwikkeling begint. Ons team voor [ontwikkeling van IPL-apparatuur op maat](/services/build-a-new-ipl) kan het concept beoordelen, het platform kiezen en de technische eisen doorwerken. Wil je liever vertrekken van iets dat al bestaat, dan dekt het [private label IPL-programma](/services/private-label) de platforms die wij bouwen.
+
+Lees voordat je de claims vastlegt [waarom IPL veilig is](/ipl-hair-removal-is-safe) en wat dat betekent voor het apparaat dat je plant.

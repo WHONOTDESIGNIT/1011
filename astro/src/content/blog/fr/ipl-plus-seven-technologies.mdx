@@ -1,0 +1,130 @@
+---
+title: "IPL + 7 technologies : ce qui mérite vraiment un prototype"
+description: "Huit combinaisons IPL passées au crible comme le fait un fabricant : ce que nous garderions, ce que nous redessinerions, ce que nous écarterions de l'embout."
+citableSummary: "Nous avons passé au crible huit combinaisons de technologies IPL comme le fait un fabricant : la seconde technologie fait-elle un travail que l'IPL ne sait pas faire, veut-elle la même surface de peau, change-t-elle l'allégation ou la classe de sécurité, et qui la paie. Sept ont leur place dans une architecture produit. L'IPL plus rasage, non : le rasage est une préparation, et l'IPL la suppose déjà. Le reste se répartit entre des sous-systèmes que l'appareil possède déjà (refroidissement par contact, détection du teint), des modes firmware (lumière rouge, LED bleu et jaune), des embouts secondaires (RF, ultrasons) et un SKU distinct (microcourant). Un prototype fonctionnel sur une plateforme existante demande 45 à 60 jours ; la certification, sur notre dernier programme complet, a pris 124 jours dans un cycle de 253 jours jusqu'à la production."
+pubDate: "2026-12-03"
+author: "iShine Team"
+category: "Technology"
+heroImage: "/images/blog/blog-ipl-plus-seven-technologies.webp"
+slug: "ipl-plus-seven-technologies"
+translationKey: "ipl-plus-seven-technologies"
+readTime: "9 min"
+faqs:
+  - question: "Pourquoi ne pas intégrer un rasoir à un appareil IPL ?"
+    answer: "Parce que le rasage et le flash ne se font pas au même moment et ne veulent pas la même surface. Un rasoir séparé dans la boîte donne au client la routine complète sans mettre eau, poils et gel à côté de la fenêtre optique."
+  - question: "Peut-on combiner IPL et RF dans un seul appareil à domicile ?"
+    answer: "Oui, et les cliniques le font sous le nom d'ELOS. À domicile, le budget thermique et l'allégation changent tous les deux, si bien que cela finit le plus souvent en second embout pour le visage."
+  - question: "Un second embout de traitement justifie-t-il le surcoût ?"
+    answer: "S'il ouvre un second usage, oui. S'il n'ajoute qu'un mode, un bouton coûte moins cher."
+  - question: "La lumière rouge après l'IPL sert-elle à quelque chose ?"
+    answer: "C'est plausible pour le confort et la récupération, et les preuves restent limitées. À traiter comme un mode apaisant."
+---
+
+Quand une marque se lance dans la conception d'un nouvel appareil IPL, la conversation s'en tient rarement à l'épilation.
+
+Quelqu'un propose la lumière rouge pour la récupération. Un autre veut du RF pour raffermir la peau. Puis viennent le LED bleu contre l'acné, un meilleur refroidissement, le microcourant, les ultrasons. À un moment, quelqu'un demande pourquoi l'appareil n'embarquerait pas un rasoir pour épargner une étape au client.
+
+Sur le papier, c'est une façon simple de se différencier. Ajouter une technologie consiste rarement à trouver de la place dans le boîtier. Chacune apporte ses propres contraintes de contact, sa charge thermique, son firmware, ses essais de sécurité et, parfois, une routine différente. Certaines combinaisons donnent un meilleur produit. D'autres sont convaincantes dans une présentation et deviennent difficiles à justifier dès que l'ingénierie s'en mêle.
+
+Nous avons fait passer les huit combinaisons qui reviennent le plus souvent par le même crible. Sept ont leur place dans une architecture produit. Une est beaucoup plus difficile à défendre.
+
+Voici ce que nous garderions, ce que nous redessinerions et ce que nous laisserions hors de votre prochain appareil.
+
+## Quatre questions à se poser avant d'ajouter quoi que ce soit
+
+**Y a-t-il un travail que l'IPL ne sait pas faire ?** Pas une « valeur ajoutée ». Un travail. Si vous ne pouvez pas le nommer en une phrase, la combinaison n'est pas prête à être dessinée.
+
+**Les deux technologies veulent-elles la même peau ?** L'IPL veut une peau sèche, rasée, plane, et une fenêtre propre. Un rasoir veut de la mousse et du glissant. Un transducteur à ultrasons veut du gel. À la fin, ils se disputent l'embout.
+
+**Cela change-t-il l'allégation ou la classe de sécurité ?** L'épilation et le raffermissement de la peau ne relèvent pas du même dossier. Un second mode peut doubler la matrice d'essais.
+
+**Qui paie la note ?** Chaque mode ajoute un coût, un essai, un mode de défaillance et un ticket de support. Si le client ne le voit pas sur la boîte et ne le ressent pas à la deuxième semaine, c'est un coût que vous ne pourrez jamais facturer.
+
+L'ordre compte. Nous avons abandonné des concepts à la deuxième question qui semblaient très bien à la première.
+
+| Combinaison | Travail que l'IPL ne sait pas faire | Même géométrie de contact | Verdict |
+|---|---|---|---|
+| Lumière rouge, 630–660 nm | récupération, confort | oui | mode firmware |
+| LED bleu / jaune | acné, rougeurs | oui | second mode |
+| Refroidissement par contact | gérer la chaleur de surface | oui | déjà en série |
+| RF | chauffer sans mélanine | non | second embout |
+| Microcourant / EMS | travail des muscles du visage | non | SKU séparé |
+| Ultrasons / infusion | faire pénétrer les actifs | non, gel obligatoire | embout séparé |
+| Détection du teint | évaluer le teint, régler la fluence | oui | déjà en série |
+| Rasage | aucun | non | écarté |
+
+## Celle que nous écarterions : IPL + rasage
+
+Les utilisateurs se rasent déjà avant le traitement, alors pourquoi ne pas mettre le rasoir dans l'appareil et gagner une étape ? La question est légitime. La partie technique est la plus simple. C'est la routine qui rend l'affaire compliquée.
+
+Le rasage et le flash ne se font pas au même moment : on rase, on nettoie, on sèche, puis on traite. Un rasoir intégré à l'embout ne supprime pas une étape : il la déplace vers un endroit moins commode. La lame veut de la lubrification et du glissant. La fenêtre IPL, elle, veut un contact sec et plan, et doit rester propre, car un filtre voilé ou rayé modifie ce qui sort de la lampe. C'est pourquoi la protection de la fenêtre optique et la stabilité thermique occupent une telle place dans la conception d'un IPL. Sur le Lumi, le double circuit d'air existe précisément pour garder cette fenêtre propre et l'optique stable.
+
+Une lame dans le même embout rapproche aussi l'humidité, les poils et le gel de la fenêtre optique et de l'électronique, et le nettoyage devient un rituel que plus personne ne tient au-delà de la deuxième semaine. Les lames s'émoussent, le gel bouche l'interstice. Les repousses rayent la fenêtre, et cette rayure coûte plus cher que ce que le rasoir a fait gagner.
+
+Dans la plupart des conceptions à usage domestique, un rasoir séparé dans la boîte a plus de sens.
+
+Un kit peut ajouter un rasoir. Un embout de traitement, non.
+
+## Les sept qui tiennent
+
+La plupart tiennent pour une raison plus étroite que le discours commercial ne le laisse croire.
+
+### Refroidissement et détection : les deux déjà présents dans l'IPL
+
+Le refroidissement par contact est celui dont nous dirions qu'il n'est pas une combinaison du tout. C'est un sous-système, et il fait plus pour les résultats que n'importe quelle seconde modalité. Une fenêtre en saphir refroidie par TEC gère la chaleur à la surface de traitement. Cela compte moins sur la fiche technique que dans la routine : une cure de 12 semaines ne fonctionne que si les séances restent assez confortables pour être poursuivies. La plupart des cures IPL échouent à la troisième semaine, pas à la douzième.
+
+Sur le [Venus Pro](/products/venus), nous sommes passés d'un circuit de lampe en parallèle à un montage série à double lampe. Cela change la façon dont la banque de condensateurs se charge, et cela nous a permis d'étirer l'impulsion jusqu'à 5–10 ms. L'objectif était de mieux maîtriser la délivrance et d'obtenir une séance plus confortable, pas d'afficher un chiffre plus gros sur la boîte.
+
+La détection du teint, c'est l'autre moitié. Un capteur lit la lumière réfléchie, et le firmware évalue le teint et fixe la fluence. Le [Lumi 2](/products/lumi-2) l'embarque. Le capteur est la partie bon marché. C'est l'algorithme qui demande du travail, car un capteur qui se contente de dire « trop foncé, on s'arrête » est un verrou, pas une fonction.
+
+### RF, microcourant, lumière rouge : la plateforme visage
+
+Quand nous examinons un concept IPL + RF, loger les deux dans le boîtier n'est pas la question. Ils trouvent leur place. La question plus difficile est ce qui se passe quand deux sources de chaleur travaillent sur le même centimètre carré de peau.
+
+Le RF justifie sa place sur le papier parce qu'il délivre l'énergie thermique par un mécanisme différent : il ne dépend pas de l'absorption par la mélanine comme l'IPL. C'est ce qui en fait un complément intéressant. Il ne règle pas pour autant les questions de sécurité : le contrôle de la puissance, la conception du contact et le comportement thermique décident toujours de ce qui se passe sur la peau, et l'allégation glisse de l'épilation au raffermissement, ce qui change le dossier et la matrice d'essais.
+
+Notre préférence va au RF en embout distinct, dédié au visage. L'idée n'est pas mauvaise. Il lui faut une raison technique et commerciale plus solide avant de mériter un prototype.
+
+Le microcourant, c'est là que le vocabulaire craque. Le mot veut dire des microampères, un picotement et beaucoup de marketing ; l'EMS veut dire des milliampères, et le muscle bouge visiblement. Les deux se vendent sous un même nom, et d'après notre expérience, la plupart des acheteurs ne savent pas lequel ils ont commandé. Dans un cas comme dans l'autre, il ne fait aucun travail d'épilation : c'est un produit visage qui partage une batterie et un boîtier.
+
+La lumière rouge à 630–660 nm est la plus survendue et la plus utile des trois. Les preuves sont modestes et disparates ; l'allégation honnête est donc le confort et le soutien à la récupération, pas la guérison. Ce qu'elle apporte, c'est une raison de garder l'appareil sur la peau entre deux séances. Cela vaut bien un mode firmware.
+
+### LED et ultrasons : de nouveaux usages, un autre matériel
+
+La lumière bleue à 415 nm cible les porphyrines que produisent les bactéries de l'acné. La lumière jaune, autour de 580 nm, vise les rougeurs. Toutes deux s'intègrent relativement simplement au niveau matériel. Leur simplicité de lancement, elle, dépend de l'usage prévu et des allégations portées sur la boîte, ce qui est une autre histoire. Les deux n'ont de sens que sur le visage, là où l'argument « deux problèmes, un seul appareil » devient concret : du duvet sur la lèvre, de l'acné sur la joue, un seul appareil.
+
+La question à se poser est de savoir si plus de couleurs de LED rendent un appareil plus compétitif. En général, non. Un appareil corps avec un mode bleu, c'est une ligne de plus sur la fiche technique. Un appareil visage avec un mode bleu répond à une préoccupation que le client a déjà.
+
+Les ultrasons sont le cas inverse. La sonophorèse exige un gel de couplage, un transducteur lisse et un mouvement continu, exactement la géométrie que l'IPL refuse. C'est aussi le moins démontré à domicile, et son allégation — faire franchir la barrière cutanée aux actifs — est la plus difficile à défendre. Il a sans doute plus de sens en appareil autonome ou en embout dédié. Il a ses propres contraintes de contact et sa propre routine, et le fait de l'intégrer à un embout IPL n'améliore pas le produit pour autant.
+
+## Ce que 45 à 60 jours vous apportent réellement
+
+Les marques demandent à quelle vitesse un nouveau concept IPL peut devenir un prototype fonctionnel. La réponse dépend moins du nombre de technologies ajoutées que de ce qui existe déjà.
+
+Partir de zéro, c'est le planning de la plateforme : système optique, lampe, banque de condensateurs, driver, batterie, PCBA et firmware doivent tous fonctionner ensemble, et n'importe lequel d'entre eux peut décaler la date. Sur une plateforme que nous fabriquons déjà, un nouvel embout ou un nouveau mode relève d'un autre type de projet. C'est là que 45 à 60 jours sont réalistes.
+
+- **Jours 1–5. Définition.** Marché cible, fonctions, configuration, exigences clés. L'objectif est d'empêcher la direction de changer à la cinquième semaine.
+- **Semaines 1–2. Architecture.** Conception de l'embout, chemin thermique, interface électrique, pré-analyse de sécurité selon IEC 60335-2-27. C'est en général là qu'un concept perd une fonction.
+- **Semaines 3–6. Fabrication.** Premières unités, alignement optique au banc, puissance mesurée plutôt que calculée. C'est aussi là que les petits problèmes apparaissent : un joint qui ne résiste pas au nettoyage, une patte de fixation qui décale l'optique.
+- **Semaines 4–7. Firmware.** Modes, contrôle de la puissance, logique du capteur, verrouillages.
+- **Semaines 6–9. Vérification.** Fluence, forme d'impulsion, montée en température, contrôles mécaniques, et les fonctions de sécurité sur lesquelles un laboratoire posera ses premières questions.
+
+Les étapes se chevauchent, et c'est ainsi que le planning se comprime. Trois conditions doivent être réunies pour que la voie rapide s'ouvre : le cahier des charges est figé dès le premier jour, la plateforme existe et le nouvel embout ne demande aucun moule.
+
+Un prototype fonctionnel n'est pas un produit certifié. Sur notre dernier programme complet, le développement du prototype a pris 59 jours et la certification 124, dans un cycle de 253 jours jusqu'à la production de série. Un prototype vous dit si le concept fonctionne. La certification, l'outillage et la validation de production vous disent si vous pouvez le vendre.
+
+Nous préférons remettre un planning que l'ingénierie peut tenir plutôt qu'une date de lancement qu'elle ne pourra pas tenir.
+
+## Avant de vous engager
+
+Plus de technologie, en soi, ne rend pas un appareil plus compétitif. Chaque mode ajoute une allégation, un essai, un mode de défaillance et un ticket de support, et le client ne voit jamais que la boîte.
+
+Rien de tout cela n'est universel. Une combinaison pertinente sur un marché et dans une gamme de prix peut être un mauvais choix ailleurs, et nous préférons le dire avant une commande d'outillage plutôt qu'après.
+
+Partez de la raison pour laquelle votre client abandonne. Si c'est la douleur, le refroidissement l'emporte. Si c'est la peur de brûler une peau plus foncée, le capteur l'emporte. Si c'est l'acné, la lumière bleue mérite sa place. Si c'est une seconde préoccupation sur une seconde zone du corps, le RF ou le microcourant aura son propre SKU.
+
+Construisez d'abord le moteur. Ajoutez le module qui répond à la raison d'abandon. Prouvez-le au banc avant qu'il n'atteigne un rayon.
+
+Si vous préparez un nouvel appareil IPL, voilà les questions à trancher avant le début du développement. Notre équipe de [développement d'appareils IPL sur mesure](/services/build-a-new-ipl) peut évaluer le concept, choisir la plateforme et dérouler les exigences techniques. Si vous préférez partir de quelque chose qui existe déjà, le [programme IPL en marque blanche](/services/private-label) couvre les plateformes que nous fabriquons.
+
+Avant d'arrêter vos allégations, lisez [pourquoi l'IPL est sûr](/ipl-hair-removal-is-safe) et ce que cela implique pour l'appareil que vous préparez.

@@ -10,6 +10,8 @@ import { getAllArticleVersions, getPostBySlug, getPostTranslations, getRelatedPo
 import { t } from '../../lib/i18n';
 import { getLocalizedPath, buildBreadcrumbs } from '../../lib/breadcrumbs';
 import { localImageSize } from '../../lib/image-dimensions';
+import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import { getResultsContent } from '../../lib/results-content';
 
 // 注意：i18n fallback 路由（/vi/blog/x 等）渲染时 Astro.url 会被重写为无前缀路径
 // （Astro.url.pathname === '/blog/x'），而 Astro.currentLocale 才是该 URL 的实际语言。
@@ -269,7 +271,7 @@ const faqSchema = post.faqs.length
 
   <article class="mx-auto max-w-5xl space-y-42">
     <header class="space-y-6">
-      <Breadcrumb items={breadcrumbs} variant="dark" locale={locale} />
+      <Breadcrumb items={breadcrumbs} variant="light" locale={locale} />
 
       <div class="space-y-2">
         <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-600">
@@ -356,6 +358,10 @@ const faqSchema = post.faqs.length
         <StageRouteMap stages={routeMapStages} />
         <div class="blog-content">
           <Content components={{ img: MdxImage }} />
+
+          {post.meta.translationKey === 'what-is-ipl' && (
+            <BeforeAfterResults {...getResultsContent(locale)} />
+          )}
         </div>
 
         {post.faqs.length

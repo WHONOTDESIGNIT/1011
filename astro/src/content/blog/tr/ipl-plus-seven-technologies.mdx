@@ -1,0 +1,130 @@
+---
+title: "IPL + 7 Teknoloji: Hangi Kombinasyon Prototipi Hak Ediyor"
+description: "Sekiz IPL kombinasyonunu bir üreticinin elemesi gibi eledik: hangilerini tutarız, hangilerini yeniden tasarlarız, hangilerini gövdeye hiç koymayız."
+citableSummary: "Sekiz IPL teknoloji kombinasyonunu bir üreticinin yapacağı gibi eledik: ikinci teknoloji IPL'in yapamadığı bir işi görüyor mu, aynı cilt yüzeyini mi istiyor, iddiayı ya da güvenlik sınıfını değiştiriyor mu ve bunu kim ödüyor. Yedisinin bir ürün mimarisinde yeri var. IPL artı tıraşın yok: tıraş bir hazırlıktır ve IPL bunu zaten varsayar. Geri kalanlar cihazın hâlihazırda sahip olduğu alt sistemlere (temas soğutma, cilt algılama), yazılım modlarına (kırmızı ışık, mavi ve sarı LED), ikinci başlıklara (RF, ultrason) ve ayrı bir SKU'ya (mikroakım) ayrılıyor. Mevcut bir platformda işlevsel bir prototip 45 ile 60 gün sürüyor; son tam süreçli programımızda sertifikasyon, seri üretime kadar 253 günlük bir sürecin içinde 124 gün aldı."
+pubDate: "2026-12-03"
+author: "iShine Team"
+category: "Technology"
+heroImage: "/images/blog/blog-ipl-plus-seven-technologies.webp"
+slug: "ipl-plus-seven-technologies"
+translationKey: "ipl-plus-seven-technologies"
+readTime: "9 min"
+faqs:
+  - question: "Neden bir IPL cihazına tıraş makinesi koymuyoruz?"
+    answer: "Çünkü tıraş ve flaş farklı anlarda olur ve farklı yüzeyler ister. Kutudaki ayrı bir tıraş makinesi, suyu, kılı ve jeli optik pencerenin yanına getirmeden müşteriye tam rutini verir."
+  - question: "IPL ve RF tek bir ev cihazında birleştirilebilir mi?"
+    answer: "Evet, klinikler bunu ELOS olarak yapıyor. Evde termal bütçe de iddia da değişiyor, bu yüzden genellikle yüz için ikinci bir başlık olarak ortaya çıkıyor."
+  - question: "İkinci bir işlem başlığı ekstra maliyete değer mi?"
+    answer: "İkinci bir kullanım alanı açıyorsa evet. Yalnızca bir mod ekliyorsa, bir düğme daha ucuz."
+  - question: "IPL'den sonra kırmızı ışık işe yarar mı?"
+    answer: "Konfor ve toparlanma için akla yatkın, kanıtlar ise ölçülü. Bunu rahatlatıcı bir mod olarak ele alın."
+---
+
+Bir marka yeni bir IPL cihazı planlamaya başladığında, konuşma nadiren tüy alma üzerinde kalır.
+
+Biri toparlanma için kırmızı ışık önerir. Bir başkası sıkılaşma için RF ister. Ardından akne için mavi LED, daha iyi soğutma, mikroakım, ultrason gelir. En sonunda biri, cihaza neden bir tıraş makinesi eklenip müşteriye bir adım kazandırılmadığını sorar.
+
+Kolay bir farklılaşma yolu gibi görünür. Bir teknoloji eklemek nadiren gövdede yer bulmakla ilgilidir. Her biri kendi temas gereksinimlerini, ısı yükünü, yazılımını, güvenlik testlerini ve bazen farklı bir kullanım rutinini beraberinde getirir. Bazı kombinasyonlar daha iyi bir ürün ortaya çıkarır. Bazıları sunumda inandırıcı görünür, mühendislik başladığında savunulması zorlaşır.
+
+En sık duyduğumuz sekiz kombinasyonu aynı süzgeçten geçirdik. Yedisinin bir ürün mimarisinde yeri var. Birini savunmak çok daha zor.
+
+İşte tutacağımız, yeniden tasarlayacağımız ve bir sonraki cihazınızın dışında bırakacağımız şeyler.
+
+## Bir şey eklemeden önce sorduğumuz dört soru
+
+**IPL'in yapamadığı bir iş var mı?** “Katma değer” değil. Bir iş. Tek cümleyle adını koyamıyorsanız, kombinasyon çizilmeye hazır değil.
+
+**İki teknoloji de aynı cildi mi istiyor?** IPL kuru, tıraş edilmiş, düz bir cilt ve temiz bir pencere ister. Tıraş makinesi köpük ve kayma ister. Ultrason dönüştürücüsü jel ister. Sonunda başlık için birbirleriyle kavga ederler.
+
+**İddiayı ya da güvenlik sınıfını değiştiriyor mu?** Tüy alma ve cilt sıkılaştırma farklı başvurulardır. İkinci bir mod test matrisini ikiye katlayabilir.
+
+**Bunu kim ödüyor?** Her mod bir maliyet, bir test, bir arıza tipi ve bir destek kaydı ekler. Müşteri bunu kutunun üzerinde göremiyor ya da ikinci haftada hissedemiyorsa, fiyatı olmayan bir maliyettir.
+
+Sıralama önemli. Birinci soruda iyi görünen konseptleri ikinci soruda sonlandırdık.
+
+| Kombinasyon | IPL'in yapamadığı iş | Aynı temas geometrisi | Karar |
+|---|---|---|---|
+| Kırmızı ışık, 630–660 nm | toparlanma, konfor | evet | yazılım modu |
+| Mavi / sarı LED | akne, kızarıklık | evet | ikinci mod |
+| Temas soğutma | yüzey ısısını yönetmek | evet | hâlihazırda mevcut |
+| RF | melanin olmadan ısı | hayır | ikinci başlık |
+| Mikroakım / EMS | yüz kası çalışması | hayır | ayrı SKU |
+| Ultrason / infüzyon | aktifleri içeri itmek | hayır, jel gerekir | ayrı başlık |
+| Cilt algılama | tonu sınıflandırmak, fluensi ayarlamak | evet | hâlihazırda mevcut |
+| Tıraş | yok | hayır | elendi |
+
+## Dışarıda bırakacağımız tek şey: IPL + tıraş
+
+Kullanıcılar zaten işlemden önce tıraş oluyor; öyleyse tıraş makinesini cihaza koyup bir adım kazanmak neden olmasın? Adil bir soru. Kolay olan kısım mühendislik. İşi zorlaştıran şey rutin.
+
+Tıraş ve flaş farklı anlarda gerçekleşir: tıraş ol, temizle, kurula, sonra işlem yap. Başlığa gömülü bir tıraş makinesi bir adımı ortadan kaldırmaz, onu daha kötü bir yere taşır. Jilet yağlama ve kayma ister. IPL penceresi kuru, düz bir temas ister ve temiz kalmalıdır, çünkü buğulu ya da çizik bir filtre lambadan çıkanı değiştirir. IPL tasarımında optik pencere korumasına ve termal kararlılığa bu kadar önem verilmesinin nedeni budur. Lumi'de çift hava akışı yolu tam da bu pencereyi temiz, optikleri kararlı tutmak için var.
+
+Aynı başlıktaki bir jilet ayrıca nemi, kılı ve jeli optik pencereye ve elektroniğe yaklaştırır; temizlik de ikinci haftadan sonra kimsenin sürdürmediği bir ritüele dönüşür. Jiletler körlenir, jel boşluğu tıkar. Sakal artıkları pencereyi çizer ve bu, tıraş makinesinin tasarruf ettirdiğinden daha pahalıya mal olur.
+
+Çoğu ev kullanımı tasarımında kutuda ayrı bir tıraş makinesi olması daha mantıklı.
+
+Bir paket tıraş makinesi ekleyebilir. Bir işlem başlığı ekleyemez.
+
+## Ayakta kalan yedi kombinasyon
+
+Çoğu, sunumun ima ettiğinden daha dar bir gerekçeyle ayakta kalıyor.
+
+### Soğutma ve algılama: IPL'in içinde zaten olan ikisi
+
+Temas soğutmanın hiç de bir kombinasyon olmadığını savunuruz. O bir alt sistem ve sonuçlar için herhangi bir ikinci modaliteden daha fazlasını yapar. TEC ile soğutulan safir pencere, işlem yüzeyindeki ısıyı yönetir. Bu, teknik özellik tablosundan çok rutin için önemlidir: 12 haftalık bir kür ancak seanslar devam ettirilecek kadar konforlu kalırsa işe yarar. Çoğu IPL kürü on ikinci haftada değil, üçüncü haftada kesilir.
+
+[Venus Pro](/products/venus) modelinde lamba devresini paralel düzenden çift lambalı seri düzene taşıdık. Bu, kapasitör bankının şarj olma biçimini değiştirir ve darbeyi 5–10 ms'ye kadar uzatmamızı sağladı. Amaç kutudaki daha büyük bir rakam değil, uygulama üzerinde daha fazla kontrol ve daha konforlu bir seanstan.
+
+Cilt algılama işin diğer yarısı. Bir sensör yansıyan ışığı okur, yazılım cildi sınıflandırır ve fluensi ayarlar. [Lumi 2](/products/lumi-2) bununla geliyor. Ucuz olan kısım sensör. İşin asıl olduğu yer algoritma, çünkü yalnızca “çok koyu, dur” diyen bir sensör bir kilit, bir özellik değil.
+
+### RF, mikroakım, kırmızı ışık: yüz platformu
+
+Bir IPL + RF konseptine baktığımızda soru, ikisini de gövdeye sığdırmak değil. Sığıyorlar. Daha zor soru, iki ısı kaynağı aynı santimetrekare cilt üzerinde çalıştığında ne olduğu.
+
+RF kâğıt üzerinde yerini hak ediyor, çünkü termal enerjiyi farklı bir mekanizmadan aktarır ve IPL gibi melanin emilimine bağlı değildir. Bu da onu ilginç bir tamamlayıcı yapar. Güvenlik sorularını yine de ortadan kaldırmaz: çıkış kontrolü, temas tasarımı ve termal davranış ciltte ne olacağını hâlâ belirler; iddia da tüy almadan cilt sıkılaştırmaya kayar, bu da başvuruyu ve test matrisini değiştirir.
+
+Bizim tercihimiz RF'in yüze yönelik kendi başlığı olması. Fikir yanlış değil. Bir prototipi hak etmesi için daha güçlü bir mühendislik ve ticari gerekçeye ihtiyacı var.
+
+Sözlüğün çöktüğü yer mikroakım. Mikroakım mikroamper demek; bir karıncalanma ve bolca pazarlama. EMS miliamper demek ve kas gözle görülür biçimde hareket eder. İkisi de tek bir ad altında satılıyor ve deneyimimize göre alıcıların çoğu hangisini sipariş ettiğini bilmiyor. Her iki durumda da tüy alma işini görmüyor: bir pili ve bir gövdeyi paylaşan bir yüz ürünü.
+
+630–660 nm kırmızı ışık, üçü arasında en çok abartılan ve en faydalı olanı. Kanıtlar sınırlı ve tutarsız, dolayısıyla dürüst iddia iyileşme değil, konfor ve toparlanma desteği. Kazandırdığı şey, seanslar arasında cihazı ciltte tutmak için bir gerekçe. Bu da bir yazılım modunu hak ediyor.
+
+### LED ve ultrason: yeni işler, farklı donanım
+
+415 nm mavi ışık, akne bakterilerinin ürettiği porfirinleri hedef alır. 580 nm civarındaki sarı ise kızarıklığa yöneliktir. İkisini donanım düzeyinde entegre etmek görece basit. Piyasaya sürmenin de basit olup olmadığı, amaçlanan kullanıma ve kutudaki iddialara bağlı; bu ayrı bir konuşma. İkisi de yalnızca yüzde anlamlı, çünkü “iki sorun, tek cihaz” hikâyesinin gerçek olduğu yer orası: dudak üstünde tüy, yanakta akne, tek el cihazı.
+
+Sormaya değer soru, daha fazla LED renginin bir cihazı daha rekabetçi yapıp yapmadığı. Genellikle hayır. Mavi modlu bir vücut cihazı, teknik özellik tablosunda bir satır. Mavi modlu bir yüz cihazı, müşterinin zaten yaşadığı bir soruna yanıt.
+
+Ultrason tam tersi bir durum. Sonoforez bir eşleme jeli, pürüzsüz bir dönüştürücü ve sürekli hareket gerektirir; IPL'in reddettiği geometri tam olarak budur. Ayrıca evde en az kanıtlanmış olanıdır ve aktiflerin cilt bariyerini geçtiği iddiası, savunulması en zor olanıdır. Bağımsız bir cihaz ya da kendine ayrılmış bir başlık olarak daha mantıklı olabilir. Kendi temas gereksinimleri ve kendi rutini var; onu bir IPL başlığına katlamak ürünü otomatik olarak daha iyi yapmaz.
+
+## 45 ile 60 gün gerçekte ne kazandırır
+
+Markalar yeni bir IPL konseptinin ne kadar hızlı çalışan bir prototipe dönüşebileceğini soruyor. Yanıt, kaç teknoloji eklediğinizden çok neyin hâlihazırda var olduğuna bağlı.
+
+Sıfırdan başlarken takvim, platformun kendisidir: optik sistem, lamba, kapasitör bankı, sürücü, batarya, PCBA ve yazılım birlikte çalışmak zorundadır ve bunlardan herhangi biri tarihi kaydırabilir. Hâlihazırda ürettiğimiz bir platformda yeni bir başlık ya da yeni bir mod, farklı türde bir projedir. 45 ile 60 günün gerçekçi olduğu yer burası.
+
+- **1–5. günler. Tanım.** Hedef pazar, işlevler, konfigürasyon, temel gereksinimler. Amaç, yönün beşinci haftada değişmesini önlemek.
+- **1–2. haftalar. Mimari.** Başlık tasarımı, termal yol, elektriksel arayüz, IEC 60335-2-27'ye göre ön güvenlik taraması. Bir konseptin genellikle bir özelliği kaybettiği yer burasıdır.
+- **3–6. haftalar. Üretim.** İlk birimler, tezgâhta optik hizalama, hesaplanan çıkış yerine ölçülen çıkış. Küçük sorunların da ortaya çıktığı yer burası: temizliğe dayanmayan bir conta, optikleri kaydıran bir braket.
+- **4–7. haftalar. Yazılım.** Modlar, çıkış kontrolü, sensör mantığı, kilitler.
+- **6–9. haftalar. Doğrulama.** Fluens, darbe biçimi, termal doyma, mekanik kontroller ve bir laboratuvarın ilk soracağı güvenlik işlevleri.
+
+Aşamalar birbiriyle örtüşür; takvimin sıkışması da böyle olur. Hızlı yolun açılması için üç şeyin doğru olması gerekir: şartname ilk gün dondurulmuş olmalı, platform hazır olmalı ve yeni başlık kalıp gerektirmemeli.
+
+Çalışan bir prototip, sertifikalı bir ürün değildir. Son tam süreçli programımızda prototip geliştirme 59 gün, sertifikasyon 124 gün sürdü; seri üretime kadar toplam 253 gün. Prototip, konseptin çalışıp çalışmadığını söyler. Sertifikasyon, kalıp ve üretim doğrulaması ise satıp satamayacağınızı.
+
+Mühendisliğin tutabileceği bir takvimi, tutamayacağı bir lansman tarihine tercih ederiz.
+
+## Taahhüt vermeden önce
+
+Daha fazla teknoloji kendi başına bir cihazı daha rekabetçi yapmaz. Her mod bir iddia, bir test, bir arıza tipi ve bir destek kaydı ekler; müşteri ise yalnızca kutuyu görür.
+
+Bunların hiçbiri evrensel değil. Bir pazarda ve fiyat bandında mantıklı olan bir kombinasyon, bir başkasında yanlış karar olabilir; bunu kalıp siparişinden sonra değil, önce söylemeyi tercih ederiz.
+
+Müşterinizin neden bıraktığıyla başlayın. Sebep acıysa soğutma kazanır. Koyu teni yakma korkusuysa sensör kazanır. Akneyse mavi ışık yerini hak eder. İkinci bir vücut bölgesindeki ikinci bir sorunsa RF ya da mikroakım kendi SKU'sunu alır.
+
+Önce motoru kurun. Bırakma nedenine yanıt veren modülü ekleyin. Rafa çıkmadan önce tezgâhta kanıtlayın.
+
+Yeni bir IPL ürünü planlıyorsanız, geliştirme başlamadan önce netleştirilmesi gereken sorular bunlar. [Özel IPL cihazı geliştirme](/services/build-a-new-ipl) ekibimiz konsepti değerlendirebilir, platformu seçebilir ve mühendislik gereksinimlerini birlikte çalışabilir. Hazır bir şeyden başlamayı tercih ederseniz, [özel etiket IPL programı](/services/private-label) ürettiğimiz platformları kapsıyor.
+
+İddiaları son hâline getirmeden önce, [IPL neden güvenlidir](/ipl-hair-removal-is-safe) ve bunun planladığınız cihaz için ne anlama geldiğini okuyun.

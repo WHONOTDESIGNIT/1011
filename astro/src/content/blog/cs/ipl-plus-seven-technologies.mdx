@@ -1,0 +1,130 @@
+---
+title: "IPL + 7 technologií: které kombinace si zaslouží prototyp"
+description: "Osm kombinací IPL prověřených stejně, jako je prověřuje výrobce. Co bychom si nechali, co předělali a co bychom do hlavice nedali."
+citableSummary: "Osm kombinací technologií IPL jsme prověřili tak, jak to dělá výrobce: zvládne druhá technologie něco, co IPL neumí, chce stejný povrch pokožky, mění tvrzení nebo bezpečnostní třídu, a kdo to zaplatí. Sedm z nich má v architektuře produktu své místo. IPL plus holení ne: holení je příprava a IPL ho už předpokládá. Ostatní se dělí na subsystémy, které přístroj už má (kontaktní chlazení, snímání pokožky), režimy firmwaru (červené světlo, modré a žluté LED), druhé hlavice (RF, ultrazvuk) a samostatné SKU (mikroproud). Funkční prototyp na existující platformě trvá 45 až 60 dní; certifikace v našem posledním programu s plným procesem trvala 124 dní v rámci 253 dnů do výroby."
+pubDate: "2026-12-03"
+author: "iShine Team"
+category: "Technology"
+heroImage: "/images/blog/blog-ipl-plus-seven-technologies.webp"
+slug: "ipl-plus-seven-technologies"
+translationKey: "ipl-plus-seven-technologies"
+readTime: "9 min"
+faqs:
+  - question: "Proč nedat holicí strojek do IPL přístroje?"
+    answer: "Protože holení a záblesky probíhají v jinou chvíli a chtějí jiný povrch. Samostatný strojek v krabici dá zákazníkovi celou rutinu, aniž by voda, chloupky a gel ležely u optického okénka."
+  - question: "Lze IPL a RF spojit v jednom domácím přístroji?"
+    answer: "Ano, kliniky to dělají jako ELOS. Doma se mění tepelná bilance i tvrzení, takže to obvykle skončí jako druhá hlavice na obličej."
+  - question: "Vyplatí se druhá ošetřovací hlavice za tu vyšší cenu?"
+    answer: "Pokud otevře druhý způsob použití, ano. Pokud jen přidá režim, tlačítko je levnější."
+  - question: "Pomáhá červené světlo po IPL?"
+    answer: "U komfortu a regenerace je to možné, ale důkazy jsou skromné. Berte to jako zklidňující režim."
+---
+
+Když značka začne plánovat nový IPL přístroj, rozhovor málokdy zůstane u odstraňování chloupků.
+
+Někdo navrhne červené světlo na regeneraci. Jiný chce RF na zpevnění pleti. Pak modré LED na akné, lepší chlazení, mikroproud, ultrazvuk. Nakonec se někdo zeptá, proč přístroj nemůže obsahovat holicí strojek a ušetřit zákazníkovi jeden krok.
+
+Vypadá to jako snadný způsob, jak se odlišit. Přidat technologii ale málokdy znamená jen najít místo v krytu. Každá s sebou nese vlastní nároky na kontakt, tepelnou zátěž, firmware, bezpečnostní testy a někdy i jinou rutinu. Některé kombinace udělají lepší produkt. Jiné vypadají přesvědčivě v prezentaci a jakmile začne vývoj, jen těžko se obhajují.
+
+Osm kombinací, které slýcháme nejčastěji, jsme prohnali stejným sítem. Sedm má v architektuře produktu své místo. Jednu je mnohem těžší obhájit.
+
+Tady je, co bychom si nechali, co bychom předělali a co bychom z vašeho příštího přístroje vynechali.
+
+## Čtyři otázky, které si klademe, než něco přidáme
+
+**Existuje úkol, který IPL nezvládne?** Ne „přidaná hodnota“. Úkol. Pokud ho nedokážete pojmenovat jednou větou, kombinace ještě není zralá na to, aby se začala kreslit.
+
+**Chtějí obě technologie stejnou pokožku?** IPL chce suchou, oholenou a plochou pokožku a čisté okénko. Holicí strojek chce pěnu a klouzání. Ultrazvuková sonda chce gel. Nakonec se o hlavici hádají.
+
+**Mění to tvrzení, nebo bezpečnostní třídu?** Odstraňování chloupků a zpevňování pleti jsou dvě různé registrace. Druhý režim může zdvojnásobit matici testů.
+
+**Kdo to zaplatí?** Každý režim přidává náklad, test, způsob selhání a ticket podpory. Pokud to zákazník nevidí na krabici nebo to necítí ve druhém týdnu, je to náklad, který nikdo nezaplatí.
+
+Pořadí je důležité. Koncepty, které u první otázky vypadaly dobře, jsme zabili už u druhé.
+
+| Kombinace | Úkol, který IPL nezvládne | Stejná geometrie kontaktu | Verdikt |
+|---|---|---|---|
+| Červené světlo, 630–660 nm | regenerace, komfort | ano | režim firmwaru |
+| Modré / žluté LED | akné, zarudnutí | ano | druhý režim |
+| Kontaktní chlazení | řídit teplo na povrchu | ano | už se dodává |
+| RF | teplo bez melaninu | ne | druhá hlavice |
+| Mikroproud / EMS | práce s obličejovým svalstvem | ne | samostatné SKU |
+| Ultrazvuk / infuze | dostat aktivní látky dovnitř | ne, potřebuje gel | samostatná hlavice |
+| Detekce pokožky | určit tón, nastavit fluenci | ano | už se dodává |
+| Holení | žádný | ne | neprochází |
+
+## Jedna, kterou bychom vynechali: IPL + holení
+
+Uživatelé se před ošetřením stejně holí, tak proč nedat strojek přímo do přístroje a neušetřit jeden krok? Je to férová otázka. Technika je ta snadná část. Nepříjemná je rutina.
+
+Holení a záblesky se odehrávají v jinou chvíli: oholit, očistit, osušit, pak ošetřit. Strojek zabudovaný do hlavice žádný krok neodebere, jen ho přesune na horší místo. Čepel chce lubrikaci a klouzání. Okénko IPL chce suchý, plochý kontakt a musí zůstat čisté, protože zamlžený nebo poškrábaný filtr mění to, co z lampy vychází. Právě proto se ochraně optického okénka a tepelné stabilitě v návrhu IPL věnuje tolik pozornosti. U modelu Lumi existuje dvoucestné proudění vzduchu právě proto, aby okénko zůstalo čisté a optika stabilní.
+
+Čepel ve stejné hlavici navíc přibližuje vlhkost, chloupky a gel optickému okénku i elektronice, a z čištění se stane rituál, který po druhém týdnu nikdo nedodržuje. Čepele tupí a gel ucpe štěrbinu. Strniště poškrábe okénko, a to stojí víc, než strojek ušetřil.
+
+Ve většině návrhů pro domácí použití dává větší smysl samostatný strojek v krabici.
+
+Sada může přidat holicí strojek. Hlavice ne.
+
+## Sedm, které obstojí
+
+Většina z nich obstojí z užšího důvodu, než naznačuje prodejní prezentace.
+
+### Chlazení a snímání: dvě věci, které v IPL už jsou
+
+Kontaktní chlazení je případ, o kterém bychom tvrdili, že to vůbec žádná kombinace není. Je to subsystém a pro výsledky dělá víc než jakákoli druhá modalita. Safírové okénko chlazené TEC řídí teplotu na povrchu ošetřované plochy. Pro technický list to znamená méně než pro rutinu: dvanáctitýdenní kurz funguje jen tehdy, když jsou sezení natolik pohodlná, že u nich člověk vydrží. Většina IPL kurzů selže ve třetím týdnu, ne ve dvanáctém.
+
+U [Venus Pro](/products/venus) jsme obvod lampy přesunuli z paralelního zapojení na sériové uspořádání se dvěma lampami. Mění to způsob nabíjení kondenzátorové banky a umožnilo nám prodloužit pulz na 5–10 ms. Cílem bylo víc kontroly nad dávkováním a pohodlnější sezení, ne větší číslo na krabici.
+
+Snímání pokožky je druhá polovina. Senzor čte odražené světlo a firmware podle něj zařadí tón pleti a nastaví fluenci. [Lumi 2](/products/lumi-2) to má. Senzor je ta levná část. Práce je v algoritmu, protože senzor, který umí jen říct „moc tmavé, stop“, je zámek, ne funkce.
+
+### RF, mikroproud, červené světlo: platforma pro obličej
+
+Když se díváme na koncept IPL + RF, otázka není, jestli se obojí vejde do krytu. Vejde. Těžší otázka je, co se stane, když na stejném centimetru čtverečním pokožky pracují dva zdroje tepla.
+
+RF si své místo na papíře zaslouží proto, že dodává tepelnou energii jiným mechanismem, takže nezávisí na absorpci melaninu jako IPL. To z něj dělá zajímavý doplněk. Bezpečnostní otázky tím ale nezmizí: o tom, co se děje na kůži, pořád rozhoduje řízení výkonu, návrh kontaktu a tepelné chování, a tvrzení se přesouvá z odstraňování chloupků na zpevňování pleti, což mění registraci i matici testů.
+
+My dáváme přednost RF jako samostatné hlavici zaměřené na obličej. Nápad není špatný. Jen potřebuje silnější technický a obchodní důvod, než si vyslouží prototyp.
+
+U mikroproudu se láme slovník. Mikroproud znamená mikroampéry, brnění a hodně marketingu. EMS znamená miliampéry a sval se viditelně hýbe. Obojí se prodává pod jedním názvem a podle našich zkušeností většina nakupujících neví, kterou verzi si objednala. V obou případech to nedělá žádnou práci při odstraňování chloupků: je to produkt na obličej, který sdílí baterii a kryt.
+
+Červené světlo na 630–660 nm je z té trojice nejvíc přeprodávané a zároveň nejužitečnější. Důkazy jsou skromné a nekonzistentní, takže poctivé tvrzení je komfort a podpora regenerace, ne hojení. Co přináší, je důvod nechat přístroj na pokožce i mezi sezeními. To za režim firmwaru stojí.
+
+### LED a ultrazvuk: nové úkoly, jiný hardware
+
+Modré světlo na 415 nm míří na porfyriny, které produkují bakterie akné. Žluté světlo kolem 580 nm cílí na zarudnutí. Obě je na úrovni hardwaru poměrně jednoduché integrovat. Zda je snadné je uvést na trh, závisí na určeném účelu a tvrzeních na krabici, což je samostatná debata. Obě dávají smysl jen na obličeji, kde se příběh „dvě potíže, jeden přístroj“ stává skutečností: chloupky nad horním rtem, akné na tváři, jeden přístroj v ruce.
+
+Stojí za to se ptát, jestli víc barev LED dělá přístroj konkurenceschopnějším. Většinou ne. Tělový přístroj s modrým režimem je pouhý řádek v technickém listu. Obličejový přístroj s modrým režimem odpovídá na potíž, kterou zákazník už má.
+
+Ultrazvuk je opačný případ. Sonoforéza potřebuje vazební gel, hladkou sondu a nepřetržitý pohyb, tedy přesně tu geometrii, kterou IPL odmítá. Je to také nejméně prokázané řešení pro domácí použití a jeho tvrzení, že aktivní látky proniknou kožní bariérou, se obhajuje nejhůř. Větší smysl může dávat jako samostatný přístroj nebo vyhrazená hlavice. Má vlastní nároky na kontakt i vlastní rutinu a to, že ho složíte do hlavice IPL, z produktu samo o sobě lepší produkt neudělá.
+
+## Co vám 45 až 60 dní skutečně přinese
+
+Značky se ptají, jak rychle se z nového konceptu IPL stane funkční prototyp. Odpověď závisí méně na tom, kolik technologií přidáte, a víc na tom, co už existuje.
+
+Když se začíná od nuly, harmonogram určuje platforma: optický systém, lampa, kondenzátorová banka, budič, baterie, PCBA a firmware musí fungovat společně a kterýkoli z nich může termín posunout. Na platformě, kterou už stavíme, je nová hlavice nebo nový režim jiný typ projektu. Tam je 45 až 60 dní realistických.
+
+- **Dny 1–5. Definice.** Cílový trh, funkce, konfigurace, klíčové požadavky. Smysl je v tom, aby se směr nepřeklopil v pátém týdnu.
+- **Týdny 1–2. Architektura.** Návrh hlavice, tepelná cesta, elektrické rozhraní, předběžná kontrola bezpečnosti podle IEC 60335-2-27. Tady obvykle koncept o nějakou funkci přijde.
+- **Týdny 3–6. Stavba.** První kusy, seřízení optiky na stole, měřený výkon místo vypočítaného. Tady se taky objeví ty malé problémy: těsnění, které nepřežije čištění, držák, který posune optiku.
+- **Týdny 4–7. Firmware.** Režimy, řízení výkonu, logika senzorů, blokování.
+- **Týdny 6–9. Ověřování.** Fluence, tvar pulzu, teplotní ustálení, mechanické kontroly, bezpečnostní funkce, na které se laboratoř zeptá jako první.
+
+Etapy se překrývají, a právě proto se harmonogram zkracuje. Aby se otevřela rychlá cesta, musí platit tři věci: specifikace je první den uzamčená, platforma existuje a nová hlavice nepotřebuje novou formu.
+
+Funkční prototyp není certifikovaný produkt. V našem posledním programu s plným procesem trval vývoj prototypu 59 dní a certifikace 124, v rámci 253 dnů do sériové výroby. Prototyp vám řekne, jestli koncept funguje. Certifikace, formy a výrobní validace vám řeknou, jestli ho můžete prodávat.
+
+Raději předáme harmonogram, který technika udrží, než datum uvedení na trh, které neudrží.
+
+## Než se rozhodnete
+
+Víc technologií samo o sobě nedělá přístroj konkurenceschopnějším. Každý režim přidá tvrzení, test, způsob selhání a ticket podpory, a zákazník nakonec vidí jen krabici.
+
+Nic z toho neplatí univerzálně. Kombinace, která dává smysl na jednom trhu a v jedné cenové hladině, může být jinde špatné rozhodnutí, a to raději řekneme před objednávkou forem než po ní.
+
+Začněte u toho, proč váš zákazník skončí. Pokud je to bolest, vyhrává chlazení. Pokud je to strach z popálení tmavší pleti, vyhrává senzor. Pokud je to akné, modré světlo si místo zaslouží. Pokud jde o druhou potíž na druhé části těla, RF nebo mikroproud dostane vlastní SKU.
+
+Nejdřív postavte motor. Přidejte modul, který odpovídá na důvod, proč lidé končí. A než se to dostane na pult, prokažte to na stole.
+
+Pokud plánujete nový IPL produkt, tohle jsou otázky, které stojí za to vyřešit před začátkem vývoje. Náš tým pro [vývoj IPL přístrojů na míru](/services/build-a-new-ipl) koncept vyhodnotí, vybere platformu a projde s vámi technické požadavky. Pokud raději začnete od něčeho, co už existuje, [program private label IPL](/services/private-label) pokrývá platformy, které stavíme.
+
+Než dotáhnete tvrzení, přečtěte si, [proč je IPL bezpečné](/ipl-hair-removal-is-safe) a co to znamená pro přístroj, který plánujete.
