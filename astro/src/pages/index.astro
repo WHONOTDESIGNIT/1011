@@ -6,6 +6,8 @@ import { getLocalizedPath } from '../lib/breadcrumbs';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import SeoHead from '../components/SeoHead.astro';
 import BlogRecommendations from '../components/BlogRecommendations.astro';
+import BeforeAfterResults from '../components/BeforeAfterResults.astro';
+import { getResultsContent } from '../lib/results-content';
 import QaAccordion from '../components/QaAccordion.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import fontsCss from '../styles/fonts.css?raw';
@@ -475,24 +477,10 @@ a{text-decoration:none;color:inherit}
 .stat-cards-cta{display:inline-flex;align-items:center;gap:6px;font-family:Manrope,sans-serif;font-size:16px;font-weight:400;color:var(--color-white);background:var(--blue);padding:12px 20px;border:1px solid var(--blue);border-radius:100px;transition:all .2s}
 .stat-cards-cta:hover{background:var(--color-gray-700);border-color:var(--color-gray-700);color:var(--color-white);gap:12px}
 .stat-cards-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.stat-cards-arrows-row{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:24px}
-.stat-cards-arrow{width:48px;height:48px;border-radius:100px;border:1px solid var(--grey-200);background:var(--color-white);color:var(--black);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s;flex-shrink:0}
-.stat-cards-arrow:hover{background:var(--blue);border-color:var(--blue);color:var(--color-white)}
-.stat-cards-arrow:disabled{opacity:.35;pointer-events:none}
-.stat-cards-arrow svg{display:block;flex-shrink:0}
-.stat-cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
-.stat-card{border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.stat-number{font-family:Syne,sans-serif;font-size:48px;font-weight:400;line-height:52px;color:var(--color-white)}
-.stat-label{font-family:Manrope,sans-serif;font-size:14px;font-weight:400;line-height:21px;color:rgba(255,255,255,.95)}
-.stat-card-cta{font-family:Manrope,sans-serif;font-size:14px;font-weight:400;color:var(--color-white);line-height:21px;margin-top:4px}
-@media(min-width:1280px){
-  .stat-cards-grid{display:flex;gap:20px;overflow:hidden;padding-bottom:8px;transition:transform .5s cubic-bezier(.22,.61,.36,1);will-change:transform}
-  .stat-card{flex:0 0 calc((100% - 20px)/1.25);min-height:640px;aspect-ratio:1.645/1;justify-content:space-between;padding:40px}
-  .stat-number{font-size:64px;line-height:68px}
-  .stat-label{font-size:18px;line-height:26px;max-width:80%}
-  .stat-card-cta{font-size:16px;line-height:24px}
-}
-@media(max-width:1279px){.stat-cards-container{padding:0 var(--pad-40)}.stat-cards-arrows-row{display:none}}
+.stat-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:60px}
+.stat-card{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:var(--grey-100)}
+.stat-card img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1279px){.stat-cards-container{padding:0 var(--pad-40)}.stat-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:959px){
   .stat-cards-grid{grid-template-columns:repeat(2,1fr)}
   .stat-cards-heading{font-size:36px;line-height:42px}
@@ -1090,7 +1078,7 @@ a{text-decoration:none;color:inherit}
           <img src={wwdImg('/images/client/client-witness-ku2-cosmetics-brand.webp').src} srcset={wwdImg('/images/client/client-witness-ku2-cosmetics-brand.webp').srcset} sizes="(min-width:1280px) 548px, 55vw" alt={t(locale, 'homepage.whatWeDo.visual1Alt')} loading="lazy" decoding="async" width="413" height="168" />
         </div>
         <div class="wwd-visual" data-index="1">
-          <img src={wwdImg('/images/client/client-witness-lux-skin-brand.webp').src} srcset={wwdImg('/images/client/client-witness-lux-skin-brand.webp').srcset} sizes="(min-width:1280px) 548px, 55vw" alt={t(locale, 'homepage.whatWeDo.visual2Alt')} loading="lazy" decoding="async" width="413" height="168" />
+          <img src={wwdImg('/images/services/private-label/private-label-logo-printing-comparison.webp').src} srcset={wwdImg('/images/services/private-label/private-label-logo-printing-comparison.webp').srcset} sizes="(min-width:1280px) 548px, 55vw" alt={t(locale, 'servicesPage.privateLabel.wwd.item2.title')} loading="lazy" decoding="async" width="1200" height="1200" />
         </div>
         <div class="wwd-visual" data-index="2">
           <img src={wwdImg('/images/client/client-witness-mandyskin-brand.webp').src} srcset={wwdImg('/images/client/client-witness-mandyskin-brand.webp').srcset} sizes="(min-width:1280px) 548px, 55vw" alt={t(locale, 'homepage.whatWeDo.visual3Alt')} loading="lazy" decoding="async" width="413" height="168" />
@@ -1159,6 +1147,8 @@ a{text-decoration:none;color:inherit}
   </div>
 </section>
 
+<BeforeAfterResults {...getResultsContent(locale)} />
+
 <!-- ═══ 5. OUR CLIENTS ═══ -->
 <section class="our-clients">
   <div class="our-clients-container">
@@ -1191,31 +1181,19 @@ a{text-decoration:none;color:inherit}
         </div>
       </div>
     </div>
-    <div class="stat-cards-grid" id="stat-cards-grid">
-      <div class="stat-card" style="background:#35292b">
-        <div class="stat-number">500K+</div>
-        <div class="stat-label">{t(locale, 'homepage.stats.card1Label')}</div>
-        <a class="stat-card-cta" href={loc("/products")}>{t(locale, 'homepage.stats.viewProducts')} &rarr;</a>
+    <div class="stat-cards-grid">
+      <div class="stat-card">
+        <img src={wwdImg('/images/services/private-label/private-label-your-brand-production-line.webp').src} srcset={wwdImg('/images/services/private-label/private-label-your-brand-production-line.webp').srcset} sizes="(min-width:1280px) 25vw, (min-width:960px) 45vw, 90vw" alt={t(locale, 'servicesPage.privateLabel.wwd.item1.title')} loading="lazy" decoding="async" width="1200" height="1200" />
       </div>
-      <div class="stat-card" style="background:#020303">
-        <div class="stat-number">{t(locale, 'homepage.stats.certValue')}</div>
-        <div class="stat-label">{t(locale, 'homepage.stats.card2Label')}</div>
-        <a class="stat-card-cta" href={loc("/about/quality-control")}>{t(locale, 'homepage.stats.qualityProcess')} &rarr;</a>
+      <div class="stat-card">
+        <img src={wwdImg('/images/services/private-label/private-label-logo-printing-comparison.webp').src} srcset={wwdImg('/images/services/private-label/private-label-logo-printing-comparison.webp').srcset} sizes="(min-width:1280px) 25vw, (min-width:960px) 45vw, 90vw" alt={t(locale, 'servicesPage.privateLabel.wwd.item2.title')} loading="lazy" decoding="async" width="1200" height="1200" />
       </div>
-      <div class="stat-card" style="background:#bf3918">
-        <div class="stat-number">50+</div>
-        <div class="stat-label">{t(locale, 'homepage.stats.card3Label')}</div>
-        <a class="stat-card-cta" href={loc("/clients")}>{t(locale, 'homepage.stats.clientStories')} &rarr;</a>
+      <div class="stat-card">
+        <img src={wwdImg('/images/services/private-label/private-label-custom-packaging-retail-boxes.webp').src} srcset={wwdImg('/images/services/private-label/private-label-custom-packaging-retail-boxes.webp').srcset} sizes="(min-width:1280px) 25vw, (min-width:960px) 45vw, 90vw" alt={t(locale, 'servicesPage.privateLabel.wwd.item3.title')} loading="lazy" decoding="async" width="1200" height="1200" />
       </div>
-      <div class="stat-card" style="background:#330d6b">
-        <div class="stat-number">20+</div>
-        <div class="stat-label">{t(locale, 'homepage.stats.card4Label')}</div>
-        <a class="stat-card-cta" href={loc("/services/packaging-logistics")}>{t(locale, 'homepage.stats.globalLogistics')} &rarr;</a>
+      <div class="stat-card">
+        <img src={wwdImg('/images/services/private-label/private-label-oem-odm-flexibility.webp').src} srcset={wwdImg('/images/services/private-label/private-label-oem-odm-flexibility.webp').srcset} sizes="(min-width:1280px) 25vw, (min-width:960px) 45vw, 90vw" alt={t(locale, 'servicesPage.privateLabel.wwd.item4.title')} loading="lazy" decoding="async" width="1200" height="1200" />
       </div>
-    </div>
-    <div class="stat-cards-arrows-row">
-      <button id="prev-stat-card" class="stat-cards-arrow" type="button" aria-label={t(locale, 'homepage.stats.prevAria')}><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.25 3.75L6 9L11.25 14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button id="next-stat-card" class="stat-cards-arrow" type="button" aria-label={t(locale, 'homepage.stats.nextAria')}><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6.75 3.75L12 9L6.75 14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
@@ -1849,21 +1827,39 @@ a{text-decoration:none;color:inherit}
   var wrappers = document.querySelectorAll('.nav-dropdown-wrapper');
   if (!skyOverlay || !wrappers.length) return;
   var hideTimer = null;
-  function showSky() {
+  function closeAll() {
     clearTimeout(hideTimer);
+    skyOverlay.classList.remove('open');
+    skyOverlay.setAttribute('aria-hidden', 'true');
+    wrappers.forEach(function(wrapper) {
+      var panel = wrapper.querySelector('.mega-dropdown');
+      if (panel) panel.classList.remove('open');
+    });
+  }
+  function openFor(wrapper) {
+    clearTimeout(hideTimer);
+    wrappers.forEach(function(w) {
+      var panel = w.querySelector('.mega-dropdown');
+      if (panel) panel.classList.toggle('open', w === wrapper);
+    });
     skyOverlay.classList.add('open');
     skyOverlay.setAttribute('aria-hidden', 'false');
   }
-  function hideSky() {
+  function hideLater() {
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(function() {
-      skyOverlay.classList.remove('open');
-      skyOverlay.setAttribute('aria-hidden', 'true');
-    }, 400);
+    hideTimer = setTimeout(closeAll, 2000);
   }
   wrappers.forEach(function(wrapper) {
-    wrapper.addEventListener('mouseenter', showSky);
-    wrapper.addEventListener('mouseleave', hideSky);
+    var panel = wrapper.querySelector('.mega-dropdown');
+    wrapper.addEventListener('mouseenter', function() { openFor(wrapper); });
+    wrapper.addEventListener('mouseleave', hideLater);
+    if (panel) {
+      panel.addEventListener('mouseenter', function() { clearTimeout(hideTimer); });
+      panel.addEventListener('mouseleave', function(event) {
+        if (wrapper.contains(event.relatedTarget)) return;
+        closeAll();
+      });
+    }
   });
 })();
 </script>

@@ -10,6 +10,8 @@ import { getSuitability } from '../../lib/skin-hair-suitability';
 import { LED_PRODUCT_PATHS } from '../../lib/faq-recommendations';
 import { getLumi2Technology, LUMI2_REFERENCES } from '../../lib/lumi2-skin-sensing';
 import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows } from '../../lib/payment-solutions';
+import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import { getResultsContent } from '../../lib/results-content';
 
 const locale = Astro.currentLocale ?? 'en'; const { slug } = Astro.params;
 // 肤色 / 毛发适配性文案（22 语种，见 src/lib/skin-hair-suitability.ts）
@@ -195,6 +197,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi/ROSE_SKIN_0468_2.webp',
       '/images/products/lumi/ROSE_SKIN_0373_8_copy.webp',
       '/images/products/lumi/ROSESKIN_0436_4.webp',
+      '/images/products/lumi/lumi-packaging.webp',
     ],
     colorCount: 2,
     priceTiers: [28.90, 26.80, 25.50, 25.50, 23.20],
@@ -207,6 +210,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi-2/lumi-2-images-1.webp',
       '/images/products/lumi-2/lumi-2-images (2).webp',
       '/images/products/lumi-2/lumi-2-images (1).jpg',
+      '/images/products/lumi-2/lumi-2-packaging.webp',
     ],
     colorCount: 1,
     priceTiers: [58.00, 49.90, 47.60, 47.60, 42.60],
@@ -219,6 +223,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Venus/different-colors-venus-sapphire-ipl.webp',
       '/images/products/Venus/venus-sapphire-ipl-collections.webp',
       '/images/products/Venus/using-venus-sapphire-ipl.webp',
+      '/images/products/Venus/venus-packaging.webp',
     ],
     colorCount: 4,
     badge: true,
@@ -232,6 +237,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Hestia/hestia-smart-app-ipl-device-12pro-3.png',
       '/images/products/Hestia/hestia-smart-app-ipl-device-12pro-4.png',
       '/images/products/Hestia/hestia-smart-app-ipl-device-12pro-5.png',
+      '/images/products/Hestia/hestia-packaging.webp',
     ],
     colorCount: 4,
     badge: true,
@@ -246,6 +252,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Alpha/alpha-ipl-device-two-set-view.jpg',
       '/images/products/Alpha/alpha-ipl-device-output-view.jpg',
       '/images/products/Alpha/alpha-ipl-device-under-shine.jpg',
+      '/images/products/Alpha/alpha-packaging.webp',
     ],
     colorCount: 3,
     badge: true,
@@ -259,7 +266,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Emerald/emerald%20ipl%20black.webp',
       '/images/products/Emerald/emerald%20ipl%20green.webp',
       '/images/products/Emerald/emerald%20ipl%20holding.webp',
-      '/images/products/Emerald/emerald%20ipl%20packaging.jpg',
+      '/images/products/Emerald/emerald-packaging.webp',
       '/images/products/Emerald/emerald%20ipl%20application%20area.jpg',
     ],
     colorCount: 3,
@@ -276,6 +283,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Euno/euno%20ipl%20white%20color%20in%20pink%20background.webp',
       '/images/products/Euno/euno%20ipl%20white%20color%20holdinbg.png',
       '/images/products/Euno/euno%20ipl%20using.jpg',
+      '/images/products/Euno/euno-packaging.webp',
     ],
     colorCount: 3,
     badge: true,
@@ -283,11 +291,13 @@ const PRODUCT_ASSETS: Record<
     priceNote: true,
   },
   'themis': {
-    heroImage: '/images/products/Themis/golden-luxury-front-view.jpg',
+    heroImage: '/images/products/Themis/skn004-themis-three-heads.webp',
     gallery: [
+      '/images/products/Themis/skn004-themis-three-heads.webp',
       '/images/products/Themis/golden-luxury-front-view.jpg',
       '/images/products/Themis/golden-luxury-2.jpg',
       '/images/products/Themis/golden-luxury-3.jpg',
+      '/images/products/Themis/themis-packaging.webp',
     ],
     colorCount: 3,
     badge: true,
@@ -315,6 +325,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/Helix/helix-ipl-gold-detail.jpg',
       '/images/products/Helix/helix-ipl-metal-detail-1.jpg',
       '/images/products/Helix/helix-ipl-metal-detail-2.jpg',
+      '/images/products/Helix/helix-packaging.webp',
     ],
     colorCount: 3,
     badge: true,
@@ -694,6 +705,20 @@ const productSchema = {
               ))}
             </div>
           )}
+          {slug === 'venus' && (
+            <figure class="overflow-hidden rounded-2xl border border-neutral-200 bg-black shadow-sm">
+              <video
+                class="aspect-square w-full"
+                controls
+                playsinline
+                preload="metadata"
+                poster="/images/products/Venus/venus-packaging.webp"
+                aria-label="Venus packaging customization"
+              >
+                <source src="/videos/products/venus/venus-packaging-customization.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          )}
           <script is:inline>
             (() => {
               const root = document.querySelector('[data-product-gallery]');
@@ -982,6 +1007,8 @@ const productSchema = {
         </div>
       </section>
     )}
+
+    {!isLedProduct && <BeforeAfterResults {...getResultsContent(locale)} />}
 
     {/* Lumi 2 技术区块：IGBT 快速闪光 + 肤色感应五档状态 + 权威来源。
         仅 slug === 'lumi-2' 渲染；文案（22 语种）见 src/lib/lumi2-skin-sensing.ts。 */}
