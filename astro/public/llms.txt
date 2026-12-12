@@ -6,7 +6,7 @@
 
 - Last updated: 2026-09-21 (Asia/Shanghai)
 - Canonical domain: https://iplmanufacturer.com (English at root paths; 21 additional locales under /xx/ paths; 22 locales total)
-- Version: 2.7
+- Version: 2.9
 - Maintainer: iShine web & compliance team — service@ishineco.com | +86 150 1289 1148
 - Evidence policy: material claims link to a primary source (FDA database, patent registries, public case-study pages). Figures that are business estimates are labeled as estimates, not guarantees.
 - What expires, and where to re-verify:
@@ -25,6 +25,7 @@
   - v2.6 (2026-09-18) — labelled the production/client/country figures inline wherever they appear (summary blockquote, Entity & branding) so they carry the same "company-reported, not independently verified" status as the compliance section gives them; added a figure-free pointer to the published delivery rates (express air freight and DDP, per destination market) so shipping questions have somewhere to resolve without duplicating prices that change.
   - v2.7 (2026-09-21) — unified the Fitzpatrick skin-tone position across the whole site — product pages, UI messages, blog articles and this file — into one range: **Types I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable**. This supersedes the wider range recorded in v2.4 and the per-model exceptions that had drifted apart (Eirene and Euno had been listed on a narrower range). Every model line now carries the same range as the product pages, and `check-llms-specs.mjs` enforces the new wording instead of the old one.
   - v2.8 (2026-10-21) — one wording for the lapsed certifications everywhere: **held until 2026-04-03, not held now**. v2.0 said they were "no longer claimed" and removed the references from the blog; the English posts and all 21 translations now carry neither the claim nor the certification row, and this file states the past tense explicitly instead of leaving it to inference. A parity guard (`check-claims-parity.mjs`) now fails the build when a translation mentions a standard number the English source does not.
+  - v2.9 (2026-12-12) — three owner rulings applied across the site: **warranty is 12 months on every product, extendable to 48 months at USD 5 per device** (it was a blanket 24 months, and three product pages carried no warranty row at all); **Alpha and Hebe have no ice cooling** — the sapphire and ice wording was removed from their specifications, descriptions and feature blocks, and the TEC and metal heat-transfer wording was removed from Emerald; **every fixed energy figure now carries its lower bound** (2–5.0 J/cm², 2–4.5 J/cm²). The order-minimum ladder is one line everywhere: 1-unit samples (logo marking, and a custom gift box produced as a sample), pilot production from 100 units, production MOQ 500 units per model — the former 20-unit tier is retired. K222537 is now annotated on the models whose platform code is confirmed (SKN001 Euno, SKN002 Lumi); SKN005 and SKN006 are still unmapped and are deliberately not named.
 
 ## Crawl & index
 
@@ -53,6 +54,7 @@ The full site is available in 21 languages under `/xx/` paths (e.g., `/cs/about`
 - Software capability: the **IPL-BEAUTY** companion app (iOS and Android) is published by Shenzhen Ishine Technology Company Limited.
 - Platform line: Lumi (2021), Themis (2022), Venus (2024), Lumi 2 (2025), Helix (2026). Only the models listed under K222537 below hold that FDA clearance.
 - Minimums: 500 units per order; a first trial order can start at 100 units. Logo marking, packaging and housing-color customization are included at those volumes.
+- Warranty: 12 months from delivery; coverage can be extended to 48 months at USD 5 per unit, charged per device.
 - Devices produced to date: 500,000+. Global clients: 50+. Geographic reach: 20+ countries across North America, Europe, and the Middle East. **(Company-reported, not independently verified.)**
 - Contact: service@ishineco.com | +86 150 1289 1148 (phone / WhatsApp / WeChat)
 
@@ -124,15 +126,15 @@ Suitability baseline for every model: Fitzpatrick I–IV at standard settings; F
 
 - [Lumi 2 IPL](https://iplmanufacturer.com/products/lumi-2): corded platform with smart skin sensing (SkinSense IQ) and sapphire cooling to ~10 °C — 2.33–5.33 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Lumi IPL](https://iplmanufacturer.com/products/lumi): corded rapid-treatment platform with long-lasting lamp — 1.5–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Helix IPL](https://iplmanufacturer.com/products/helix): corded platform with sapphire ice feeling — 5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Helix IPL](https://iplmanufacturer.com/products/helix): corded platform with sapphire ice feeling — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Sapphire IPL](https://iplmanufacturer.com/products/venus): comfort-first sapphire ice plate — 2–6 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Hestia IPL](https://iplmanufacturer.com/products/hestia): app-connected guided routines and progress tracking — 5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Alpha IPL](https://iplmanufacturer.com/products/alpha): single-lamp platform with sapphire ice-feel cooling — 2–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Emerald IPL](https://iplmanufacturer.com/products/emerald): sensitive-skin positioning with active cooling — 5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Hebe IPL](https://iplmanufacturer.com/products/hebe): ice-feeling cooling with a safety lock and 5 energy levels — 5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Hestia IPL](https://iplmanufacturer.com/products/hestia): app-connected guided routines and progress tracking — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Alpha IPL](https://iplmanufacturer.com/products/alpha): single-lamp platform — 2–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Emerald IPL](https://iplmanufacturer.com/products/emerald): sensitive-skin positioning — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Hebe IPL](https://iplmanufacturer.com/products/hebe): safety lock and 5 energy levels — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Themis IPL](https://iplmanufacturer.com/products/themis): three interchangeable heads (510/560/600 nm) with ice-feeling cooling — 1.5–5.5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Eirene IPL](https://iplmanufacturer.com/products/eirene): hypersensitive-skin positioning with enhanced UV-cut filtering — 5–7 J/cm², 800,000 flashes, 4.0 cm² window, 570–1200 nm — Fitzpatrick I–IV.
-- [Euno IPL](https://iplmanufacturer.com/products/euno): compact travel-positioned device — 4.5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm, 275 g — Fitzpatrick I–IV.
+- [Euno IPL](https://iplmanufacturer.com/products/euno): compact travel-positioned device — 2–4.5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm, 275 g — Fitzpatrick I–IV.
 - [Golden Luxury IPL (Wooden)](https://iplmanufacturer.com/products/wooden): luxury cosmetics and premium unboxing positioning with sapphire cooling — 1–5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 
 ## Founder & intellectual property
@@ -296,6 +298,7 @@ The buying path, from first enquiry to mass production. Most useful if you are e
 - Quality: batch testing on every production run; lot/batch traceability on UDI-registered devices.
 - Flexibility: custom colors, branding, packaging, manuals.
 - Minimums: 500 units per order; a first trial order can start at 100 units. Logo marking, packaging and housing-color customization are included at those volumes.
+- Warranty: 12 months from delivery; coverage can be extended to 48 months at USD 5 per unit, charged per device.
 - Scale: pilot runs 500–1,000 units to mass production 50,000+ units.
 
 ## Visit the factory (Shenzhen)

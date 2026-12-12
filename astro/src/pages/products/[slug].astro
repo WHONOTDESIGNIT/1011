@@ -109,22 +109,22 @@ function fill(template: string, vars: Record<string, string | number>) {
 
 // —— 产品结构元数据：键名引用 messages 的 productDetail.<slug> 命名空间 ——
 const SPEC_KEYS: Record<string, string[]> = {
-  lumi: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength'],
-  'lumi-2': ['type', 'cooling', 'skinDetection', 'energy', 'lamp', 'window', 'wavelength'],
+  lumi: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength', 'clearance'],
+  'lumi-2': ['type', 'cooling', 'skinDetection', 'energy', 'lamp', 'window', 'wavelength', 'warranty'],
   venus: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   hestia: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   alpha: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   emerald: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
-  euno: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'power', 'bulkMoq'],
+  euno: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'power', 'bulkMoq', 'clearance'],
   themis: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   hebe: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'lampMaterial', 'warranty', 'wavelength'],
   helix: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength', 'display'],
-  eirene: ['type', 'cooling', 'energy', 'lamp', 'window', 'wavelength', 'uvCutFilter'],
+  eirene: ['type', 'cooling', 'energy', 'lamp', 'window', 'wavelength', 'uvCutFilter', 'warranty'],
   wooden: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   // 非 IPL 品类（LED 光疗）：字段名沿用 messages productDetail.<slug>.specs 的键。
   // 注意不要使用 netWeight —— 它在 HIDDEN_SPEC_KEYS 里，会被整行隐藏，重量用 weight。
   'led-therapy-mask-001a': ['lightSource', 'wavelengths', 'modes', 'control', 'sessionTime', 'frequency', 'maxUse', 'autoShutoff', 'battery', 'charging', 'sessionsPerCharge', 'inputPower', 'eyeProtection', 'dimensions', 'weight', 'finish', 'headstrap', 'inTheBox', 'warranty'],
-  'led-therapy-mask-002a': ['productName', 'modelNo', 'material', 'productSize', 'productWeight', 'packagingSize', 'packagingWeight', 'qty', 'cartonSize', 'nwGw', 'color', 'feature', 'ledColours', 'leds', 'battery', 'workingTime', 'chargingTime', 'power', 'inputVoltage', 'packageInclude'],
+  'led-therapy-mask-002a': ['productName', 'modelNo', 'material', 'productSize', 'productWeight', 'packagingSize', 'packagingWeight', 'qty', 'cartonSize', 'nwGw', 'color', 'feature', 'ledColours', 'leds', 'battery', 'workingTime', 'chargingTime', 'power', 'inputVoltage', 'packageInclude', 'warranty'],
   'led-therapy-panel-f618': ['packagingName', 'lightSource', 'ledArray', 'wavelengths', 'infrared', 'modes', 'control', 'application', 'sessionTime', 'maxPerArea', 'maxPerSession', 'eyeProtection', 'powerSource', 'adapter', 'outputPower', 'dimensions', 'weight', 'stand', 'standards', 'inTheBox', 'qty', 'cartonSize', 'grossWeight', 'origin', 'warranty'],
 };
 
@@ -137,11 +137,11 @@ const FEATURE_KEYS: Record<string, string[]> = {
   'lumi-2': ['skinCoolingTechnology', 'smartSkinSensor', 'highFlashCapacity'],
   venus: ['icePlateCooling', 'energyDensityRange', 'multipleColorOptions', 'provenPerformance'],
   hestia: ['appConnectedScheduling', 'progressTracking', 'multiColorDesign', 'dataDrivenResults'],
-  alpha: ['efficientOutput', 'sapphireIceFeelingCooling', 'longLastingLamp', 'privateLabelReady'],
-  emerald: ['sapphireIceFeelingCooling', 'gentleEnergyDensity', 'elegantColorOptions', 'safetyFirstDesign'],
+  alpha: ['efficientOutput', 'singleLampArchitecture', 'longLastingLamp', 'privateLabelReady'],
+  emerald: ['gentleEnergyDensity', 'elegantColorOptions', 'safetyFirstDesign'],
   euno: ['truePortability', 'cordedPower', 'compactYetEffective', 'freshColorOptions'],
   themis: ['iceFeelingTechnology', 'energyDensityRange', 'salonGradeResults', 'premiumDesign'],
-  hebe: ['comfortIceFeeling', 'safetyLockSupport', 'powerDelivery', 'premiumColorOptions'],
+  hebe: ['fiveEnergyLevels', 'safetyLockSupport', 'powerDelivery', 'premiumColorOptions'],
   helix: ['sapphireIceCooling', 'intensityLevels', 'digitalDisplay', 'longLastingLamp'],
   eirene: ['hypersensitiveSkinFocus', 'enhancedUvProtection', 'gentleEnergyProfile', 'softColorPalette'],
   wooden: ['luxuryAesthetics', 'sapphireIceCooling', 'premiumUnboxing', 'exclusiveColorSelection'],
@@ -177,6 +177,8 @@ const PRODUCT_ASSETS: Record<
     tierQuantityKeys?: string[];
     /** 覆盖商用基线两行的 message 键：[采样 MOQ, 批量 MOQ]（缺省用全站共用键） */
     commercialKeys?: string[];
+    /** 该平台是否在 FDA 510(k) K222537 覆盖范围内（2026-12-12 业主裁定：SKN001=Euno、SKN002=Lumi） */
+    cleared?: boolean;
     /** 建议零售价区间（excl. VAT）。仅公开 RSP 的品类填写，未填则不渲染该行 */
     rsp?: string;
   }
@@ -198,6 +200,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 2,
     priceTiers: [28.90, 26.80, 25.50, 25.50, 23.20],
+    cleared: true,
   },
   'lumi-2': {
     heroImage: '/images/products/lumi-2/lumi-2-images-1.webp',
@@ -280,6 +283,7 @@ const PRODUCT_ASSETS: Record<
     colorCount: 3,
     badge: true,
     priceTiers: [26.29, 26.19, 26.09, 26.09, 25.99],
+    cleared: true,
     priceNote: true,
   },
   'themis': {
@@ -463,6 +467,7 @@ function buildProduct(slug: string): ProductData {
     priceNote: assets.priceNote ? t(locale, `${base}.priceNote`) : undefined,
     commercialSample: t(locale, assets.commercialKeys?.[0] ?? 'productDetail.sampleMoq'),
     commercialBulk: t(locale, assets.commercialKeys?.[1] ?? 'productDetail.bulkMoqLabel'),
+    cleared: assets.cleared,
     rsp: assets.rsp,
     badge: assets.badge ? t(locale, `${base}.badge`) : undefined,
     colors: Array.from({ length: assets.colorCount }, (_, i) => t(locale, `${base}.colors.${i}`)),
@@ -741,6 +746,9 @@ const productSchema = {
               <span class="rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">{t(locale, 'productDetail.oemOdmReady')}</span>
               <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">{t(locale, 'productDetail.sampleSupport')}</span>
               <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">{t(locale, 'productDetail.factoryDirect')}</span>
+              {product.cleared ? (
+                <span class="rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">{t(locale, 'productDetail.clearedBadge')}</span>
+              ) : null}
             </div>
           </div>
 
@@ -868,6 +876,7 @@ const productSchema = {
                 </div>
               ))}
             </dl>
+            <p class="mt-4 text-xs text-neutral-500">{t(locale, 'productDetail.warrantyExtension')}</p>
           </div>
 
           {product.colors.length > 0 && (

@@ -22,6 +22,7 @@ and is a finding when it does not.
 | C-006 | What the CNAS photobiological reports actually cite | All five reports read end to end: they cite IEC 62471:2006 and nothing else. No 60335, no 60601, no 55014 anywhere in any of them | verified — **do not attribute 2-23 to these reports** | 2026-10-21 |
 | C-007 | ISO 13485 and MDSAP company certification | **Held until 2026-04-03; not held now.** The certificates were not renewed. The site therefore states the past tense (`llms.txt`) and carries no current-tense claim: the blog posts, English and all 21 translations, no longer contain the certification sentence or the certification table row | held, not current — one wording everywhere | 2026-10-21 |
 
+| C-008 | Model-to-platform mapping for the K222537 clearance, used to annotate which product pages carry the FDA 510(k) clearance | Owner confirmation, 2026-12-12: **SKN001 = Euno**, **SKN002 = Lumi (the RoseSkinCo Lumi)**. SKN005, SKN006 and SKN009Pro are not mapped yet, and SKN009Pro is not a released model | owner-confirmed mapping, **two models only** | 2026-12-12 |
 ## Two families, not one
 
 The site sells devices that travel two different regulatory routes, and the EMC
@@ -39,6 +40,7 @@ families and is therefore wrong for the FDA-cleared platforms. Write the routes
 as two sentences, or say "the CE and UKCA platforms" explicitly.
 
 ## Open items
+  - Owner note, 2026-12-12: the ISO 13485 / MDSAP re-audit is planned to start in **February 2027**, after the factory relocation. Nothing about that plan is published; the site keeps the past-tense wording ("held until 2026-04-03, not held now") until a current certificate exists.
 
 - The two sentence-level fixes these rows demanded are done on
   `content/cluster-b-ready`: "every IPL platform we build" is now "the five
