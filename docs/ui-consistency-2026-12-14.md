@@ -90,13 +90,16 @@ npm run build  →  ✅ all checks passed（4467 页；meta 棘轮 2835/2865 未
 
 ## 6. 仍未做（按价值排序，各有前置条件）
 
-1. **导航 About 菜单漂移**（真实内链差异，不是审美）
-   - 首页**桌面**下拉 4 项：About / Team / Clients / Careers
-   - 首页**移动**子菜单与 5 个服务页桌面下拉 7 项：About / Brand Story /
-     Company Profile / Manufacturing Capabilities / Quality Control / Team / Clients
-   - 即：4 个 about 页在首页桌面导航里没有入口，而 `/careers` 只在首页桌面下拉里有。
-     改法：把 4 项补进首页桌面下拉，再决定 careers 去留（它目前只被这一处引用），
-     然后 `node scripts/check-meganav-drift.mjs --update` 重记基线。
+1. ~~导航 About 菜单漂移~~ **已修**（同分支后续提交）
+   - 原状：首页**桌面**下拉 4 项（About / Team / Clients / Careers），首页**移动**子菜单与
+     5 个服务页桌面下拉 7 项（多 Brand Story / Company Profile / Manufacturing Capabilities /
+     Quality Control），团队页又是另一套 `teamPage.*` 键。
+   - 现在 6 个页面的 About 下拉统一为同一组 8 条链接（7 条 about 体系 + Careers），
+     构建产物逐页比对：`distinct About-menu link sets: 1`。
+   - `scripts/meganav-baseline.json` 已按有意改动重记；`check-meganav-drift` 通过。
+   - 顺带的内部链接收益：`/about/brand-story`、`/about/company-profile`、
+     `/about/manufacturing-capabilities`、`/about/quality-control` 现在从首页导航直接可达
+     （此前首页只在页脚/正文各有一条）；`/careers` 也不再只靠首页一处入口。
 2. **6 份 chrome 样式副本**（`index` / `meet-the-team` / 4 个 services）
    - 实测结论与传闻不同：**chrome 部分（trust-bar + site-header + mega）约 11KB/页，
      不是 50KB**；剩下 38KB 是各页自己的 hero / section 样式，本来就不该共享。
