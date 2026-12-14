@@ -4371,7 +4371,7 @@
       "s2r3Label": "Penukaran",
       "s2r3Text": "Produk cacat dapat ditukar dengan model yang sama atau setara, tergantung ketersediaan stok.",
       "s2r4Label": "Jangka Waktu Pengembalian",
-      "s2r4Text": "Permintaan pengembalian harus diajukan dalam 15 hari kalender sejak penerimaan.",
+      "s2r4Text": "Permintaan pengembalian harus diajukan dalam 15 hari kalender sejak penerimaan. Pesanan dalam jumlah besar diperiksa saat tiba dalam periode penerimaan: 25-35 hari kalender sejak penerimaan untuk pesanan 500 unit atau lebih, dan 45-60 hari untuk pesanan 5.000 unit atau lebih. Dalam periode penerimaan tersebut, pembeli dapat mengajukan keberatan mengenai tampilan atau fungsi.",
       "s2r5Label": "Kondisi Produk",
       "s2r5Text": "Produk harus dalam kondisi layak dijual kembali (belum digunakan, tidak dimodifikasi, lengkap dengan semua aksesori), kecuali pengembalian dilakukan karena cacat produksi.",
       "s2r6Label": "Pengembalian Batch",
@@ -4407,12 +4407,12 @@
       "s4r2c4": "Pengembalian dana (dikurangi biaya penataan stok) atau nota kredit",
       "s5Title": "5. Pengembalian Batch (Masalah Kualitas Sistemik)",
       "s5p1": "Jika suatu batch menunjukkan tingkat cacat melebihi 2%:",
-      "s5l1": "Pembeli harus mengajukan permintaan pengembalian batch dalam 30 hari setelah penerimaan.",
+      "s5l1": "Pembeli harus mengajukan permintaan pengembalian batch dalam periode penerimaan yang berlaku untuk pesanan tersebut: 25-35 hari kalender sejak penerimaan untuk pesanan 500 unit atau lebih, dan 45-60 hari untuk pesanan 5.000 unit atau lebih.",
       "s5l2": "iShine akan melakukan investigasi akar masalah dan memberikan pengembalian dana penuh atau penukaran penuh atas biaya iShine.",
       "s5l3": "Pengembalian seperti ini ditangani secara kasus per kasus dan mungkin memerlukan inspeksi sampel.",
       "s6Title": "6. Penukaran",
       "s6l1": "Produk cacat dapat ditukar dengan model yang sama atau produk yang setara.",
-      "s6l2": "Permintaan penukaran harus diajukan dalam jangka waktu pengembalian 15 hari.",
+      "s6l2": "Permintaan penukaran harus diajukan dalam jangka waktu pengembalian 15 hari atau dalam periode penerimaan yang berlaku untuk pesanan dalam jumlah besar.",
       "s6l3": "iShine menanggung biaya unit pengganti dan pengiriman pengembalian untuk cacat yang telah dikonfirmasi.",
       "s6l4": "Jika model pengganti yang diminta tidak tersedia, pengembalian dana atau nota kredit akan ditawarkan.",
       "s7Title": "7. Unit Cadangan (Gratis)",
@@ -4420,7 +4420,7 @@
       "s8Title": "8. Barang yang Tidak Memenuhi Syarat Pengembalian",
       "s8l1": "Produk yang disesuaikan dengan merek, kemasan, atau desain eksklusif (kecuali diatur dalam perjanjian kualitas terpisah).",
       "s8l2": "Produk yang rusak akibat penyalahgunaan, penyimpanan yang tidak semestinya, atau modifikasi tanpa izin.",
-      "s8l3": "Produk yang dikembalikan setelah jangka waktu pengembalian 15 hari.",
+      "s8l3": "Produk yang dikembalikan setelah jangka waktu pengembalian 15 hari atau setelah periode penerimaan yang berlaku untuk pesanan dalam jumlah besar.",
       "s9Title": "9. Garansi",
       "s9p1": "Semua produk dilindungi garansi 12 bulan sejak tanggal penerimaan. Cacat produksi selama periode ini akan diperbaiki, diganti, atau dikembalikan dananya atas kebijaksanaan iShine. Cakupan dapat diperpanjang hingga 48 bulan dengan biaya 5 USD per unit, dihitung per perangkat dalam pesanan.",
       "s10Title": "10. Pemrosesan Pengembalian Dana",
@@ -9335,7 +9335,7 @@
         },
         "cooling": {
           "label": "Pendinginan",
-          "value": "Standar"
+          "value": "Didukung, teknologi pendinginan kontak es"
         },
         "window": {
           "label": "Jendela",
@@ -9431,9 +9431,9 @@
           "title": "Estetika Mewah",
           "description": "Finishing kayu premium dan aksen emas menciptakan pengalaman unboxing yang setara dengan merek kecantikan mewah."
         },
-        "sapphireIceCooling": {
-          "title": "Pendinginan Es Safir",
-          "description": "Teknologi pelat es safir canggih memastikan perawatan yang nyaman dan tanpa rasa sakit setiap saat."
+        "iceCoolingContact": {
+          "title": "Pendinginan kontak es",
+          "description": "Pendinginan es melalui permukaan kontak logam membuat setiap denyut tetap nyaman di kulit, sehingga versi kayu premium tidak perlu mengorbankan kenyamanan demi tampilan."
         },
         "premiumUnboxing": {
           "title": "Unboxing Premium",

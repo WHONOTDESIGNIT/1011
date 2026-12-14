@@ -4371,7 +4371,7 @@
       "s2r3Label": "Schimburi",
       "s2r3Text": "Produsele defecte pot fi schimbate cu același model sau cu un model echivalent, în funcție de disponibilitatea stocului.",
       "s2r4Label": "Termen de retur",
-      "s2r4Text": "Cererile de retur trebuie trimise în termen de 15 zile calendaristice de la livrare.",
+      "s2r4Text": "Cererile de retur trebuie trimise în termen de 15 zile calendaristice de la livrare. Comenzile cu volum mare sunt inspectate la sosire, într-o perioadă de acceptare: 25-35 de zile calendaristice de la livrare pentru comenzile de 500 de bucăți sau mai mult, și 45-60 de zile pentru comenzile de 5.000 de bucăți sau mai mult. În această perioadă de acceptare, cumpărătorul poate ridica obiectii privind aspectul sau funcționarea.",
       "s2r5Label": "Starea produsului",
       "s2r5Text": "Produsele trebuie să fie în stare revandabilă (neutilizate, nemodificate, complete, cu toate accesoriile), cu excepția cazului în care returul se face din cauza unui defect de fabricație.",
       "s2r6Label": "Retur pe lot",
@@ -4407,12 +4407,12 @@
       "s4r2c4": "Rambursare (minus taxa de repunere în stoc) sau notă de credit",
       "s5Title": "5. Retur pe lot (probleme sistemice de calitate)",
       "s5p1": "Dacă un lot prezintă o rată de defecte care depășește 2%:",
-      "s5l1": "Cumpărătorul trebuie să trimită o cerere de retur pe lot în termen de 30 de zile de la livrare.",
+      "s5l1": "Cumpărătorul trebuie să trimită o cerere de retur pe lot în perioada de acceptare aplicabilă comenzii: 25-35 de zile calendaristice de la livrare pentru comenzile de 500 de bucăți sau mai mult, și 45-60 de zile pentru comenzile de 5.000 de bucăți sau mai mult.",
       "s5l2": "iShine va efectua o investigație a cauzei principale și va oferi o rambursare integrală sau un schimb integral, pe cheltuiala iShine.",
       "s5l3": "Retururile de această natură sunt tratate de la caz la caz și pot necesita inspecția unor mostre.",
       "s6Title": "6. Schimburi",
       "s6l1": "Produsele defecte pot fi schimbate cu același model sau cu un produs echivalent.",
-      "s6l2": "Cererile de schimb trebuie trimise în termenul de retur de 15 zile.",
+      "s6l2": "Cererile de schimb trebuie trimise în termenul de retur de 15 zile sau în perioada de acceptare aplicabilă comenzilor cu volum mare.",
       "s6l3": "iShine suportă costul unităților de înlocuire și al expedierii returului pentru defectele confirmate.",
       "s6l4": "Dacă modelul de înlocuire solicitat nu este disponibil, se va oferi o rambursare sau o notă de credit.",
       "s7Title": "7. Unități de schimb (gratuite)",
@@ -4420,7 +4420,7 @@
       "s8Title": "8. Produse neeligibile pentru retur",
       "s8l1": "Produse personalizate cu branding, ambalaj sau design exclusiv (cu excepția cazului în care sunt acoperite de un acord de calitate separat).",
       "s8l2": "Produse deteriorate prin utilizare greșită, depozitare necorespunzătoare sau modificare neautorizată.",
-      "s8l3": "Produse returnate după expirarea termenului de retur de 15 zile.",
+      "s8l3": "Produse returnate după expirarea termenului de retur de 15 zile sau după expirarea perioadei de acceptare aplicabile comenzilor cu volum mare.",
       "s9Title": "9. Garanție",
       "s9p1": "Toate produsele beneficiază de o garanție de 12 luni de la data livrării. Defectele de fabricație apărute în această perioadă vor fi reparate, înlocuite sau rambursate, la latitudinea iShine. Acoperirea poate fi extinsă la 48 de luni pentru 5 USD pe unitate, facturat pentru fiecare dispozitiv din comandă.",
       "s10Title": "10. Procesarea rambursărilor",
@@ -9335,7 +9335,7 @@
         },
         "cooling": {
           "label": "Răcire",
-          "value": "Standard"
+          "value": "Suport, tehnologie de răcire prin contact cu senzație de gheață"
         },
         "window": {
           "label": "Fereastră de tratament",
@@ -9431,9 +9431,9 @@
           "title": "Estetică de lux",
           "description": "Finisajul premium din lemn și accentele aurii creează o experiență de despachetare demnă de brandurile de frumusețe de lux."
         },
-        "sapphireIceCooling": {
-          "title": "Răcire cu gheață de safir",
-          "description": "Tehnologia avansată cu placă de gheață de safir asigură tratamente confortabile și fără durere, de fiecare dată."
+        "iceCoolingContact": {
+          "title": "Răcire prin contact cu senzație de gheață",
+          "description": "Răcirea cu gheață pe o suprafață de contact metalică păstrează fiecare puls confortabil pe piele, astfel încât varianta premium din lemn nu trebuie să sacrifice confortul pentru aspect."
         },
         "premiumUnboxing": {
           "title": "Despachetare premium",

@@ -4371,7 +4371,7 @@
       "s2r3Label": "Sostituzioni",
       "s2r3Text": "I prodotti difettosi possono essere sostituiti con lo stesso modello o con un modello equivalente, in base alla disponibilità di magazzino.",
       "s2r4Label": "Finestra di reso",
-      "s2r4Text": "Le richieste di reso devono essere inviate entro 15 giorni di calendario dalla consegna.",
+      "s2r4Text": "Le richieste di reso devono essere inviate entro 15 giorni di calendario dalla consegna. Gli ordini di grandi quantità vengono controllati all'arrivo entro un periodo di accettazione: 25-35 giorni di calendario dalla consegna per ordini da 500 unità o più, e 45-60 giorni per ordini da 5.000 unità o più. Durante il periodo di accettazione l'acquirente può formulare riserve sull'aspetto o sul funzionamento.",
       "s2r5Label": "Condizioni del prodotto",
       "s2r5Text": "I prodotti devono essere in condizioni rivendibili (non utilizzati, non modificati, completi di tutti gli accessori), salvo il caso di reso dovuto a un difetto di fabbricazione.",
       "s2r6Label": "Reso del lotto",
@@ -4407,12 +4407,12 @@
       "s4r2c4": "Rimborso (al netto delle spese di ristoccaggio) o nota di credito",
       "s5Title": "5. Reso del lotto (problemi di qualità sistemici)",
       "s5p1": "Se un lotto presenta un tasso di difetti superiore al 2%:",
-      "s5l1": "L'acquirente deve inviare una richiesta di reso del lotto entro 30 giorni dalla consegna.",
+      "s5l1": "L'acquirente deve inviare una richiesta di reso del lotto entro il periodo di accettazione applicabile all'ordine: 25-35 giorni di calendario dalla consegna per ordini da 500 unità o più, e 45-60 giorni per ordini da 5.000 unità o più.",
       "s5l2": "iShine condurrà un'indagine sulle cause profonde e fornirà un rimborso completo o una sostituzione completa a proprie spese.",
       "s5l3": "I resi di questo tipo sono gestiti caso per caso e possono richiedere il controllo di un campione.",
       "s6Title": "6. Sostituzioni",
       "s6l1": "I prodotti difettosi possono essere sostituiti con lo stesso modello o con un prodotto equivalente.",
-      "s6l2": "Le richieste di sostituzione devono essere inviate entro la finestra di reso di 15 giorni.",
+      "s6l2": "Le richieste di sostituzione devono essere inviate entro la finestra di reso di 15 giorni o entro il periodo di accettazione applicabile agli ordini di grandi quantità.",
       "s6l3": "iShine sostiene il costo delle unità sostitutive e della spedizione di ritorno per i difetti confermati.",
       "s6l4": "Se il modello sostitutivo richiesto non è disponibile, verrà offerto un rimborso o una nota di credito.",
       "s7Title": "7. Unità di ricambio (gratuite)",
@@ -4420,7 +4420,7 @@
       "s8Title": "8. Articoli non idonei al reso",
       "s8l1": "Prodotti personalizzati con branding, imballaggio o design esclusivi (salvo quanto previsto da un accordo qualità separato).",
       "s8l2": "Prodotti danneggiati da uso improprio, stoccaggio inadeguato o modifiche non autorizzate.",
-      "s8l3": "Prodotti restituiti dopo la finestra di reso di 15 giorni.",
+      "s8l3": "Prodotti restituiti dopo la finestra di reso di 15 giorni o dopo il periodo di accettazione applicabile agli ordini di grandi quantità.",
       "s9Title": "9. Garanzia",
       "s9p1": "Tutti i prodotti sono coperti da una garanzia di 12 mesi dalla data di consegna. I difetti di fabbricazione verificatisi durante questo periodo saranno riparati, sostituiti o rimborsati a discrezione di iShine. La copertura può essere estesa a 48 mesi a 5 USD per unità, addebitati per ciascun dispositivo dell'ordine.",
       "s10Title": "10. Gestione dei rimborsi",
@@ -9335,7 +9335,7 @@
         },
         "cooling": {
           "label": "Raffreddamento",
-          "value": "Standard"
+          "value": "Supportato, tecnologia di contatto con sensazione di ghiaccio"
         },
         "window": {
           "label": "Finestra",
@@ -9431,9 +9431,9 @@
           "title": "Estetica di lusso",
           "description": "La finitura in legno premium e i dettagli dorati creano un'esperienza di unboxing che rivaleggia con i marchi di bellezza di lusso."
         },
-        "sapphireIceCooling": {
-          "title": "Raffreddamento a ghiaccio allo zaffiro",
-          "description": "L'avanzata tecnologia a piastra di ghiaccio allo zaffiro garantisce trattamenti confortevoli e indolori in ogni occasione."
+        "iceCoolingContact": {
+          "title": "Contatto con sensazione di ghiaccio",
+          "description": "Il raffreddamento su superficie di contatto metallica mantiene ogni impulso piacevole sulla pelle: la versione premium in legno non deve sacrificare il comfort per l'estetica."
         },
         "premiumUnboxing": {
           "title": "Unboxing premium",

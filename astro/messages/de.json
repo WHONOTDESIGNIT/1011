@@ -4379,7 +4379,7 @@
       "s2r3Label": "Umtausch",
       "s2r3Text": "Defekte Produkte können gegen dasselbe oder ein gleichwertiges Modell umgetauscht werden, sofern der Bestand verfügbar ist.",
       "s2r4Label": "Rückgabefrist",
-      "s2r4Text": "Rückgabeanfragen müssen innerhalb von 15 Kalendertagen nach der Lieferung eingereicht werden.",
+      "s2r4Text": "Rückgabeanfragen müssen innerhalb von 15 Kalendertagen nach der Lieferung eingereicht werden. Größere Bestellungen werden bei Ankunft innerhalb einer Abnahmefrist geprüft: 25-35 Kalendertage nach Lieferung bei Bestellungen ab 500 Stück und 45-60 Kalendertage bei Bestellungen ab 5.000 Stück. Innerhalb dieser Abnahmefrist kann der Käufer Einwände zu Appearance oder Funktion erheben.",
       "s2r5Label": "Produktzustand",
       "s2r5Text": "Die Produkte müssen sich in wiederverkaufsfähigem Zustand befinden (unbenutzt, unverändert, vollständig mit allen Zubehörteilen), es sei denn, die Rückgabe erfolgt wegen eines Fertigungsfehlers.",
       "s2r6Label": "Chargenrückgabe",
@@ -4415,12 +4415,12 @@
       "s4r2c4": "Rückerstattung (abzüglich Wiedereinlagerungsgebühr) oder Gutschrift",
       "s5Title": "5. Chargenrückgabe (systemische Qualitätsprobleme)",
       "s5p1": "Wenn eine Charge eine Fehlerquote von mehr als 2 % aufweist:",
-      "s5l1": "Der Käufer muss innerhalb von 30 Tagen nach der Lieferung eine Chargenrückgabe beantragen.",
+      "s5l1": "Der Käufer muss innerhalb der für die Bestellung geltenden Abnahmefrist eine Chargenrückgabe beantragen: 25-35 Kalendertage nach Lieferung bei Bestellungen ab 500 Stück und 45-60 Kalendertage bei Bestellungen ab 5.000 Stück.",
       "s5l2": "iShine führt eine Ursachenanalyse durch und leistet auf eigene Kosten eine vollständige Rückerstattung oder einen vollständigen Umtausch.",
       "s5l3": "Rückgaben dieser Art werden fallweise bearbeitet und können eine Musterprüfung erfordern.",
       "s6Title": "6. Umtausch",
       "s6l1": "Defekte Produkte können gegen dasselbe Modell oder ein gleichwertiges Produkt umgetauscht werden.",
-      "s6l2": "Umtauschanfragen müssen innerhalb der 15-tägigen Rückgabefrist eingereicht werden.",
+      "s6l2": "Umtauschanfragen müssen innerhalb der 15-tägigen Rückgabefrist oder innerhalb der Abnahmefrist für Großbestellungen eingereicht werden.",
       "s6l3": "iShine übernimmt die Kosten für Ersatzgeräte und den Rückversand bei bestätigten Defekten.",
       "s6l4": "Ist das gewünschte Ersatzmodell nicht verfügbar, wird eine Rückerstattung oder eine Gutschrift angeboten.",
       "s7Title": "7. Ersatzgeräte (kostenlos)",
@@ -4428,7 +4428,7 @@
       "s8Title": "8. Nicht rückgabefähige Artikel",
       "s8l1": "Individualisierte Produkte mit exklusivem Branding, exklusiver Verpackung oder exklusivem Design (sofern nicht durch eine separate Qualitätsvereinbarung abgedeckt).",
       "s8l2": "Produkte, die durch Missbrauch, unsachgemäße Lagerung oder unbefugte Veränderung beschädigt wurden.",
-      "s8l3": "Produkte, die nach Ablauf der 15-tägigen Rückgabefrist zurückgesendet werden.",
+      "s8l3": "Produkte, die nach Ablauf der 15-tägigen Rückgabefrist oder nach Ablauf der für Großbestellungen geltenden Abnahmefrist zurückgesendet werden.",
       "s9Title": "9. Garantie",
       "s9p1": "Alle Produkte sind ab dem Lieferdatum durch eine 12-monatige Garantie abgedeckt. Fertigungsfehler während dieses Zeitraums werden nach Ermessen von iShine repariert, ersetzt oder erstattet. Der Schutz kann für 5 USD pro Gerät auf 48 Monate verlängert werden, abgerechnet je Gerät in der Bestellung.",
       "s10Title": "10. Rückerstattungsabwicklung",
@@ -9343,7 +9343,7 @@
         },
         "cooling": {
           "label": "Kühlung",
-          "value": "Standard"
+          "value": "Ja – Eiskühlkontakt-Technologie"
         },
         "window": {
           "label": "Behandlungsfenster",
@@ -9439,9 +9439,9 @@
           "title": "Luxuriöse Ästhetik",
           "description": "Die hochwertige Holzoberfläche und goldene Akzente schaffen ein Unboxing-Erlebnis, das mit Luxus-Beauty-Marken mithalten kann."
         },
-        "sapphireIceCooling": {
-          "title": "Saphir-Eiskühlung",
-          "description": "Die fortschrittliche Saphir-Eiskühlplatten-Technologie sorgt bei jeder Behandlung für angenehmen, schmerzfreien Komfort."
+        "iceCoolingContact": {
+          "title": "Eiskühlkontakt",
+          "description": "Eiskühlung über eine metallene Kontaktfläche hält jeden Impuls angenehm auf der Haut, sodass der hochwertige Holzbau Komfort nicht für das Design opfern muss."
         },
         "premiumUnboxing": {
           "title": "Premium-Unboxing",

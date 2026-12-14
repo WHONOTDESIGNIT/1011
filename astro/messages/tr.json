@@ -4379,7 +4379,7 @@
       "s2r3Label": "Değişimler",
       "s2r3Text": "Arızalı ürünler, stok durumuna bağlı olarak aynı veya eşdeğer modelle değiştirilebilir.",
       "s2r4Label": "İade Süresi",
-      "s2r4Text": "İade talepleri, teslimattan itibaren 15 takvim günü içinde gönderilmelidir.",
+      "s2r4Text": "İade talepleri, teslimattan itibaren 15 takvim günü içinde gönderilmelidir. Büyük siparişler, teslimatta kabul süresi boyunca incelenir: 500 adet ve üzeri siparişlerde teslimattan itibaren 25-35 takvim günü, 5.000 adet ve üzeri siparişlerde ise 45-60 gün. Bu kabul süresi içinde alıcı, görünüm veya çalışma performansına ilişkin itirazlarını bildirebilir.",
       "s2r5Label": "Ürün Durumu",
       "s2r5Text": "Ürünler, üretim hatası nedeniyle iade edilmediği sürece yeniden satılabilir durumda olmalıdır (kullanılmamış, değiştirilmemiş, tüm aksesuarlarıyla eksiksiz).",
       "s2r6Label": "Parti İadesi",
@@ -4415,12 +4415,12 @@
       "s4r2c4": "Para iadesi (yeniden stoklama ücreti düşülerek) veya alacak dekontu",
       "s5Title": "5. Parti İadesi (Sistemik Kalite Sorunları)",
       "s5p1": "Bir partide %2'yi aşan bir hata oranı görülürse:",
-      "s5l1": "Alıcı, teslimattan itibaren 30 gün içinde parti iadesi talebi göndermelidir.",
+      "s5l1": "Alıcı, parti iadesi talebini siparişe uygulanan kabul süresi içinde göndermelidir: 500 adet ve üzeri siparişlerde teslimattan itibaren 25-35 takvim günü, 5.000 adet ve üzeri siparişlerde 45-60 gün.",
       "s5l2": "iShine kök neden araştırması yapacak ve masrafları iShine'a ait olmak üzere tam para iadesi veya tam değişim sağlayacaktır.",
       "s5l3": "Bu nitelikteki iadeler duruma göre değerlendirilir ve numune muayenesi gerektirebilir.",
       "s6Title": "6. Değişimler",
       "s6l1": "Arızalı ürünler aynı modelle veya eşdeğer bir ürünle değiştirilebilir.",
-      "s6l2": "Değişim talepleri 15 günlük iade süresi içinde gönderilmelidir.",
+      "s6l2": "Değişim talepleri 15 günlük iade süresi içinde veya büyük siparişlere uygulanan kabul süresi içinde gönderilmelidir.",
       "s6l3": "Teyit edilen arızalar için iShine, yedek ünitelerin masrafını ve iade gönderimini karşılar.",
       "s6l4": "Talep edilen yedek model mevcut değilse para iadesi veya alacak dekontu sunulur.",
       "s7Title": "7. Yedek Üniteler (Ücretsiz)",
@@ -4428,7 +4428,7 @@
       "s8Title": "8. İade Edilemeyecek Ürünler",
       "s8l1": "Özel markalama, ambalaj veya tasarım içeren kişiselleştirilmiş ürünler (ayrı bir kalite sözleşmesi kapsamında değilse).",
       "s8l2": "Yanlış kullanım, uygun olmayan depolama veya izinsiz değişiklik nedeniyle hasar gören ürünler.",
-      "s8l3": "15 günlük iade süresi geçtikten sonra iade edilen ürünler.",
+      "s8l3": "15 günlük iade süresi ya da büyük siparişlere uygulanan kabul süresi geçtikten sonra iade edilen ürünler.",
       "s9Title": "9. Garanti",
       "s9p1": "Tüm ürünler, teslim tarihinden itibaren 12 aylık garanti kapsamındadır. Bu süre içindeki üretim hataları iShine'ın takdirine bağlı olarak onarılır, değiştirilir veya bedeli iade edilir. Kapsam, siparişteki her cihaz başına 5 USD karşılığında 48 aya kadar uzatılabilir.",
       "s10Title": "10. Para İadesi İşlemleri",
@@ -9343,7 +9343,7 @@
         },
         "cooling": {
           "label": "Soğutma",
-          "value": "Standart"
+          "value": "Var, temaslı buz soğutma teknolojisi"
         },
         "window": {
           "label": "Pencere",
@@ -9439,9 +9439,9 @@
           "title": "Lüks Estetik",
           "description": "Premium ahşap kaplama ve altın vurgular, lüks güzellik markalarıyla yarışan bir açılış deneyimi yaratır."
         },
-        "sapphireIceCooling": {
-          "title": "Safir Buz Soğutma",
-          "description": "Gelişmiş safir buz plakası teknolojisi, her seferinde konforlu ve ağrısız tedaviler sağlar."
+        "iceCoolingContact": {
+          "title": "Temaslı buz soğutma",
+          "description": "Metal temas yüzeyi üzerinden buz soğutma, her ışını cildi rahat tutar; böylece premium ahşap kaplama tasarım için konforu feda etmek zorunda kalmaz."
         },
         "premiumUnboxing": {
           "title": "Premium Açılış Deneyimi",

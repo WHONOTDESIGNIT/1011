@@ -2274,7 +2274,7 @@
       "s2r3Label": "Trocas",
       "s2r3Text": "Produtos com defeito podem ser trocados pelo mesmo modelo ou por um modelo equivalente, sujeito à disponibilidade em estoque.",
       "s2r4Label": "Prazo de Devolução",
-      "s2r4Text": "As solicitações de devolução devem ser enviadas em até 15 dias corridos após a entrega.",
+      "s2r4Text": "As solicitações de devolução devem ser enviadas em até 15 dias corridos após a entrega. Pedidos no atacado são inspecionados na chegada, dentro de um período de aceite: 25-35 dias corridos após a entrega para pedidos de 500 unidades ou mais, e 45-60 dias para pedidos de 5.000 unidades ou mais. Dentro desse período de aceite, o comprador pode registrar ressalvas sobre aparência ou funcionamento.",
       "s2r5Label": "Condição do Produto",
       "s2r5Text": "Os produtos devem estar em condição revendável (não usados, não modificados, completos com todos os acessórios), a menos que a devolução seja por defeito de fabricação.",
       "s2r6Label": "Devolução de Lote",
@@ -2310,12 +2310,12 @@
       "s4r2c4": "Reembolso (menos a taxa de reposição de estoque) ou nota de crédito",
       "s5Title": "5. Devolução de Lote (Problemas Sistêmicos de Qualidade)",
       "s5p1": "Se um lote apresentar uma taxa de defeitos superior a 2%:",
-      "s5l1": "O comprador deve enviar uma solicitação de devolução de lote em até 30 dias após a entrega.",
+      "s5l1": "O comprador deve enviar uma solicitação de devolução de lote dentro do período de aceite aplicável ao pedido: 25-35 dias corridos após a entrega para pedidos de 500 unidades ou mais, e 45-60 dias para pedidos de 5.000 unidades ou mais.",
       "s5l2": "A iShine realizará uma investigação de causa raiz e fornecerá reembolso integral ou troca integral por conta da iShine.",
       "s5l3": "Devoluções desse tipo são tratadas caso a caso e podem exigir inspeção de amostras.",
       "s6Title": "6. Trocas",
       "s6l1": "Produtos com defeito podem ser trocados pelo mesmo modelo ou por um produto equivalente.",
-      "s6l2": "As solicitações de troca devem ser enviadas dentro do prazo de devolução de 15 dias.",
+      "s6l2": "As solicitações de troca devem ser enviadas dentro do prazo de devolução de 15 dias ou dentro do período de aceite aplicável aos pedidos no atacado.",
       "s6l3": "A iShine cobre o custo das unidades de substituição e o envio da devolução em casos de defeitos confirmados.",
       "s6l4": "Se o modelo de substituição solicitado não estiver disponível, será oferecido um reembolso ou uma nota de crédito.",
       "s7Title": "7. Unidades Sobressalentes (Gratuitas)",
@@ -2323,7 +2323,7 @@
       "s8Title": "8. Itens Não Elegíveis para Devolução",
       "s8l1": "Produtos personalizados com marca, embalagem ou design exclusivos (a menos que cobertos por um acordo de qualidade separado).",
       "s8l2": "Produtos danificados por uso indevido, armazenamento inadequado ou modificação não autorizada.",
-      "s8l3": "Produtos devolvidos após o prazo de devolução de 15 dias.",
+      "s8l3": "Produtos devolvidos após o prazo de devolução de 15 dias ou após o período de aceite aplicável aos pedidos no atacado.",
       "s9Title": "9. Garantia",
       "s9p1": "Todos os produtos são cobertos por uma garantia de 12 meses a partir da data de entrega. Defeitos de fabricação durante esse período serão reparados, substituídos ou reembolsados, a critério da iShine. A cobertura pode ser estendida para 48 meses por 5 USD por unidade, cobrados por dispositivo no pedido.",
       "s10Title": "10. Processamento de Reembolso",
@@ -4553,7 +4553,7 @@
         },
         "cooling": {
           "label": "Resfriamento",
-          "value": "Padrão"
+          "value": "Suportado, tecnologia de sensação de gelo por contato"
         },
         "window": {
           "label": "Janela",
@@ -4649,9 +4649,9 @@
           "title": "Estética de Luxo",
           "description": "O acabamento em madeira premium e os detalhes dourados criam uma experiência de unboxing à altura das marcas de beleza de luxo."
         },
-        "sapphireIceCooling": {
-          "title": "Resfriamento com Gelo de Safira",
-          "description": "A tecnologia avançada de placa de gelo de safira garante tratamentos confortáveis e indolores a cada uso."
+        "iceCoolingContact": {
+          "title": "Resfriamento por contato com gelo",
+          "description": "O resfriamento com gelo em superfície de contato metálica mantém cada pulso confortável na pele, então a versão premium de madeira não precisa sacrificar o conforto em favor do visual."
         },
         "premiumUnboxing": {
           "title": "Unboxing Premium",

@@ -4371,7 +4371,7 @@
       "s2r3Label": "Đổi hàng",
       "s2r3Text": "Sản phẩm bị lỗi có thể được đổi sang cùng mẫu hoặc mẫu tương đương, tùy theo tình trạng còn hàng.",
       "s2r4Label": "Thời hạn trả hàng",
-      "s2r4Text": "Yêu cầu trả hàng phải được gửi trong vòng 15 ngày dương lịch kể từ ngày giao hàng.",
+      "s2r4Text": "Yêu cầu trả hàng phải được gửi trong vòng 15 ngày dương lịch kể từ ngày giao hàng. Đơn hàng số lượng lớn được kiểm tra khi nhận hàng trong thời gian nghiệm thu: 25-35 ngày dương lịch kể từ ngày giao hàng với đơn từ 500 chiếc trở lên, và 45-60 ngày với đơn từ 5.000 chiếc trở lên. Trong thời gian nghiệm thu, bên mua có thể khiếu nại về hình thức hoặc về chất lượng hoạt động.",
       "s2r5Label": "Tình trạng sản phẩm",
       "s2r5Text": "Sản phẩm phải ở tình trạng có thể bán lại (chưa sử dụng, chưa chỉnh sửa, đầy đủ phụ kiện), trừ trường hợp trả hàng do lỗi sản xuất.",
       "s2r6Label": "Trả hàng theo lô",
@@ -4407,12 +4407,12 @@
       "s4r2c4": "Hoàn tiền (trừ phí nhập lại kho) hoặc giấy báo có",
       "s5Title": "5. Trả hàng theo lô (vấn đề chất lượng mang tính hệ thống)",
       "s5p1": "Nếu một lô hàng có tỷ lệ lỗi vượt quá 2%:",
-      "s5l1": "Người mua phải gửi yêu cầu trả hàng theo lô trong vòng 30 ngày kể từ ngày giao hàng.",
+      "s5l1": "Người mua phải gửi yêu cầu trả hàng theo lô trong thời gian nghiệm thu áp dụng cho đơn hàng đó: 25-35 ngày dương lịch kể từ ngày giao hàng với đơn từ 500 chiếc trở lên, và 45-60 ngày với đơn từ 5.000 chiếc trở lên.",
       "s5l2": "iShine sẽ tiến hành điều tra nguyên nhân gốc và cung cấp hoàn tiền toàn bộ hoặc đổi hàng toàn bộ do iShine chịu chi phí.",
       "s5l3": "Việc trả hàng loại này được xử lý theo từng trường hợp và có thể cần kiểm tra mẫu.",
       "s6Title": "6. Đổi hàng",
       "s6l1": "Sản phẩm bị lỗi có thể được đổi sang cùng mẫu hoặc sản phẩm tương đương.",
-      "s6l2": "Yêu cầu đổi hàng phải được gửi trong thời hạn trả hàng 15 ngày.",
+      "s6l2": "Yêu cầu đổi hàng phải được gửi trong thời hạn trả hàng 15 ngày hoặc trong thời gian nghiệm thu áp dụng cho đơn hàng số lượng lớn.",
       "s6l3": "iShine chịu chi phí cho các đơn vị thay thế và vận chuyển trả hàng đối với các lỗi đã được xác nhận.",
       "s6l4": "Nếu mẫu thay thế được yêu cầu không có sẵn, chúng tôi sẽ đề nghị hoàn tiền hoặc giấy báo có.",
       "s7Title": "7. Thiết bị dự phòng (miễn phí)",
@@ -4420,7 +4420,7 @@
       "s8Title": "8. Các mặt hàng không đủ điều kiện trả hàng",
       "s8l1": "Sản phẩm tùy chỉnh với thương hiệu, bao bì hoặc thiết kế riêng (trừ trường hợp được quy định trong một thỏa thuận chất lượng riêng).",
       "s8l2": "Sản phẩm hư hỏng do sử dụng sai mục đích, bảo quản không đúng cách hoặc chỉnh sửa trái phép.",
-      "s8l3": "Sản phẩm được trả lại sau thời hạn trả hàng 15 ngày.",
+      "s8l3": "Sản phẩm được trả lại sau thời hạn trả hàng 15 ngày hoặc sau thời gian nghiệm thu áp dụng cho đơn hàng số lượng lớn.",
       "s9Title": "9. Bảo hành",
       "s9p1": "Tất cả sản phẩm được bảo hành 12 tháng kể từ ngày giao hàng. Các lỗi sản xuất trong thời gian này sẽ được sửa chữa, thay thế hoặc hoàn tiền theo quyết định của iShine. Có thể mở rộng thời hạn bảo hành lên 48 tháng với 5 USD mỗi đơn vị, tính theo từng thiết bị trong đơn hàng.",
       "s10Title": "10. Xử lý hoàn tiền",
@@ -9335,7 +9335,7 @@
         },
         "cooling": {
           "label": "Làm mát",
-          "value": "Tiêu chuẩn"
+          "value": "Hỗ trợ, công nghệ làm mát tiếp xúc bằng băng"
         },
         "window": {
           "label": "Cửa sổ",
@@ -9431,9 +9431,9 @@
           "title": "Thẩm mỹ cao cấp",
           "description": "Lớp hoàn thiện gỗ cao cấp và các chi tiết mạ vàng tạo nên trải nghiệm mở hộp sánh ngang các thương hiệu làm đẹp cao cấp."
         },
-        "sapphireIceCooling": {
-          "title": "Làm mát băng Sapphire",
-          "description": "Công nghệ tấm băng sapphire tiên tiến đảm bảo các liệu trình điều trị thoải mái, không đau mỗi lần sử dụng."
+        "iceCoolingContact": {
+          "title": "Làm mát tiếp xúc bằng băng",
+          "description": "Làm mát bằng băng qua bề mặt tiếp xúc kim loại giúp mỗi xung điện vẫn dễ chịu trên da, nên bản gỗ cao cấp không phải hy sinh độ thoải để đổi lấy ngoại hình."
         },
         "premiumUnboxing": {
           "title": "Trải nghiệm mở hộp cao cấp",

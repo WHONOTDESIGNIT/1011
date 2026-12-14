@@ -4371,7 +4371,7 @@
       "s2r3Label": "Výměny",
       "s2r3Text": "Vadné výrobky lze vyměnit za stejný nebo rovnocenný model podle dostupnosti skladových zásob.",
       "s2r4Label": "Lhůta pro vrácení",
-      "s2r4Text": "Žádosti o vrácení musí být podány do 15 kalendářních dnů od doručení.",
+      "s2r4Text": "Žádosti o vrácení musí být podány do 15 kalendářních dnů od doručení. Objednávky ve větším množství se kontrolují při doručení v rámci akceptační lhůty: 25-35 kalendářních dnů od doručení u objednávek od 500 kusů a 45-60 kalendářních dnů u objednávek od 5000 kusů. Během akceptační lhůty může kupující vznést námitky k vzhledu nebo k funkčnosti.",
       "s2r5Label": "Stav výrobku",
       "s2r5Text": "Výrobky musí být ve stavu vhodném k dalšímu prodeji (nepoužité, neupravené, s úplným příslušenstvím), pokud se nejedná o vrácení z důvodu výrobní vady.",
       "s2r6Label": "Vrácení šarže",
@@ -4407,12 +4407,12 @@
       "s4r2c4": "Vrácení peněz (po odečtení poplatku za naskladnění) nebo dobropis",
       "s5Title": "5. Vrácení šarže (systémové problémy s kvalitou)",
       "s5p1": "Pokud šarže vykazuje míru vad přesahující 2 %:",
-      "s5l1": "Kupující musí podat žádost o vrácení šarže do 30 dnů od doručení.",
+      "s5l1": "Kupující musí podat žádost o vrácení šarže v rámci akceptační lhůty platné pro danou objednávku: 25-35 kalendářních dnů od doručení u objednávek od 500 kusů a 45-60 kalendářních dnů u objednávek od 5000 kusů.",
       "s5l2": "Společnost iShine provede šetření kořenové příčiny a poskytne plné vrácení peněz nebo plnou výměnu na své náklady.",
       "s5l3": "Vrácení tohoto typu řešíme individuálně a může vyžadovat kontrolu vzorků.",
       "s6Title": "6. Výměny",
       "s6l1": "Vadné výrobky lze vyměnit za stejný model nebo rovnocenný výrobek.",
-      "s6l2": "Žádosti o výměnu musí být podány v rámci 15denní lhůty pro vrácení.",
+      "s6l2": "Žádosti o výměnu musí být podány v rámci 15denní lhůty pro vrácení nebo v rámci akceptační lhůty platné pro objednávku ve větším množství.",
       "s6l3": "Společnost iShine hradí náklady na náhradní kusy a zpětnou přepravu u potvrzených vad.",
       "s6l4": "Pokud požadovaný náhradní model není k dispozici, nabídneme vrácení peněz nebo dobropis.",
       "s7Title": "7. Náhradní kusy (bezplatně)",
@@ -4420,7 +4420,7 @@
       "s8Title": "8. Položky nezpůsobilé k vrácení",
       "s8l1": "Výrobky na míru s výhradním brandingem, balením nebo designem (není-li stanoveno jinak v samostatné smlouvě o kvalitě).",
       "s8l2": "Výrobky poškozené nesprávným použitím, nevhodným skladováním nebo neoprávněnou úpravou.",
-      "s8l3": "Výrobky vrácené po uplynutí 15denní lhůty pro vrácení.",
+      "s8l3": "Výrobky vrácené po uplynutí 15denní lhůty pro vrácení nebo po uplynutí akceptační lhůty platné pro objednávku ve větším množství.",
       "s9Title": "9. Záruka",
       "s9p1": "Na všechny výrobky se vztahuje 12měsíční záruka od data doručení. Výrobní vady vzniklé v tomto období budou opraveny, vyměněny nebo bude vrácena platba podle uvážení společnosti iShine. Pokrytí lze prodloužit na 48 měsíců za 5 USD za jednotku, účtovaně za každé zařízení v objednávce.",
       "s10Title": "10. Vrácení peněz",
@@ -9335,7 +9335,7 @@
         },
         "cooling": {
           "label": "Chlazení",
-          "value": "Standardní"
+          "value": "Ano, technologie ledového kontaktu (Ice Feeling)"
         },
         "window": {
           "label": "Okno",
@@ -9431,9 +9431,9 @@
           "title": "Luxusní estetika",
           "description": "Prémiový dřevěný povrch a zlaté akcenty vytvářejí zážitek z rozbalování, který se vyrovná luxusním kosmetickým značkám."
         },
-        "sapphireIceCooling": {
-          "title": "Chlazení se safírovým okénkem (Ice Feeling)",
-          "description": "Pokročilá technologie safírové ledové destičky zajišťuje pohodlná a bezbolestná ošetření při každém použití."
+        "iceCoolingContact": {
+          "title": "Chlazení kontaktem (Ice Feeling)",
+          "description": "Ledové chlazení přes kovový kontaktní povrch udržuje každý impulz příjemný na pokožce, takže prémiové dřevěné provedení nemusí obětovat pohodlí kvůli vzhledu."
         },
         "premiumUnboxing": {
           "title": "Prémiové rozbalování",
