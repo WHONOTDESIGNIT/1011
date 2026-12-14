@@ -26,7 +26,7 @@
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 ```
 
 路径语义（全部**相对 base**）：

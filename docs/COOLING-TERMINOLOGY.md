@@ -1,6 +1,6 @@
 # 冷却机制术语表（TEC / 冰点 / 传导面）
 
-> 建立日期：2026-09-19 ｜ 适用范围：`messages/*.json` 的机型冷却口径、博客与产品页文案、21 语种本地化
+> 建立日期：2026-09-19 ｜ 最后更新：2026-12-14（业主裁定 Golden Luxury 有冰敷、非蓝宝石）｜ 适用范围：`messages/*.json` 的机型冷却口径、博客与产品页文案、21 语种本地化
 > 起因：站点一度用「metal ice point cooling」这类自造词描述 Themis 的冷却，既不符合专利文献写法，也无法本地化对齐。本文件固定正确表述。
 
 ## 1. 机制本身（三段结构）
@@ -27,6 +27,7 @@
 | 同义替代（更口语/更短） | `Thermoelectric cooling (TEC) with a metallic cooling surface` |
 | 技术性长描述（蓝宝石机型，用于博客/组件页） | `TEC-based cooling with a sapphire heat transfer interface` |
 | 机型规格行的冷却值（蓝宝石机型，站点既有口径） | `Support, sapphire ice feeling tech`（各语种已有译文，不要再改结构） |
+| 机型规格行的冷却值（金属接触面冰敷机型，2026-12-14 起仅 Golden Luxury） | `Support, ice-cooling contact`（各语种已本地化） |
 | 机型规格行的冷却值（无冰点的机型） | 各语种既有的「标准」措辞（与 Euno 一致） |
 
 **禁写**：
@@ -41,7 +42,8 @@
 |---|---|---|---|
 | Venus、Helix、Lumi 2 | 蓝宝石 | 有，稳定在 **8 °C** | 蓝宝石冰感（既有口径）；窗口 **3.0 cm²** |
 | Themis | **金属** | 有，**5 °C**（25 °C 环境） | `TEC-based cooling with metal heat transfer interface` |
-| Lumi、Hestia、Alpha、Emerald、Hebe、Wooden | 非蓝宝石 | **无冰点** | 各语种「标准」措辞；不得出现温度行 |
+| Lumi、Hestia、Alpha、Emerald、Hebe | 非蓝宝石 | **无冰点** | 各语种「标准」措辞；不得出现温度行 |
+| **Golden Luxury（Wooden）** | **金属** | **有冰点**（业主 2026-12-14 裁定：「有冰敷但不是蓝宝石冰敷」） | `Support, ice-cooling contact`；22 语种已本地化；**没有实测温度，所以不写温度行与到温时间行** |
 
 Lumi 2 另有历史口径修正：窗口由 4.5 cm² 更正为 **3.0 cm²**，tagline/功能卡/索引链接里的 10 °C 更正为 **8 °C**。
 
@@ -65,8 +67,9 @@ Lumi 2 另有历史口径修正：窗口由 4.5 cm² 更正为 **3.0 cm²**，ta
 
 ## 6. 自查清单（改冷却文案前后各跑一次）
 
-- [ ] 只有 Venus / Helix / Lumi 2 出现蓝宝石字样；其余机型 0 处
-- [ ] 无冰点的六款机型：无温度值、无到达时间、无 ice point / 冰点表述
+- [ ] 只有 Venus / Helix / Lumi 2 出现蓝宝石字样；其余机型 0 处（Golden Luxury 的旧蓝宝石文案已在 2026-12-14 全部清除）
+- [ ] 无冰点的五款机型（Lumi / Hestia / Alpha / Emerald / Hebe）：无温度值、无到达时间、无 ice point / 冰点表述
+- [ ] Golden Luxury：写冰敷接触面（ice-cooling contact / 金属接触面），不写蓝宝石、不写温度、不写到温时间
 - [ ] Themis 用 TEC + 金属传导面表述，且无「自造词」
 - [ ] 蓝宝石三款的温度统一为 8 °C；窗口统一为 3.0 cm²
 - [ ] `TEC` 在各语种均为拉丁缩写

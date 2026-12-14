@@ -10,8 +10,8 @@
 // 交互沿用 StageRouteMap：平滑滚动 + 地址栏 hash + IntersectionObserver 高亮 + 进度条。
 import type { BlogHeading } from '../lib/blog';
 
-type Props = { headings: BlogHeading[]; label: string; class?: string };
-const { headings, label, class: className = '' } = Astro.props as Props;
+type Props = { headings: BlogHeading[]; label: string; class?: string; width?: number };
+const { headings, label, class: className = '', width } = Astro.props as Props;
 
 // 低于 3 个 h2 不渲染（全站 5 篇 h2 <= 2，其中 3 篇 h2 = 0）
 let h2Seen = 0;
@@ -35,6 +35,7 @@ const total = String(h2Total).padStart(2, '0');
 {render && (
   <nav
     class={`art-toc ${className}`.trim()}
+    style={width ? `--art-toc-width:${width}px` : undefined}
     data-art-toc
     data-toc-sections={String(h2Total)}
     aria-label={label}
@@ -208,7 +209,7 @@ const total = String(h2Total).padStart(2, '0');
       align-self: start;
       display: flex;
       flex-direction: column;
-      width: 264px;
+      width: var(--art-toc-width, 264px);
       max-height: min(620px, calc(100vh - 96px));
       margin: 0;
       padding: 14px 12px 12px;

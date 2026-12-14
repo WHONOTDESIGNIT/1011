@@ -23,6 +23,6 @@ jobs:
           fetch-depth: 0 # 探针要靠历史挑一个只改 astro/src 的提交
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: ignore 命令在仓库根与 astro/ 下必须给出同样的判断
         run: node astro/scripts/check-netlify-ignore.mjs

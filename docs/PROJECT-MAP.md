@@ -80,7 +80,7 @@
 | 内容 | MDX（`@astrojs/mdx`），非 Content Collections API | 自己用 `fs` + `js-yaml` 读 frontmatter（`lib/blog.ts`） |
 | i18n | Astro 内置 i18n，`prefixDefaultLocale:false`，`fallbackType:'rewrite'` | 21 语言全部 fallback → en |
 | 部署 | Netlify 静态托管，`base="astro/"`, `publish="dist/"` | 构建 `npm install && npm run build` |
-| 运行时 | Node 20，`NODE_OPTIONS=--max-old-space-size=8192`，`build.concurrency=1` | 多语言构建吃内存，曾 OOM |
+| 运行时 | Node 24，`NODE_OPTIONS=--max-old-space-size=8192`，`build.concurrency=1` | 多语言构建吃内存，曾 OOM |
 | 图片 | Netlify Image CDN（`/.netlify/images?url=...`），public 下静态文件 | 已放弃两条 force 重写，避免自指回环 |
 | 分析 | GA4 + Simple Analytics + Ahrefs Analytics + Microsoft Clarity | 全在 CSP Report-Only 白名单里 |
 | 表单 | Netlify Forms（`/__forms` 占位） | 一条线索通道 |

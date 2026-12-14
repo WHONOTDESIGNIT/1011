@@ -41,7 +41,8 @@ interface ProductData {
   gallery: string[];
   specs: { label: string; value: string }[];
   features: { title: string; description: string }[];
-  priceTiers?: { quantity: string; unitPrice: string }[];
+  /** 公开的配置档位（message 键）。单价一律不公开，页面上统一走询盘商议。 */
+  grades?: string[];
   priceNote?: string;
   /** 商用基线的两行（已本地化）：采样 MOQ 与批量 MOQ。缺省取全站共用文案 */
   commercialSample: string;
@@ -90,20 +91,6 @@ const acceptedPayments = [
   'American Express',
 ].map((_, index) => t(locale, `productDetail.paymentMethods.${index}`));
 
-function getDisplayPricing(product: ProductData) {
-  if (!product.priceTiers?.length) {
-    return null;
-  }
-
-  const firstTier = product.priceTiers[0];
-  const lastTier = product.priceTiers[product.priceTiers.length - 1];
-
-  return {
-    firstTier,
-    lastTier,
-  };
-}
-
 /** 将 {placeholder} 模板中的变量替换为实际值 */
 function fill(template: string, vars: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
@@ -111,22 +98,22 @@ function fill(template: string, vars: Record<string, string | number>) {
 
 // —— 产品结构元数据：键名引用 messages 的 productDetail.<slug> 命名空间 ——
 const SPEC_KEYS: Record<string, string[]> = {
-  lumi: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength'],
-  'lumi-2': ['type', 'cooling', 'skinDetection', 'energy', 'lamp', 'window', 'wavelength'],
+  lumi: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength', 'clearance'],
+  'lumi-2': ['type', 'cooling', 'skinDetection', 'energy', 'lamp', 'window', 'wavelength', 'warranty'],
   venus: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   hestia: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
-  alpha: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
-  emerald: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
-  euno: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'power', 'bulkMoq'],
+  alpha: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq', 'clearance'],
+  emerald: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq', 'clearance'],
+  euno: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'power', 'bulkMoq', 'clearance'],
   themis: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   hebe: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'lampMaterial', 'warranty', 'wavelength'],
   helix: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'coolingTemperature', 'timeToCoolingTemperature', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'lampMaterial', 'lampConfiguration', 'warranty', 'wavelength', 'display'],
-  eirene: ['type', 'cooling', 'energy', 'lamp', 'window', 'wavelength', 'uvCutFilter'],
+  eirene: ['type', 'cooling', 'energy', 'lamp', 'window', 'wavelength', 'uvCutFilter', 'warranty'],
   wooden: ['type', 'cooling', 'window', 'energy', 'energySettings', 'lamp', 'autoFlash', 'pulseDuration', 'totalEnergyRange', 'inputVoltage', 'adapter', 'uvFilter', 'safetySystem', 'skinToneSensor', 'lampMaterial', 'lampConfiguration', 'warranty', 'maxOpticalPowerDensity', 'wavelength', 'deviceSize', 'netWeight', 'bulkMoq'],
   // 非 IPL 品类（LED 光疗）：字段名沿用 messages productDetail.<slug>.specs 的键。
   // 注意不要使用 netWeight —— 它在 HIDDEN_SPEC_KEYS 里，会被整行隐藏，重量用 weight。
   'led-therapy-mask-001a': ['lightSource', 'wavelengths', 'modes', 'control', 'sessionTime', 'frequency', 'maxUse', 'autoShutoff', 'battery', 'charging', 'sessionsPerCharge', 'inputPower', 'eyeProtection', 'dimensions', 'weight', 'finish', 'headstrap', 'inTheBox', 'warranty'],
-  'led-therapy-mask-002a': ['productName', 'modelNo', 'material', 'productSize', 'productWeight', 'packagingSize', 'packagingWeight', 'qty', 'cartonSize', 'nwGw', 'color', 'feature', 'ledColours', 'leds', 'battery', 'workingTime', 'chargingTime', 'power', 'inputVoltage', 'packageInclude'],
+  'led-therapy-mask-002a': ['productName', 'modelNo', 'material', 'productSize', 'productWeight', 'packagingSize', 'packagingWeight', 'qty', 'cartonSize', 'nwGw', 'color', 'feature', 'ledColours', 'leds', 'battery', 'workingTime', 'chargingTime', 'power', 'inputVoltage', 'packageInclude', 'warranty'],
   'led-therapy-panel-f618': ['packagingName', 'lightSource', 'ledArray', 'wavelengths', 'infrared', 'modes', 'control', 'application', 'sessionTime', 'maxPerArea', 'maxPerSession', 'eyeProtection', 'powerSource', 'adapter', 'outputPower', 'dimensions', 'weight', 'stand', 'standards', 'inTheBox', 'qty', 'cartonSize', 'grossWeight', 'origin', 'warranty'],
 };
 
@@ -139,28 +126,20 @@ const FEATURE_KEYS: Record<string, string[]> = {
   'lumi-2': ['skinCoolingTechnology', 'smartSkinSensor', 'highFlashCapacity'],
   venus: ['icePlateCooling', 'energyDensityRange', 'multipleColorOptions', 'provenPerformance'],
   hestia: ['appConnectedScheduling', 'progressTracking', 'multiColorDesign', 'dataDrivenResults'],
-  alpha: ['efficientOutput', 'sapphireIceFeelingCooling', 'longLastingLamp', 'privateLabelReady'],
-  emerald: ['sapphireIceFeelingCooling', 'gentleEnergyDensity', 'elegantColorOptions', 'safetyFirstDesign'],
+  alpha: ['efficientOutput', 'singleLampArchitecture', 'longLastingLamp', 'privateLabelReady'],
+  emerald: ['gentleEnergyDensity', 'elegantColorOptions', 'safetyFirstDesign'],
   euno: ['truePortability', 'cordedPower', 'compactYetEffective', 'freshColorOptions'],
   themis: ['iceFeelingTechnology', 'energyDensityRange', 'salonGradeResults', 'premiumDesign'],
-  hebe: ['comfortIceFeeling', 'safetyLockSupport', 'powerDelivery', 'premiumColorOptions'],
+  hebe: ['fiveEnergyLevels', 'safetyLockSupport', 'powerDelivery', 'premiumColorOptions'],
   helix: ['sapphireIceCooling', 'intensityLevels', 'digitalDisplay', 'longLastingLamp'],
   eirene: ['hypersensitiveSkinFocus', 'enhancedUvProtection', 'gentleEnergyProfile', 'softColorPalette'],
-  wooden: ['luxuryAesthetics', 'sapphireIceCooling', 'premiumUnboxing', 'exclusiveColorSelection'],
+  wooden: ['luxuryAesthetics', 'iceCoolingContact', 'premiumUnboxing', 'exclusiveColorSelection'],
   'led-therapy-mask-001a': ['fourWavelengths', 'eightSmartModes', 'sessionsPerChargeFeature', 'eyeCupsAndAutoOff'],
   'led-therapy-mask-002a': ['sevenColoursPlusNir', 'softSiliconeAbs', 'fastChargeLongRuntime', 'completeKit'],
   'led-therapy-panel-f618': ['fourWavelengthsEveryMode', 'lensArray', 'eightSelectableModes', 'deskOrFloorStanding'],
 };
 
-// LED 光疗品类的阶梯数量区间（前台按此展示，与工厂报价口径一致）
-const LED_TIER_QUANTITY_KEYS = [
-  'productDetail.ledTierQuantities.tier1',
-  'productDetail.ledTierQuantities.tier2',
-  'productDetail.ledTierQuantities.tier3',
-  'productDetail.ledTierQuantities.tier4',
-];
-
-// LED 品类的商用基线两行：批量 MOQ 统一 500 台，但对外说明可谈 200 台首单。
+// LED 品类的商用基线两行：批量 MOQ 统一 500 台，但对外说明可谈 100 台首单。
 // IPL 沿用全站共用键（Sample MOQ: 1 unit / Bulk MOQ: 500 units），LED 需要额外那句"可谈首单"。
 const LED_COMMERCIAL_KEYS = ['productDetail.ledSampleMoq', 'productDetail.ledBulkMoq'];
 
@@ -172,21 +151,17 @@ const PRODUCT_ASSETS: Record<
     gallery: string[];
     colorCount: number;
     badge?: boolean;
-    priceTiers?: number[];
+    /** 该机型公开的配置档位（message 键）。单价不公开。 */
+    grades?: string[];
     priceNote?: boolean;
-    /** 覆盖阶梯数量区间的 message 键（缺省用 productDetail.priceTierQuantities.tier1-4） */
-    tierQuantityKeys?: string[];
     /** 覆盖商用基线两行的 message 键：[采样 MOQ, 批量 MOQ]（缺省用全站共用键） */
     commercialKeys?: string[];
+    /** 该平台是否在 FDA 510(k) K222537 覆盖范围内（2026-12-12 业主裁定：SKN001=Euno、SKN002=Lumi） */
+    cleared?: boolean;
     /** 建议零售价区间（excl. VAT）。仅公开 RSP 的品类填写，未填则不渲染该行 */
     rsp?: string;
   }
 > = {
-  // LED 光疗品类（2026-10-13）：前台展示的阶梯数量区间与 IPL 不同
-  //（1-99 / 100-499 / 500-1,999 / 2,000+），因此不能复用 IPL 的
-  // productDetail.priceTierQuantities（那是 1-99 / 100-999 / 1000-4999 / 5000+），
-  // 否则数量区间与价格对不上。这里给 LED 品类单独一套 message 键。
-  // 见下方 LED_TIER_QUANTITY_KEYS。
   'lumi': {
     heroImage: '/images/products/lumi/RoseSkinCo-Lumi-IPL-Hair-Removal-Handset-white-Gold_jpg.webp',
     gallery: [
@@ -199,7 +174,8 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi/lumi-packaging.webp',
     ],
     colorCount: 2,
-    priceTiers: [28.90, 26.80, 25.50, 23.20],
+    grades: ['gradeMedical', 'gradeNonMedical'],
+    cleared: true,
   },
   'lumi-2': {
     heroImage: '/images/products/lumi-2/lumi-2-images-1.webp',
@@ -212,7 +188,7 @@ const PRODUCT_ASSETS: Record<
       '/images/products/lumi-2/lumi-2-packaging.webp',
     ],
     colorCount: 1,
-    priceTiers: [58.00, 49.90, 47.60, 42.60],
+    grades: ['gradeMedical'],
   },
   'venus': {
     heroImage: '/images/products/Venus/purple-venus-sapphire-ipl.webp',
@@ -226,7 +202,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 4,
     badge: true,
-    priceTiers: [46.0, 39.99, 37.99, 35.99],
+    grades: ['gradeStandard', 'gradeLowSpec'],
   },
   'hestia': {
     heroImage: '/images/products/Hestia/hestia-smart-app-ipl-device-12pro-2.png',
@@ -240,7 +216,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 4,
     badge: true,
-    priceTiers: [30.90, 28.90, 27.80, 25.80],
+    grades: ['gradeStandard'],
   },
   'alpha': {
     heroImage: '/images/products/Alpha/alpha-ipl-device-front-view.jpg',
@@ -255,7 +231,8 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [28.90, 26.80, 25.50, 23.20],
+    grades: ['gradeMedical', 'gradeNonMedical'],
+    cleared: true,
   },
   'emerald': {
     heroImage: '/images/products/Emerald/emerald%20ipl%20white%20color.webp',
@@ -270,7 +247,8 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [30.90, 28.80, 27.50, 25.20],
+    grades: ['gradeMedical', 'gradeNonMedical'],
+    cleared: true,
   },
   'euno': {
     heroImage: '/images/products/Euno/euno%20ipl%20white%20color.webp',
@@ -286,7 +264,8 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [26.29, 26.19, 26.09, 25.99],
+    grades: ['gradeMedical', 'gradeNonMedical'],
+    cleared: true,
     priceNote: true,
   },
   'themis': {
@@ -300,7 +279,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [32.90, 30.90, 29.80, 28.50],
+    grades: ['gradeStandard'],
     priceNote: true,
   },
   'hebe': {
@@ -314,7 +293,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [32.90, 30.90, 29.80, 28.50],
+    grades: ['gradeStandard'],
   },
   'helix': {
     heroImage: '/images/products/Helix/helix-ipl-front-view.jpg',
@@ -328,7 +307,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
-    priceTiers: [36.50, 32.00, 28.59, 26.59],
+    grades: ['gradeStandard'],
   },
   'eirene': {
     heroImage: '/images/products/Eirene/battery-built-in%20ipl%20device%20front%20view.jpg',
@@ -342,6 +321,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
+    grades: ['gradeStandard'],
     priceNote: true,
   },
   'wooden': {
@@ -356,6 +336,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 3,
     badge: true,
+    grades: ['gradeStandard'],
     priceNote: true,
   },
   // —— LED 光疗品类 ——
@@ -373,9 +354,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 1,
     badge: true,
-    // 工厂 B2B 阶梯价（USD/台，2026-10-13 由甲方给定，前台展示）
-    priceTiers: [70.0, 67.5, 64.5, 59.5],
-    tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
+    grades: ['gradeStandard'],
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 199–229',
     priceNote: true,
@@ -390,8 +369,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 1,
     badge: true,
-    priceTiers: [59.2, 56.5, 53.5, 48.5],
-    tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
+    grades: ['gradeStandard'],
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 189–219',
     priceNote: true,
@@ -408,8 +386,7 @@ const PRODUCT_ASSETS: Record<
     ],
     colorCount: 1,
     badge: true,
-    priceTiers: [45.2, 43.5, 40.5, 36.5],
-    tierQuantityKeys: LED_TIER_QUANTITY_KEYS,
+    grades: ['gradeStandard'],
     commercialKeys: LED_COMMERCIAL_KEYS,
     rsp: 'USD 169–199',
     priceNote: true,
@@ -417,7 +394,6 @@ const PRODUCT_ASSETS: Record<
 };
 
 const HIDDEN_SPEC_KEYS = new Set(['maxOpticalPowerDensity', 'deviceSize', 'netWeight', 'bulkMoq']);
-const TIER_KEYS = ['tier1', 'tier2', 'tier3', 'tier4'];
 
 /** 读取可选品牌故事（story）——仅当 en 消息中存在该产品的 story 时才渲染 */
 function getStory(slug: string): ProductData['story'] | undefined {
@@ -464,15 +440,12 @@ function buildProduct(slug: string): ProductData {
       title: t(locale, `${base}.features.${key}.title`),
       description: t(locale, `${base}.features.${key}.description`),
     })),
-    priceTiers: assets.priceTiers
-      ? assets.priceTiers.map((unitPrice, i) => ({
-          quantity: t(locale, assets.tierQuantityKeys?.[i] ?? `productDetail.priceTierQuantities.${TIER_KEYS[i]}`),
-          unitPrice: unitPrice.toFixed(2),
-        }))
-      : undefined,
+    // 档位键挂在 productDetail 命名空间下；直接传键名会让 t() 把键名本身印到页面上。
+    grades: assets.grades?.map((key) => t(locale, `productDetail.${key}`)),
     priceNote: assets.priceNote ? t(locale, `${base}.priceNote`) : undefined,
     commercialSample: t(locale, assets.commercialKeys?.[0] ?? 'productDetail.sampleMoq'),
     commercialBulk: t(locale, assets.commercialKeys?.[1] ?? 'productDetail.bulkMoqLabel'),
+    cleared: assets.cleared,
     rsp: assets.rsp,
     badge: assets.badge ? t(locale, `${base}.badge`) : undefined,
     colors: Array.from({ length: assets.colorCount }, (_, i) => t(locale, `${base}.colors.${i}`)),
@@ -507,7 +480,6 @@ if (!PRODUCT_ASSETS[slug]) {
 const product = buildProduct(slug);
 const productGallery = product.gallery.map((image) => responsiveImageSources(image));
 const heroImageSources = responsiveImageSources(product.heroImage, [400, 800, 1200], 1200);
-const displayPricing = getDisplayPricing(product);
 
 // 气球实验 GIF：每个机型一段实拍（暗气球被击破、透明气球不受影响），均 <500 KB。
 // 文案见 messages/<locale>.json 的 productDetail.balloon.*（22 语种）。
@@ -599,25 +571,14 @@ const productSchema = {
     '@type': 'Brand',
     name: 'iShine',
   },
-  offers: product.priceTiers?.length
-    ? {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'USD',
-        lowPrice: product.priceTiers[product.priceTiers.length - 1]?.unitPrice,
-        highPrice: product.priceTiers[0]?.unitPrice,
-        offerCount: product.priceTiers.length,
-        availability: 'https://schema.org/InStock',
-        hasMerchantReturnPolicy: merchantReturnPolicy,
-        shippingDetails,
-      }
-    : {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        hasMerchantReturnPolicy: merchantReturnPolicy,
-        shippingDetails,
-      },
+  // 2026-12-12 业主裁定：不公开单价。Product schema 因此不再带 price / priceCurrency，
+  // 只保留可库存状态、退换货政策与物流信息；价格走询盘商议。
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/InStock',
+    hasMerchantReturnPolicy: merchantReturnPolicy,
+    shippingDetails,
+  },
   ...(product.badge ? { award: product.badge } : {}),
 };
 ---
@@ -765,6 +726,9 @@ const productSchema = {
               <span class="rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">{t(locale, 'productDetail.oemOdmReady')}</span>
               <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">{t(locale, 'productDetail.sampleSupport')}</span>
               <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-700">{t(locale, 'productDetail.factoryDirect')}</span>
+              {product.cleared ? (
+                <span class="rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">{t(locale, 'productDetail.clearedBadge')}</span>
+              ) : null}
             </div>
           </div>
 
@@ -772,20 +736,8 @@ const productSchema = {
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div class="text-sm font-semibold uppercase tracking-[0.18em] text-sky-600">{t(locale, 'productDetail.pricingPayment')}</div>
-                {displayPricing ? (
-                  <>
-                    <div class="mt-3 text-3xl font-bold text-ink-900">
-                      USD {displayPricing.firstTier.unitPrice}
-                      <span class="ml-2 text-base font-medium text-slate-500">{t(locale, 'productDetail.perUnit')}</span>
-                    </div>
-                    <p class="mt-1 text-sm text-neutral-600">{fill(t(locale, 'productDetail.pricingRange'), { firstQty: displayPricing.firstTier.quantity, lastPrice: displayPricing.lastTier.unitPrice, lastQty: displayPricing.lastTier.quantity })}</p>
-                  </>
-                ) : (
-                  <>
-                    <div class="mt-3 text-2xl font-bold text-ink-900">{t(locale, 'productDetail.contactForQuote')}</div>
-                    <p class="mt-1 text-sm text-neutral-600">{product.priceNote || t(locale, 'productDetail.pricingDepends')}</p>
-                  </>
-                )}
+                <div class="mt-3 text-2xl font-bold text-ink-900">{t(locale, 'productDetail.contactForQuote')}</div>
+                <p class="mt-1 text-sm text-neutral-600">{t(locale, 'productDetail.pricingDepends')}</p>
                 {product.rsp ? (
                   <p class="mt-2 text-sm font-semibold text-ink-900">{fill(t(locale, 'productDetail.rspLine'), { value: product.rsp })}</p>
                 ) : null}
@@ -797,26 +749,28 @@ const productSchema = {
               </div>
             </div>
 
-            {product.priceTiers?.length ? (
+            {product.grades?.length ? (
               <div class="mt-6 overflow-hidden rounded-2xl border border-neutral-200">
                 <table class="min-w-full divide-y divide-neutral-200 text-sm">
                   <thead class="bg-neutral-50">
                     <tr>
-                      <th class="px-4 py-3 text-left font-semibold text-ink-900">{t(locale, 'productDetail.quantityHeader')}</th>
-                      <th class="px-4 py-3 text-right font-semibold text-ink-900">{t(locale, 'productDetail.unitPriceHeader')}</th>
+                      <th class="px-4 py-3 text-left font-semibold text-ink-900">{t(locale, 'productDetail.gradeHeader')}</th>
+                      <th class="px-4 py-3 text-right font-semibold text-ink-900">{t(locale, 'productDetail.priceHeader')}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-neutral-200 bg-white">
-                    {product.priceTiers.map((tier, index) => (
+                    {product.grades.map((grade, index) => (
                       <tr class={index % 2 === 0 ? 'bg-white' : 'bg-neutral-50/60'}>
-                        <td class="px-4 py-3 text-neutral-700">{tier.quantity}</td>
-                        <td class="px-4 py-3 text-right font-semibold text-ink-900">{tier.unitPrice}</td>
+                        <td class="px-4 py-3 text-neutral-700">{grade}</td>
+                        <td class="px-4 py-3 text-right font-semibold text-ink-900">{t(locale, 'productDetail.priceOnRequest')}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             ) : null}
+
+            <p class="mt-4 text-sm leading-relaxed text-neutral-600">{t(locale, 'productDetail.gradeNote')}</p>
 
             {product.priceNote ? <p class="mt-4 text-sm leading-relaxed text-neutral-600">{product.priceNote}</p> : null}
 
@@ -892,6 +846,7 @@ const productSchema = {
                 </div>
               ))}
             </dl>
+            <p class="mt-4 text-xs text-neutral-500">{t(locale, 'productDetail.warrantyExtension')}</p>
           </div>
 
           {product.colors.length > 0 && (
