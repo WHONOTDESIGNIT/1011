@@ -299,7 +299,9 @@ const headingId = 'real-results-title';
   }
   .results__note {
     margin: 28px 0 0;
-    color: var(--color-gray-500, #6b7280);
+    /* 12px 免责文案压在奶油底 #f8f2e8 上：gray-500 只有 4.29:1，不够 AA 的 4.5:1；
+       gray-600 在同一个底上是 7.0:1。 */
+    color: var(--color-gray-600, #4b5563);
     font-family: Manrope, sans-serif;
     font-size: 12px;
     line-height: 18px;

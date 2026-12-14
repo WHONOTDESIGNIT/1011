@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 // TODO: iShine AI Chat 尚未构建完成，暂时隐藏，完成后恢复
 // import Chat from '../components/react/Chat';
+import tokensCss from '../styles/tokens.css?raw';
 import criticalCss from '../styles/critical.css?raw';
 import fontsCss from '../styles/fonts.css?raw';
 import globalCssUrl from '../styles/global.css?url';
@@ -58,6 +59,9 @@ const { title, lang = 'en', description, canonical, image, type = 'website', sho
     <SeoHead title={title} lang={lang} description={description} canonical={canonical} image={image} type={type} hreflangs={hreflangs} appendBrand={appendBrand} robots={robots} publishedTime={publishedTime} modifiedTime={modifiedTime} author={author} section={section} />
     <Analytics />
     <style is:inline set:html={fontsCss} />
+    {/* 令牌内联：global.css 是 media="print" 延迟加载的，等它到达之前所有 var(--color-*)
+        都解析为空 —— 先内联 1KB 令牌，首帧就有正确颜色，也避免延迟样式到达时的重绘。 */}
+    <style is:inline set:html={tokensCss} />
     <style is:inline set:html={criticalCss} />
     <link rel="stylesheet" href={globalCssUrl} media="print" onload="this.media='all'" />
     <noscript>
