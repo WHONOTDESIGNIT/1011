@@ -1921,7 +1921,7 @@
           },
           "1": {
             "label": "Birim fiyat",
-            "value": "Birim başına FOB USD 18 ila 58; platform ve konfigürasyona göre belirlenir. Hacim kademesi, o modelin liste fiyatı üzerinden indirimi belirler ve proforma faturada belirtilir."
+            "value": "Platform ve konfigürasyona, sipariş hacmine göre belirlenir, FOB Shenzhen. Hacim kademesi ve üzerinde anlaşılan indirim proforma faturada belirtilir."
           },
           "2": {
             "label": "Özel kalıp",
@@ -5650,10 +5650,10 @@
           "sessionTime": "Seans süresi",
           "coverage": "Uygulama alanı",
           "rsp": "Önerilen perakende fiyat (KDV hariç)",
-          "price": "Fabrika birim fiyatı (USD)",
+          
           "bestFor": "En uygun kullanım"
         },
-        "priceNote": "Gösterilen birim fiyatlar, listelenen miktar aralıkları için birim başına USD'dir; tam kademe listesi için ürün sayfasını açın.",
+        "priceNote": "Fabrika birim fiyatı platform ve hacme göre belirlenir — teklif göndermek için ürün sayfasını açın.",
         "panelNote": "Bunun yerine masaüstü paneli mi arıyorsunuz? F618 LED ışık terapi panelini inceleyin."
       }
     },
@@ -8121,7 +8121,11 @@
       "name": "Lumi IPL",
       "tagline": "RoseSkinCo'nun En Çok Satanı",
       "description": "Lumi IPL, iShine tarafından RoseSkinCo için özel olarak tasarlanıp üretilen bir cihazdır. RoseSkinCo'nun önceki OG modelinden ayrışan ve ABD'nin premium IPL kategorisinde rekabet eden yeni nesil bir Lumi olarak geliştirilmiştir.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) onayı",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tip",
           "value": "Ev kullanımı IPL (tek kuvars lamba)"
@@ -8527,7 +8531,11 @@
       "name": "Alpha IPL",
       "tagline": "Yüksek Verimli IPL Cihazı",
       "description": "Alpha IPL cihazı; safir buz hissi soğutma desteği ve özel marka programlarına yönelik istikrarlı, tekrarlanabilir enerji çıkışıyla verimli ev seansları için tasarlanmıştır.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) onayı",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tip",
           "value": "Ev kullanımı IPL (tek kuvars lamba)"
@@ -8631,8 +8639,8 @@
           "description": "Esnek tedavi programları için 5 ayar ile 2-5 J/cm² enerji yoğunluğu aralığı."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Safir Buz Hissi Soğutma",
-          "description": "Soğutma desteği, 25°C ortam koşullarında tipik 5°C hedefiyle konforu artırmaya yardımcı olur."
+          
+          
         },
         "longLastingLamp": {
           "title": "Uzun Ömürlü Lamba",
@@ -8654,7 +8662,11 @@
       "name": "Emerald IPL",
       "tagline": "Hassas Ciltler için Gelişmiş Soğutma",
       "description": "Emerald IPL, safir buz hissi soğutma desteği ve nazik bir enerji yoğunluğu aralığı ile hassas ciltlere yönelik tasarlanmıştır.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) onayı",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tip",
           "value": "Ev kullanımı IPL (tek kuvars lamba)"
@@ -8746,8 +8758,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Safir Buz Hissi Soğutma",
-          "description": "Soğutma desteği, tedavi seansları sırasında konforu artırmaya yardımcı olur."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Nazik Enerji Yoğunluğu",
@@ -8773,7 +8785,11 @@
       "name": "Euno IPL",
       "tagline": "Kompakt ve Taşınabilir Tasarım",
       "description": "Euno IPL, performanstan ödün vermeden kolay ev kullanımı için tasarlanmış kompakt, seyahat dostu bir cihazdır.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) onayı",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tip",
           "value": "Ev kullanımı IPL (tek kuvars lamba)"
@@ -8885,7 +8901,7 @@
           "description": "Şık bir görünüm için Seyahat Beyazı, Şeftali Pembesi ve Nane seçenekleriyle sunulur."
         }
       },
-      "priceNote": "Standart güç adaptörlü versiyon da mevcuttur; adede bağlı olarak birim başına USD 26,39 ile 22,35 arasında değişen toplu fiyatlandırma uygulanır.",
+      "priceNote": "Standart güç adaptörlü sürüm (12V3A, 1,5 m kablo) de mevcuttur; fiyatlandırma platform ve hacme göre belirlenir.",
       "badge": "Taşınabilir",
       "colors": [
         "Seyahat Beyazı",
@@ -9114,8 +9130,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Konfor Buz Hissi",
-          "description": "Safir buz hissi soğutma, daha hassas bölgelerde tedavi konforunu artırmaya yardımcı olur."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Güvenlik Kilidi Desteği",
@@ -9436,26 +9452,20 @@
         "Şampanya"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 adet (numune ve doğrulama fiyatı)",
-      "tier2": "500-999 adet",
-      "tier3": "1000-2999 adet",
-      "tier4": "3000-4999 adet",
-      "tier5": "5000+ adet"
-    },
+    
     "oemOdmReady": "OEM/ODM Hazır",
     "sampleSupport": "Numune Desteği",
     "factoryDirect": "Doğrudan Fabrikadan",
     "pricingPayment": "Fiyatlandırma ve Ödeme",
-    "perUnit": "/ adet",
-    "pricingRange": "Başlangıç fiyatı {firstQty} adet içindir. Toplu fiyatlandırma, {lastQty} adette USD {lastPrice} seviyesine düşer.",
-    "contactForQuote": "Teklif için iletişime geçin",
+    
+    
+    "contactForQuote": "Teklif isteyin",
     "pricingDepends": "Fiyatlandırma; numune kapsamına, kozmetik seçeneklere, ambalaja ve doğrulama gereksinimlerine bağlıdır.",
     "commercialBaseline": "Ticari başlangıç seviyesi",
     "sampleMoq": "Numune MOQ: 1 adet",
     "bulkMoqLabel": "Toptan MOQ: 500 adet",
-    "quantityHeader": "Adet",
-    "unitPriceHeader": "Birim Fiyat (USD)",
+    
+    
     "acceptedPaymentMethods": "Kabul Edilen Ödeme Yöntemleri",
     "paymentMethodsDescription": "PayPal, banka havalesi, Stripe ve Alipay'ı; Mastercard, VISA, JCB, Discover, Diners Club ve American Express kredi veya banka kartlarıyla yapılan kart ödemelerini destekliyoruz.",
     "paymentMethods": [
@@ -9746,45 +9756,7 @@
         "intro": "Bunlar; yaşam tarzı ve güzellik markaları, perakende zincirleri ve IPL nişindeki kıdemli oyuncular için tasarlanmış, ev kullanımı ve salon tipi IPL epilasyon cihazlarıdır — marka üyelerinin ve takipçilerinin istenmeyen tüyleri daha güvenli, daha konforlu ve daha pratik bir deneyimle almalarına yardımcı olur.",
         "criteria": "Sıfır maliyetli logo baskısı hizmeti arayan bir Shopify dropshipper'ı veya hobi kullanıcısıysanız ya da 500 adetlik toplu özelleştirme minimumunu kabul etmek istemiyorsanız, sizin tedarikçiniz değiliz."
       },
-      "hud": {
-        "kicker": "İddianın arkasındaki rakamlar",
-        "title": "Rakamlarla iShine",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "OEM/ODM Platformları"
-          },
-          {
-            "value": "999.000",
-            "label": "lamba başına atım"
-          },
-          {
-            "value": "9",
-            "label": "maks. enerji kademesi"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "tedavi penceresi"
-          },
-          {
-            "value": "2 yıl",
-            "label": "garanti, 5 yıla kadar uzatılabilir"
-          },
-          {
-            "value": "50",
-            "label": "özel etiket üretimi başına min. adet"
-          },
-          {
-            "value": "$99–$299",
-            "label": "önerilen perakende aralığı (RSP)"
-          },
-          {
-            "value": "20 USD'den",
-            "label": "fabrika doğrudan birim fiyatı"
-          }
-        ],
-        "note": "RSP (VAT hariç) beş amiral gemisi platformumuzun önerilen perakende aralığıdır. Fabrika birim fiyatlandırması; platform, BOM ve hacme bağlı olarak $20–$58 arasında değişir."
-      },
+      
       "scqa": {
         "kicker": "Bu sayfa neden farklı okunuyor",
         "sectionKicker": "Fabrika sayfası gerçeği",
@@ -9912,7 +9884,7 @@
           },
           {
             "title": "Fabrika doğrudan fiyatlandırma",
-            "body": "Birim fiyatlandırma; platform, BOM ve hacme bağlı olarak $20–$58 arasındadır — kendi markalarımızla kullandığımız rakamlarla aynı."
+            "body": "Birim fiyatlandırma platform, BOM ve hacme göre belirlenir — kendi markalarımızda kullandığımız temel de budur."
           },
           {
             "title": "Numuneler ve OEM",
@@ -10344,17 +10316,19 @@
         "Beyaz / açık gri"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 adet (numune ve doğrulama fiyatı)",
-      "tier2": "500-999 adet",
-      "tier3": "1000-2999 adet",
-      "tier4": "3000-4999 adet",
-      "tier5": "5000+ adet"
-    },
+    
     "ledSampleMoq": "Numune minimum sipariş: 1 adet",
     "ledBulkMoq": "Toptan minimum sipariş: 500 adet (100 adetlik ilk sipariş görüşülebilir)",
     "rspLine": "Önerilen perakende fiyat (KDV hariç): {value}"
-  },
+  ,
+    "gradeMedical": "Tıbbi sınıf — düzenlemeye tabi perakende zincirleri için",
+    "gradeNonMedical": "Tıbbi olmayan sınıf — DTC ve pazaryeri kanalları için",
+    "gradeStandard": "Standart yapılandırma",
+    "gradeLowSpec": "Düşük özellikli yapılandırma",
+    "gradeHeader": "Yapılandırma",
+    "priceHeader": "Fabrika fiyatı",
+    "priceOnRequest": "Talep üzerine — teklif isteyin",
+    "gradeNote": "Sınıf, güç kaynağını ve yapılandırma özelliklerini tanımlar; düzenleyici bir onayı değil. Her yapılandırma sipariş hacmine göre fiyatlandırılır."},
   "stickyContact": {
     "wechatTip": "WeChat üzerinden yazın — 10 dakika içinde yanıt alın",
     "whatsappTip": "WhatsApp üzerinden yazın — 10 dakika içinde yanıt alın",

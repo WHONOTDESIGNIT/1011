@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "Prijs per stuk",
-            "value": "USD 18 tot 58 per stuk FOB, bepaald door het platform en de configuratie. De volumeklasse bepaalt de korting op de lijstprijs van dat model, vermeld op de proformafactuur."
+            "value": "Geoffreerd per configuratie en ordervolume, FOB Shenzhen. De volumeklasse en de afgesproken korting staan op de proformafactuur."
           },
           "2": {
             "label": "Eigen matrijs",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Sessieduur",
           "coverage": "Toepassingsgebied",
           "rsp": "Adviesverkoopprijs (excl. btw)",
-          "price": "Fabrieksprijs per stuk (USD)",
+          
           "bestFor": "Geschikt voor"
         },
-        "priceNote": "De getoonde stukprijzen zijn USD per stuk voor de vermelde kwantiteitsbanden; open een productpagina voor de volledige staffel.",
+        "priceNote": "De fabrieksprijs per stuk wordt berekend per configuratie en volume — open een productpagina om een aanvraag te sturen.",
         "panelNote": "Op zoek naar het tafelmodel in plaats daarvan? Zie het F618 LED-lichttherapiepaneel."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Bestseller van RoseSkinCo",
       "description": "Lumi IPL is een op maat gebouwd iShine-apparaat voor RoseSkinCo. Het is ontworpen, ontwikkeld en geproduceerd als Lumi van de volgende generatie, die zich onderscheidt van het eerdere OG-model van RoseSkinCo en meedingt in de premium Amerikaanse IPL-categorie.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k)-goedkeuring",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Type",
           "value": "IPL voor thuisgebruik (enkele kwartslamp)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Hoogrendements-IPL-apparaat",
       "description": "Het Alpha IPL-apparaat is ontworpen voor efficiënte sessies thuis, met koelondersteuning via saffiertechnologie met ijsgevoel en een stabiele, herhaalbare energietoevoer voor private-labelprogramma's.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k)-goedkeuring",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Type",
           "value": "IPL voor thuisgebruik (enkele kwartslamp)"
@@ -8623,8 +8631,8 @@
           "description": "Energiedichtheidsbereik van 2-5 J/cm² met 5 instellingen voor flexibele behandelprogramma's."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Saffier-ijsgevoelkoeling",
-          "description": "Koelondersteuning verbetert het comfort, met een typische doeltemperatuur van 5 °C bij een omgevingstemperatuur van 25 °C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lamp met lange levensduur",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Geavanceerde koeling voor een gevoelige huid",
       "description": "Emerald IPL is speciaal ontworpen voor een gevoelige huid, met koelondersteuning op basis van saffiertechnologie met ijsgevoel en een zacht energiedichtheidsbereik.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k)-goedkeuring",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Type",
           "value": "IPL voor thuisgebruik (enkele kwartslamp)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Saffier-ijsgevoelkoeling",
-          "description": "Koelondersteuning verbetert het comfort tijdens behandelingen."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Zachte energiedichtheid",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Compact en draagbaar design",
       "description": "Euno IPL is een compact, reisvriendelijk apparaat dat is ontworpen voor gemakkelijk gebruik thuis, zonder concessies te doen aan de prestaties.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k)-goedkeuring",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Type",
           "value": "IPL voor thuisgebruik (enkele kwartslamp)"
@@ -8877,7 +8893,7 @@
           "description": "Verkrijgbaar in wit, blosroze en mint voor een stijlvolle uitstraling."
         }
       },
-      "priceNote": "De versie met standaard voedingsadapter is ook verkrijgbaar, met volumeprijzen van USD 26,39 tot 22,35 per stuk, afhankelijk van de afnamehoeveelheid.",
+      "priceNote": "De versie met standaard voedingsadapter (12V3A, 1,5 m snoer) is eveneens leverbaar; de prijs wordt per configuratie en volume berekend.",
       "badge": "Draagbaar",
       "colors": [
         "Wit",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Comfort Ice Feeling",
-          "description": "De saffierkoeling met Ice Feeling verbetert het behandelcomfort voor gevoeligere huidzones."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Ondersteuning voor een veiligheidsslot",
@@ -9428,26 +9444,20 @@
         "Champagne"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 stuks (monster- en validatieprijs)",
-      "tier2": "500-999 stuks",
-      "tier3": "1000-2999 stuks",
-      "tier4": "3000-4999 stuks",
-      "tier5": "5000+ stuks"
-    },
+    
     "oemOdmReady": "OEM/ODM-ready",
     "sampleSupport": "Monsterondersteuning",
     "factoryDirect": "Direct vanaf de fabriek",
     "pricingPayment": "Prijzen en betaling",
-    "perUnit": "/ stuk",
-    "pricingRange": "Startprijs voor {firstQty}. Volumeprijzen dalen tot USD {lastPrice} bij {lastQty}.",
-    "contactForQuote": "Neem contact op voor een offerte",
+    
+    
+    "contactForQuote": "Offerte aanvragen",
     "pricingDepends": "De prijs is afhankelijk van de bemonsteringsomvang, cosmetische opties, verpakking en validatievereisten.",
     "commercialBaseline": "Commerciële basisprijs",
     "sampleMoq": "Monster-MOQ: 1 stuk",
     "bulkMoqLabel": "Bulk-MOQ: 500 stuks",
-    "quantityHeader": "Aantal",
-    "unitPriceHeader": "Stuksprijs (USD)",
+    
+    
     "acceptedPaymentMethods": "Geaccepteerde betaalmethoden",
     "paymentMethodsDescription": "We ondersteunen PayPal, bankoverschrijving, Stripe, Alipay en kaartbetalingen met credit- of betaalkaarten van Mastercard, VISA, JCB, Discover, Diners Club en American Express.",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "Dit zijn IPL-apparaten voor thuisgebruik en salon voor ontharing, ontworpen voor lifestyle- & beautymarken, winkelketens en ervaren spelers in de IPL-niche — ze helpen hun merkleden en volgers ongewenst haar veiliger, comfortabeler en gemakkelijker te verwijderen.",
         "criteria": "Bent u een Shopify-dropshipper of hobbyist die op zoek is naar een gratis logodrukservice, of bent u niet bereid de minimale hoeveelheid van 500 stuks voor bulk­aanpassing van de behuizing te accepteren, dan zijn wij niet uw leverancier."
       },
-      "hud": {
-        "kicker": "De cijfers achter de claim",
-        "title": "iShine in cijfers",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "OEM/ODM-platformen"
-          },
-          {
-            "value": "999.000",
-            "label": "flitsen per lamp"
-          },
-          {
-            "value": "9",
-            "label": "energieniveaus, max"
-          },
-          {
-            "value": "3,0–3,3 cm²",
-            "label": "behandelvenster"
-          },
-          {
-            "value": "2 jaar",
-            "label": "garantie, verlengbaar tot 5"
-          },
-          {
-            "value": "50",
-            "label": "stuks min. per private-label run"
-          },
-          {
-            "value": "USD 99–299",
-            "label": "geadviseerde retailrange (RSP)"
-          },
-          {
-            "value": "vanaf USD 20",
-            "label": "fabrieksdirecte stuksprijs"
-          }
-        ],
-        "note": "RSP (excl. btw) is de geadviseerde retailrange van onze vijf vlaggenschipplatformen. De fabrieksprijs per stuk bedraagt USD 20–58, afhankelijk van platform, BOM en volume."
-      },
+      
       "scqa": {
         "kicker": "Waarom deze pagina anders leest",
         "sectionKicker": "De realiteit van de fabriekspagina",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Fabrieksdirecte prijzen",
-            "body": "De stuksprijs bedraagt USD 20–58, afhankelijk van platform, BOM en volume — dezelfde cijfers die we met onze eigen merken gebruiken."
+            "body": "De stuksprijs wordt berekend per platform, BOM en volume — dezelfde basis die we met onze eigen merken gebruiken."
           },
           {
             "title": "Monsters & OEM",
@@ -10332,17 +10304,19 @@
         "Wit / lichtgrijs"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 stuks (monster- en validatieprijs)",
-      "tier2": "500-999 stuks",
-      "tier3": "1000-2999 stuks",
-      "tier4": "3000-4999 stuks",
-      "tier5": "5000+ stuks"
-    },
+    
     "ledSampleMoq": "Monster-MOQ: 1 stuk",
     "ledBulkMoq": "Bulk-MOQ: 500 stuks (een eerste bestelling van 100 stuks is bespreekbaar)",
     "rspLine": "Adviesverkoopprijs (excl. btw): {value}"
-  },
+  ,
+    "gradeMedical": "Medische klasse — voor gereguleerde retailketens",
+    "gradeNonMedical": "Niet-medische klasse — voor DTC- en marktplaatskanalen",
+    "gradeStandard": "Standaardconfiguratie",
+    "gradeLowSpec": "Configuratie met lagere specificatie",
+    "gradeHeader": "Configuratie",
+    "priceHeader": "Fabrieksprijs",
+    "priceOnRequest": "Op aanvraag — vraag een offerte aan",
+    "gradeNote": "De klasse beschrijft de voeding en de bouwspecificatie, niet een regelgevende goedkeuring. Elke configuratie wordt geoffreerd op basis van het ordervolume."},
   "stickyContact": {
     "wechatTip": "Chat via WeChat — ontvang binnen 10 minuten een antwoord",
     "whatsappTip": "Chat via WhatsApp — ontvang binnen 10 minuten een antwoord",

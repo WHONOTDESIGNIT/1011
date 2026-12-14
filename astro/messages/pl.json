@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "Cena jednostkowa",
-            "value": "USD 18 do 58 za sztukę FOB, w zależności od platformy i konfiguracji. Próg wolumenowy określa rabat od ceny katalogowej danego modelu, podany na fakturze proforma."
+            "value": "Wycena wg konfiguracji i wolumenu zamówienia, FOB Shenzhen. Próg wolumenowy i uzgodniony rabat są wskazane na fakturze proforma."
           },
           "2": {
             "label": "Forma własna",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Czas zabiegu",
           "coverage": "Obszar zastosowania",
           "rsp": "Sugerowana cena detaliczna (bez VAT)",
-          "price": "Cena fabryczna za sztukę (USD)",
+          
           "bestFor": "Najlepsze do"
         },
-        "priceNote": "Podane ceny jednostkowe to USD za sztukę dla wymienionych przedziałów ilościowych; pełną drabinkę cen znajdziesz na stronie produktu.",
+        "priceNote": "Cena jednostkowa z fabryki jest wyceniana wg konfiguracji i wolumenu — otwórz stronę produktu, aby wysłać zapytanie.",
         "panelNote": "Szukasz panelu stołowego? Zobacz panel do terapii światłem LED F618."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Najlepiej sprzedający się produkt RoseSkinCo",
       "description": "Lumi IPL to urządzenie zaprojektowane na zamówienie przez iShine, stworzone dla RoseSkinCo. Zostało zaprojektowane, skonstruowane i wyprodukowane jako Lumi nowej generacji, wyróżniające się na tle wcześniejszego modelu OG firmy RoseSkinCo i konkurujące w kategorii urządzeń IPL premium w USA.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Zezwolenie FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL do użytku domowego (pojedyncza lampa kwarcowa)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Wysokowydajne urządzenie IPL",
       "description": "Urządzenie Alpha IPL zostało zaprojektowane z myślą o skutecznych zabiegach w domu, z technologią chłodzenia Sapphire Ice Feeling oraz stabilnym, powtarzalnym dostarczaniem energii dla programów marki własnej.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Zezwolenie FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL do użytku domowego (pojedyncza lampa kwarcowa)"
@@ -8623,8 +8631,8 @@
           "description": "Zakres gęstości energii 2-5 J/cm² z 5 poziomami zapewniającymi elastyczne programy zabiegowe."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Chłodzenie Sapphire Ice Feeling",
-          "description": "Chłodzenie poprawia komfort, osiągając typowo temperaturę docelową 5 °C przy temperaturze otoczenia 25 °C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lampa o długiej żywotności",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Zaawansowane chłodzenie dla skóry wrażliwej",
       "description": "Emerald IPL został zaprojektowany z myślą o skórze wrażliwej, z chłodzeniem Sapphire Ice Feeling i łagodnym zakresem gęstości energii.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Zezwolenie FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL do użytku domowego (pojedyncza lampa kwarcowa)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Chłodzenie Sapphire Ice Feeling",
-          "description": "Chłodzenie poprawia komfort podczas zabiegów."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Delikatna gęstość energii",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Kompaktowa i przenośna konstrukcja",
       "description": "Euno IPL to kompaktowe urządzenie idealne w podróży, zaprojektowane z myślą o wygodnym użytkowaniu w domu, bez kompromisów w zakresie wydajności.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Zezwolenie FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL do użytku domowego (pojedyncza lampa kwarcowa)"
@@ -8877,7 +8893,7 @@
           "description": "Dostępne w kolorach: biel Travel, pudrowy róż i miętowy, aby zapewnić stylowy wygląd."
         }
       },
-      "priceNote": "Dostępna jest również wersja ze standardowym zasilaczem, z cenami hurtowymi od 26,39 do 22,35 USD za sztukę, w zależności od ilości.",
+      "priceNote": "Dostępna jest również wersja ze standardowym zasilaczem (12V3A, przewód 1,5 m); cena jest wyceniana wg konfiguracji i wolumenu.",
       "badge": "Przenośny",
       "colors": [
         "Biel Travel",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Komfortowy efekt lodu",
-          "description": "Szafirowe chłodzenie z efektem lodu poprawia komfort zabiegu w bardziej wrażliwych obszarach."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Blokada bezpieczeństwa",
@@ -9428,26 +9444,20 @@
         "Champagne"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 sztuk (cena próbki i walidacji)",
-      "tier2": "500-999 sztuk",
-      "tier3": "1000-2999 sztuk",
-      "tier4": "3000-4999 sztuk",
-      "tier5": "5000+ sztuk"
-    },
+    
     "oemOdmReady": "Gotowy do OEM/ODM",
     "sampleSupport": "Wsparcie w zakresie próbek",
     "factoryDirect": "Bezpośrednio z fabryki",
     "pricingPayment": "Ceny i płatności",
-    "perUnit": "/ sztuka",
-    "pricingRange": "Cena początkowa dla {firstQty}. Ceny hurtowe spadają do USD {lastPrice} przy {lastQty}.",
-    "contactForQuote": "Prosimy o kontakt w celu uzyskania wyceny",
+    
+    
+    "contactForQuote": "Prosimy o wycenę",
     "pricingDepends": "Cena zależy od zakresu zamówień próbnych, opcji kosmetycznych, opakowań i wymagań walidacyjnych.",
     "commercialBaseline": "Poziom bazowy oferty",
     "sampleMoq": "MOQ próbek: 1 sztuka",
     "bulkMoqLabel": "MOQ hurtowe: 500 sztuk",
-    "quantityHeader": "Ilość",
-    "unitPriceHeader": "Cena jednostkowa (USD)",
+    
+    
     "acceptedPaymentMethods": "Akceptowane metody płatności",
     "paymentMethodsDescription": "Akceptujemy płatności PayPal, przelew bankowy, Stripe, Alipay oraz karty kredytowe i debetowe Mastercard, VISA, JCB, Discover, Diners Club i American Express.",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "To domowe i salonowe urządzenia IPL do usuwania owłosienia, zaprojektowane dla marek lifestyle i beauty, sieci detalicznych oraz doświadczonych graczy niszy IPL — pomagające członkom ich marek i obserwującym usuwać niechciane owłosienie w sposób bezpieczniejszy, wygodniejszy i komfortowy.",
         "criteria": "Jeśli są Państwo dropshipperem Shopify lub hobbystą szukającym darmowej usługi nadruku logo, albo jeśli nie akceptują Państwo minimalnego progu personalizacji hurtowej wynoszącego 500 sztuk, nie jesteśmy Państwa dostawcą."
       },
-      "hud": {
-        "kicker": "Liczby stojące za deklaracją",
-        "title": "iShine w liczbach",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "platformy OEM/ODM"
-          },
-          {
-            "value": "999 000",
-            "label": "błyski na lampę"
-          },
-          {
-            "value": "9",
-            "label": "poziomy energii, maks."
-          },
-          {
-            "value": "3,0–3,3 cm²",
-            "label": "okno zabiegowe"
-          },
-          {
-            "value": "2 lata",
-            "label": "gwarancja, z możliwością przedłużenia do 5"
-          },
-          {
-            "value": "50",
-            "label": "min. liczba sztuk na serię private label"
-          },
-          {
-            "value": "$99–$299",
-            "label": "sugerowane okno detaliczne (RSP)"
-          },
-          {
-            "value": "od $20",
-            "label": "jednostkowa cena prosto z fabryki"
-          }
-        ],
-        "note": "RSP (bez VAT) to sugerowany zakres detaliczny naszych pięciu flagowych platform. Cena jednostkowa z fabryki wynosi $20–$58 w zależności od platformy, BOM i wolumenu."
-      },
+      
       "scqa": {
         "kicker": "Dlaczego ta strona czyta się inaczej",
         "sectionKicker": "Rzeczywistość strony fabrycznej",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Ceny prosto z fabryki",
-            "body": "Cena jednostkowa wynosi $20–$58 w zależności od platformy, BOM i wolumenu — to te same wartości, których używamy z własnymi markami."
+            "body": "Cena jednostkowa jest wyceniana wg platformy, BOM i wolumenu — na tej samej podstawie, którą stosujemy dla własnych marek."
           },
           {
             "title": "Próbki i OEM",
@@ -10332,17 +10304,19 @@
         "Biały / jasnoszary"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 sztuk (cena próbki i walidacji)",
-      "tier2": "500-999 sztuk",
-      "tier3": "1000-2999 sztuk",
-      "tier4": "3000-4999 sztuk",
-      "tier5": "5000+ sztuk"
-    },
+    
     "ledSampleMoq": "Minimalna ilość próbki: 1 szt.",
     "ledBulkMoq": "Minimalna ilość zamówienia hurtowego: 500 szt. (pierwsze zamówienie na 100 szt. jest do omówienia)",
     "rspLine": "Sugerowana cena detaliczna (bez VAT): {value}"
-  },
+  ,
+    "gradeMedical": "Klasa medyczna — dla regulowanych sieci detalicznych",
+    "gradeNonMedical": "Klasa niemedyczna — dla kanałów DTC i marketplace",
+    "gradeStandard": "Konfiguracja standardowa",
+    "gradeLowSpec": "Konfiguracja o niższej specyfikacji",
+    "gradeHeader": "Konfiguracja",
+    "priceHeader": "Cena fabryczna",
+    "priceOnRequest": "Na zapytanie — poproś o wycenę",
+    "gradeNote": "Klasa opisuje zasilacz i specyfikację wykonania, a nie zgodę regulacyjną. Każda konfiguracja jest wyceniana według wolumenu zamówienia."},
   "stickyContact": {
     "wechatTip": "Napisz na WeChat — odpowiemy w ciągu 10 minut",
     "whatsappTip": "Napisz na WhatsApp — odpowiemy w ciągu 10 minut",

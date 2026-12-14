@@ -2420,7 +2420,7 @@
           },
           "1": {
             "label": "Cena za kus",
-            "value": "USD 18 až 58 za kus FOB, podle platformy a konfigurace. Objemové pásmo určuje slevu z katalogové ceny daného modelu, uvedenou na proforma faktuře."
+            "value": "Nacenění podle konfigurace a objemu objednávky, FOB Shenzhen. Objemové pásmo a sjednaná sleva jsou uvedeny na proforma faktuře."
           },
           "2": {
             "label": "Vlastní forma",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Doba ošetření",
           "coverage": "Oblast aplikace",
           "rsp": "Doporučená maloobchodní cena (bez DPH)",
-          "price": "Jednotková cena z výroby (USD)",
+          
           "bestFor": "Vhodné pro"
         },
-        "priceNote": "Uvedené jednotkové ceny jsou v USD za kus pro uvedená množstevní pásma; celý odstupňovaný ceník najdete na produktové stránce.",
+        "priceNote": "Zavodní cena za kus se nacení podle konfigurace a objemu — otevřete produktovou stránku a pošlete poptávku.",
         "panelNote": "Hledáte stolní panel? Podívejte se na LED panel pro světelnou terapii F618."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Nejprodávanější u RoseSkinCo",
       "description": "Lumi IPL je přístroj na míru vyrobený společností iShine pro značku RoseSkinCo. Je navržen, vyvinut a vyroben jako Lumi nové generace, který se liší od předchozího modelu OG značky RoseSkinCo a konkuruje v prémiové kategorii IPL v USA.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Schválení FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL pro domácí použití (jedna křemenná lampa)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Vysoce účinný IPL přístroj",
       "description": "IPL přístroj Alpha je navržen pro efektivní ošetření doma, s chlazením safírovým okénkem (Ice Feeling) a stabilní, opakovatelnou dodávkou energie pro programy pod privátní značkou.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Schválení FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL pro domácí použití (jedna křemenná lampa)"
@@ -8623,8 +8631,8 @@
           "description": "Rozsah hustoty energie 2-5 J/cm² s 5 nastaveními pro flexibilní programy ošetření."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Chlazení se safírovým okénkem (Ice Feeling)",
-          "description": "Podpora chlazení pomáhá zlepšit pohodlí, s typickou cílovou teplotou 5 °C při okolní teplotě 25 °C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lampa s dlouhou životností",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Pokročilé chlazení pro citlivou pleť",
       "description": "Emerald IPL je navržen pro citlivou pleť, s chlazením safírovým okénkem (Ice Feeling) a jemným rozsahem hustoty energie.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Schválení FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL pro domácí použití (jedna křemenná lampa)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Chlazení se safírovým okénkem (Ice Feeling)",
-          "description": "Podpora chlazení pomáhá zlepšit pohodlí během ošetření."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Jemná hustota energie",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Kompaktní a přenosný design",
       "description": "Euno IPL je kompaktní přístroj vhodný na cesty, navržený pro pohodlné použití doma bez kompromisů ve výkonu.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Schválení FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL pro domácí použití (jedna křemenná lampa)"
@@ -8877,7 +8893,7 @@
           "description": "Dostupné v barvách: bílá Travel, jemná růžová a mátová — pro stylový vzhled."
         }
       },
-      "priceNote": "K dispozici je také verze se standardním napájecím adaptérem, s množstevními cenami od 26,39 do 22,35 USD za kus v závislosti na množství.",
+      "priceNote": "K dispozici je také verze se standardním napájecím adaptérem (12V3A, 1,5 m kabel); cena se nacení podle konfigurace a objemu.",
       "badge": "Přenosný",
       "colors": [
         "Bílá Travel",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Komfortní Ice Feeling",
-          "description": "Chlazení se safírovým okénkem (Ice Feeling) pomáhá zlepšit komfort ošetření citlivějších míst."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Podpora bezpečnostního zámku",
@@ -9428,26 +9444,20 @@
         "Šampaňská"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 kusů (cena vzorku a validace)",
-      "tier2": "500-999 kusů",
-      "tier3": "1000-2999 kusů",
-      "tier4": "3000-4999 kusů",
-      "tier5": "5000+ kusů"
-    },
+    
     "oemOdmReady": "Připraveno pro OEM/ODM",
     "sampleSupport": "Podpora vzorkování",
     "factoryDirect": "Přímo z továrny",
     "pricingPayment": "Ceny a platby",
-    "perUnit": "/ kus",
-    "pricingRange": "Počáteční cena pro {firstQty}. Při objednávce {lastQty} cena klesá na {lastPrice} USD.",
-    "contactForQuote": "Kontaktovat pro nabídku",
+    
+    
+    "contactForQuote": "Vyžádat nabídku",
     "pricingDepends": "Cena závisí na rozsahu vzorkování, kosmetických úpravách, balení a požadavcích na validaci.",
     "commercialBaseline": "Obchodní základ",
     "sampleMoq": "Vzorkové MOQ: 1 kus",
     "bulkMoqLabel": "Velkoobchodní MOQ: 500 kusů",
-    "quantityHeader": "Množství",
-    "unitPriceHeader": "Cena za kus (USD)",
+    
+    
     "acceptedPaymentMethods": "Akceptované platební metody",
     "paymentMethodsDescription": "Podporujeme platby přes PayPal, bankovní převod, Stripe a Alipay a také platby kartami Mastercard, VISA, JCB, Discover, Diners Club a American Express (kreditními i debetními).",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "Jedná se o domácí a salonní IPL přístroje na odstranění chloupků, navržené pro lifestyle a kosmetické značky, maloobchodní řetězce a zavedené hráče v niche IPL — pomáhají jejich členům značky a sledujícím odstranit nežádoucí chloupky bezpečnějším, pohodlnějším a praktičtějším způsobem.",
         "criteria": "Pokud jste Shopify dropshipper nebo hobbyista hledající bezplatný tisk loga, nebo pokud nejste ochotni přijmout minimální objem hromadné customizace 500 kusů, nejsme vaším dodavatelem."
       },
-      "hud": {
-        "kicker": "Čísla za tvrzením",
-        "title": "iShine v číslech",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "OEM/ODM platforem"
-          },
-          {
-            "value": "999 000",
-            "label": "záblesků na lampu"
-          },
-          {
-            "value": "9",
-            "label": "energetických úrovní, max."
-          },
-          {
-            "value": "3,0–3,3 cm²",
-            "label": "ošetřovací okno"
-          },
-          {
-            "value": "2 roky",
-            "label": "záruka, rozšířitelná na 5"
-          },
-          {
-            "value": "50",
-            "label": "min. jednotek na sérii privátní značky"
-          },
-          {
-            "value": "$99–$299",
-            "label": "doporučené maloobchodní rozpětí (RSP)"
-          },
-          {
-            "value": "od $20",
-            "label": "tovární cena za jednotku"
-          }
-        ],
-        "note": "RSP (bez DPH) je doporučené maloobchodní rozpětí našich pěti vlajkových platforem. Tovární cena za jednotku se pohybuje v rozmezí $20–$58 v závislosti na platformě, BOM a objemu."
-      },
+      
       "scqa": {
         "kicker": "Proč tato stránka působí jinak",
         "sectionKicker": "Realita stránky výrobce",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Ceny přímo od výrobce",
-            "body": "Cena za jednotku se pohybuje mezi 20 a 58 USD v závislosti na platformě, BOM a objemu — stejná čísla, jaká používáme u vlastních značek."
+            "body": "Cena za jednotku se nacení podle platformy, BOM a objemu — na stejném základu, který používáme i pro vlastní značky."
           },
           {
             "title": "Vzorky a OEM",
@@ -10332,17 +10304,19 @@
         "Bílá / světle šedá"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 kusů (cena vzorku a validace)",
-      "tier2": "500-999 kusů",
-      "tier3": "1000-2999 kusů",
-      "tier4": "3000-4999 kusů",
-      "tier5": "5000+ kusů"
-    },
+    
     "ledSampleMoq": "Minimální odběr vzorku: 1 kus",
     "ledBulkMoq": "Minimální odběr: 500 kusů (o počáteční objednávce 100 kusů lze jednat)",
     "rspLine": "Doporučená maloobchodní cena (bez DPH): {value}"
-  },
+  ,
+    "gradeMedical": "Zdravotnická třída — pro regulované maloobchodní řetězce",
+    "gradeNonMedical": "Nemedicínská třída — pro kanály DTC a marketplace",
+    "gradeStandard": "Standardní konfigurace",
+    "gradeLowSpec": "Konfigurace s nižší specifikací",
+    "gradeHeader": "Konfigurace",
+    "priceHeader": "Cena z výroby",
+    "priceOnRequest": "Na vyžádání — vyžádejte nabídku",
+    "gradeNote": "Třída popisuje napájecí zdroj a specifikaci provedení, nikoli regulatorní schválení. Každá konfigurace je naceněna podle objemu objednávky."},
   "stickyContact": {
     "wechatTip": "Napište nám na WeChat – odpovíme do 10 minut",
     "whatsappTip": "Napište nám na WhatsApp – odpovíme do 10 minut",

@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "Harga satuan",
-            "value": "USD 18 hingga 58 per unit FOB, ditentukan oleh platform dan konfigurasi. Tingkat volume menentukan diskon dari harga daftar model tersebut, yang tercantum pada proforma invoice."
+            "value": "Dihoyankan per konfigurasi dan volume pesanan, FOB Shenzhen. Tingkat volume dan diskon yang disepakati tercantum pada proforma invoice."
           },
           "2": {
             "label": "Cetakan privat",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Durasi sesi",
           "coverage": "Area pemakaian",
           "rsp": "Harga eceran yang disarankan (tidak termasuk PPN)",
-          "price": "Harga satuan pabrik (USD)",
+          
           "bestFor": "Paling cocok untuk"
         },
-        "priceNote": "Harga satuan yang ditampilkan adalah USD per unit untuk rentang kuantitas yang tercantum; buka halaman produk untuk daftar lengkapnya.",
+        "priceNote": "Harga satuan pabrik dihitung per konfigurasi dan volume — buka halaman produk untuk mengirim pertanyaan.",
         "panelNote": "Mencari panel meja? Lihat panel terapi cahaya LED F618."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Produk Terlaris RoseSkinCo",
       "description": "Lumi IPL adalah perangkat kustom buatan iShine yang diciptakan untuk RoseSkinCo. Dirancang, direkayasa, dan diproduksi sebagai Lumi generasi terbaru yang membedakannya dari model OG awal RoseSkinCo dan bersaing di kategori IPL premium AS.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Persetujuan FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipe",
           "value": "IPL rumahan (lampu kuarsa tunggal)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Perangkat IPL Efisiensi Tinggi",
       "description": "Perangkat Alpha IPL dirancang untuk sesi penggunaan di rumah yang efisien, didukung teknologi pendinginan sensasi es safir serta penyaluran energi yang stabil dan konsisten untuk program private label.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Persetujuan FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipe",
           "value": "IPL rumahan (lampu kuarsa tunggal)"
@@ -8623,8 +8631,8 @@
           "description": "Rentang kepadatan energi 2-5 J/cm² dengan 5 pengaturan untuk program perawatan yang fleksibel."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Pendinginan Sensasi Es Safir",
-          "description": "Dukungan pendinginan membantu meningkatkan kenyamanan, dengan target suhu 5°C pada kondisi lingkungan 25°C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lampu Tahan Lama",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Pendinginan Canggih untuk Kulit Sensitif",
       "description": "Emerald IPL dirancang untuk segmen kulit sensitif dengan dukungan pendinginan sensasi es safir dan rentang kepadatan energi yang lembut.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Persetujuan FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipe",
           "value": "IPL rumahan (lampu kuarsa tunggal)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Pendinginan Sensasi Es Safir",
-          "description": "Dukungan pendinginan membantu meningkatkan kenyamanan selama sesi perawatan."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Kepadatan Energi Lembut",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Desain Kompak & Portabel",
       "description": "Euno IPL adalah perangkat kompak yang ramah perjalanan, dirancang untuk penggunaan di rumah yang praktis tanpa mengorbankan performa.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Persetujuan FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipe",
           "value": "IPL rumahan (lampu kuarsa tunggal)"
@@ -8877,7 +8893,7 @@
           "description": "Tersedia dalam Travel White, Merah Muda Lembut, dan Mint untuk tampilan yang bergaya."
         }
       },
-      "priceNote": "Versi adaptor daya standar juga tersedia, dengan harga berdasarkan volume mulai dari USD 26,39 hingga USD 22,35 per unit tergantung pada jumlah pesanan.",
+      "priceNote": "Versi dengan adaptor daya standar (12V3A, kabel 1,5 m) juga tersedia; harga dihitung per konfigurasi dan volume.",
       "badge": "Portabel",
       "colors": [
         "Travel White",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Kenyamanan Ice Feeling",
-          "description": "Pendinginan Ice Feeling safir membantu meningkatkan kenyamanan perawatan untuk area yang lebih sensitif."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Dukungan Kunci Pengaman",
@@ -9428,26 +9444,20 @@
         "Champagne"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 unit (harga sampel dan validasi)",
-      "tier2": "500-999 unit",
-      "tier3": "1000-2999 unit",
-      "tier4": "3000-4999 unit",
-      "tier5": "5000+ unit"
-    },
+    
     "oemOdmReady": "Siap OEM/ODM",
     "sampleSupport": "Dukungan Sampel",
     "factoryDirect": "Langsung dari Pabrik",
     "pricingPayment": "Harga & Pembayaran",
-    "perUnit": "/ unit",
-    "pricingRange": "Harga awal untuk {firstQty}. Harga volume turun menjadi USD {lastPrice} pada {lastQty}.",
-    "contactForQuote": "Hubungi untuk penawaran",
+    
+    
+    "contactForQuote": "Minta penawaran",
     "pricingDepends": "Harga bergantung pada cakupan sampling, kosmetik, kemasan, dan persyaratan validasi.",
     "commercialBaseline": "Harga dasar komersial",
     "sampleMoq": "MOQ sampel: 1 unit",
     "bulkMoqLabel": "MOQ grosir: 500 unit",
-    "quantityHeader": "Jumlah",
-    "unitPriceHeader": "Harga Satuan (USD)",
+    
+    
     "acceptedPaymentMethods": "Metode Pembayaran yang Diterima",
     "paymentMethodsDescription": "Kami mendukung PayPal, transfer bank, Stripe, Alipay, serta pembayaran kartu untuk kartu kredit atau debit Mastercard, VISA, JCB, Discover, Diners Club, dan American Express.",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "Ini adalah perangkat penghilang bulu IPL rumahan dan salon, dirancang untuk merek gaya hidup dan kecantikan, jaringan ritel, serta pelaku senior di ceruk IPL — membantu anggota merek dan pengikut mereka menghilangkan bulu yang tidak diinginkan dengan pengalaman yang lebih aman, lebih nyaman, dan lebih praktis.",
         "criteria": "Jika Anda adalah dropshipper Shopify atau penghobi yang mencari layanan cetak logo gratis, atau jika Anda tidak bersedia menerima minimum 500 unit untuk kustomisasi warna housing massal, kami bukan pemasok untuk Anda."
       },
-      "hud": {
-        "kicker": "Angka di balik klaim tersebut",
-        "title": "iShine dalam angka",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "platform OEM/ODM"
-          },
-          {
-            "value": "999,000",
-            "label": "kilatan per lampu"
-          },
-          {
-            "value": "9",
-            "label": "tingkat energi, maksimal"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "jendela perawatan"
-          },
-          {
-            "value": "2 tahun",
-            "label": "garansi, dapat diperpanjang hingga 5"
-          },
-          {
-            "value": "50",
-            "label": "unit min. per produksi label pribadi"
-          },
-          {
-            "value": "$99–$299",
-            "label": "rentang harga ritel yang disarankan (RSP)"
-          },
-          {
-            "value": "mulai dari $20",
-            "label": "harga unit langsung dari pabrik"
-          }
-        ],
-        "note": "RSP (tidak termasuk VAT) adalah rentang ritel yang disarankan dari lima platform unggulan kami. Harga unit pabrik berkisar $20–$58 tergantung platform, BOM, dan volume."
-      },
+      
       "scqa": {
         "kicker": "Mengapa halaman ini terbaca berbeda",
         "sectionKicker": "Realitas halaman pabrik",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Harga langsung pabrik",
-            "body": "Harga unit berkisar $20–$58 tergantung platform, BOM, dan volume — angka yang sama dengan yang kami gunakan untuk merek kami sendiri."
+            "body": "Harga unit dihitung per platform, BOM, dan volume — dasar yang sama dengan yang kami gunakan untuk merek kami sendiri."
           },
           {
             "title": "Sampel & OEM",
@@ -10332,17 +10304,19 @@
         "Putih / abu-abu muda"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 unit (harga sampel dan validasi)",
-      "tier2": "500-999 unit",
-      "tier3": "1000-2999 unit",
-      "tier4": "3000-4999 unit",
-      "tier5": "5000+ unit"
-    },
+    
     "ledSampleMoq": "MOQ sampel: 1 unit",
     "ledBulkMoq": "MOQ borongan: 500 unit (pesanan awal 100 unit dapat didiskusikan)",
     "rspLine": "Harga eceran yang disarankan (tidak termasuk PPN): {value}"
-  },
+  ,
+    "gradeMedical": "Kelas medis — untuk jaringan ritel teregulasi",
+    "gradeNonMedical": "Kelas non-medis — untuk kanal DTC dan marketplace",
+    "gradeStandard": "Konfigurasi standar",
+    "gradeLowSpec": "Konfigurasi spesifikasi rendah",
+    "gradeHeader": "Konfigurasi",
+    "priceHeader": "Harga pabrik",
+    "priceOnRequest": "Atas permintaan — minta penawaran",
+    "gradeNote": "Grade menggambarkan catu daya dan spesifikasi edgy, bukan persetujuan regulasi. Setiap konfigurasi dihoyankan berdasarkan volume pesanan."},
   "stickyContact": {
     "wechatTip": "Chat di WeChat — dapatkan balasan dalam 10 menit",
     "whatsappTip": "Chat di WhatsApp — dapatkan balasan dalam 10 menit",

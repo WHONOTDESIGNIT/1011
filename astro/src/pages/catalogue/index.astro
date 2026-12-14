@@ -75,7 +75,6 @@ interface LedCatalogueItem {
   sessionTime: string;
   coverage: string;
   rsp: string;
-  price: string;
   bestFor: string;
 }
 
@@ -87,7 +86,6 @@ const ledCompareRowKeys: (keyof Omit<LedCatalogueItem, 'slug' | 'name'>)[] = [
   'sessionTime',
   'coverage',
   'rsp',
-  'price',
   'bestFor',
 ];
 
@@ -101,9 +99,8 @@ const ledCatalogueItems: LedCatalogueItem[] = [
     control: 'Handheld remote control',
     sessionTime: '10-15 minutes',
     coverage: 'Face',
-    // 阶梯价（USD/台，2026-10-13 甲方给定）：1-99 / 100-499 / 500-1999 / 2000+
+    // 建议零售价（不含税）。工厂单价不公开，见产品页「询盘商议」。
     rsp: 'USD 199–229',
-    price: 'From USD 59.50',
     bestFor: 'Brands that want a multi-wavelength facial mask with the deeper published specification',
   },
   {
@@ -116,7 +113,6 @@ const ledCatalogueItems: LedCatalogueItem[] = [
     sessionTime: '10 minutes',
     coverage: 'Face',
     rsp: 'USD 189–219',
-    price: 'From USD 48.50',
     bestFor: 'Brands that want a soft, face-hugging silicone mask with the widest colour range and near-infrared',
   },
 ];

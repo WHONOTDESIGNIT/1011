@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "Prezzo unitario",
-            "value": "Da USD 18 a 58 per unità FOB, in base alla piattaforma e alla configurazione. La fascia di volume determina lo sconto sul prezzo di listino del modello, indicato nella fattura proforma."
+            "value": "Quotazione per configurazione e volume d'ordine, FOB Shenzhen. La fascia di volume e lo sconto concordato compaiono nella fattura proforma."
           },
           "2": {
             "label": "Stampo dedicato",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Durata della seduta",
           "coverage": "Area di applicazione",
           "rsp": "Prezzo al pubblico consigliato (IVA esclusa)",
-          "price": "Prezzo unitario di fabbrica (USD)",
+          
           "bestFor": "Ideale per"
         },
-        "priceNote": "I prezzi unitari indicati sono in USD per unità, per le fasce di quantità elencate; apri una pagina prodotto per la scala completa.",
+        "priceNote": "Il prezzo unitario di fabbrica viene quotato per configurazione e volume — apri una pagina prodotto per inviare una richiesta.",
         "panelNote": "Cerchi il pannello da tavolo? Vedi il pannello per fototerapia LED F618."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Il più venduto di RoseSkinCo",
       "description": "Lumi IPL è un dispositivo personalizzato realizzato da iShine per RoseSkinCo. È progettato, sviluppato e prodotto come una Lumi di nuova generazione che si distingue dal precedente modello OG di RoseSkinCo e compete nella categoria IPL premium degli Stati Uniti.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorizzazione FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL per uso domestico (lampada singola al quarzo)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Dispositivo IPL ad alta efficienza",
       "description": "Il dispositivo IPL Alpha è progettato per sedute domestiche efficienti, con raffreddamento allo zaffiro a sensazione di ghiaccio ed erogazione di energia stabile e ripetibile per programmi a marchio privato.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorizzazione FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL per uso domestico (lampada singola al quarzo)"
@@ -8623,8 +8631,8 @@
           "description": "Intervallo di densità di energia 2-5 J/cm² con 5 impostazioni per programmi di trattamento flessibili."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Raffreddamento a sensazione di ghiaccio allo zaffiro",
-          "description": "Il supporto del raffreddamento contribuisce a migliorare il comfort, con un obiettivo tipico di 5°C in condizioni ambientali di 25°C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lampada di lunga durata",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Raffreddamento avanzato per pelle sensibile",
       "description": "Emerald IPL è progettato per un posizionamento su pelle sensibile, con supporto al raffreddamento a sensazione di ghiaccio allo zaffiro e una gamma di densità di energia delicata.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorizzazione FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL per uso domestico (lampada singola al quarzo)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Raffreddamento a sensazione di ghiaccio allo zaffiro",
-          "description": "Il supporto del raffreddamento contribuisce a migliorare il comfort durante le sedute di trattamento."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Densità di energia delicata",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Design compatto e portatile",
       "description": "Euno IPL è un dispositivo compatto e adatto ai viaggi, progettato per un comodo utilizzo domestico senza compromettere le prestazioni.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorizzazione FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL per uso domestico (lampada singola al quarzo)"
@@ -8877,7 +8893,7 @@
           "description": "Disponibile in Bianco Travel, Rosa Cipria e Verde Menta per un look alla moda."
         }
       },
-      "priceNote": "È disponibile anche la versione con alimentatore standard, con prezzi all'ingrosso da USD 26.39 a 22.35 per unità in base alla quantità.",
+      "priceNote": "È disponibile anche la versione con alimentatore standard (12V3A, cavo da 1,5 m); il prezzo viene quotato per configurazione e volume.",
       "badge": "Portatile",
       "colors": [
         "Bianco Travel",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Comfort a sensazione di ghiaccio",
-          "description": "Il raffreddamento a sensazione di ghiaccio allo zaffiro contribuisce a migliorare il comfort del trattamento nelle zone più sensibili."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Supporto blocco di sicurezza",
@@ -9428,26 +9444,20 @@
         "Champagne"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 unità (prezzo campione e validazione)",
-      "tier2": "500-999 unità",
-      "tier3": "1000-2999 unità",
-      "tier4": "3000-4999 unità",
-      "tier5": "5000+ unità"
-    },
+    
     "oemOdmReady": "Pronto per OEM/ODM",
     "sampleSupport": "Supporto campioni",
     "factoryDirect": "Direttamente dalla fabbrica",
     "pricingPayment": "Prezzi e pagamenti",
-    "perUnit": "/ unità",
-    "pricingRange": "Prezzo di partenza per {firstQty}. Il prezzo all'ingrosso scende a USD {lastPrice} per {lastQty}.",
-    "contactForQuote": "Contatta per un preventivo",
+    
+    
+    "contactForQuote": "Richiedi un preventivo",
     "pricingDepends": "Il prezzo dipende dall'ambito del campionamento, dai cosmetici, dall'imballaggio e dai requisiti di validazione.",
     "commercialBaseline": "Base commerciale",
     "sampleMoq": "MOQ campione: 1 unità",
     "bulkMoqLabel": "MOQ all'ingrosso: 500 unità",
-    "quantityHeader": "Quantità",
-    "unitPriceHeader": "Prezzo unitario (USD)",
+    
+    
     "acceptedPaymentMethods": "Metodi di pagamento accettati",
     "paymentMethodsDescription": "Supportiamo PayPal, bonifico bancario, Stripe, Alipay e pagamenti con carta per carte di credito o debito Mastercard, VISA, JCB, Discover, Diners Club e American Express.",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "Si tratta di dispositivi IPL per uso domestico e da salone per la depilazione, progettati per marchi lifestyle e beauty, catene retail e player consolidati della nicchia IPL — aiutando i membri del marchio e i follower a rimuovere i peli superflui con un'esperienza più sicura, comoda e pratica.",
         "criteria": "Se Lei è un dropshipper Shopify o un appassionato che cerca un servizio di stampa del logo a costo zero, oppure se non è disposto ad accettare la quantità minima di 500 unità per la personalizzazione dell'involucro, non siamo il Suo fornitore."
       },
-      "hud": {
-        "kicker": "I numeri dietro l'affermazione",
-        "title": "iShine in numeri",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "piattaforme OEM/ODM"
-          },
-          {
-            "value": "999.000",
-            "label": "lampi per lampada"
-          },
-          {
-            "value": "9",
-            "label": "livelli di energia, max"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "finestra di trattamento"
-          },
-          {
-            "value": "2 anni",
-            "label": "garanzia, estendibile a 5"
-          },
-          {
-            "value": "50",
-            "label": "unità min. per lotto a marchio privato"
-          },
-          {
-            "value": "$99–$299",
-            "label": "fascia retail suggerita (RSP)"
-          },
-          {
-            "value": "da 20 $",
-            "label": "prezzo unitario diretto dalla fabbrica"
-          }
-        ],
-        "note": "Il RSP (IVA esclusa) è la fascia di prezzo al dettaglio suggerita delle nostre cinque piattaforme di punta. Il prezzo unitario di fabbrica va da 20 $ a 58 $ a seconda della piattaforma, della BOM e dei volumi."
-      },
+      
       "scqa": {
         "kicker": "Perché questa pagina si legge in modo diverso",
         "sectionKicker": "La realtà della pagina della fabbrica",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Prezzo diretto dalla fabbrica",
-            "body": "Il prezzo unitario va da 20 $ a 58 $ a seconda della piattaforma, della BOM e dei volumi — le stesse cifre che usiamo con i nostri marchi."
+            "body": "Il prezzo unitario viene quotato per piattaforma, BOM e volume — sulla stessa base che usiamo con i nostri marchi."
           },
           {
             "title": "Campioni e OEM",
@@ -10332,17 +10304,19 @@
         "Bianco / grigio chiaro"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 unità (prezzo campione e validazione)",
-      "tier2": "500-999 unità",
-      "tier3": "1000-2999 unità",
-      "tier4": "3000-4999 unità",
-      "tier5": "5000+ unità"
-    },
+    
     "ledSampleMoq": "MOQ campione: 1 unità",
     "ledBulkMoq": "MOQ all'ingrosso: 500 unità (un primo ordine di 100 unità è negoziabile)",
     "rspLine": "Prezzo al pubblico consigliato (IVA esclusa): {value}"
-  },
+  ,
+    "gradeMedical": "Grado medicale — per catene retail regolamentate",
+    "gradeNonMedical": "Grado non medicale — per canali DTC e marketplace",
+    "gradeStandard": "Configurazione standard",
+    "gradeLowSpec": "Configurazione a specifiche ridotte",
+    "gradeHeader": "Configurazione",
+    "priceHeader": "Prezzo di fabbrica",
+    "priceOnRequest": "Su richiesta — richiedi un preventivo",
+    "gradeNote": "Il grado descrive l'alimentatore e la specifica di costruzione, non un'approvazione regolamentare. Ogni configurazione viene quotata in base al volume d'ordine."},
   "stickyContact": {
     "wechatTip": "Chatta su WeChat — ricevi una risposta entro 10 minuti",
     "whatsappTip": "Chatta su WhatsApp — ricevi una risposta entro 10 minuti",

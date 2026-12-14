@@ -2428,7 +2428,7 @@
           },
           "1": {
             "label": "Stückpreis",
-            "value": "USD 18 bis 58 pro Stück FOB, abhängig von Plattform und Ausstattung. Die Mengenstufe bestimmt den Rabatt auf den Listenpreis des Modells, ausgewiesen auf der Proformarechnung."
+            "value": "Kalkulation nach Konfiguration und Bestellmenge, FOB Shenzhen. Die Mengenstufe und der vereinbarte Rabatt stehen auf der Proformarechnung."
           },
           "2": {
             "label": "Eigenes Formwerkzeug",
@@ -5650,10 +5650,10 @@
           "sessionTime": "Anwendungsdauer",
           "coverage": "Anwendungsbereich",
           "rsp": "Unverbindliche Preisempfehlung (ohne MwSt.)",
-          "price": "Fabrik-Stückpreis (USD)",
+          
           "bestFor": "Geeignet für"
         },
-        "priceNote": "Die angezeigten Stückpreise sind USD pro Stück für die genannten Mengenstufen; die vollständige Staffel steht auf der jeweiligen Produktseite.",
+        "priceNote": "Der Fabrikstückpreis wird nach Konfiguration und Menge kalkuliert — öffnen Sie eine Produktseite für eine Anfrage.",
         "panelNote": "Sie suchen stattdessen das Tischgerät? Siehe LED-Lichttherapie-Panel F618."
       }
     },
@@ -8121,7 +8121,11 @@
       "name": "Lumi IPL",
       "tagline": "RoseSkinCos Bestseller",
       "description": "Das Lumi IPL ist ein maßgeschneidertes iShine-Gerät, das für RoseSkinCo entwickelt wurde. Es wurde als Lumi der nächsten Generation konzipiert, entwickelt und gefertigt, das sich vom früheren OG-Modell von RoseSkinCo abhebt und in der Premium-IPL-Kategorie der USA konkurriert.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA-510(k)-Zulassung",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL-Gerät für zu Hause (einzelne Quarzlampe)"
@@ -8527,7 +8531,11 @@
       "name": "Alpha IPL",
       "tagline": "Hocheffizientes IPL-Gerät",
       "description": "Das IPL-Gerät Alpha ist für effiziente Anwendungen zu Hause konzipiert – mit Saphir-Eisgefühl-Kühlung sowie stabiler, reproduzierbarer Energieabgabe für Private-Label-Programme.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA-510(k)-Zulassung",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL-Gerät für zu Hause (einzelne Quarzlampe)"
@@ -8631,8 +8639,8 @@
           "description": "Energiedichte von 2–5 J/cm² mit 5 Stufen für flexible Behandlungsprogramme."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Saphir-Eisgefühl-Kühlung",
-          "description": "Die Kühlung verbessert den Komfort – mit einem typischen Zielwert von 5 °C bei 25 °C Umgebungstemperatur."
+          
+          
         },
         "longLastingLamp": {
           "title": "Langlebige Lampe",
@@ -8654,7 +8662,11 @@
       "name": "Emerald IPL",
       "tagline": "Fortschrittliche Kühlung für empfindliche Haut",
       "description": "Das Emerald IPL ist auf empfindliche Haut ausgerichtet – mit Saphir-Eisgefühl-Kühlung und einem sanften Energiedichte-Bereich.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA-510(k)-Zulassung",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL-Gerät für zu Hause (einzelne Quarzlampe)"
@@ -8746,8 +8758,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Saphir-Eisgefühl-Kühlung",
-          "description": "Die Kühlung sorgt während der Behandlung für mehr Komfort."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Sanfte Energiedichte",
@@ -8773,7 +8785,11 @@
       "name": "Euno IPL",
       "tagline": "Kompaktes & tragbares Design",
       "description": "Das Euno IPL ist ein kompaktes, reisefreundliches Gerät für die bequeme Anwendung zu Hause – ohne Kompromisse bei der Leistung.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA-510(k)-Zulassung",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Typ",
           "value": "IPL-Gerät für zu Hause (einzelne Quarzlampe)"
@@ -8885,7 +8901,7 @@
           "description": "Erhältlich in Reiseweiß, Blush-Rosa und Mintgrün für einen stylischen Look."
         }
       },
-      "priceNote": "Eine Version mit Standard-Netzteil ist ebenfalls erhältlich, mit Mengenpreisen von 26,39 bis 22,35 USD pro Gerät – abhängig von der Bestellmenge.",
+      "priceNote": "Eine Version mit Standard-Netzteil (12V3A, 1,5-m-Kabel) ist ebenfalls erhältlich; der Preis wird nach Konfiguration und Menge kalkuliert.",
       "badge": "Tragbar",
       "colors": [
         "Reiseweiß",
@@ -9114,8 +9130,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Komfort-Eisgefühl",
-          "description": "Die Saphir-Eisgefühl-Kühlung erhöht den Behandlungskomfort an empfindlicheren Stellen."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Sicherheitsverriegelung",
@@ -9436,26 +9452,20 @@
         "Champagner"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 Stück (Muster- und Validierungspreis)",
-      "tier2": "500-999 Stück",
-      "tier3": "1000-2999 Stück",
-      "tier4": "3000-4999 Stück",
-      "tier5": "5000+ Stück"
-    },
+    
     "oemOdmReady": "OEM/ODM-bereit",
     "sampleSupport": "Musterunterstützung",
     "factoryDirect": "Direkt ab Werk",
     "pricingPayment": "Preise & Zahlung",
-    "perUnit": "/ Stück",
-    "pricingRange": "Einstiegspreis für {firstQty}. Ab {lastQty} sinkt der Mengenpreis auf {lastPrice} USD.",
+    
+    
     "contactForQuote": "Angebot anfragen",
     "pricingDepends": "Der Preis hängt vom Musterumfang, den Designoptionen, der Verpackung und den Validierungsanforderungen ab.",
     "commercialBaseline": "Kommerzielle Preisbasis",
     "sampleMoq": "Muster-MOQ: 1 Stück",
     "bulkMoqLabel": "MOQ Großbestellung: 500 Stück",
-    "quantityHeader": "Menge",
-    "unitPriceHeader": "Stückpreis (USD)",
+    
+    
     "acceptedPaymentMethods": "Akzeptierte Zahlungsmethoden",
     "paymentMethodsDescription": "Wir akzeptieren PayPal, Banküberweisung, Stripe, Alipay sowie Kartenzahlungen (Kredit- oder Debitkarte) mit Mastercard, VISA, JCB, Discover, Diners Club und American Express.",
     "paymentMethods": [
@@ -9746,45 +9756,7 @@
         "intro": "Dies sind IPL-Geräte für die Haarentfernung zu Hause und im Studio, entwickelt für Lifestyle- & Beauty-Marken, Handelsketten und erfahrene IPL-Nischenanbieter — sie helfen deren Markenmitgliedern und Followern, unerwünschtes Haar sicherer, komfortabler und bequemer zu entfernen.",
         "criteria": "Wenn Sie ein Shopify-Dropshipper oder Hobbyist sind, der einen kostenlosen Logo-Druck-Service sucht, oder wenn Sie die Mindestmenge von 500 Stück für individuelle Gehäusefarben nicht akzeptieren möchten, sind wir nicht Ihr Lieferant."
       },
-      "hud": {
-        "kicker": "Die Zahlen hinter der Behauptung",
-        "title": "iShine in Zahlen",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "OEM/ODM-Plattformen"
-          },
-          {
-            "value": "999.000",
-            "label": "Lichtblitze pro Lampe"
-          },
-          {
-            "value": "9",
-            "label": "Energiestufen, max."
-          },
-          {
-            "value": "3,0–3,3 cm²",
-            "label": "Behandlungsfenster"
-          },
-          {
-            "value": "2 Jahre",
-            "label": "Garantie, verlängerbar auf 5"
-          },
-          {
-            "value": "50",
-            "label": "Stück min. pro Private-Label-Lauf"
-          },
-          {
-            "value": "99–299 USD",
-            "label": "empfohlene Verkaufsspanne (RSP)"
-          },
-          {
-            "value": "ab 20 USD",
-            "label": "fabrikdirekter Stückpreis"
-          }
-        ],
-        "note": "RSP (exkl. MwSt.) ist die empfohlene Verkaufsspanne unserer fünf Flaggschiff-Plattformen. Der fabrikdirekte Stückpreis liegt je nach Plattform, BOM und Menge bei 20–58 USD."
-      },
+      
       "scqa": {
         "kicker": "Warum diese Seite anders klingt",
         "sectionKicker": "Die Realität der Fabrikseiten",
@@ -9912,7 +9884,7 @@
           },
           {
             "title": "Direkte Fabrikpreise",
-            "body": "Der Stückpreis liegt je nach Plattform, BOM und Menge bei 20–58 USD — dieselben Zahlen, die wir mit unseren eigenen Marken verwenden."
+            "body": "Der Stückpreis wird nach Plattform, BOM und Menge kalkuliert — auf derselben Grundlage, die wir auch für unsere eigenen Marken verwenden."
           },
           {
             "title": "Muster & OEM",
@@ -10344,17 +10316,19 @@
         "Weiß / hellgrau"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 Stück (Muster- und Validierungspreis)",
-      "tier2": "500-999 Stück",
-      "tier3": "1000-2999 Stück",
-      "tier4": "3000-4999 Stück",
-      "tier5": "5000+ Stück"
-    },
+    
     "ledSampleMoq": "MOQ für Muster: 1 Stück",
     "ledBulkMoq": "MOQ für Serienbestellung: 500 Stück (eine Erstbestellung von 100 Stück ist verhandelbar)",
     "rspLine": "Unverbindliche Preisempfehlung (ohne MwSt.): {value}"
-  },
+  ,
+    "gradeMedical": "Medizinische Klasse — für regulierte Einzelhandelsketten",
+    "gradeNonMedical": "Nicht-medizinische Klasse — für DTC- und Marktplatz-Kanäle",
+    "gradeStandard": "Standardkonfiguration",
+    "gradeLowSpec": "Konfiguration mit reduzierter Ausstattung",
+    "gradeHeader": "Konfiguration",
+    "priceHeader": "Fabrikpreis",
+    "priceOnRequest": "Auf Anfrage — Angebot anfragen",
+    "gradeNote": "Die Klasse beschreibt Netzteile und Ausführungsspezifikation, nicht eine regulatorische Zulassung. Jede Konfiguration wird nach Bestellmenge kalkuliert."},
   "stickyContact": {
     "wechatTip": "Chatten Sie auf WeChat – Antwort innerhalb von 10 Minuten",
     "whatsappTip": "Chatten Sie auf WhatsApp – Antwort innerhalb von 10 Minuten",

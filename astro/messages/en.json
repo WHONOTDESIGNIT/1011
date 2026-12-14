@@ -2407,7 +2407,7 @@
           },
           "1": {
             "label": "Unit price",
-            "value": "USD 18 to 58 per unit FOB, set by the platform and the configuration. The volume tier sets the discount off that model's list price, quoted on the proforma invoice."
+            "value": "Quoted per configuration and order volume, FOB Shenzhen. The volume tier and the agreed discount are shown on the proforma invoice."
           },
           "2": {
             "label": "Private mould",
@@ -5795,10 +5795,9 @@
           "sessionTime": "Session time",
           "coverage": "Application area",
           "rsp": "Suggested retail price (excl. VAT)",
-          "price": "Factory unit price (USD)",
           "bestFor": "Best for"
         },
-        "priceNote": "Unit prices shown are USD per unit for the quantity bands listed; open a product page for the full ladder.",
+        "priceNote": "Factory unit pricing is quoted per configuration and volume - open a product page to send an enquiry.",
         "panelNote": "Looking for the tabletop panel instead? See the F618 LED light therapy panel."
       },
       "app": "App",
@@ -8809,6 +8808,10 @@
       "tagline": "High-Efficiency IPL Device",
       "description": "The Alpha IPL device is designed for efficient at-home sessions, with a single-lamp architecture and stable, repeatable energy delivery for private-label programs.",
       "specs": {
+        "clearance": {
+          "label": "FDA 510(k) clearance",
+          "value": "K222537"
+        },
         "type": {
           "label": "Type",
           "value": "Home-use IPL (single quartz lamp)"
@@ -8940,6 +8943,10 @@
       "tagline": "Sensitive-Skin Positioning",
       "description": "Emerald IPL is designed for sensitive-skin positioning, with a gentle energy density range and a safety-first treatment approach.",
       "specs": {
+        "clearance": {
+          "label": "FDA 510(k) clearance",
+          "value": "K222537"
+        },
         "type": {
           "label": "Type",
           "value": "Home-use IPL (single quartz lamp)"
@@ -9175,7 +9182,7 @@
           "description": "Available in Travel White, Blush Pink, and Mint for a stylish look."
         }
       },
-      "priceNote": "Standard power adaptor version is also available, with volume pricing from USD 26.29 to 25.99 per unit depending on quantity.",
+      "priceNote": "A standard power adaptor version (12V3A, 1.5 m cord) is also available; pricing is quoted per configuration and volume.",
       "badge": "Portable",
       "colors": [
         "Travel White",
@@ -9854,7 +9861,7 @@
           "description": "Built-in eye cups shield the eyes during use, and the mask switches itself off when the session ends."
         }
       },
-      "priceNote": "Unit prices are EXW, in USD per unit, for the quantities shown. Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
+      "priceNote": "Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
       "badge": "4 Wavelengths",
       "colors": [
         "White / Gold"
@@ -9972,7 +9979,7 @@
           "description": "Supplied with a handheld remote controller, eye shade, charging cable and user manual."
         }
       },
-      "priceNote": "Unit prices are EXW, in USD per unit, for the quantities shown. Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
+      "priceNote": "Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
       "badge": "7 Colours + NIR",
       "colors": [
         "Rose golden (customizable)"
@@ -10106,25 +10113,11 @@
           "description": "A folding rear support leg sets the panel at the angle you need, and it runs from the supplied 12 V adapter."
         }
       },
-      "priceNote": "Unit prices are EXW, in USD per unit, for the quantities shown. Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
+      "priceNote": "Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
       "badge": "Tabletop Panel",
       "colors": [
         "White / light grey"
       ]
-    },
-    "priceTierQuantities": {
-      "tier1": "1-499 units (sample & validation price)",
-      "tier2": "500-999 units",
-      "tier3": "1000-2999 units",
-      "tier4": "3000-4999 units",
-      "tier5": "5000+ units"
-    },
-    "ledTierQuantities": {
-      "tier1": "1-499 units (sample & validation price)",
-      "tier2": "500-999 units",
-      "tier3": "1000-2999 units",
-      "tier4": "3000-4999 units",
-      "tier5": "5000+ units"
     },
     "ledSampleMoq": "Sample MOQ: 1 unit",
     "ledBulkMoq": "Bulk MOQ: 500 units (a 100-unit initial order is open to discussion)",
@@ -10133,17 +10126,21 @@
     "sampleSupport": "Sample Support",
     "factoryDirect": "Factory Direct",
     "pricingPayment": "Pricing & Payment",
-    "perUnit": "/ unit",
-    "pricingRange": "Starting price for {firstQty}. Volume pricing drops to USD {lastPrice} at {lastQty}.",
-    "contactForQuote": "Contact for quote",
+    "contactForQuote": "Request a quote",
     "pricingDepends": "Pricing depends on sampling scope, cosmetics, packaging, and validation requirements.",
     "commercialBaseline": "Commercial baseline",
     "warrantyExtension": "Standard warranty is 12 months. Coverage can be extended to 48 months at USD 5 per unit, charged per device on the order.",
     "clearedBadge": "FDA 510(k) cleared — K222537",
+    "gradeMedical": "Medical grade — for regulated retail chains",
+    "gradeNonMedical": "Non-medical grade — for DTC and marketplace channels",
+    "gradeStandard": "Standard configuration",
+    "gradeLowSpec": "Low-specification configuration",
+    "gradeHeader": "Configuration",
+    "priceHeader": "Factory price",
+    "priceOnRequest": "On request — start an inquiry",
+    "gradeNote": "Grade describes the power supply and the build specification, not a regulatory clearance. Every configuration is quoted per order volume.",
     "sampleMoq": "Sample MOQ: 1 unit",
     "bulkMoqLabel": "Bulk MOQ: 500 units",
-    "quantityHeader": "Quantity",
-    "unitPriceHeader": "Unit Price (USD)",
     "acceptedPaymentMethods": "Accepted Payment Methods",
     "paymentMethodsDescription": "We support PayPal, bank transfer, Stripe, Alipay, and card payments for Mastercard, VISA, JCB, Discover, Diners Club, and American Express credit or debit cards.",
     "paymentMethods": [
@@ -10260,45 +10257,6 @@
         "title": "Scope Note",
         "intro": "These are home-use & salon IPL devices for hair removal, designed for lifestyle & beauty brands, retail chains, and IPL niche senior players — helping their brand members and followers remove unwanted hair with a safer, more comfortable, and more convenient experience.",
         "criteria": "If you are a Shopify dropshipper or a hobbyist looking for a zero-cost logo printing service, or if you are not willing to meet the bulk customization minimum of 500 units, we are not your supplier."
-      },
-      "hud": {
-        "kicker": "The numbers behind the claim",
-        "title": "iShine by the numbers",
-        "metrics": [
-          {
-            "value": "15",
-            "label": "OEM/ODM platforms"
-          },
-          {
-            "value": "999,000",
-            "label": "flashes per lamp"
-          },
-          {
-            "value": "9",
-            "label": "energy levels, max"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "treatment window"
-          },
-          {
-            "value": "12 mo",
-            "label": "warranty, extendable to 48 months"
-          },
-          {
-            "value": "500",
-            "label": "units MOQ for a production run"
-          },
-          {
-            "value": "$169–$229",
-            "label": "suggested retail window (RSP)"
-          },
-          {
-            "value": "from $23.20",
-            "label": "factory-direct unit price"
-          }
-        ],
-        "note": "RSP (excl. VAT) is the suggested retail range of our five flagship platforms. Factory unit pricing runs $20–$70 depending on platform, BOM and volume."
       },
       "scqa": {
         "kicker": "Why this page reads differently",
@@ -10427,7 +10385,7 @@
           },
           {
             "title": "Factory-direct pricing",
-            "body": "Unit pricing runs $20–$58 depending on platform, BOM and volume — the same numbers we use with our own brands."
+            "body": "Unit pricing is quoted per platform, BOM and volume - the same basis we use with our own brands."
           },
           {
             "title": "Samples & OEM",

@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "単価",
-            "value": "1 個あたり USD 18～58（FOB）。プラットフォームと仕様により決まります。数量帯によりそのモデルの定価からの割引率が決まり、プロフォーマインボイスに記載します。"
+            "value": "構成と注文数量に応じてお見積り、FOB Shenzhen。数量帯と合意した割引率はプロフォーマインボイスに記載します。"
           },
           "2": {
             "label": "専用金型",
@@ -5642,10 +5642,10 @@
           "sessionTime": "1回の使用時間",
           "coverage": "適用部位",
           "rsp": "希望小売価格(税別)",
-          "price": "工場単価(USD)",
+          
           "bestFor": "適した用途"
         },
-        "priceNote": "表示単価は記載の数量帯における1台あたりのUSD価格です。全数量の価格表は製品ページをご覧ください。",
+        "priceNote": "工場の単価は構成と数量に応じてお見積りします。お問い合わせは製品ページからお送りください。",
         "panelNote": "卓上型パネルをお探しの場合は、F618 LED光療法パネルのページをご覧ください。"
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "RoseSkinCoのベストセラー",
       "description": "Lumi IPLは、RoseSkinCoのためにiShineが開発したカスタム光エステ脱毛器です。RoseSkinCoの初期のOGモデルと差別化を図り、米国のプレミアムIPLカテゴリーで競争する次世代Lumiとして設計・開発・製造されています。",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) 認証",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "タイプ",
           "value": "家庭用IPL（シングル石英ランプ）"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "高効率光エステ脱毛器",
       "description": "Alpha 光エステ脱毛器は、サファイア氷冷感の冷却サポートと安定した反復照射エネルギーを備え、効率的な自宅ケアセッションとプライベートブランドプログラムのために設計されています。",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) 認証",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "タイプ",
           "value": "家庭用IPL（シングル石英ランプ）"
@@ -8623,8 +8631,8 @@
           "description": "2-5 J/cm²のエネルギー密度範囲と5段階の設定により、柔軟なトリートメントプログラムに対応します。"
         },
         "sapphireIceFeelingCooling": {
-          "title": "サファイア氷感冷却",
-          "description": "冷却サポートにより快適性が向上し、周囲温度25°Cの環境では通常5°Cを目標とします。"
+          
+          
         },
         "longLastingLamp": {
           "title": "長寿命ランプ",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "敏感肌向けの高度な冷却",
       "description": "Emerald IPLは、サファイア氷感冷却と穏やかなエネルギー密度域を備え、敏感肌向けに設計されています。",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) 認証",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "種類",
           "value": "家庭用IPL（シングル石英ランプ）"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "サファイア氷感冷却",
-          "description": "冷却サポートにより、施術中の快適性が向上します。"
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "穏やかなエネルギー密度",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "コンパクト＆ポータブルデザイン",
       "description": "Euno IPLは、性能を損なうことなく自宅での手軽な使用を想定した、コンパクトで持ち運びに便利な光エステ脱毛器です。",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "FDA 510(k) 認証",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "種類",
           "value": "家庭用IPL（シングル石英ランプ）"
@@ -8877,7 +8893,7 @@
           "description": "トラベルホワイト、ブラッシュピンク、ミントの3色からお選びいただけます。"
         }
       },
-      "priceNote": "標準電源アダプター版もご用意しています。数量に応じて、1台あたりUSD 26.39〜22.35のボリューム価格で提供します。",
+      "priceNote": "標準電源アダプター版（12V3A、コード 1.5 m）もご用意しています。価格は構成と数量に応じてお見積りします。",
       "badge": "ポータブル",
       "colors": [
         "トラベルホワイト",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "快適なアイスフィーリング",
-          "description": "サファイアのアイスフィーリング冷却が、より敏感な部位の施術時の快適性を高めます。"
+          
+          
         },
         "safetyLockSupport": {
           "title": "セーフティロックサポート",
@@ -9428,26 +9444,20 @@
         "シャンパン"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499台（サンプル・検証価格）",
-      "tier2": "500-999台",
-      "tier3": "1000-2999台",
-      "tier4": "3000-4999台",
-      "tier5": "5000+台"
-    },
+    
     "oemOdmReady": "OEM/ODM対応",
     "sampleSupport": "サンプル対応",
     "factoryDirect": "工場直販",
     "pricingPayment": "価格とお支払い",
-    "perUnit": "/台",
-    "pricingRange": "{firstQty}の開始価格です。{lastQty}の場合、大量購入価格はUSD {lastPrice}に下がります。",
+    
+    
     "contactForQuote": "見積もりを依頼する",
     "pricingDepends": "価格はサンプリング範囲、化粧品、パッケージ、検証要件によって異なります。",
     "commercialBaseline": "商用基準価格",
     "sampleMoq": "サンプルMOQ：1台",
     "bulkMoqLabel": "まとめMOQ：500台",
-    "quantityHeader": "数量",
-    "unitPriceHeader": "単価（USD）",
+    
+    
     "acceptedPaymentMethods": "ご利用可能なお支払い方法",
     "paymentMethodsDescription": "PayPal、銀行振込、Stripe、Alipay、およびMastercard、VISA、JCB、Discover、Diners Club、American Expressのクレジットカード／デビットカード決済に対応しています。",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "これらは脱毛用の家庭用・サロン用光エステ脱毛器で、ライフスタイルブランド、美容ブランド、小売チェーン、IPLニッチ分野の熟練事業者向けに設計されています。ブランドの会員やフォロワーの皆様が、より安全で、より快適で、より便利にムダ毛を除去できるよう支援します。",
         "criteria": "無料のロゴ印刷サービスを探しているShopifyドロップシッパーや趣味の方、あるいはハウジングカラーの一括カスタマイズの最低500台を受け入れられない方には、当社は適したサプライヤーではありません。"
       },
-      "hud": {
-        "kicker": "その主張を裏付ける数字",
-        "title": "数字で見るiShine",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "OEM/ODMプラットフォーム"
-          },
-          {
-            "value": "999,000",
-            "label": "ランプあたりの照射回数"
-          },
-          {
-            "value": "9",
-            "label": "エネルギー段階（最大）"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "照射窓"
-          },
-          {
-            "value": "2年",
-            "label": "保証（最大5年まで延長可）"
-          },
-          {
-            "value": "50",
-            "label": "プライベートブランド1回あたりの最小台数"
-          },
-          {
-            "value": "$99–$299",
-            "label": "想定小売価格帯（RSP）"
-          },
-          {
-            "value": "$20から",
-            "label": "工場直販の単価"
-          }
-        ],
-        "note": "RSP（VAT別）は、5つのフラッグシッププラットフォームの想定小売価格帯です。工場直販の単価は、プラットフォーム、BOM、数量に応じて$20–$58です。"
-      },
+      
       "scqa": {
         "kicker": "このページが他と違う理由",
         "sectionKicker": "工場ページの実態",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "工場直販価格",
-            "body": "単価はプラットフォーム、BOM、数量に応じて$20〜$58です。これは自社ブランドでも使っているのと同じ数字です。"
+            "body": "単価はプラットフォーム、BOM、数量に基づいて算出します。自社ブランドに用いているのと同じ基準です。"
           },
           {
             "title": "サンプルとOEM",
@@ -10332,17 +10304,19 @@
         "ホワイト / ライトグレー"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499台（サンプル・検証価格）",
-      "tier2": "500-999台",
-      "tier3": "1000-2999台",
-      "tier4": "3000-4999台",
-      "tier5": "5000+台"
-    },
+    
     "ledSampleMoq": "サンプルMOQ: 1台",
     "ledBulkMoq": "大口MOQ: 500台(初回100台のご注文はご相談可能)",
     "rspLine": "希望小売価格(税別): {value}"
-  },
+  ,
+    "gradeMedical": "メディカルグレード — 規制のある小売チェーン向け",
+    "gradeNonMedical": "非メディカルグレード — DTC・マーケットプレイス向け",
+    "gradeStandard": "標準構成",
+    "gradeLowSpec": "ロースペック構成",
+    "gradeHeader": "構成",
+    "priceHeader": "工場価格",
+    "priceOnRequest": "お問い合わせに応じて — 見積もりを依頼",
+    "gradeNote": "グレードは電源と製造仕様を指すもので、規制当局による承認を意味しません。各構成は注文数量に応じてお見積りします。"},
   "stickyContact": {
     "wechatTip": "WeChatでチャット — 10分以内に返信します",
     "whatsappTip": "WhatsAppでチャット — 10分以内に返信します",

@@ -2397,7 +2397,7 @@
           },
           "1": {
             "label": "Đơn giá",
-            "value": "USD 18 đến 58 mỗi chiếc FOB, tùy theo nền tảng và cấu hình. Bậc số lượng quyết định mức chiết khấu so với giá niêm yết của mẫu đó, báo trong hóa đơn chiếu lệ."
+            "value": "Báo giá theo cấu hình và số lượng đặt hàng, FOB Shenzhen. Bậc số lượng và mức chiết khấu thỏa thuận được ghi trên hóa đơn chiếu lệ."
           },
           "2": {
             "label": "Khuôn riêng",
@@ -5642,10 +5642,10 @@
           "sessionTime": "Thời gian mỗi buổi",
           "coverage": "Vùng áp dụng",
           "rsp": "Giá bán lẻ đề xuất (chưa gồm VAT)",
-          "price": "Giá xuất xưởng đơn vị (USD)",
+          
           "bestFor": "Phù hợp nhất cho"
         },
-        "priceNote": "Giá hiển thị là USD/đơn vị cho các ngưỡng số lượng nêu trên; mở trang sản phẩm để xem toàn bộ bảng giá.",
+        "priceNote": "Giá đơn vị từ nhà máy được báo theo cấu hình và số lượng — mở trang sản phẩm để gửi yêu cầu báo giá.",
         "panelNote": "Bạn cần bảng đèn để bàn? Xem bảng đèn liệu pháp ánh sáng LED F618."
       }
     },
@@ -8113,7 +8113,11 @@
       "name": "Lumi IPL",
       "tagline": "Sản phẩm bán chạy nhất của RoseSkinCo",
       "description": "Lumi IPL là thiết bị do iShine sản xuất tùy chỉnh dành riêng cho RoseSkinCo. Sản phẩm được thiết kế, kỹ thuật và sản xuất như một thế hệ Lumi mới, khác biệt so với mẫu OG trước đó của RoseSkinCo và cạnh tranh trong phân khúc IPL cao cấp tại Mỹ.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Giấy phép FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Loại",
           "value": "IPL gia đình (đèn thạch anh đơn)"
@@ -8519,7 +8523,11 @@
       "name": "Alpha IPL",
       "tagline": "Thiết bị IPL hiệu suất cao",
       "description": "Thiết bị Alpha IPL được thiết kế cho các phiên điều trị tại nhà hiệu quả với hệ thống làm mát cảm giác băng sapphire và khả năng cung cấp năng lượng ổn định, lặp lại cho các chương trình nhãn riêng (private label).",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Giấy phép FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Loại",
           "value": "IPL dùng tại nhà (đèn thạch anh đơn)"
@@ -8623,8 +8631,8 @@
           "description": "Dải mật độ năng lượng 2-5 J/cm² với 5 mức cài đặt cho các chương trình điều trị linh hoạt."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Làm mát Sapphire Ice Feeling",
-          "description": "Hỗ trợ làm mát giúp tăng cường sự thoải mái, với mục tiêu điển hình là 5°C ở điều kiện môi trường 25°C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Đèn bền lâu",
@@ -8646,7 +8654,11 @@
       "name": "Emerald IPL",
       "tagline": "Làm mát tiên tiến cho da nhạy cảm",
       "description": "Emerald IPL được thiết kế hướng đến làn da nhạy cảm với hỗ trợ làm mát cảm giác băng sapphire và dải mật độ năng lượng dịu nhẹ.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Giấy phép FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Loại",
           "value": "IPL dùng tại nhà (đèn thạch anh đơn)"
@@ -8738,8 +8750,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Làm mát Sapphire Ice Feeling",
-          "description": "Hỗ trợ làm mát giúp tăng cường sự thoải mái trong các buổi điều trị."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Mật độ năng lượng dịu nhẹ",
@@ -8765,7 +8777,11 @@
       "name": "Euno IPL",
       "tagline": "Thiết kế nhỏ gọn và dễ mang theo",
       "description": "Euno IPL là thiết bị nhỏ gọn, thân thiện khi mang đi du lịch, được thiết kế để sử dụng tiện lợi tại nhà mà không ảnh hưởng đến hiệu suất.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Giấy phép FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Loại",
           "value": "IPL dùng tại nhà (đèn thạch anh đơn)"
@@ -8877,7 +8893,7 @@
           "description": "Có sẵn các màu Trắng Travel, Hồng Phấn và Xanh Mint mang lại vẻ ngoài thời trang."
         }
       },
-      "priceNote": "Phiên bản dùng bộ đổi nguồn tiêu chuẩn cũng có sẵn, với mức giá theo số lượng từ 26.39 đến 22.35 USD mỗi chiếc tùy thuộc vào số lượng đặt hàng.",
+      "priceNote": "Phiên bản dùng bộ đổi nguồn tiêu chuẩn (12V3A, dây 1,5 m) cũng có sẵn; giá được báo theo cấu hình và số lượng.",
       "badge": "Di động",
       "colors": [
         "Trắng Travel",
@@ -9106,8 +9122,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Cảm giác mát lạnh dễ chịu",
-          "description": "Khả năng làm mát cảm giác mát lạnh bằng sapphire giúp cải thiện sự thoải mái khi điều trị ở các vùng da nhạy cảm hơn."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Hỗ trợ khóa an toàn",
@@ -9428,26 +9444,20 @@
         "Champagne"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 đơn vị (giá mẫu và xác nhận)",
-      "tier2": "500-999 đơn vị",
-      "tier3": "1000-2999 đơn vị",
-      "tier4": "3000-4999 đơn vị",
-      "tier5": "5000+ đơn vị"
-    },
+    
     "oemOdmReady": "Sẵn sàng OEM/ODM",
     "sampleSupport": "Hỗ trợ mẫu",
     "factoryDirect": "Trực tiếp từ nhà máy",
     "pricingPayment": "Bảng giá & Thanh toán",
-    "perUnit": "/ đơn vị",
-    "pricingRange": "Giá khởi điểm cho {firstQty}. Giá theo số lượng giảm xuống còn USD {lastPrice} khi mua {lastQty}.",
-    "contactForQuote": "Liên hệ để nhận báo giá",
+    
+    
+    "contactForQuote": "Yêu cầu báo giá",
     "pricingDepends": "Bảng giá phụ thuộc vào phạm vi lấy mẫu, mỹ phẩm, bao bì và các yêu cầu kiểm định.",
     "commercialBaseline": "Mức giá thương mại cơ bản",
     "sampleMoq": "MOQ mẫu: 1 đơn vị",
     "bulkMoqLabel": "MOQ số lượng lớn: 500 đơn vị",
-    "quantityHeader": "Số lượng",
-    "unitPriceHeader": "Đơn giá (USD)",
+    
+    
     "acceptedPaymentMethods": "Phương thức thanh toán được chấp nhận",
     "paymentMethodsDescription": "Chúng tôi hỗ trợ thanh toán qua PayPal, chuyển khoản ngân hàng, Stripe, Alipay và thẻ tín dụng hoặc thẻ ghi nợ Mastercard, VISA, JCB, Discover, Diners Club và American Express.",
     "paymentMethods": [
@@ -9734,45 +9744,7 @@
         "intro": "Đây là các thiết bị IPL dùng tại nhà và salon để triệt lông, được thiết kế cho các thương hiệu phong cách sống & làm đẹp, chuỗi bán lẻ và những tay chơi lâu năm trong ngách IPL — giúp thành viên thương hiệu và người theo dõi của họ loại bỏ lông không mong muốn bằng trải nghiệm an toàn, thoải mái và tiện lợi hơn.",
         "criteria": "Nếu bạn là người dropship Shopify hoặc người chơi nghiệp dư tìm dịch vụ in logo miễn phí, hoặc nếu bạn không sẵn lòng chấp nhận mức tối thiểu cho tùy chỉnh số lượng lớn là 500 chiếc, thì chúng tôi không phải là nhà cung cấp của bạn."
       },
-      "hud": {
-        "kicker": "Những con số đằng sau lời khẳng định",
-        "title": "iShine qua các con số",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "Nền tảng OEM/ODM"
-          },
-          {
-            "value": "999.000",
-            "label": "lần phát sáng mỗi đèn"
-          },
-          {
-            "value": "9",
-            "label": "mức năng lượng, tối đa"
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "cửa sổ điều trị"
-          },
-          {
-            "value": "2 năm",
-            "label": "bảo hành, có thể gia hạn đến 5"
-          },
-          {
-            "value": "50",
-            "label": "đơn vị tối thiểu mỗi đợt nhãn hàng riêng"
-          },
-          {
-            "value": "$99–$299",
-            "label": "khoảng giá bán lẻ gợi ý (RSP)"
-          },
-          {
-            "value": "từ $20",
-            "label": "giá đơn vị từ nhà máy"
-          }
-        ],
-        "note": "RSP (chưa gồm VAT) là khoảng giá bán lẻ gợi ý của năm nền tảng chủ lực của chúng tôi. Giá đơn vị từ nhà máy dao động $20–$58 tùy theo nền tảng, BOM và số lượng."
-      },
+      
       "scqa": {
         "kicker": "Vì sao trang này đọc khác biệt",
         "sectionKicker": "Thực tế của trang nhà máy",
@@ -9900,7 +9872,7 @@
           },
           {
             "title": "Giá trực tiếp từ nhà máy",
-            "body": "Giá mỗi đơn vị dao động $20–$58 tùy theo nền tảng, BOM và số lượng — cùng con số chúng tôi dùng với chính các thương hiệu của mình."
+            "body": "Giá mỗi đơn vị được báo theo nền tảng, BOM và số lượng — cùng cách tính mà chúng tôi dùng cho thương hiệu của chính mình."
           },
           {
             "title": "Mẫu thử & OEM",
@@ -10332,17 +10304,19 @@
         "Trắng / xám nhạt"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 đơn vị (giá mẫu và xác nhận)",
-      "tier2": "500-999 đơn vị",
-      "tier3": "1000-2999 đơn vị",
-      "tier4": "3000-4999 đơn vị",
-      "tier5": "5000+ đơn vị"
-    },
+    
     "ledSampleMoq": "MOQ mẫu: 1 chiếc",
     "ledBulkMoq": "MOQ số lượng lớn: 500 chiếc (đơn hàng đầu 100 chiếc có thể thương lượng)",
     "rspLine": "Giá bán lẻ đề xuất (chưa gồm VAT): {value}"
-  },
+  ,
+    "gradeMedical": "Cấp y tế — dành cho chuỗi bán lẻ có quy định",
+    "gradeNonMedical": "Cấp phi y tế — dành cho kênh DTC và sàn thương mại điện tử",
+    "gradeStandard": "Cấu hình tiêu chuẩn",
+    "gradeLowSpec": "Cấu hình thông số thấp",
+    "gradeHeader": "Cấu hình",
+    "priceHeader": "Giá nhà máy",
+    "priceOnRequest": "Theo yêu cầu — yêu cầu báo giá",
+    "gradeNote": "Cấp mô tả nguồn cấp điện và thông số chế tạo, không phải giấy phép theo quy định. Mỗi cấu hình được báo giá theo số lượng đặt hàng."},
   "stickyContact": {
     "wechatTip": "Trò chuyện trên WeChat — nhận phản hồi trong vòng 10 phút",
     "whatsappTip": "Trò chuyện trên WhatsApp — nhận phản hồi trong vòng 10 phút",

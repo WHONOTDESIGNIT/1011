@@ -1885,7 +1885,7 @@
           },
           "1": {
             "label": "Preço unitário",
-            "value": "USD 18 a 58 por unidade FOB, definido pela plataforma e pela configuração. A faixa de volume define o desconto sobre o preço de lista do modelo, cotado na fatura proforma."
+            "value": "Cotado por configuração e volume de pedido, FOB Shenzhen. A faixa de volume e o desconto acordado constam na fatura proforma."
           },
           "2": {
             "label": "Molde exclusivo",
@@ -3331,7 +3331,11 @@
       "name": "Lumi IPL",
       "tagline": "O Mais Vendido da RoseSkinCo",
       "description": "O Lumi IPL é um aparelho personalizado criado pela iShine para a RoseSkinCo. Foi projetado, desenvolvido e fabricado como um Lumi de próxima geração, que se diferencia do modelo OG anterior da RoseSkinCo e compete na categoria premium de IPL dos EUA.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorização FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL de uso doméstico (lâmpada única de quartzo)"
@@ -3737,7 +3741,11 @@
       "name": "Alpha IPL",
       "tagline": "Aparelho IPL de Alta Eficiência",
       "description": "O aparelho Alpha IPL foi projetado para sessões eficientes em casa, com suporte de resfriamento com sensação de gelo de safira e entrega de energia estável e consistente para programas de marca própria.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorização FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL de uso doméstico (lâmpada única de quartzo)"
@@ -3841,8 +3849,8 @@
           "description": "Faixa de densidade de energia de 2-5 J/cm² com 5 configurações para programas de tratamento flexíveis."
         },
         "sapphireIceFeelingCooling": {
-          "title": "Resfriamento com Sensação de Gelo de Safira",
-          "description": "O suporte de resfriamento ajuda a melhorar o conforto, com temperatura-alvo típica de 5 °C em temperatura ambiente de 25 °C."
+          
+          
         },
         "longLastingLamp": {
           "title": "Lâmpada de Longa Duração",
@@ -3864,7 +3872,11 @@
       "name": "Emerald IPL",
       "tagline": "Resfriamento Avançado para Pele Sensível",
       "description": "O Emerald IPL foi projetado para peles sensíveis, com suporte de resfriamento com sensação de gelo de safira e uma faixa suave de densidade de energia.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorização FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL de uso doméstico (lâmpada única de quartzo)"
@@ -3956,8 +3968,8 @@
       },
       "features": {
         "sapphireIceFeelingCooling": {
-          "title": "Resfriamento com Sensação de Gelo de Safira",
-          "description": "O suporte de resfriamento ajuda a melhorar o conforto durante as sessões de tratamento."
+          
+          
         },
         "gentleEnergyDensity": {
           "title": "Densidade de Energia Suave",
@@ -3983,7 +3995,11 @@
       "name": "Euno IPL",
       "tagline": "Design Compacto e Portátil",
       "description": "O Euno IPL é um aparelho compacto e ideal para viagens, projetado para uso prático em casa sem comprometer o desempenho.",
-      "specs": {
+      "specs": {"clearance": {
+          "label": "Autorização FDA 510(k)",
+          "value": "K222537"
+        },
+
         "type": {
           "label": "Tipo",
           "value": "IPL de uso doméstico (lâmpada única de quartzo)"
@@ -4095,7 +4111,7 @@
           "description": "Disponível em Branco Viagem, Rosa Suave e Menta para um visual elegante."
         }
       },
-      "priceNote": "A versão com adaptador de alimentação padrão também está disponível, com preços por volume de USD 26,39 a 22,35 por unidade, dependendo da quantidade.",
+      "priceNote": "A versão com adaptador de alimentação padrão (12V3A, cabo de 1,5 m) também está disponível; o preço é cotado por configuração e volume.",
       "badge": "Portátil",
       "colors": [
         "Branco Viagem",
@@ -4324,8 +4340,8 @@
       },
       "features": {
         "comfortIceFeeling": {
-          "title": "Sensação de Gelo Confortável",
-          "description": "O resfriamento com sensação de gelo de safira ajuda a melhorar o conforto do tratamento em áreas mais sensíveis."
+          
+          
         },
         "safetyLockSupport": {
           "title": "Suporte de Bloqueio de Segurança",
@@ -4646,26 +4662,20 @@
         "Champanhe"
       ]
     },
-    "priceTierQuantities": {
-      "tier1": "1-499 unidades (preço de amostra e validação)",
-      "tier2": "500-999 unidades",
-      "tier3": "1000-2999 unidades",
-      "tier4": "3000-4999 unidades",
-      "tier5": "5000+ unidades"
-    },
+    
     "oemOdmReady": "Pronto para OEM/ODM",
     "sampleSupport": "Suporte a Amostras",
     "factoryDirect": "Direto da Fábrica",
     "pricingPayment": "Preços e Pagamento",
-    "perUnit": "/ unidade",
-    "pricingRange": "Preço inicial para {firstQty}. O preço por volume cai para USD {lastPrice} a partir de {lastQty}.",
+    
+    
     "contactForQuote": "Solicitar orçamento",
     "pricingDepends": "Os preços dependem do escopo das amostras, dos cosméticos, da embalagem e dos requisitos de validação.",
     "commercialBaseline": "Base comercial",
     "sampleMoq": "MOQ de amostra: 1 unidade",
     "bulkMoqLabel": "MOQ em volume: 500 unidades",
-    "quantityHeader": "Quantidade",
-    "unitPriceHeader": "Preço Unitário (USD)",
+    
+    
     "acceptedPaymentMethods": "Métodos de Pagamento Aceitos",
     "paymentMethodsDescription": "Aceitamos PayPal, transferência bancária, Stripe, Alipay e cartões de crédito ou débito Mastercard, VISA, JCB, Discover, Diners Club e American Express.",
     "paymentMethods": [
@@ -4956,45 +4966,7 @@
         "intro": "Estes são depiladores IPL de uso doméstico e de salão para depilação, projetados para marcas de estilo de vida e beleza, redes de varejo e players estabelecidos do nicho IPL — ajudando os membros da marca e os seguidores a remover pelos indesejados com uma experiência mais segura, confortável e conveniente.",
         "criteria": "Se você é um dropshipper de Shopify ou um hobbista procurando um serviço de impressão de logotipo sem custo, ou se não está disposto a aceitar o mínimo de 500 unidades para a personalização da carcaça, não somos o seu fornecedor."
       },
-      "hud": {
-        "kicker": "Os números por trás da afirmação",
-        "title": "iShine em números",
-        "metrics": [
-          {
-            "value": "12",
-            "label": "plataformas OEM/ODM"
-          },
-          {
-            "value": "999,000",
-            "label": "flashes por lâmpada"
-          },
-          {
-            "value": "9",
-            "label": "níveis de energia, máx."
-          },
-          {
-            "value": "3.0–3.3 cm²",
-            "label": "janela de tratamento"
-          },
-          {
-            "value": "2 anos",
-            "label": "garantia, extensível a 5"
-          },
-          {
-            "value": "50",
-            "label": "unidades mín. por lote de marca própria"
-          },
-          {
-            "value": "$99–$299",
-            "label": "faixa de varejo sugerida (RSP)"
-          },
-          {
-            "value": "a partir de $20",
-            "label": "preço unitário direto da fábrica"
-          }
-        ],
-        "note": "O RSP (sem IVA) é a faixa de varejo sugerida das nossas cinco plataformas carro-chefe. O preço unitário de fábrica varia de $20 a $58 conforme a plataforma, a BOM e o volume."
-      },
+      
       "scqa": {
         "kicker": "Por que esta página é diferente",
         "sectionKicker": "A realidade da página de fábrica",
@@ -5122,7 +5094,7 @@
           },
           {
             "title": "Preço direto da fábrica",
-            "body": "O preço unitário varia de US$ 20 a US$ 58 conforme a plataforma, a BOM e o volume — os mesmos números que usamos com as nossas próprias marcas."
+            "body": "O preço unitário é cotado por plataforma, BOM e volume — a mesma base que usamos com as nossas próprias marcas."
           },
           {
             "title": "Amostras e OEM",
@@ -5554,17 +5526,19 @@
         "Branco / cinza-claro"
       ]
     },
-    "ledTierQuantities": {
-      "tier1": "1-499 unidades (preço de amostra e validação)",
-      "tier2": "500-999 unidades",
-      "tier3": "1000-2999 unidades",
-      "tier4": "3000-4999 unidades",
-      "tier5": "5000+ unidades"
-    },
+    
     "ledSampleMoq": "MOQ de amostra: 1 unidade",
     "ledBulkMoq": "MOQ de volume: 500 unidades (um pedido inicial de 100 unidades é negociável)",
     "rspLine": "Preço de venda sugerido (sem IVA): {value}"
-  },
+  ,
+    "gradeMedical": "Grau médico — para redes varejistas regulamentadas",
+    "gradeNonMedical": "Grau não médico — para canais DTC e marketplaces",
+    "gradeStandard": "Configuração padrão",
+    "gradeLowSpec": "Configuração de especificação reduzida",
+    "gradeHeader": "Configuração",
+    "priceHeader": "Preço de fábrica",
+    "priceOnRequest": "Sob consulta — solicite um orçamento",
+    "gradeNote": "O grau descreve a fonte de alimentação e a especificação de fabricação, não uma autorização regulatória. Cada configuração é cotada conforme o volume do pedido."},
   "clientPage": {
     "meta": {
       "title": "Nossos Clientes",
@@ -5788,10 +5762,10 @@
           "sessionTime": "Duração da sessão",
           "coverage": "Área de aplicação",
           "rsp": "Preço de venda sugerido (sem IVA)",
-          "price": "Preço unitário de fábrica (USD)",
+          
           "bestFor": "Indicado para"
         },
-        "priceNote": "Os preços unitários mostrados são em USD por unidade para as faixas de quantidade listadas; abra a página do produto para ver a tabela completa.",
+        "priceNote": "O preço unitário de fábrica é cotado por configuração e volume — abra a página do produto para enviar uma consulta.",
         "panelNote": "Procurando o painel de mesa? Veja o painel de terapia de luz LED F618."
       }
     },

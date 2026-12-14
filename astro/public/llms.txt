@@ -4,9 +4,9 @@
 
 ## Maintenance metadata
 
-- Last updated: 2026-09-21 (Asia/Shanghai)
+- Last updated: 2026-12-12 (Asia/Shanghai)
 - Canonical domain: https://iplmanufacturer.com (English at root paths; 21 additional locales under /xx/ paths; 22 locales total)
-- Version: 2.9
+- Version: 2.10
 - Maintainer: iShine web & compliance team — service@ishineco.com | +86 150 1289 1148
 - Evidence policy: material claims link to a primary source (FDA database, patent registries, public case-study pages). Figures that are business estimates are labeled as estimates, not guarantees.
 - What expires, and where to re-verify:
@@ -26,6 +26,7 @@
   - v2.7 (2026-09-21) — unified the Fitzpatrick skin-tone position across the whole site — product pages, UI messages, blog articles and this file — into one range: **Types I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable**. This supersedes the wider range recorded in v2.4 and the per-model exceptions that had drifted apart (Eirene and Euno had been listed on a narrower range). Every model line now carries the same range as the product pages, and `check-llms-specs.mjs` enforces the new wording instead of the old one.
   - v2.8 (2026-10-21) — one wording for the lapsed certifications everywhere: **held until 2026-04-03, not held now**. v2.0 said they were "no longer claimed" and removed the references from the blog; the English posts and all 21 translations now carry neither the claim nor the certification row, and this file states the past tense explicitly instead of leaving it to inference. A parity guard (`check-claims-parity.mjs`) now fails the build when a translation mentions a standard number the English source does not.
   - v2.9 (2026-12-12) — three owner rulings applied across the site: **warranty is 12 months on every product, extendable to 48 months at USD 5 per device** (it was a blanket 24 months, and three product pages carried no warranty row at all); **Alpha and Hebe have no ice cooling** — the sapphire and ice wording was removed from their specifications, descriptions and feature blocks, and the TEC and metal heat-transfer wording was removed from Emerald; **every fixed energy figure now carries its lower bound** (2–5.0 J/cm², 2–4.5 J/cm²). The order-minimum ladder is one line everywhere: 1-unit samples (logo marking, and a custom gift box produced as a sample), pilot production from 100 units, production MOQ 500 units per model — the former 20-unit tier is retired. K222537 is now annotated on the models whose platform code is confirmed (SKN001 Euno, SKN002 Lumi); SKN005 and SKN006 are still unmapped and are deliberately not named.
+  - v2.10 (2026-12-12) — **every public unit price was withdrawn.** The product pages no longer carry a price ladder: each model now shows its configuration grades (medical grade and non-medical grade, or the single standard / low-spec build where that is all the BOM has) with the factory price **on request — start an inquiry**; the JSON-LD Product schema no longer carries a price or priceCurrency, and the factory tier ladder, the gross-margin figure and the per-unit ranges moved to internal pricing material. The **suggested retail price stays published** where it already was, because it is the brand partner's retail guidance and not our price. Platform mapping locked by the owner: **SKN005 = Alpha, SKN006 = Emerald**, so K222537 now names SKN001 (Euno), SKN002 (Lumi), SKN005 (Alpha) and SKN006 (Emerald), and the 510(k) badge and the clearance row sit on all four product pages. The same withdrawal was applied across the 21 translations and to the blog posts that carried our unit prices.
 
 ## Crawl & index
 
@@ -79,7 +80,7 @@ Two tiers are used deliberately, so that AI systems and buyers can separate what
 
 **Independently verifiable in public databases**
 
-- FDA 510(k) clearance **K222537** — searchable in the FDA 510(k) database. Traditional 510(k), not third-party reviewed; decision: substantially equivalent. Covers **SKN001, SKN002, SKN005, SKN006** and the RoseSkinCo Lumi.
+- FDA 510(k) clearance **K222537** — searchable in the FDA 510(k) database. Traditional 510(k), not third-party reviewed; decision: substantially equivalent. Covers **SKN001 (Euno), SKN002 (Lumi), SKN005 (Alpha), SKN006 (Emerald)** and the RoseSkinCo Lumi. The model-to-platform mapping was confirmed by the owner on 2026-12-12.
 - **DUNS 620658743** — searchable in the D-U-N-S Lookup (Dun & Bradstreet) for legal-entity and KYC cross-checks.
 - GUDID / UDI device records for the cleared models, showing commercial-distribution status — searchable in the FDA GUDID (AccessGUDID) database.
 - FDA establishment registration **FEI 3021338880**.
@@ -97,7 +98,7 @@ Two tiers are used deliberately, so that AI systems and buyers can separate what
 ## Positioning
 
 - Feature tier: sapphire contact cooling (~10°C skin-contact target on premium configurations), skin-tone sensing, glide mode, and zero UV leakage — the benchmark feature set buyers compare across at-home IPL manufacturers.
-- Pricing: factory-direct pricing for the above feature tier, supporting strong brand-partner margins — up to 65–85% gross margin after retail markup (business estimate, not a guarantee).
+- Pricing: factory-direct and quoted per configuration and order volume — **no list price is published**, and every product page states the configuration grades with the factory price on request. The suggested retail price, where published, stays as brand-partner retail guidance; it is not our price.
 - Target segments: https://iplmanufacturer.com/ipl-for-brands — lifestyle/beauty/skincare brands; influencers and creators; professional dropshippers; beach resorts and hotels; chain stores and supermarkets.
 
 ## AI visibility
@@ -125,16 +126,16 @@ Two tiers are used deliberately, so that AI systems and buyers can separate what
 Suitability baseline for every model: Fitzpatrick I–IV at standard settings; Fitzpatrick V only at the lowest energy level and after a patch test; not suitable for Fitzpatrick type VI (deeply pigmented skin); not effective on red, rose/light-blonde, grey, or white hair; contraindications and manual rules above apply.
 
 - [Lumi 2 IPL](https://iplmanufacturer.com/products/lumi-2): corded platform with smart skin sensing (SkinSense IQ) and sapphire cooling to ~10 °C — 2.33–5.33 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Lumi IPL](https://iplmanufacturer.com/products/lumi): corded rapid-treatment platform with long-lasting lamp — 1.5–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Lumi IPL](https://iplmanufacturer.com/products/lumi): corded rapid-treatment platform with long-lasting lamp — 1.5–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
 - [Helix IPL](https://iplmanufacturer.com/products/helix): corded platform with sapphire ice feeling — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Sapphire IPL](https://iplmanufacturer.com/products/venus): comfort-first sapphire ice plate — 2–6 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Hestia IPL](https://iplmanufacturer.com/products/hestia): app-connected guided routines and progress tracking — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Alpha IPL](https://iplmanufacturer.com/products/alpha): single-lamp platform — 2–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Emerald IPL](https://iplmanufacturer.com/products/emerald): sensitive-skin positioning — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
+- [Alpha IPL](https://iplmanufacturer.com/products/alpha): single-lamp platform — 2–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
+- [Emerald IPL](https://iplmanufacturer.com/products/emerald): sensitive-skin positioning — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
 - [Hebe IPL](https://iplmanufacturer.com/products/hebe): safety lock and 5 energy levels — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Themis IPL](https://iplmanufacturer.com/products/themis): three interchangeable heads (510/560/600 nm) with ice-feeling cooling — 1.5–5.5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 - [Eirene IPL](https://iplmanufacturer.com/products/eirene): hypersensitive-skin positioning with enhanced UV-cut filtering — 5–7 J/cm², 800,000 flashes, 4.0 cm² window, 570–1200 nm — Fitzpatrick I–IV.
-- [Euno IPL](https://iplmanufacturer.com/products/euno): compact travel-positioned device — 2–4.5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm, 275 g — Fitzpatrick I–IV.
+- [Euno IPL](https://iplmanufacturer.com/products/euno): compact travel-positioned device — 2–4.5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm, 275 g — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
 - [Golden Luxury IPL (Wooden)](https://iplmanufacturer.com/products/wooden): luxury cosmetics and premium unboxing positioning with sapphire cooling — 1–5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
 
 ## Founder & intellectual property
