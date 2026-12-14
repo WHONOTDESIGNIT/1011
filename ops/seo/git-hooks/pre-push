@@ -1,0 +1,44 @@
+#!/bin/sh
+# ops/seo/git-hooks/pre-push
+#
+# 推送前跑一次「源级标题宽度检查」，拦住会在 Netlify 上把 meta-length 棘轮推坏的新内容。
+#
+# 起因（2026-12-14）：PR #164 的韩/日两篇博客标题字符数合格、显示宽度越界，
+# 合并后 main 的 Netlify 构建失败（标题超标 2867 > 基线 2865）。
+# 完整构建要 5–8 分钟，不适合放进钩子；本钩子调用的脚本只读源文件，秒级完成。
+#
+# 覆盖范围有限，**不代替完整构建**：
+#   · 精确检查本次改动到的博客 MDX frontmatter title
+#   · 改动到 messages/*.json、src/pages/**、src/lib/seo-title.ts 时只打印提醒
+#
+# 安装（每个 clone 一次，与 pre-commit 相同）：
+#     git config core.hooksPath ops/seo/git-hooks
+#
+# 绕过（尽量别用，优先改短标题）：
+#     git push --no-verify
+
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+CHECK="$REPO_ROOT/astro/scripts/check-new-titles.mjs"
+
+# 脚本不在（例如旧 clone）→ 不拦，只提示。
+if [ ! -f "$CHECK" ]; then
+  echo "pre-push: 未找到 astro/scripts/check-new-titles.mjs，跳过标题宽度检查" >&2
+  exit 0
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-push: 未找到 node，跳过标题宽度检查（装 node 后可启用）" >&2
+  exit 0
+fi
+
+cd "$REPO_ROOT"
+if ! node "$CHECK" --repo "$REPO_ROOT" --base "${DSH_TITLE_BASE:-origin/main}"; then
+  echo "" >&2
+  echo "pre-push: 标题宽度检查未通过（见上方明细）。" >&2
+  echo "  改短对应标题后重试；确需放行用 git push --no-verify，并在提交信息里写明理由。" >&2
+  exit 1
+fi
+
+exit 0
