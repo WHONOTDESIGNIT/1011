@@ -105,3 +105,46 @@ node scripts/check-llms-coverage.mjs                  # 期望 exit 1 并点名�
 - 不要为了让构建通过而放宽守卫的判定条件 —— 守卫失败通常是对的。
 - 不要手工编辑 `astro/dist/_redirects`（构建期整体覆盖，见 `scripts/flatten-html.mjs` 注释）。
 - 不要在不确认 `dist/` 状态的情况下重跑单条守卫并下结论。
+
+---
+
+## 5. meta-length 棘轮红掉（标题超标数 > 基线）
+
+**症状**：Netlify 构建失败，报 `❌ 标题/描述长度比基线更差：标题超标 N > 基线 M（+K）`。
+
+**先分清是谁引入的**：棘轮比的是 `astro/scripts/baseline.json` 里的 `metaLength`，
+而这个数是**上一次有人跑 `--update` 时**的实测值。合并后红掉，通常不是当前分支的错，
+而是先合进来的另一个 PR 越界了。
+
+```powershell
+# 本分支与 main 的差异：谁带来了越界标题
+git -C <repo> fetch origin
+git -C <repo> log --oneline HEAD..origin/main
+git -C <repo> diff --name-status HEAD origin/main
+```
+
+**已确认的根因（2026-12-14）**：`astro/src/lib/seo-title.ts` 的 `buildFinalTitle()`
+曾用 `candidate.length <= TITLE_MAX`（**字符数**）决定是否追加 ` | iShine`，
+而守卫 `check-meta-length.mjs` 量的是**显示宽度**（CJK 记 2）。
+韩/日文标题字符数远小于 60，于是被追加 9 宽的尾缀，最终宽度 64 / 63 冲破 60。
+即：**任何 CJK 新文章都会踩这个坑**，不是个别标题写得不好。
+
+现已改为按显示宽度判断（`displayWidth`）。该条件只会比旧条件更严格，
+只会取消「加了尾缀就超 60 宽」的尾缀，取消后宽度仍 ≥ 52，
+所以**超标数只降不升**，不存在把棘轮推坏的风险。
+
+**处理顺序**：
+
+1. 先按上面确认越界内容来自哪个提交。
+2. 修**生成逻辑**（`seo-title.ts`）而不是改守卫 —— 守卫判定是对的。
+3. 同步改镜像实现 `astro/scripts/audit-titles.mjs`（它不 import TS，是逐字镜像），
+   否则 `--preview` 会继续给出与线上不一致的预测。
+4. 只有在内容确实必须更长时，才用 `npm run check:meta-length -- --update` 更新基线，
+   并在提交信息里写明理由 —— 这是棘轮唯一的合法出口。
+
+**预防**：
+
+- `ops/seo/git-hooks/pre-push` 会跑 `astro/scripts/check-new-titles.mjs`（源级、秒级），
+  拦住**本次改动新引入**的越界博客标题。它不设基线、不管存量。
+- 它覆盖不到 `messages/*.json` 与 `src/pages/**` 的标题改动 —— 这类改动推送前请跑完整构建。
+- **不要合并 deploy preview 为红的 PR**。棘轮是部署闸门，preview 红就说明合进去会挂线上。

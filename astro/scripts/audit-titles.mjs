@@ -9,7 +9,7 @@
 //      （22 语言博客）预测规范化后的标题，输出待人工确认的候选清单（只读，绝不落库）。
 //
 // 本脚本只读不改写任何文件；所有“生成/富化”文案都需人工逐条确认后才可写库。
-// 阈值常量必须与 src/lib/seo-title.ts 保持一致（见其顶部注释）。
+// 阈值常量与宽度口径必须与 src/lib/seo-title.ts 保持一致（见其顶部注释）。
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -18,6 +18,27 @@ const BRAND_SUFFIX = '| iShine';
 const TITLE_MIN = 50;
 const TITLE_MAX = 60;
 const BRAND_RE = /ishine/i;
+
+// 显示宽度：必须与 src/lib/seo-title.ts#displayWidth 及 check-meta-length.mjs 的 width()
+// 逐字一致。2026-12-14 之前本脚本与生产代码都按字符数判断，与守卫口径分叉，
+// 导致 --preview 预测"合格"而线上渲染越界。
+function width(s) {
+  let n = 0;
+  for (const ch of s) {
+    const c = ch.codePointAt(0) ?? 0;
+    const wide =
+      (c >= 0x1100 && c <= 0x115f) ||
+      (c >= 0x2e80 && c <= 0xa4cf) ||
+      (c >= 0xac00 && c <= 0xd7a3) ||
+      (c >= 0xf900 && c <= 0xfaff) ||
+      (c >= 0xfe30 && c <= 0xfe6f) ||
+      (c >= 0xff00 && c <= 0xff60) ||
+      (c >= 0xffe0 && c <= 0xffe6) ||
+      (c >= 0x20000 && c <= 0x3fffd);
+    n += wide ? 2 : 1;
+  }
+  return n;
+}
 
 function norm(title) {
   if (!title) return '';
@@ -30,12 +51,12 @@ function buildFinalTitle(title) {
   if (!cleaned) return '';
   if (BRAND_RE.test(cleaned)) return cleaned;
   const candidate = `${cleaned} ${BRAND_SUFFIX}`;
-  return candidate.length <= TITLE_MAX ? candidate : cleaned;
+  return width(candidate) <= TITLE_MAX ? candidate : cleaned;
 }
 
 function classify(title, { excludePath } = {}) {
   const t = norm(title);
-  const len = t.length;
+  const len = width(t);
   if (!t) return { tag: 'EMPTY', len };
   if (excludePath) return { tag: 'EXCLUDED_INTERNAL', len };
   if (BRAND_RE.test(t)) return { tag: len < TITLE_MIN ? 'BRANDED_SHORT' : 'OK_WITH_BRAND', len };
@@ -89,7 +110,7 @@ function previewMode() {
     const raw = r.fixed ?? (r.formula ? `${getValue(en, r.key)} | iShine` : getValue(en, r.key));
     const current = norm(raw);
     const final = r.internal ? current : buildFinalTitle(current);
-    const len = final.length;
+    const len = width(final);
     const status =
       r.internal ? '内部页(关闭补尾)'
       : !current ? '缺 title'
@@ -115,7 +136,7 @@ function previewMode() {
       if (!m) continue;
       const raw = m[1].trim().replace(/^["']|["']$/g, '');
       const final = buildFinalTitle(raw);
-      blog.push({ locale, file, title: norm(raw), final, len: final.length, isBranded: BRAND_RE.test(norm(raw)), appended: final !== norm(raw) });
+      blog.push({ locale, file, title: norm(raw), final, len: width(final), isBranded: BRAND_RE.test(norm(raw)), appended: final !== norm(raw) });
     }
   }
 
@@ -130,7 +151,7 @@ function previewMode() {
   const out = [];
   out.push(line);
   out.push('Title 审计 · PREVIEW 模式（预测，未落库 · 待人工确认）');
-  out.push(`规则: 缺品牌补 "${BRAND_SUFFIX}"；已含品牌跳过；拼接 ≤${TITLE_MAX} 才补；目标区间 ${TITLE_MIN}–${TITLE_MAX}`);
+  out.push(`规则: 缺品牌补 "${BRAND_SUFFIX}"；已含品牌跳过；拼接后**显示宽度** ≤${TITLE_MAX} 才补；目标区间 ${TITLE_MIN}–${TITLE_MAX}（宽度单位，CJK 记 2）`);
   out.push(line);
 
   out.push('');
@@ -205,7 +226,7 @@ function distMode() {
     const excluded = /\/admin\/?$/i.test(rel) || /\/upload\/?$/i.test(rel) || /404/.test(rel);
     const c = classify(title, { excludePath: excluded });
     groups[c.tag]++;
-    if (c.tag === 'OK_WITH_BRAND' && title.length >= TITLE_MIN && title.length <= TITLE_MAX) inRangeWithBrand++;
+    if (c.tag === 'OK_WITH_BRAND' && width(title) >= TITLE_MIN && width(title) <= TITLE_MAX) inRangeWithBrand++;
     if (details[c.tag]) details[c.tag].push({ rel, title, len: c.len });
   }
 
