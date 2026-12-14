@@ -35,7 +35,12 @@ const rows = AIR_MARKETS.slice()
 const notAvailable = AIR_UNSUPPORTED.map((code) => marketName(lang, code)).join(', ');
 ---
 
-<div class="overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+<div
+  class="table-scroll overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm"
+  role="region"
+  aria-label={t(lang, 'servicesPage.airShipping.heading')}
+  tabindex="0"
+>
   <table class="w-full min-w-[720px] border-collapse text-sm">
     <thead>
       <tr class="bg-neutral-50">
@@ -65,3 +70,12 @@ const notAvailable = AIR_UNSUPPORTED.map((code) => marketName(lang, code)).join(
 <div class="mt-6 rounded-[1.75rem] border border-neutral-200 bg-white p-7 shadow-sm">
   <p class="text-sm leading-relaxed text-neutral-700">{t(lang, 'servicesPage.airShipping.bulkNote')}</p>
 </div>
+
+<style>
+  /* 720px 宽的表格在移动端横向滚动，可滚动区域没有可聚焦入口键盘用户进不去
+     （axe: scrollable-region-focusable）。tabindex="0" 提供入口，这里给可见焦点环。 */
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+</style>
