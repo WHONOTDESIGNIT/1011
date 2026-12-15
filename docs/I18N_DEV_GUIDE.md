@@ -110,6 +110,8 @@ node messages/work/pt/check_leaves.cjs   # 各语言包均有对应的校验脚�
 
 - **占位符必须原样保留**：`{companyName}`、`{productName}`、`%s`、`%d` 等。
 - **品牌名与缩写保留**：iShine、Lumi、Venus、IPL、OEM/ODM、FDA、CE 等。
+- **页面 `<title>` / meta description 也是翻译范围**：`productDetail.<slug>.meta.*` 与 `servicesPage.<page>.meta.*` 必须每个语种都有。缺键时 `t()/tMaybe()` 会静默回退英文 —— 正文是本地语、SERP 里却还是英文（2026-12-15 修过：15 个产品页 + 2 个服务页 × 21 语种）。构建守卫 `scripts/check-i18n-meta.mjs` 会在任一本地化页的 title 或 description 与英文版完全相同时失败。
+- **翻译后的 meta 长度**：`check-meta-length.mjs` 按显示宽度判定（CJK 记 2，其余记 1）——title 最终宽度须在 50–60，description ≤160。`buildFinalTitle()` 只在 title 不含 iShine、且追加 ` | iShine` 后宽度 ≤60 时才补品牌尾缀。
 - **[TODO] 骨架值**：未完成翻译的叶节点用 `[TODO]` 标记，禁止删除。
 - **语言专属规范**：
   - pt-BR：巴葡词汇（tela/celular/contato/equipe/resfriamento），禁用欧葡词汇（ecrã/telemóvel/contacto/controlo/arrefecimento）；`? ! : ;` 前不加空格；引号用 `" "`；数字用西方阿拉伯数字。

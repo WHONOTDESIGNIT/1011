@@ -26,7 +26,7 @@ export const CATEGORY_DESCRIPTION_TEMPLATES: Record<string, string> = {
   tr: '{category} kategorisindeki yazılar: iShine’dan IPL cihaz mühendisliği, üretim ve pazar notları.',
   ro: 'Articole din categoria {category}: inginerie pentru dispozitive IPL, producție și analize de piață de la iShine.',
   ar: 'مقالات فئة {category}: هندسة أجهزة إزالة الشعر بالضوء النبضي المكثف، والتصنيع، وتحليلات السوق من iShine.',
-  es: 'Artículos de la categoría {category}: ingeniería de dispositivos IPL, fabricación y análisis de mercado por iShine.',
+  'es-ES': 'Artículos de la categoría {category}: ingeniería de dispositivos IPL, fabricación y análisis de mercado por iShine.',
   fr: 'Articles de la catégorie {category} : ingénierie des appareils IPL, fabrication et analyses de marché par iShine.',
   ru: 'Статьи категории {category}: инженерия IPL-устройств, производство и обзоры рынка от iShine.',
   he: 'מאמרים בקטגוריית {category}: הנדסת מכשירי IPL, ייצור וסקירות שוק מבית iShine.',
