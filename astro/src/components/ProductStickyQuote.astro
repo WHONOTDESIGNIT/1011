@@ -1,0 +1,273 @@
+---
+/**
+ * 商品详情页「询价卡」：右列滚过长规格表时吸顶，询价入口始终可见。
+ *
+ * 为什么不用 position: sticky（这是实测结论，不是偏好）：
+ *   BaseLayout 给 html / body 设了 `overflow-x: hidden`。浏览器据此把 body 变成滚动容器，
+ *   position: sticky 的吸附参照物就变成 body 而不是视口 —— 卡片会跟着页面一起滚走。
+ *   实测（scrollY=400）：卡片 top = -316，完全没有吸住。
+ *   所以这里用 JS 把同一个元素在「流内」与「fixed」之间切换。
+ *
+ * 设计要点：
+ *   - 同一个 DOM 元素切换状态，不渲染副本 → 焦点顺序、读屏顺序、SEO 都不变，
+ *     也不会出现「看不见的副本还能被 Tab 到」。
+ *   - 吸顶时由外层 anchor 占位（--pq-height），栏内高度不变 → 没有布局跳动。
+ *   - 吸附边界 = 所在栏（data-pq-column）的底部：栏滚完立刻还原，不会飘到别的区块上。
+ *   - 偏移 84px = 固定头部 70px + 14px 间隙（trust bar 收起后头部停在 top:0）。
+ *   - 视口太矮（<620px）不吸顶，避免把正文挤没。
+ */
+import { t } from '../lib/i18n';
+import { getLocalizedPath } from '../lib/breadcrumbs';
+
+interface Props {
+  locale: string;
+  productName: string;
+  slug: string;
+}
+
+const { locale, productName, slug } = Astro.props;
+
+const WHATSAPP_NUMBER = '8615012891148';
+const quoteHref = getLocalizedPath(locale, '/contact');
+const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  `Hi iShine Team, I would like a quote for ${productName}.`
+)}`;
+const nameId = `pq-name-${slug}`;
+---
+
+<div class="pq-anchor" data-pq-anchor>
+  <aside class="pq" data-pq-card role="region" aria-labelledby={nameId}>
+    <p class="pq-name" id={nameId}>{productName}</p>
+    <div class="pq-actions">
+      <a class="pq-cta" href={quoteHref}>{t(locale, 'common.getQuote')}</a>
+      <a
+        class="pq-wa"
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener"
+        aria-label={t(locale, 'common.whatsapp')}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H12l-4 2 1-3.5A8.5 8.5 0 1112 3h.5a8.5 8.5 0 018.5 8.5z"></path>
+          <path d="M15.5 14c-.3.7-1 1.2-1.8 1-1.5-.4-2.8-1.3-3.8-2.3s-1.9-2.3-2.3-3.8c-.2-.8.3-1.5 1-1.8l.7-.4c.4-.2.8 0 1 .4l.7 1.2c.2.3.1.7-.2 1l-.4.4c-.2.2-.2.5 0 .7.6.8 1.3 1.5 2.1 2 .3.2.5.2.7 0l.4-.4c.3-.3.7-.4 1-.2l1.2.7c.4.2.6.6.4 1z"></path>
+        </svg>
+        <span>{t(locale, 'common.whatsapp')}</span>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .pq-anchor {
+    position: relative;
+  }
+
+  /* 卡片切成 fixed 后由 anchor 占位，栏内高度不变（无布局跳动） */
+  .pq-anchor[data-pq-empty] {
+    height: var(--pq-height, auto);
+  }
+
+  .pq {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--color-white, #ffffff);
+    border: 1px solid var(--color-gray-200, #e5e7eb);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(2, 3, 3, 0.06);
+  }
+
+  .pq[data-pq-pinned] {
+    position: fixed;
+    top: 84px;
+    left: var(--pq-left, 0);
+    width: var(--pq-width, auto);
+    z-index: 60;
+    animation: pq-in 0.22s ease-out;
+  }
+
+  @keyframes pq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pq-name {
+    flex: 1 1 0;
+    min-width: 3rem;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink-900, #0f172a);
+  }
+
+  .pq-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pq-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background: var(--color-primary, #563cfa);
+    color: var(--color-white, #ffffff);
+    font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .pq-cta:hover {
+    background: var(--color-blue-800, #1a2175);
+  }
+
+  .pq-cta:focus-visible {
+    outline: 2px solid var(--color-primary, #563cfa);
+    outline-offset: 2px;
+  }
+
+  .pq-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    border-radius: 100px;
+    color: var(--color-gray-700, #374151);
+    font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pq-wa svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pq-wa:hover {
+    background: var(--color-gray-50, #f9fafb);
+    border-color: var(--color-gray-400, #9ca3af);
+  }
+
+  .pq-wa:focus-visible {
+    outline: 2px solid var(--color-primary, #563cfa);
+    outline-offset: 2px;
+  }
+
+  /* 窄屏：WhatsApp 只留图标（aria-label 仍在，accessible name 不丢） */
+  @media (max-width: 520px) {
+    .pq {
+      padding: 12px 14px;
+    }
+    .pq-cta {
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+    .pq-wa {
+      padding: 9px 11px;
+    }
+    .pq-wa span {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pq[data-pq-pinned] {
+      animation: none;
+    }
+  }
+
+  @media print {
+    .pq[data-pq-pinned] {
+      position: static;
+      left: auto;
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const card = document.querySelector('[data-pq-card]');
+    const anchor = card && card.closest('[data-pq-anchor]');
+    const column = card && card.closest('[data-pq-column]');
+    if (!card || !anchor || !column) return;
+
+    // 固定头部 70px + 14px 间隙（trust bar 收起后头部停在 top:0）
+    const PIN_TOP = 84;
+    // 视口太矮就不吸顶：否则正文被压得读不下去
+    const MIN_VIEWPORT = 620;
+
+    let pinned = false;
+    let ticking = false;
+
+    const syncBox = () => {
+      const r = anchor.getBoundingClientRect();
+      anchor.style.setProperty('--pq-left', `${r.left}px`);
+      anchor.style.setProperty('--pq-width', `${r.width}px`);
+      anchor.style.setProperty('--pq-height', `${card.offsetHeight}px`);
+    };
+
+    const update = () => {
+      ticking = false;
+      const a = anchor.getBoundingClientRect();
+      const c = column.getBoundingClientRect();
+      const h = card.offsetHeight;
+      const shouldPin =
+        a.top < PIN_TOP &&              // 卡片已越过吸顶线
+        c.bottom > PIN_TOP + h + 16 &&  // 所在栏还没滚完
+        window.innerHeight >= MIN_VIEWPORT;
+      if (shouldPin === pinned) return;
+      pinned = shouldPin;
+      if (pinned) {
+        syncBox();
+        anchor.setAttribute('data-pq-empty', '');
+        card.setAttribute('data-pq-pinned', '');
+      } else {
+        anchor.removeAttribute('data-pq-empty');
+        card.removeAttribute('data-pq-pinned');
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        if (pinned) syncBox();
+        onScroll();
+      },
+      { passive: true }
+    );
+
+    syncBox();
+    update();
+  })();
+</script>
