@@ -11,6 +11,7 @@ import { LED_PRODUCT_PATHS } from '../../lib/faq-recommendations';
 import { getLumi2Technology, LUMI2_REFERENCES } from '../../lib/lumi2-skin-sensing';
 import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows } from '../../lib/payment-solutions';
 import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import ProductStickyQuote from '../../components/ProductStickyQuote.astro';
 import { getResultsContent } from '../../lib/results-content';
 
 const locale = Astro.currentLocale ?? 'en'; const { slug } = Astro.params;
@@ -712,7 +713,7 @@ const productSchema = {
         </div>
 
         {/* 右列同样是 grid 子项，加上 min-w-0 以免内部（规格值/价格/长文案）把它顶宽 */}
-        <div class="min-w-0 space-y-6">
+        <div class="min-w-0 space-y-6" data-pq-column>
           <div class="space-y-3">
             {product.badge && (
               <span class="inline-block rounded-full bg-sky-700 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
@@ -731,6 +732,8 @@ const productSchema = {
               ) : null}
             </div>
           </div>
+
+          <ProductStickyQuote locale={locale} productName={product.name} slug={slug} />
 
           <div class="rounded-[1.5rem] border border-neutral-200 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-4">
