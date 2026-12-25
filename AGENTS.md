@@ -11,6 +11,9 @@ Owner: WHONOTDESIGNIT. Remote: https://github.com/WHONOTDESIGNIT/1011
   The 22 live locale files are inside it: `astro/messages/*.json`. Nothing else under
   `astro/messages/` is live.
 - Ops scripts + credentials: `ops/seo/` (read by the Windows scheduled tasks; don't move).
+- **UI 模式卡在 `docs/research/components/`** —— 每个可复用交互一张卡（`Header.spec.md` /
+  `Hero.spec.md` / `UspAccordion.spec.md` / `ProductStickyQuote.spec.md`）：触发条件、几何、
+  DOM 契约、无障碍、踩过的坑。要复用某个交互，先读它的卡，不要逆向线上代码。
 
 ## Decisions already made (do not re-litigate)
 
