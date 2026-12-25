@@ -35,6 +35,18 @@ function get(obj, dotted) {
   return dotted.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
 }
 
+// 必填键：这些键在每个语种都必须有值，且不得与英文逐字相同（= 没翻译）。
+// About 页的 certStatus / supplyChain 两块就属于这类：英文有、21 语种全缺，
+// 本地化页面会静默回退到英文（合规声明整块变英文）。
+const REQUIRED_LOCALE_KEYS = [
+  'aboutPages.overview.certStatus.title',
+  'aboutPages.overview.certStatus.item1',
+  'aboutPages.overview.certStatus.item2',
+  'aboutPages.overview.certStatus.item3',
+  'aboutPages.overview.supplyChain.title',
+  'aboutPages.overview.supplyChain.body',
+];
+
 const problems = [];
 let checked = 0;
 
@@ -72,6 +84,24 @@ for (const [locale, keys] of Object.entries(forbidden)) {
   })(msg, '');
 }
 
+// ── 必填键检查 ────────────────────────────────────────────────
+for (const file of readdirSync(MESSAGES)) {
+  if (!file.endsWith('.json')) continue;
+  const locale = file.replace(/\.json$/, '');
+  if (locale === 'en') continue;
+  const msg = JSON.parse(readFileSync(path.join(MESSAGES, file), 'utf8'));
+  for (const key of REQUIRED_LOCALE_KEYS) {
+    const value = get(msg, key);
+    if (typeof value !== 'string' || !value.trim()) {
+      problems.push(locale + ': ' + key + ' missing (localized page falls back to English)');
+      continue;
+    }
+    const enValue = get(en, key);
+    if (typeof enValue === 'string' && value === enValue) {
+      problems.push(locale + ': ' + key + ' identical to English (untranslated)');
+    }
+  }
+}
 if (problems.length) {
   console.error('❌ 语言包合规守卫未通过（' + problems.length + ' 项）');
   for (const p of problems.slice(0, 40)) console.error('   · ' + p);
@@ -79,4 +109,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log('✅ 语言包合规守卫通过：' + Object.keys(forbidden).length + ' 个语种、' + checked + ' 个认证键，无旧文案、无英文回退');
+console.log('✅ 语言包合规守卫通过：' + Object.keys(forbidden).length + ' 个语种、' + checked + ' 个认证键 + ' + REQUIRED_LOCALE_KEYS.length + ' 个必填键，无旧文案、无英文回退');
