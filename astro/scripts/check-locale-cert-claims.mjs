@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// 语言包合规守卫：21 个语种不能把英文合规文案留在认证字段里。
+//
+// 背景（2026-12-24）：提交 b88a50ba（2026-11-03）把一句英文贴牌文案写进了
+// 21 个语言包的 607 个键，其中包含 ISO 13485 / MDSAP 相关的合规字段。同一轮里
+// 21 个语种还停留在更早的文案，仍然在宣称持有医疗器械质量管理体系认证。
+// 构建全绿、没有任何守卫报警 —— 直到有人把 21 个语言包逐字比对了一遍。
+//
+// 规则：
+//   1. locale-forbidden.json 里登记的「键 -> 曾经的坏值」逐条比对，出现即失败。
+//   2. 那句被注入的英文营销文案不得出现在任何语言包的任何值里。
+//   3. 被监控的合规键在每个语种都必须有值，且不得与英文完全相同（= 没翻译）。
+//
+// 用法：node scripts/check-locale-cert-claims.mjs（只读 messages/，秒级）
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MESSAGES = process.env.LOCALE_MESSAGES_DIR || path.resolve(__dirname, '../messages');
+const FORBIDDEN = path.join(__dirname, 'locale-forbidden.json');
+
+const INJECTED =
+  'Open for beauty brands and personal care brands: private label, logo printing, and gift box customisation.';
+
+if (!existsSync(FORBIDDEN)) {
+  console.error('❌ 缺少 ' + FORBIDDEN);
+  process.exit(2);
+}
+
+const forbidden = JSON.parse(readFileSync(FORBIDDEN, 'utf8'));
+const en = JSON.parse(readFileSync(path.join(MESSAGES, 'en.json'), 'utf8'));
+
+function get(obj, dotted) {
+  return dotted.split('.').reduce((acc, k) => (acc == null ? acc : acc[k]), obj);
+}
+
+const problems = [];
+let checked = 0;
+
+for (const [locale, keys] of Object.entries(forbidden)) {
+  const file = path.join(MESSAGES, locale + '.json');
+  if (!existsSync(file)) {
+    problems.push(locale + ': 语言包缺失');
+    continue;
+  }
+  const msg = JSON.parse(readFileSync(file, 'utf8'));
+
+  for (const [key, bad] of Object.entries(keys)) {
+    checked++;
+    const now = get(msg, key);
+    if (typeof now !== 'string' || !now.trim()) {
+      problems.push(locale + ': ' + key + ' 缺失或不是字符串');
+      continue;
+    }
+    if (now === bad) {
+      problems.push(locale + ': ' + key + ' 仍是旧的坏文案（未翻译）');
+      continue;
+    }
+    const enValue = get(en, key);
+    if (typeof enValue === 'string' && now === enValue) {
+      problems.push(locale + ': ' + key + ' 与英文完全相同（未翻译）');
+    }
+  }
+
+  (function walk(value, keyPath) {
+    if (typeof value === 'string') {
+      if (value === INJECTED) problems.push(locale + ': ' + keyPath + ' 含被注入的英文营销文案');
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) walk(v, keyPath ? keyPath + '.' + k : k);
+    }
+  })(msg, '');
+}
+
+if (problems.length) {
+  console.error('❌ 语言包合规守卫未通过（' + problems.length + ' 项）');
+  for (const p of problems.slice(0, 40)) console.error('   · ' + p);
+  if (problems.length > 40) console.error('   … 其余 ' + (problems.length - 40) + ' 项');
+  process.exit(1);
+}
+
+console.log('✅ 语言包合规守卫通过：' + Object.keys(forbidden).length + ' 个语种、' + checked + ' 个认证键，无旧文案、无英文回退');
