@@ -361,7 +361,7 @@ IPL、OEM、ODM、MOQ、FDA、CE、MDSAP、ISO 13485、IEC、RoHS、GPSR、TGA�
 1. `messages/hi.json` 叶子数 = `messages/en.json` 叶子数（当前 6289），**0 缺失 / 0 多余**；键路径逐一对应。
 2. 占位符 100% 原样保留：`{companyName}` `{productName}` `{count}` `{name}` `{title}` `{total}` `{shown}` `{index}` `{firstQty}` `{lastQty}` `{lastPrice}` `%s` `%d`。
 3. 英文源为 `[TODO]` 的叶子，印地语保留 `[TODO]`；英文源非 `[TODO]` 的不得留 `[TODO]`。
-4. `develo*` 开发段建议保留英文（与 de 一致）。
+4. `develo*` 开发段**与其它语种一致地本地化**：22 个现行语种里 **21 个都译**（ar/cs/el/es/fa/fr/he/id/it/ja/ko/nl/pl/pt-BR/pt-PT/ro/ru/th/tr/vi），**只有 `de` 保留英文正文**；而 `de` 那 1,042 个 `develo*` 叶子里的 20 处差异全是合规串（FDA Clearance / CE / ISO 13485 / MDSAP / 510(k) K222537），是被合规守卫强制译出来的，不是「整段保留英文」的惯例。旁证：`astro/scripts/locale-forbidden.json` 为**每个**语种都登记了 `develoCore.clone.quality.item3.title` / `item4.desc`，说明这段本来就按「逐语种本地化」管理。
 
 ### 5.2 术语核对（对照本文件 §2）
 
