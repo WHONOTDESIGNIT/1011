@@ -6,7 +6,7 @@
 
 - Last updated: 2026-12-25 (Asia/Shanghai)
 - Canonical domain: https://iplmanufacturer.com (English at root paths; 21 additional locales under /xx/ paths; 22 locales total)
-- Version: 2.16
+- Version: 2.17
 - Maintainer: iShine web & compliance team — service@ishineco.com | +86 150 1289 1148
 - Evidence policy: material claims link to a primary source (FDA database, patent registries, public case-study pages). Figures that are business estimates are labeled as estimates, not guarantees.
 - What expires, and where to re-verify:
@@ -33,6 +33,7 @@
   - v2.14 (2026-12-25) — **each product page now publishes one indicative unit-price range.** Owner ruling P9: the lower figure is the unit price at 5,000 units and above, the upper figure the price for orders of 1–499 units; both are USD, EXW and untaxed. The configuration grade table still reads "on request"; the full tier ladder and the gross-margin figure are no longer kept in this repository; the three LED models use the ladder the owner supplied on 2026-10-13. Hebe and Golden Luxury have no ladder and keep "on request". No other figure on this file moved.
   - v2.15 (2026-12-25) — **the ISO 13485 and MDSAP statements are now written in the present tense, in all 22 locales**, per the owner's ruling of 2026-12-25: the date qualifier is gone from the footer, the team page, the home quality block, the production-assembly page, the About certification-status block and this file, and ISO 13485 and MDSAP are stated as the company's certifications everywhere they appear. This supersedes the v2.0 and v2.8 entries on this point. The same round took the certification sentence out of the footer template and put it back into the localized `teamPage.footer.certInfo` value (it was hardcoded English in every language), and aligned the FDA 510(k) wording across all 21 translations to clearance terminology — 510(k) is a clearance, never an approval.
   - v2.16 (2026-12-25) — **the certification statements carry no status qualifier anywhere in this file, and the same wording is held across all 22 locales.** The site wording is the owner's ruling of 2026-12-25 (see v2.15): ISO 13485 and MDSAP are stated as the company's certifications, with no date qualifier; the certificate-status record sits with the other machine-state records, outside this file. A new parity guard (`check-cert-claim-parity.mjs`) holds every locale to the English source on certification claims — the same set of standard numbers, no dates the English source does not have, no wording carried over from another slot — and it is written so that it never assumes the status of any certification.
+  - v2.17 (2026-12-25) — **a new Regulatory article on the December 2026 FDA 510(k) exemption for home IPL hair-removal devices, indexed in this file.** The article sets out the three conditions in 21 CFR 878.4810, the new exempt product code SKQ against the unchanged non-exempt code OHT, and the line the exemption does not move: establishment registration, device listing, a US agent, the Quality Management System Regulation, labeling and Medical Device Reporting all continue to apply. Exempt, cleared and approved are kept distinct, and no claim in the article rests on a certification status this file does not state.
 
 ## Crawl & index
 
@@ -239,6 +240,7 @@ The buying path, from first enquiry to mass production. Most useful if you are e
 - [FDA establishment registration and device listing roles](https://iplmanufacturer.com/blog/35-fda-establishment-registration-device-listing-roles-manufacturer-contract-manufacturer-foreign-exporter): what a manufacturer, contract manufacturer and foreign exporter each have to file.
 - [Do you need a Canada MDL for an IPL device](https://iplmanufacturer.com/blog/do-you-need-canada-mdl-ipl-device): when a medical device licence applies and when it does not.
 - [FDA 510(k) vs EU MDR for home IPL devices](https://iplmanufacturer.com/blog/fda-510k-vs-eu-mdr-ipl): the two regimes ask different questions, and who becomes the legal manufacturer decides the cost.
+- [FDA 510(k) exemption for home IPL devices](https://iplmanufacturer.com/blog/fda-510k-exemption-home-ipl-hair-removal-2026): the three limits in 21 CFR 878.4810, what the exemption does not cover, and where a clearance still matters.
 - [IEC 62471 photobiological safety for IPL](https://iplmanufacturer.com/blog/iec-62471-photobiological-safety-ipl): what the report measures, how to read the risk group, and how to tell it from an LED summary.
 - [IPL device EMC testing](https://iplmanufacturer.com/blog/ipl-device-emc-testing): why CISPR 14 failures start in the layout, not on the line, and what a retest costs.
 - [IPL labeling and claims](https://iplmanufacturer.com/blog/ipl-labeling-and-claims): the claim, not the hardware, decides classification; where hair removal ends and medical begins.
