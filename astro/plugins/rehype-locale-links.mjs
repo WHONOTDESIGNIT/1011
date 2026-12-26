@@ -36,7 +36,7 @@ function eachAnchor(node, cb) {
 
 /** 与 src/lib/blog.ts 的三层映射保持一致：内容目录名 ↔ URL path（小写） */
 export const SUPPORTED_LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el',
-  'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+  'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
 const DIR_TO_URL_PATH = { 'pt-BR': 'pt-br', 'pt-PT': 'pt-pt' };
 const URL_PATHS = SUPPORTED_LOCALES.map((d) => DIR_TO_URL_PATH[d] ?? d);
 

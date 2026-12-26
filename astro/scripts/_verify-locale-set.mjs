@@ -20,7 +20,7 @@ const ASTRO = path.resolve(__dirname, '..');
 const BLOG = path.join(ASTRO, 'src/content/blog');
 const PUBLIC = path.join(ASTRO, 'public');
 
-const LOCALES = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fa', 'fr', 'he', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'th', 'tr', 'vi'];
+const LOCALES = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fa', 'fr', 'he', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'th', 'tr', 'vi'];
 const REQUIRED = ['title', 'pubDate', 'author', 'category', 'translationKey'];
 const MIN_DESC = 60;
 

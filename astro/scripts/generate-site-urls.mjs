@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASTRO_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(ASTRO_ROOT, '..');
 
-const LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+const LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
 
 // 目录名（readdir 用，大小写敏感）↔ URL path 前缀（小写，Netlify Linux 友好）
 const URL_PATH_BY_DIR = { 'pt-BR': 'pt-br', 'pt-PT': 'pt-pt' };

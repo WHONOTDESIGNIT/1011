@@ -20,6 +20,7 @@ import cs from '../../messages/cs.json';
 import vi from '../../messages/vi.json';
 import de from '../../messages/de.json';
 import it from '../../messages/it.json';
+import hi from '../../messages/hi.json';
 
 type Messages = Record<string, unknown>;
 
@@ -46,6 +47,7 @@ const messagesByLocale: Record<string, Messages> = {
   vi: vi as Messages,
   de: de as Messages,
   it: it as Messages,
+  hi: hi as Messages,
 };
 
 function getValue(obj: unknown, key: string): unknown {

@@ -31,7 +31,7 @@ const DIR_CASE = { 'pt-br': 'pt-BR', 'pt-pt': 'pt-PT' };
 const dirCase = (loc) => DIR_CASE[loc] ?? loc;
 
 const LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el',
-  'pt-br', 'pt-pt', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+  'pt-br', 'pt-pt', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
 const LOCSET = new Set(LOCALES);
 
 /** 动态页：URL 前缀 → 模板文件（真值来自模板 + 该语种 messages） */

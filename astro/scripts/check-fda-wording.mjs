@@ -42,6 +42,7 @@ const APPROVAL_WORDS = {
   fa: ['تأیید', 'تایید', 'تصویب', 'تأییدشده'],
   fr: ['approuvé', 'approuvée', 'approuvés', 'approuvées'],
   he: ['אושר', 'מאושר', 'הואשר', 'אישור'],
+  hi: ['अनुमोदित', 'अनुमोदन', 'स्वीकृत', 'स्वीकृति', 'मंज़ूरी', 'अनुमति दी गई'],
   id: ['disetujui', 'persetujuan'],
   it: ['approvato', 'approvata', 'approvati', 'approvate'],
   ja: ['承認', '認可'],

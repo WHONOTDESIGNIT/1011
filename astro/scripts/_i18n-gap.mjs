@@ -18,7 +18,7 @@ const MSG = path.join(ROOT, 'astro', 'messages');
 const BLOG = path.resolve(__dirname, '../src/content/blog');
 
 const EN = 'en';
-const LOCALES = ['tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+const LOCALES = ['tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
 
 function loadJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));

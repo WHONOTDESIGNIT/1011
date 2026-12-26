@@ -35,6 +35,7 @@ export const CATEGORY_DESCRIPTION_TEMPLATES: Record<string, string> = {
   'pt-BR': 'Artigos da categoria {category}: engenharia de aparelhos IPL, fabricação e análises de mercado da iShine.',
   'pt-PT': 'Artigos da categoria {category}: engenharia de aparelhos IPL, fabrico e análises de mercado da iShine.',
   nl: 'Artikelen in de categorie {category}: IPL-apparaattechniek, productie en marktanalyses van iShine.',
+  hi: 'iShine से {category} लेख पढ़ें: ब्यूटी ब्रांडों के लिए IPL डिवाइस इंजीनियरिंग, मैन्युफैक्चरिंग और बाज़ार संबंधी टिप्पणियाँ।',
   id: 'Artikel kategori {category}: rekayasa perangkat IPL, manufaktur, dan analisis pasar dari iShine.',
   th: 'บทความในหมวด {category}: วิศวกรรมเครื่อง IPL การผลิต และบทวิเคราะห์ตลาดจาก iShine',
   pl: 'Artykuły w kategorii {category}: inżynieria urządzeń IPL, produkcja i analizy rynkowe od iShine.',

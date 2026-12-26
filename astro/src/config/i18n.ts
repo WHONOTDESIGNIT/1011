@@ -1,4 +1,4 @@
-export const SUPPORTED_LANGUAGES = ["en", "tr", "ro", "ar", "es", "fr", "ru", "he", "fa", "el", "pt-BR", "pt-PT", "nl", "id", "th", "pl", "ja", "ko", "cs", "vi", "de", "it"] as const;
+export const SUPPORTED_LANGUAGES = ["en", "tr", "ro", "ar", "es", "fr", "ru", "he", "fa", "el", "pt-BR", "pt-PT", "nl", "id", "th", "pl", "ja", "ko", "cs", "vi", "de", "it", "hi"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export interface LanguageMeta {
@@ -17,7 +17,8 @@ export interface LanguageMeta {
 // 数组顺序 = LanguageSwitcher 弹窗的展示顺序（.ls-grid 是两列 grid，默认行优先：1-2 一行、3-4 一行……）。
 // 左列（上→下）：English · עברית · Română · Ελληνικά · 한국어 · Čeština · Nederlands · Español (España) · Português (Brasil) · Bahasa Indonesia · Tiếng Việt
 // 右列（上→下）：Türkçe · Русский · Polski · Italiano · 日本語 · Deutsch · العربية · Français · Português (Portugal) · ไทย · فارسی
-// 2026-12-25 新增 हिन्दी：enabled=false = 「即将上线」占位（不生成 /hi/ 路由，FLAG_CCS 仍需补国旗规则）。
+// 2026-12-26：हिन्दी 正式上线（enabled: true）——messages/hi.json、123 篇印地语译文、
+// 守卫列表与基线重测已同批提交，/hi/ 路由随 Astro i18n.locales 一同生成。
 // 若调整或新增语言，请同步 LanguageSwitcher.astro 的 FLAG_CCS 与国旗 CSS 规则表；面板行数由条目数决定（23 项 = 12 行）。
 export const LANGUAGE_CONFIG: LanguageMeta[] = [
   { code: "en",    countryCode: "us", label: "English",     nativeName: "English",                enabled: true },
@@ -42,10 +43,8 @@ export const LANGUAGE_CONFIG: LanguageMeta[] = [
   { code: "th",    countryCode: "th", label: "Thai",        nativeName: "ไทย",                    enabled: true },
   { code: "vi",    countryCode: "vn", label: "Vietnamese",  nativeName: "Tiếng Việt",             enabled: true },
   { code: "fa",    countryCode: "ir", label: "Persian",     nativeName: "فارسی",                  enabled: true },
-  // 2026-12-25：印度语先以「即将上线」占位（enabled: false），国旗已上线；
-  // 启用（enabled: true）必须与 messages/hi.json、123 篇印地语译文、
-  // 守卫列表与基线重测同批提交，否则构建会红。
-  { code: "hi",    countryCode: "in", label: "Hindi",       nativeName: "हिन्दी",                  enabled: false },
+  // 2026-12-26：印度语正式上线（enabled: true），国旗规则已就位。
+  { code: "hi",    countryCode: "in", label: "Hindi",       nativeName: "हिन्दी",                  enabled: true },
 ];
 
 // 国家/地区 → 语言 映射（Edge Function 地理检测用）
@@ -55,6 +54,7 @@ export const COUNTRY_LANGUAGE_MAP: Record<string, SupportedLanguage> = {
   VN: "vi",
   PT: "pt-PT",
   IT: "it",
+  IN: "hi",
 };
 
 // 语言 → 区域格式化规则（Intl 日期/时间/数字/货币、时区、日历）
@@ -164,5 +164,12 @@ export const REGION_CONFIG: Record<string, RegionConfig> = {
     calendar: "gregory",
     numberingSystem: "latn",
     currency: "EUR",
+  },
+  hi: {
+    locale: "hi-IN",
+    timeZone: "Asia/Kolkata",
+    calendar: "gregory",
+    numberingSystem: "latn",
+    currency: "INR",
   },
 };

@@ -126,6 +126,7 @@ const PRIMARY_BY_LOCALE: Record<string, PaymentRegionKey[]> = {
   vi: ['vietnam'],
   th: ['thailand'],
   id: ['indonesia'],
+  hi: ['india'],
 };
 
 const DEFAULT_PRIMARY: PaymentRegionKey[] = ['global'];
