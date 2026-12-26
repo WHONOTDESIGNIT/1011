@@ -4,7 +4,7 @@ export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 export interface LanguageMeta {
   /** 语言代码（Astro 路由前缀 / getRelativeLocaleUrl 使用） */
   code: string;
-  /** 国旗对应的国家代码（自持资源 /images/flags/<cc>.png；实际 URL 由 LanguageSwitcher 的 CSS 规则表生成） */
+  /** 国旗对应的国家代码（ISO 3166-1 alpha-2；旗面以 base64 PNG 内联在 LanguageSwitcher 的 CSS 规则表里，public/images/flags/ 已于 2026-10-14 删除） */
   countryCode: string;
   /** 英文名称 */
   label: string;
@@ -14,10 +14,11 @@ export interface LanguageMeta {
   enabled: boolean;
 }
 
-// 数组顺序 = LanguageSwitcher 弹窗两列的展示顺序（列优先：先左列 11 种，后右列 11 种）。
-// 左列（上→下）：English · Türkçe · עברית · Русский · Română · Polski · Ελληνικά · Italiano · 한국어 · 日本語 · Čeština
-// 右列（上→下）：Deutsch · العربية · Nederlands · Español (España) · Français · Português (Brasil) · Português (Portugal) · Bahasa Indonesia · ไทย · Tiếng Việt · فارسی
-// 若调整或新增语言，请保持「每列语言数一致」并同步 LanguageSwitcher.astro 的 .ls-grid 行数。
+// 数组顺序 = LanguageSwitcher 弹窗的展示顺序（.ls-grid 是两列 grid，默认行优先：1-2 一行、3-4 一行……）。
+// 左列（上→下）：English · עברית · Română · Ελληνικά · 한국어 · Čeština · Nederlands · Español (España) · Português (Brasil) · Bahasa Indonesia · Tiếng Việt
+// 右列（上→下）：Türkçe · Русский · Polski · Italiano · 日本語 · Deutsch · العربية · Français · Português (Portugal) · ไทย · فارسی
+// 2026-12-25 新增 हिन्दी：enabled=false = 「即将上线」占位（不生成 /hi/ 路由，FLAG_CCS 仍需补国旗规则）。
+// 若调整或新增语言，请同步 LanguageSwitcher.astro 的 FLAG_CCS 与国旗 CSS 规则表；面板行数由条目数决定（23 项 = 12 行）。
 export const LANGUAGE_CONFIG: LanguageMeta[] = [
   { code: "en",    countryCode: "us", label: "English",     nativeName: "English",                enabled: true },
   { code: "tr",    countryCode: "tr", label: "Turkish",     nativeName: "Türkçe",                 enabled: true },
@@ -41,6 +42,10 @@ export const LANGUAGE_CONFIG: LanguageMeta[] = [
   { code: "th",    countryCode: "th", label: "Thai",        nativeName: "ไทย",                    enabled: true },
   { code: "vi",    countryCode: "vn", label: "Vietnamese",  nativeName: "Tiếng Việt",             enabled: true },
   { code: "fa",    countryCode: "ir", label: "Persian",     nativeName: "فارسی",                  enabled: true },
+  // 2026-12-25：印度语先以「即将上线」占位（enabled: false），国旗已上线；
+  // 启用（enabled: true）必须与 messages/hi.json、123 篇印地语译文、
+  // 守卫列表与基线重测同批提交，否则构建会红。
+  { code: "hi",    countryCode: "in", label: "Hindi",       nativeName: "हिन्दी",                  enabled: false },
 ];
 
 // 国家/地区 → 语言 映射（Edge Function 地理检测用）
