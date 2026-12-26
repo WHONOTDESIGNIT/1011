@@ -24,13 +24,13 @@ const pathWithoutLocale = pathHasLocale(currentPath)
 const current = LANGUAGE_CONFIG.find((l) => l.code === lang) ?? LANGUAGE_CONFIG[0];
 
 // 国旗改由 CSS 伪元素承载（2026-09-22）：本组件每页渲染 2 个实例（header + 移动菜单），
-// 每个实例 1 个 trigger + 22 个选项 —— 原来的 <img> 写法等于每页 46 个图片节点，
+// 每个实例 1 个 trigger + 23 个选项 —— 原来的 <img> 写法等于每页 46 个图片节点，
 // 既计入 Lighthouse 的 DOM 规模，也让 a11y 审计把它当成"46 个空 alt 图片"反复提示。
 // 伪元素不产生 DOM 节点、不产生 <img>、也不进入可访问性树（装饰图本就该如此），
 // 而 <a>/<button> 上原有的 aria-label / 可见语言名语义完全不变。
 // 下面这张表必须与 <style> 里的国旗规则表一一对应：新增语种若换了国旗国家代码，
 // 这里会直接让构建失败，避免出现"语种加了、旗子不显示"的静默缺口。
-const FLAG_CCS = ['us', 'tr', 'il', 'ru', 'ro', 'pl', 'gr', 'it', 'kr', 'jp', 'cz', 'de', 'sa', 'nl', 'es', 'fr', 'br', 'pt', 'id', 'th', 'vn', 'ir'];
+const FLAG_CCS = ['us', 'tr', 'il', 'ru', 'ro', 'pl', 'gr', 'it', 'kr', 'jp', 'cz', 'de', 'sa', 'nl', 'es', 'fr', 'br', 'pt', 'id', 'th', 'vn', 'ir', 'in'];
 const missingFlag = LANGUAGE_CONFIG.filter((l) => !FLAG_CCS.includes(l.countryCode));
 if (missingFlag.length) {
   throw new Error(
@@ -250,9 +250,9 @@ const localeHref = (l: string, p: string) => {
    第三轮（本次）：线上仍被报"国旗全灰"，而服务端逐项验证全部正常 —— PNG 是有效字节、
    CSS 规则正确、新 CSS 已发布、旧 CSS 已 404、CSP 为 Report-Only 不拦截、
    DOM 中 46 个 ls-flag 齐备。为彻底消除"图片需第二次请求才能显示"这一类故障，
-   改为把 22 面旗直接内联进 CSS：约 12 KB 随样式一次性下发，零额外请求、
+   改为把国旗直接内联进 CSS（现 23 面，约 12.4 KB 随样式一次性下发，零额外请求、
    不存在取不到的情况，也不受任何客户端缓存或拦截影响。
-   格式 80x60 PNG（显示 28x21 CSS px，约 2.9x 密度）。选 PNG 而非 SVG 是因为矢量版
+   格式 80x宽 PNG（显示 28x21 CSS px，约 2.9x 密度；各旗实际高度 42-58 不等，背景以 cover 裁切）。选 PNG 而非 SVG 是因为矢量版
    仅西班牙/沙特两面就接近 180 KB（国徽与书法细节），而 PNG 全量仅 7.6 KB。
    public/images/flags/ 下的独立 PNG 已随之删除，避免同一资源两处维护。 */
 .ls-flag[data-flag='us']::before { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAqCAMAAAATdiw4AAAAS1BMVEWzGUL///8KMWHsxtDZjKHGU3IMNGMgQ28nSXQ1VX1xXYBgeZiJnLP//v7CzNhGZIgRN2bl6e9RbY+xvc1wh6Prxc+Zqr709vhyX4F3rzwPAAABHklEQVRIx+2UwW7CMBQEzQD77MYkjgmh//+lvUAhFkplK4dWdA5W5rJStKvn+AFXCzYFUNcJwmSUXh+ofgBiBIZelF4fiBKBlAgkyWzp7Ou4OIBu9ODHDnQ+69lhV8fJgWGelOQNw/ulNwRaP4BiFAy9UfqhEgcxILoOEaJQ4Q2lQJgNbA6gadKz0xb4ai4351iJgw7AB7h9Lr2hlOtjLlej9IbZrA+7IRDyaGBjBs2znr2pFMMPKGkwjBCW3hDo+3wfcu49pTdcm2LYhTcdhxANLD6G/e20lbI27IbATJJ8kBKZlMgkcfeG4/DyDj68oRTvgdsjSq8O/PxYp/qXT7tNOW0feNlvysW9Ib+/5c0DjxvzB1o+bMz/cXgHvgD4OyGtUE286gAAAABJRU5ErkJggg=='); }
@@ -277,6 +277,7 @@ const localeHref = (l: string, p: string) => {
 .ls-flag[data-flag='th']::before { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAD1BMVEWlGTEtKkr09fiyP1Oysr55zkMlAAAANUlEQVRIx2NgGAVUAcZEAgYlIsGoQvwKXYgEDIJEglGFowoHlUKiU/hoSUEdhUSX4aOAKgAAbROnWeiw6CoAAAAASUVORK5CYII='); }
 .ls-flag[data-flag='vn']::before { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAALVBMVEX/AAD/6wD/dgD/BwD/LgD/swD/2wD/ywD/lAD/GQD/TAD/ggD/QQD/5AD/aABQeZ7QAAAA3UlEQVQYGe3BMUoDQRiG4RdHTIyy8Im7BjEgOcEUdiLEKoXVlnZubxEhB0hKuzT28QaKF9DGPniBPYrJEILNzvytsM9D6x9xHpveEpvuDJubH2xez7GZ9zFxVeGxOJY+sehKMywOpAcsvqQL4rLhRinlw42aJoel/sgXNMpW2hnUNHNj7UyJcXNt9T1RvUpBsSTOvSi4J8VXWitIulIwIuVIwRspHQUTUm6lvJROSXmXPq6lE1Ke9AjfOiNhX/kCXKkRcXuDmrVsdUlcZ0ownhB35wncM3GeLUerlfALhNEipD22nCoAAAAASUVORK5CYII='); }
 .ls-flag[data-flag='ir']::before { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAuCAMAAACI524uAAAASFBMVEXaAAAjn0D////pZ2ff8eT73t7rdHSDyZRIsGF4xIrdExPgJSVtv4A0pk/nV1fthobO6tWNzZzzqan4ysrkRkb509P+8/OX0qWLEptIAAABNklEQVRIx+2UgYrDIAyG3TL1om0yrXbv/6YXnbeucHdsEDg4mlI+bfw/pNSak3KZQ3gID+HfCD9azfMe83vYgiJExMl77EiIfhpAn/wkQD+QtplvCbkEfp+fzTyhrJRsg+9Ikp0SJryJXHINfgAFKC28iSHJar/Pn8z1crm0e+D6O35ufPXNWbleFNacq6LQ1tXxWq2WMMd8LqVDRbiEzE3I2VQVIRCvTWiZQEVYMt2FlIuKkBju7xCYVITMsjMi2SmzinCFNWaiHGWg9R3aWEpcrd5JqTmEF4/Kq2d5WXTP8hs/h2ytXayttcMOLA/U9/rZGHAOgGiABK4BnlAEQCBw0GdtaXG74EAwQSLg2D0AA84xd7jvMRK8zwdjQoghxviM8AWzIfSHvXEfPmPLm6OOOup/1CdX/yf+Rq7ZNAAAAABJRU5ErkJggg=='); }
+.ls-flag[data-flag='in']::before { background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA1BAMAAAAkBnF3AAAAMFBMVEU0mCr/xYoShwf/mDL///9Bnjj/woX///8TiAj/mTOgoNC3t9xmZrPS0umGhsN5eb2qpO5DAAAAB3RSTlPHx8DAwJ+fyK3tzAAAAAlwSFlzAAALEwAACxMBAJqcGAAAAJVJREFUeNpjsJxJFJjMMKpwVOFgUpgoSBQQY3AvJwqUYFN4ay1xCt+f3vOPGIU1u9fe2n2cCIWvdu3evXodYYW1p3eve7V7z3WCCmvurvr/b9Xd4wQV1t9af+7Nq9XfCZu4atWZM6tWUdNEkBvXEeFGon1NdDiCY2bXcWrGNfGpB0d6DGAgCrAyaHQQBZpGFY4qHEwKARIuSYhq9Rp6AAAAAElFTkSuQmCC'); }
 
 /* trigger 上的国旗立即加载（它是可见的当前语言标识）；面板内 44 面延迟到悬停/聚焦/展开 */
 /* 每条规则自带 background-image：面板 / trigger / 移动端一律直接生效 */
