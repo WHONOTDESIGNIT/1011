@@ -3,14 +3,14 @@
 > 适用项目：iShine Technology 官网（iplmanufacturer.com，Astro + Netlify）
 > 版本：v1.0（2026-08-18）
 > 用途：**所有语言翻译工作的唯一权威规范**。新增/修订任何语言包（messages/*.json）必须遵循本文档。
-> 关联文档：`docs/I18N_DEV_GUIDE.md`（技术接入 6 处联动）、`docs/i18n/es|ja|de-翻译规范-*.md`（各语言详细审计）
+> 关联文档：`docs/I18N_DEV_GUIDE.md`（技术接入 6 处联动）、`docs/i18n/es|ja|de|hi-翻译规范-*.md`（各语言详细审计）
 
 ---
 
 ## 一、通用翻译铁律（所有语言）
 
 ### 1.1 结构规范
-1. **键结构必须与 `messages/en.json` 完全一致**（28 顶层 key / 5151 叶子 / 247 数组），0 缺失 / 0 多余。
+1. **键结构必须与 `messages/en.json` 完全一致**（31 顶层 key / 6,289 叶子 / 264 数组，2026-12-25 实测），0 缺失 / 0 多余。
 2. **占位符必须原样保留**：`{companyName}` `{productName}` `{count}` `{name}` `{title}` `{total}` `{shown}` `{index}` `{firstQty}` `{lastQty}` `{lastPrice}` `%s` `%d`。
 3. **品牌名与缩写保留不译**：iShine、Lumi、Venus、Hestia、Alpha、Emerald、Euno、Themis、Hebe、Helix、Eirene、Golden Luxury、IPL、OEM/ODM、FDA、CE、MDSAP、MOQ、ISO 13485。
 4. **[TODO] 骨架值**：未完成翻译的叶节点用 `[TODO]` 标记，禁止删除；英文源为 [TODO] 时对应语言保留 [TODO]。
@@ -57,6 +57,15 @@
 - **UI 注意**：德语词长，窄屏需 hyphens:auto + overflow-wrap
 - 详细见 `docs/i18n/de-翻译规范-本地化分析.md`
 
+### 2.6 🇮🇳 हिन्दी（印地语，hi-IN）
+- **核心术语**：IPL hair removal device → **आईपीएल बाल हटाने वाला डिवाइस**（不译作 मशीन，那是印度零售口语，不是 B2B 语域）；hair reduction → **बाल कम करना**（不是 स्थायी बाल हटाना）；fluence → **ऊर्जा घनत्व**（不是 प्रवाह）；CE marked → **CE अंकित**（不是 CE प्रमाणित）
+- **敬语**：正式 **आप** / **आपके**（不用 तुम）
+- **合规口径**：510(k) 是 clearance 不是 approval——印地语必须表达「已获准上市/清关许可」，不得出现 approval 语义；标准号（ISO 13485 / IEC 62471 / IEC 60335-2-113 / MDR / MDSAP / RoHS / GPSR / TGA / PSE / UKCA / K 编号）逐字保留，不得增删改
+- **数字与货币**：印度式千位分组 **1,00,000**；货币 **₹ / INR**；日期 **dd/mm/yyyy**
+- **⚠ 字体**：全站没有覆盖天城文的网页字体（Manrope / Syne 均无 Devanagari 子集），印地语目前落到系统字体，跨 OS 观感不一致
+- **⚠ 宽度**：显示宽度按码点计（matra / virama 为零宽），印地语标题与描述会被**高估**，宁可改写也不要截断
+- 详细见 `docs/i18n/hi-翻译规范-基准与审计.md`
+
 ### 2.5 其他语言要点（概览）
 | 语言 | 核心术语 | 敬语 | 备注 |
 |---|---|---|---|
@@ -76,6 +85,7 @@
 | ko 韩语 | IPL 제모기 | — | KRW |
 | cs 捷克语 | IPL přístroj | vy | CZK |
 | vi 越南语 | máy triệt lông IPL | bạn | VND |
+| hi 印地语 | आईपीएल बाल हटाने वाला डिवाइस | आप | INR；印度式数字分组 1,00,000；⚠ 无网页字体覆盖天城文 |
 
 ---
 
