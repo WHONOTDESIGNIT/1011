@@ -13,6 +13,7 @@ import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows 
 import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
 import ProductStickyQuote from '../../components/ProductStickyQuote.astro';
 import { getResultsContent } from '../../lib/results-content';
+import { getPublishedPriceRangeText } from '../../lib/product-pricing';
 
 const locale = Astro.currentLocale ?? 'en'; const { slug } = Astro.params;
 // 肤色 / 毛发适配性文案（22 语种，见 src/lib/skin-hair-suitability.ts）
@@ -42,8 +43,14 @@ interface ProductData {
   gallery: string[];
   specs: { label: string; value: string }[];
   features: { title: string; description: string }[];
-  /** 公开的配置档位（message 键）。单价一律不公开，页面上统一走询盘商议。 */
+  /** 公开的配置档位（message 键）。每档的价格仍走询盘商议。 */
   grades?: string[];
+  /**
+   * 已公开的模糊价格区间（2026-12-25 裁定 P9）："$21.90 ~ $36.50"。
+   * 下限 = 5,000 台及以上那一档的单价，上限 = 1–499 台那一档的单价，USD EXW 未税。
+   * 没有 BOM 阶梯的两款（Hebe / Golden Luxury）没有这个字段。
+   */
+  priceRange?: string;
   priceNote?: string;
   /** 商用基线的两行（已本地化）：采样 MOQ 与批量 MOQ。缺省取全站共用文案 */
   commercialSample: string;
@@ -152,7 +159,7 @@ const PRODUCT_ASSETS: Record<
     gallery: string[];
     colorCount: number;
     badge?: boolean;
-    /** 该机型公开的配置档位（message 键）。单价不公开。 */
+    /** 该机型公开的配置档位（message 键）。每档的价格仍走询盘商议。 */
     grades?: string[];
     priceNote?: boolean;
     /** 覆盖商用基线两行的 message 键：[采样 MOQ, 批量 MOQ]（缺省用全站共用键） */
@@ -443,6 +450,7 @@ function buildProduct(slug: string): ProductData {
     })),
     // 档位键挂在 productDetail 命名空间下；直接传键名会让 t() 把键名本身印到页面上。
     grades: assets.grades?.map((key) => t(locale, `productDetail.${key}`)),
+    priceRange: getPublishedPriceRangeText(slug),
     priceNote: assets.priceNote ? t(locale, `${base}.priceNote`) : undefined,
     commercialSample: t(locale, assets.commercialKeys?.[0] ?? 'productDetail.sampleMoq'),
     commercialBulk: t(locale, assets.commercialKeys?.[1] ?? 'productDetail.bulkMoqLabel'),
@@ -572,8 +580,9 @@ const productSchema = {
     '@type': 'Brand',
     name: 'iShine',
   },
-  // 2026-12-12 业主裁定：不公开单价。Product schema 因此不再带 price / priceCurrency，
-  // 只保留可库存状态、退换货政策与物流信息；价格走询盘商议。
+  // 2026-12-12 业主裁定不公开单价；2026-12-25 裁定 P9 改为在页面上公开一个模糊区间。
+  // schema 仍不带 price / priceCurrency：那个区间跨配置与数量，不是可执行的报价单。
+  // 这里只保留可库存状态、退换货政策与物流信息。
   offers: {
     '@type': 'Offer',
     availability: 'https://schema.org/InStock',
@@ -739,6 +748,13 @@ const productSchema = {
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div class="text-sm font-semibold uppercase tracking-[0.18em] text-sky-600">{t(locale, 'productDetail.pricingPayment')}</div>
+                {product.priceRange ? (
+                  <div class="mt-3 rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3">
+                    <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-700">{t(locale, 'productDetail.priceRangeLabel')}</div>
+                    <div class="mt-1 text-2xl font-bold text-ink-900">{product.priceRange}</div>
+                    <p class="mt-1 text-xs leading-relaxed text-neutral-600">{t(locale, 'productDetail.priceRangeNote')}</p>
+                  </div>
+                ) : null}
                 <div class="mt-3 text-2xl font-bold text-ink-900">{t(locale, 'productDetail.contactForQuote')}</div>
                 <p class="mt-1 text-sm text-neutral-600">{t(locale, 'productDetail.pricingDepends')}</p>
                 {product.rsp ? (

@@ -1,7 +1,7 @@
 # 撤价文案批次说明 · iplmanufacturer.com（2026-12-12）
 
 > 对应裁定：`docs/rulings-2026-12-12.md` 的 **P2（公开单价全部撤下）**、**D1（按翻译规范执行）**。
-> 价格口径与内部阶梯：`docs/pricing-policy-2026-12-12.md`。
+> 价格口径：`docs/pricing-published-ranges.md`（内部阶梯与毛利口径已于 2026-12-25 移出仓库，见 `docs/rulings-2026-12-25.md`）。
 
 ## 一、这批改了什么
 
@@ -38,7 +38,7 @@
 
 ## 四、下一个人必须守住的规则
 
-1. **任何新的价格数字上站前，先看 `docs/pricing-policy-2026-12-12.md`。** 该文件是定价的唯一权威源。
+1. **任何新的价格数字上站前，先看 `docs/pricing-published-ranges.md`。** 该文件是仓库内定价的唯一权威源；完整阶梯与底价不在仓库内。
 2. 改 `astro/messages/en.json` 的价格相关键时，**22 个语种必须同一提交改完**，键结构保持完全一致（风格指南 §1.1）。
 3. 语种文件**不要整体 JSON round-trip**：en.json 会被重排键序，语种文件会丢结构（de.json 曾多出 en.json 没有的键）。用定点替换。
 4. 校验：`node scripts/_i18n-gap.mjs`（缺口）、全站单价指纹扫描（见下）、`npm run build` 全绿。
