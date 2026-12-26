@@ -47,6 +47,24 @@ const REQUIRED_LOCALE_KEYS = [
   'aboutPages.overview.supplyChain.body',
 ];
 
+// 这些键的英文值本身就是标准名（ISO 13485 / MDSAP）。标准名在任何语言里都不翻译，
+// 与英文逐字相同是正确状态，不是「没翻译」（2026-12-25 业主裁定后新增）。
+const IDENTICAL_BY_DESIGN = new Set([
+  'home.qualitySection.items.2.title',
+  'home.qualitySection.items.3.title',
+  'homepage.quality.badgeIso',
+  'homepage.quality.badgeMdsap',
+  'servicesPage.productionAssembly.standards.items.0.standard',
+  'teamPage.quality.items.iso13485.title',
+  'teamPage.quality.items.mdsap.title',
+  'teamPage.quality.badges.iso13485',
+  'teamPage.quality.badges.mdsap',
+  'develoCore.clone.quality.item3.title',
+  'develoCore.clone.quality.item4.title',
+  'develoCore.clone.quality.badgeIso',
+  'develoCore.clone.quality.badgeMdsap',
+]);
+
 const problems = [];
 let checked = 0;
 
@@ -70,7 +88,7 @@ for (const [locale, keys] of Object.entries(forbidden)) {
       continue;
     }
     const enValue = get(en, key);
-    if (typeof enValue === 'string' && now === enValue) {
+    if (typeof enValue === 'string' && now === enValue && !IDENTICAL_BY_DESIGN.has(key)) {
       problems.push(locale + ': ' + key + ' 与英文完全相同（未翻译）');
     }
   }
