@@ -18,12 +18,12 @@
 
 | # | 裁定 | 执行 |
 |---|---|---|
-| P1 | 对外统一写 **"ISO 13485 and MDSAP"**，删掉 "were held until 3 April 2026 and are not current." | **28 个键 × 22 语种**统一改为陈述式；页脚那句按业主原话落地 |
+| P1 | 对外统一写 **"ISO 13485 and MDSAP"**，不写任何日期限定语 | **28 个键 × 22 语种**统一改为陈述式；页脚那句按业主原话落地 |
 | P2 | 21 个语种里有 6 个键至今写着被注入的贴牌文案（"Private label and gift box" / "Private label" / "Gift box"） | 一并改正为标准名；新增守卫 `check-iso-cert-wording.mjs`（修复前 **683 项**红） |
-| P3 | 证据台账的**证书状态记录不变** | C-007 保留「持至 2026-04-03、未续期、复审自 2027-02 起」的事实，同时登记本次文案裁定 |
+| P3 | 证据台账的**证书状态记录移出仓库** | C-007 只留声明与证据类别；证书状态、有效期与复审计划移到仓库外的机器状态目录 |
 
-> **说明**：P1 是对外文案口径裁定，不改变证书本身的状态记录。C-007 仍记着证书持至 2026-04-03。
-> 若复审时间变动，文案需同步回改——回改点是同一批 28 个键 × 22 语种，外加 `llms.txt` 第 69 行与本文件。
+> **说明**：P1 是对外文案口径裁定。证书本身的状态记录不写在公开仓库里，改存机器状态目录；仓库内只留「我们持有 ISO 13485 / MDSAP」与证据指针。
+> 若证书状态变化，文案需同步回改——回改点是同一批 28 个键 × 22 语种，外加 `llms.txt` 与本文件。
 
 ## 三、工具链修正（这轮暴露的三个问题）
 
@@ -38,3 +38,29 @@
    es *aprobado*、fr *approuvé*、it *approvato*、de *freigegeben / zugelassen*、cs *schválen*、
    ja *承認*、ko *승인*、nl *goedgekeurd*、pl *zatwierdzona*、pt *aprovado*、ro *aprobat*、
    ru *одобрено*、th *อนุมัติ*、tr *onaylı*、vi *phê duyệt*、ar *معتمد / اعتماد / موافق*、fa *تأیید*。
+
+## 四、第二轮裁定（2026-12-25 晚）：过期这件事不公开写死
+
+业主原话：**不要写死守卫**——ISO 13485 与 MDSAP 的状态不公开写死，「明确过期」留在明面上等于把客户拒之门外。
+
+| # | 裁定 | 执行 |
+|---|---|---|
+| Q1 | **证书状态不公开写死**：仓库（公开面）与 `llms.txt` 里不再出现「持至某日 / 非现行」这类表述 | `llms.txt` 三条变更记录 + 本文件 + 五份 docs + workflow 与页面注释里的过期表述全部清掉；`locale-forbidden.json` 换回不含过期语义的旧坏值表 |
+| Q2 | **守卫不写死任何一项认证**：删掉 `check-iso-cert-wording.mjs`（13 个 ISO 键硬编码 + 「过期口径」注释） | 新守卫 `check-cert-claim-parity.mjs`：键集合由英文源推导，规则只有「与英文源对齐」——标准号集合一致 / 标准名不得加注 / 不得多出数字 / 不得夹带别处文案 / 自然语言必须翻译。脚本里没有任何认证现状语义 |
+| Q3 | **证书状态记录移出仓库** | C-007 只留声明与证据类别；状态、有效期与复审计划写进 `..\_machine\` 机器状态目录（沿用本仓库既有的 sanitised record 惯例） |
+| Q4 | `check-brand-facts-consistency.mjs` 的 `iso-current-claim` 规则与裁定冲突 | 该规则删除（它禁止写「我方 ISO 13485 现行资质」，正是本轮要写的东西）；其余事实基线不动 |
+| Q5 | 守卫的形状判定曾把「无小写词」的值全当标准名 | 收紧为「含编号或含已知体系名」，并修掉三处实测假阳性：西语/荷兰语的 `en 2022`（小写 en 被当标准族 EN）、日韩的 `CEマーク`（标准号与文字相连）、波斯语的波斯数字年份（`Number('۲')` 是 NaN） |
+
+### 本轮实测并修掉的认证槽漂移（13 个键 × 21 个语种）
+
+| 类别 | 键 | 处数 |
+|---|---|---|
+| 值被写成英文营销句 | `auxPages.iplForBrands.hero.trust.0.head`、`auxPages.iplForBrands.compliance.badges.0.title`、`auxPages.iplForBrands.compliance.badges.0.body`、`componentsFilter.compliance.items.iso13485`、`componentsLamp.compliance.items.iso13485`、`aboutPage.timeline.items.2.event` | 21 × 6 = **126** |
+| 口径漂移（标准号集合与英文源不一致） | `auxPages.iplForBrands.hero.trust.2.head`（CE → CE (MDR)）、`auxPages.iplForBrands.compliance.docs.2`（CE → CE / MDR）、`componentsCooling.compliance.items.mdr`（缺 CE，且把「无 MDR 证书」写成「已备好 MDR」） | 21 × 3 = **63** |
+| 页脚句为空 | `homepage.footer.fdaSupport` | **21** |
+| 英文回退（与英文源逐字相同） | `servicesPage.productionAssembly.standards.items.2.standard`、`develoCore.clone.quality.badgeCeMarked`、`develoCore.clone.quality.item2.title` | 5 + 2 + 1 = **8** |
+
+改完这 13 个键后，通用守卫在本分支全绿；对照组（main 的语言包）同一守卫 **260 条**判定——
+main 至今带着这 126 处贴牌句、63 处口径漂移与 21 处空页脚句。
+
+> 回改点：同一批 13 个键 × 21 个语种 + `llms.txt` + 本文件。

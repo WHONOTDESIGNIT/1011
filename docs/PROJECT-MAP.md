@@ -275,7 +275,7 @@ primary_keyword / secondary_keywords: schema 里有，但 113 篇里只有 5 篇
 ## 8. 优势（可验证的五条）
 
 1. **head 层没有技术债**。canonical / hreflang / JSON-LD / H1 / robots 五项在采样里 100% 覆盖。多数同类制造业站在这一层就是烂的，这里不是。
-2. **合规声明有守卫**。`check-claims-parity` + `check-claims-messages` + `check-claims-dist` 三道闸，译文不能凭空多出标准号；认证失效时是从 `llms.txt` 里**删除**而不是改写（ISO 13485/MDSAP 就这么处理的）。这是 E-E-A-T 层面的真资产，也是竞品最难抄的部分。
+2. **合规声明有守卫**。`check-claims-parity` + `check-claims-messages` + `check-claims-dist` 三道闸，译文不能凭空多出标准号；`check-cert-claim-parity` 再加一道，把每个语种的认证声明按英文源逐条对齐（同一批标准号、不得多出日期、不得夹带别处的文案）。这是 E-E-A-T 层面的真资产，也是竞品最难抄的部分。
 3. **`llms.txt` 是认真的**。42 KB，带证据分级（可独立核实 / 公司自述）、失效日期、变更日志。AI 引用场景下这是先手。
 4. **多语言工程做得比内容更成熟**。三层 locale 解耦、fallback rewrite、shim 记账、baseline 不变量——这套东西一般团队写不出来。
 5. **内容密度够**。113 篇 / 13.8 万英文词，中位 1,151 词，全部带 `citableSummary`。不是空站。
