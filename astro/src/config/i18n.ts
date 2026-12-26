@@ -55,6 +55,7 @@ export const COUNTRY_LANGUAGE_MAP: Record<string, SupportedLanguage> = {
   VN: "vi",
   PT: "pt-PT",
   IT: "it",
+  IN: "hi",
 };
 
 // 语言 → 区域格式化规则（Intl 日期/时间/数字/货币、时区、日历）
@@ -164,5 +165,12 @@ export const REGION_CONFIG: Record<string, RegionConfig> = {
     calendar: "gregory",
     numberingSystem: "latn",
     currency: "EUR",
+  },
+  hi: {
+    locale: "hi-IN",
+    timeZone: "Asia/Kolkata",
+    calendar: "gregory",
+    numberingSystem: "latn",
+    currency: "INR",
   },
 };
