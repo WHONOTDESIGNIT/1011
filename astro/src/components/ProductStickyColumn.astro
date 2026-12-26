@@ -1,0 +1,153 @@
+---
+/**
+ * 产品详情页左栏（图集栏）吸顶。
+ *
+ * 为什么不用 position: sticky：
+ *   BaseLayout 给 html / body 设了 `overflow-x: hidden`（首页、marketplace、meet-the-team
+ *   三个页面还各自带一份）。浏览器据此把 body 当作滚动容器，position: sticky 的吸附
+ *   参照物变成 body 而不是视口——实测 scrollY=500 时元素 top=-416，完全没有吸住。
+ *   移除全局 overflow-x 需要逐页回归（首页/博客/产品页/服务页），风险大于收益。
+ *
+ *   所以这里与 ProductStickyQuote 用同一套方案：JS 在「流内」与「fixed」之间切换。
+ *
+ * 设计要点（与右栏保持对称）：
+ *   - 同一 DOM 元素切换状态，不渲染副本 → 焦点顺序、读屏顺序、SEO 结构都不变。
+ *   - 吸顶时由外层 anchor 占位（--sp-height），栏内高度不变 → 没有布局跳动。
+ *   - 脱离边界 = 所在栏的底部：栏走完就回到原位，不会飘到别的区域。
+ *   - 偏移 84px = 固定头部 70px + 14px 间隙。
+ *   - 视口太矮不吸顶，避免把正文挤得读不下去。
+ *   - 只在桌面双栏（lg 以上）启用；移动端单列不吸顶。
+ */
+interface Props {
+  /** 断点以下不吸顶（与 Tailwind lg 对齐） */
+  minWidth?: number;
+  /** 视口高度低于此值不吸顶 */
+  minViewport?: number;
+}
+
+const { minWidth = 1024, minViewport = 620 } = Astro.props;
+---
+
+<div class="sp-anchor" data-sp-anchor>
+  <div class="sp" data-sp-card>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .sp-anchor {
+    position: relative;
+  }
+
+  /* 卡片切成 fixed 后由 anchor 占位，栏内高度不变（无布局抖动） */
+  .sp-anchor[data-sp-empty] {
+    height: var(--sp-height, auto);
+  }
+
+  .sp {
+    position: relative;
+  }
+
+  .sp[data-sp-pinned] {
+    position: fixed;
+    top: 84px;
+    left: var(--sp-left, 0);
+    width: var(--sp-width, auto);
+    z-index: 40;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sp[data-sp-pinned] {
+      animation: sp-in 0.2s ease-out;
+    }
+  }
+
+  @keyframes sp-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp[data-sp-pinned] {
+      animation: none;
+    }
+  }
+
+  @media print {
+    .sp[data-sp-pinned] {
+      position: static;
+      left: auto;
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const card = document.querySelector('[data-sp-card]');
+    const anchor = card && card.closest('[data-sp-anchor]');
+    // 栏 = 图集列的父级 grid：grid 子项默认 align-items:stretch，柱高会被拉到与兄弟栏等高，
+    // 所以边界必须用 grid（真正包住两栏的那个盒子），不能用被拉伸的列本身。
+    const gallery = card && card.closest('[data-product-gallery]');
+    const column = gallery && gallery.parentElement;
+    if (!card || !anchor || !column) return;
+
+    const PIN_TOP = 84;
+    const MIN_VIEWPORT = 620;
+    const MIN_WIDTH = 1024;
+
+    let pinned = false;
+    let ticking = false;
+
+    const syncBox = () => {
+      const r = anchor.getBoundingClientRect();
+      anchor.style.setProperty('--sp-left', r.left + 'px');
+      anchor.style.setProperty('--sp-width', r.width + 'px');
+      anchor.style.setProperty('--sp-height', card.offsetHeight + 'px');
+    };
+
+    const update = () => {
+      ticking = false;
+      const aRect = anchor.getBoundingClientRect();
+      const cRect = column.getBoundingClientRect();
+      const h = card.offsetHeight;
+      const shouldPin =
+        window.innerWidth >= MIN_WIDTH &&
+        window.innerHeight >= MIN_VIEWPORT &&
+        aRect.top < PIN_TOP &&
+        cRect.bottom > PIN_TOP + h + 16 &&
+        h < window.innerHeight - PIN_TOP - 16;
+      if (shouldPin === pinned) return;
+      pinned = shouldPin;
+      if (pinned) {
+        syncBox();
+        anchor.setAttribute('data-sp-empty', '');
+        card.setAttribute('data-sp-pinned', '');
+      } else {
+        anchor.removeAttribute('data-sp-empty');
+        card.removeAttribute('data-sp-pinned');
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (pinned) syncBox();
+      onScroll();
+    }, { passive: true });
+
+    syncBox();
+    update();
+  })();
+</script>
