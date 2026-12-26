@@ -20,7 +20,7 @@ and is a finding when it does not.
 | C-004 | EN IEC 55014-1 / 55014-2 EMC assessments | CE and UKCA EMC reports for SKN003 Pro and SKN011 only | verified, **scope-limited** | 2026-10-21 |
 | C-005 | EMC for the FDA-cleared platforms (SKN001 / SKN002 batch) | IEC 60601-1-2 (CISPR 11) test report from an accredited laboratory, medical electrical equipment | verified | 2026-10-21 |
 | C-006 | What the CNAS photobiological reports actually cite | All five reports read end to end: they cite IEC 62471:2006 and nothing else. No 60335, no 60601, no 55014 anywhere in any of them | verified — **do not attribute 2-23 to these reports** | 2026-10-21 |
-| C-007 | ISO 13485 and MDSAP company certification | **Held until 2026-04-03; not held now.** The certificates were not renewed. The site therefore states the past tense (`llms.txt`) and carries no current-tense claim: the blog posts, English and all 21 translations, no longer contain the certification sentence or the certification table row | held, not current — one wording everywhere | 2026-10-21 |
+| C-007 | ISO 13485 and MDSAP company certification | **Held until 2026-04-03; the certificates were not renewed.** Owner ruling, 2026-12-25: the site states ISO 13485 and MDSAP as the company's certifications in all 22 locales, and the "held until / not current" qualifier was removed from the footer, the team page, the home quality block, the production-assembly page, the About certification-status block and `llms.txt`. The certificate record itself is unchanged by that ruling; the re-audit is still planned from February 2027 | certificate record: held until 2026-04-03, not renewed — site wording: owner-ruled present tense (2026-12-25) | 2026-12-25 |
 
 | C-008 | Model-to-platform mapping for the K222537 clearance, used to annotate which product pages carry the FDA 510(k) clearance | Owner confirmation, 2026-12-12: **SKN001 = Euno**, **SKN002 = Lumi (the RoseSkinCo Lumi)**, plus a second owner confirmation the same day: **SKN005 = Alpha**, **SKN006 = Emerald**. SKN009Pro is not mapped and is not a released model | owner-confirmed mapping, **four models** | 2026-12-12 |
 | C-009 | **One indicative unit-price range is published per product page** (2026-12-25); the configuration grade table still reads "on request" | Owner ruling, 2026-12-25 (P9) supersedes the 2026-12-12 (P2) withdrawal of list prices. The published ranges live in `docs/pricing-published-ranges.md`; the full tier ladder and the gross-margin figure are kept **outside this repository** | owner-ruled — **any price number outside the published ranges is a regression** | 2026-12-25 |
@@ -46,7 +46,8 @@ families and is therefore wrong for the FDA-cleared platforms. Write the routes
 as two sentences, or say "the CE and UKCA platforms" explicitly.
 
 ## Open items
-  - Owner note, 2026-12-12: the ISO 13485 / MDSAP re-audit is planned to start in **February 2027**, after the factory relocation. Nothing about that plan is published; the site keeps the past-tense wording ("held until 2026-04-03, not held now") until a current certificate exists.
+  - Owner note, 2026-12-12: the ISO 13485 / MDSAP re-audit is planned to start in **February 2027**, after the factory relocation. Nothing about that plan is published.
+- Owner ruling, 2026-12-25: the site now states ISO 13485 and MDSAP in the present tense in all 22 locales; this **supersedes** the 2026-12-12 past-tense instruction for site wording. The certificate record in C-007 is unchanged (held until 2026-04-03, not renewed) — if the re-audit slips past its plan, the wording has to be revisited in the same 28 keys and in `llms.txt`.
 
 - The two sentence-level fixes these rows demanded are done on
   `content/cluster-b-ready`: "every IPL platform we build" is now "the five
