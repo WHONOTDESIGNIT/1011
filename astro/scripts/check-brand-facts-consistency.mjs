@@ -10,7 +10,8 @@
  *   - 厂房面积：1,500 m²
  *   - 成立：2021（法律实体）；团队 home-use IPL 工作可回溯到 2018
  *   - MOQ：500 units；首阶段试单 100 units
- *   - 认证：ISO 13485 / MDSAP 已于 2026-04-03 到期，不得写成现行资质
+ *   - 认证：ISO 13485 / MDSAP 按业主 2026-12-25 裁定以陈述式口径对外表述；
+ *     认证状态与有效期记录在仓库外的机器状态目录，跨语种对齐由 check-cert-claim-parity.mjs 负责
  *   - MDR：无自有证书，正在推进，不得写「持有」或「唯一」
  *
  * 用法：node scripts/check-brand-facts-consistency.mjs [--warn-only]
@@ -53,14 +54,6 @@ const RULES = [
     id: 'exclusive-mdr',
     re: /only\s+one\s+company|唯一持证|the\s+only\s+.{0,30}certificate/i,
     why: '排他性认证声明（无支撑）',
-    level: 'error',
-  },
-  {
-    id: 'iso-current-claim',
-    // 只拦截「关于我方」的现行资质声明；关键词举例（如 "ISO 13485 certified ..." 作为搜索词）
-    // 不点名 iShine / we / our 时不算断言。
-    re: /(?<![\w-])(iShine|we|our)\b.{0,80}ISO\s*13485[\s-]*(certified|compliant)|ISO\s*13485[\s-]*(certified|compliant).{0,80}(iShine|we|our)\b/i,
-    why: 'ISO 13485 已于 2026-04-03 到期，不得写成我方现行资质',
     level: 'error',
   },
   {
