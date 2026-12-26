@@ -2,6 +2,7 @@
 // 用法: node scripts/serve-dist.mjs [port]  (默认 4326)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 
 const root = join(process.cwd(), 'dist');
@@ -29,13 +30,18 @@ const server = createServer(async (req, res) => {
   try {
     let urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (urlPath.endsWith('/')) urlPath += 'index.html';
-    const filePath = normalize(join(root, urlPath));
+    let filePath = normalize(join(root, urlPath));
 
     // 防目录穿越
     if (!filePath.startsWith(root)) {
       res.writeHead(403); res.end('Forbidden'); return;
     }
 
+    // 扁平化构建产物是 foo.html；无扩展名路径回退到 .html
+    if (!existsSync(filePath) && !extname(urlPath)) {
+      const htmlPath = filePath + '.html';
+      if (existsSync(htmlPath)) filePath = htmlPath;
+    }
     let info;
     try {
       info = await stat(filePath);

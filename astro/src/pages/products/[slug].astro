@@ -12,6 +12,7 @@ import { getLumi2Technology, LUMI2_REFERENCES } from '../../lib/lumi2-skin-sensi
 import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows } from '../../lib/payment-solutions';
 import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
 import ProductStickyQuote from '../../components/ProductStickyQuote.astro';
+import ProductStickyColumn from '../../components/ProductStickyColumn.astro';
 import { getResultsContent } from '../../lib/results-content';
 import { getPublishedPriceRangeText } from '../../lib/product-pricing';
 
@@ -613,6 +614,7 @@ const productSchema = {
             overflow-x:hidden 把它变成静默裁切，看不出滚动条。加 min-w-0 后列可收缩到
             容器宽，缩略图行恢复成行内横向滚动。 */}
         <div class="min-w-0 space-y-4" data-product-gallery>
+          <ProductStickyColumn>
           <div class="overflow-hidden rounded-2xl bg-neutral-100">
             <picture>
               <source
@@ -719,6 +721,7 @@ const productSchema = {
               });
             })();
           </script>
+          </ProductStickyColumn>
         </div>
 
         {/* 右列同样是 grid 子项，加上 min-w-0 以免内部（规格值/价格/长文案）把它顶宽 */}
