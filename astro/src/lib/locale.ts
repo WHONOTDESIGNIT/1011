@@ -6,18 +6,21 @@ export const pathToLocale: Record<string, string> = {
   'pt-br': 'pt-BR',
   'pt-pt': 'pt-PT',
   es: 'es-ES',
+  hi: 'hi',
 };
 
 export const localeToPath: Record<string, string> = {
   'pt-BR': 'pt-br',
   'pt-PT': 'pt-pt',
   'es-ES': 'es',
+  hi: 'hi',
 };
 
 export const localeToHreflang: Record<string, string> = {
   'pt-BR': 'pt-BR',
   'pt-PT': 'pt-PT',
   'es-ES': 'es-ES',
+  hi: 'hi',
 };
 
 const PATH_TO_LOCALE: Array<{ prefix: string; locale: string }> = [
@@ -42,6 +45,7 @@ const PATH_TO_LOCALE: Array<{ prefix: string; locale: string }> = [
   { prefix: 'vi', locale: 'vi' },
   { prefix: 'de', locale: 'de' },
   { prefix: 'it', locale: 'it' },
+  { prefix: 'hi', locale: 'hi' },
 ];
 
 export function getPageLocale(currentLocale: string | undefined, pathname: string): string {

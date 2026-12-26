@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.join(process.cwd(), 'dist');
-const LOCALES = ['tr','ro','ar','es','fr','ru','he','fa','el','pt-br','pt-pt','nl','id','th','pl','ja','ko','cs','vi','de','it'];
+const LOCALES = ['tr','ro','ar','es','fr','ru','he','fa','el','pt-br','pt-pt','nl','id','th','pl','ja','ko','cs','vi','de','it','hi'];
 const SKIP = new Set(['404.html']);
 
 function walk(dir, acc = []) {

@@ -25,7 +25,7 @@ const URLS = path.join(REPO, 'site-urls.txt');
 const BREAKDOWN = path.join(REPO, 'site-urls.breakdown.json');
 const BASELINE = path.join(REPO, 'astro/scripts/baseline.json');
 
-const LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+const LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
 
 function walkHtml(dir, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {

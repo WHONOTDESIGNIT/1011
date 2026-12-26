@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = process.env.CLAIMS_DIST_DIR || path.resolve(__dirname, '../dist');
 
-const LOCALES = ['ar','cs','de','el','es','fa','fr','he','id','it','ja','ko','nl','pl','pt-BR','pt-PT','ro','ru','th','tr','vi'];
+const LOCALES = ['ar','cs','de','el','es','fa','fr','he','hi','id','it','ja','ko','nl','pl','pt-BR','pt-PT','ro','ru','th','tr','vi'];
 const TOP = new Set(LOCALES);
 
 const TRACKED = /(?:\b(ISO|IEC|EN|CISPR|ASTM|ANSI|JIS|KS|GB|UL|BS)\s*(?:IEC\s*)?)?\b(13485|60335|62471|55014|60601|62133|14971|10993)\b(?:[-.]\d+)*/g;

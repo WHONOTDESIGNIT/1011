@@ -180,6 +180,7 @@ const hreflangCs = absoluteLocaleUrl('cs', basePath);
 const hreflangVi = absoluteLocaleUrl('vi', basePath);
 const hreflangDe = absoluteLocaleUrl('de', basePath);
 const hreflangIt = absoluteLocaleUrl('it', basePath);
+const hreflangHi = absoluteLocaleUrl('hi', basePath);
 const pageHreflangs = hreflangs?.length
   ? hreflangs
   : [
@@ -205,6 +206,7 @@ const pageHreflangs = hreflangs?.length
       { locale: 'vi', href: hreflangVi },
       { locale: 'de', href: hreflangDe },
       { locale: 'it', href: hreflangIt },
+      { locale: 'hi', href: hreflangHi },
     ];
 const defaultHreflang = pageHreflangs.find((h) => h.locale === 'en')?.href ?? pageHreflangs[0]?.href ?? hreflangEn;
 const GOOGLE_SITE_VERIFICATION = 'Eyfk5Ty3dOOX_BJzvMRSlYcQZrToJVLY-J1yLRfPkA8';
@@ -262,7 +264,7 @@ const ogImageUrl = buildOgImage(image);
       var stored = localStorage.getItem(KEY);
       if (!stored) return;
       // URL path 前缀列表（全小写；pt-BR/pt-PT 迁移后为 pt-br/pt-pt）
-      var LANGS = ['tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-br', 'pt-pt', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'];
+      var LANGS = ['tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-br', 'pt-pt', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'];
       // localStorage 存的是标准 code（es-ES / pt-BR），跳转需映射回小写 URL path
       var CODE_PATH = { 'es-ES': 'es', 'pt-BR': 'pt-br', 'pt-PT': 'pt-pt' };
       var path = window.location.pathname;

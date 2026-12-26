@@ -66,6 +66,7 @@ export default defineConfig({
       'vi',
       'de',
       'it',
+      'hi',
     ],
     routing: {
       prefixDefaultLocale: false,
@@ -93,6 +94,7 @@ export default defineConfig({
       vi: 'en',
       de: 'en',
       it: 'en',
+      hi: 'en',
     },
   },
   // 【方案A · 2026-08-21】移除 @astrojs/netlify adapter（根因修复）：

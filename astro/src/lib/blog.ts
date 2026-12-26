@@ -63,7 +63,7 @@ type BlogFrontmatterRecord = {
   faqs?: { question?: string; answer?: string }[];
 };
 
-export const SUPPORTED_LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it'] as const;
+export const SUPPORTED_LOCALES = ['en', 'tr', 'ro', 'ar', 'es', 'fr', 'ru', 'he', 'fa', 'el', 'pt-BR', 'pt-PT', 'nl', 'id', 'th', 'pl', 'ja', 'ko', 'cs', 'vi', 'de', 'it', 'hi'] as const;
 export type BlogLocale = (typeof SUPPORTED_LOCALES)[number];
 
 // 三层解耦（与 src/lib/locale.ts 同构，作用域为博客层）：
@@ -110,7 +110,7 @@ export const blogUrlPath = (locale: string) => {
 function extractLocaleFromPath(filePath: string): BlogLocale {
   const normalized = filePath.replace(/\\/g, '/');
   const match = normalized.match(
-    /(?:^|\/)(en|tr|ro|ar|es|fr|ru|he|fa|el|pt-BR|pt-PT|nl|id|th|pl|ja|ko|cs|vi|de|it)(?:\/)/
+    /(?:^|\/)(en|tr|ro|ar|es|fr|ru|he|fa|el|pt-BR|pt-PT|nl|id|th|pl|ja|ko|cs|vi|de|it|hi)(?:\/)/
   );
   return match ? (match[1] as BlogLocale) : 'en';
 }
