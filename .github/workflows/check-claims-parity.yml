@@ -2,7 +2,10 @@ name: check-claims-parity
 
 # 标准号跨语种一致性：英文是唯一基准。某语种出现英文没有的标准号 = 译文漂移。
 # 2026-10-21 首跑抓到 222 处，其中 189 处是英文已改掉的 IEC 60335-2-113、
-# 33 处是英文已撤掉却仍留在译文里的 ISO 13485（证书 2026-04-03 失效）。
+# 33 处是英文已撤掉却仍留在译文里的认证声明。
+#
+# 认证声明的跨语种对齐另有一条守卫（check-cert-claim-parity.mjs）：它同样以英文源为
+# 唯一基准，但不预设任何一项认证的现状。
 
 on:
   push:
@@ -10,7 +13,10 @@ on:
   pull_request:
     paths:
       - 'astro/src/content/blog/**'
+      - 'astro/messages/**'
       - astro/scripts/check-claims-parity.mjs
+      - astro/scripts/check-cert-claim-parity.mjs
+      - astro/scripts/cert-claim-rules.mjs
       - astro/scripts/claims-parity.json
       - .github/workflows/check-claims-parity.yml
   workflow_dispatch:
@@ -25,3 +31,5 @@ jobs:
           node-version: '24'
       - name: 译文不得出现英文源里没有的标准号
         run: node astro/scripts/check-claims-parity.mjs
+      - name: 认证声明与英文源对齐
+        run: node astro/scripts/check-cert-claim-parity.mjs

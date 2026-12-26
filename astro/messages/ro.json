@@ -144,7 +144,7 @@
       },
       "certifiedExcellence": {
         "title": "Excelență certificată",
-        "description": "Produse aprobate FDA și certificate CE, cu asistență completă pentru conformitate."
+        "description": "Produse cu autorizare FDA și certificate CE, cu asistență completă pentru conformitate."
       },
       "globalPartnership": {
         "title": "Parteneriat global",
@@ -244,7 +244,7 @@
       },
       {
         "title": "Asigurarea calității",
-        "description": "Dispozitive aprobate FDA, cu suport complet pentru testare și certificare."
+        "description": "Dispozitive autorizate FDA, cu suport complet pentru testare și certificare."
       },
       {
         "title": "Echipă de experți",
@@ -369,7 +369,7 @@
       "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre deschid porți către piețele globale.",
       "items": [
         {
-          "title": "Dispozitive aprobate FDA",
+          "title": "Dispozitive autorizate FDA",
           "description": "Suport complet pentru procesul de aprobare FDA și conformitate continuă."
         },
         {
@@ -377,17 +377,17 @@
           "description": "Conformitate cu piața europeană pentru o distribuție fără întreruperi."
         },
         {
-          "title": "ISO 13485 — nu mai este în vigoare",
-          "description": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit, așa că nu îl mai prezentăm ca pe o certificare activă."
+          "title": "ISO 13485",
+          "description": "Certificarea sistemului de management al calității pentru dispozitive medicale."
         },
         {
-          "title": "MDSAP — nu mai este în vigoare",
-          "description": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit; domeniul de audit pentru mai multe piețe se agreează proiect cu proiect."
+          "title": "MDSAP",
+          "description": "Medical Device Single Audit Program pentru mai multe piețe."
         }
       ],
       "stats": [
         "Acoperire de testare 100%",
-        "Produse aprobate FDA",
+        "Produse autorizate FDA",
         "Certificat CE",
         "Rapoarte IEC 62471"
       ],
@@ -577,6 +577,8 @@
         "logoPrinting": "Printare logo",
         "boxCustom": "Ambalaj personalizat",
         "dropshipping": "Dropshipping",
+        "complianceHandover": "Predare conformitate",
+        "newCategoryEntry": "Intrare în categorie",
         "noMoq": "Logo de la 1 unitate"
       },
       "about": {
@@ -719,16 +721,16 @@
     "quality": {
       "kicker": "Conformitate globală",
       "heading": "Certificări globale pentru o producție de încredere",
-      "item1Desc": "Suport complet pentru procesul de aprobare FDA și documentația de conformitate permanentă.",
+      "item1Desc": "Suport complet pentru procesul de autorizare FDA și documentația de conformitate permanentă.",
       "item2Desc": "Conformitate cu piața europeană pentru distribuție fără întreruperi în statele membre UE.",
-      "item3Desc": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit, așa că nu îl mai prezentăm ca pe o certificare activă.",
-      "item4Desc": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit; domeniul de audit pentru mai multe piețe se agreează proiect cu proiect.",
+      "item3Desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă.",
+      "item4Desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
       "cta": "Descoperiți procesul nostru de conformitate",
       "badgeCertified": "Certificat",
       "badgeCeMarked": "Marcat CE",
-      "badgeIso": "ISO 13485 (nu mai este în vigoare)",
+      "badgeIso": "ISO 13485",
       "badgeCompliant": "Conform",
-      "badgeMdsap": "MDSAP (nu mai este în vigoare)"
+      "badgeMdsap": "MDSAP"
     },
     "expertise": {
       "heading": "Producător integral de dispozitive IPL în Shenzhen",
@@ -798,10 +800,18 @@
       "address": "Shenzhen, China",
       "companyName": "Shenzhen iShine Technology Co., Ltd..",
       "companyIntro": "Fondată în Shenzhen în 2021, servind mărci de frumusețe din întreaga lume cu producție OEM/ODM de dispozitive IPL.",
-      "fdaSupport": ""
+      "fdaSupport": "Autorizarea FDA 510(k) K222537 acoperă SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi."
     }
   },
   "blog": {
+    "b2bCta": {
+      "kicker": "Pentru branduri și distribuitori",
+      "title": "Căutați dispozitive IPL de uz casnic?",
+      "body": "Acest articol este scris din perspectiva fabricii. Dacă planificați un program cu marcă proprie sau OEM, paginile de mai jos acoperă MOQ, matrițele, certificarea și termenele de livrare.",
+      "oem": "Producție OEM/ODM de dispozitive IPL",
+      "privateLabel": "Marcă proprie: brandul dumneavoastră, fabrica noastră",
+      "models": "Vedeți platformele de dispozitive actuale"
+    },
     "category": {
       "titleTemplate": "Articole {category} | Blog iShine"
     },
@@ -1013,7 +1023,7 @@
       "items": {
         "fda": "Conform FDA",
         "iec60601": "Certificat IEC 60601",
-        "mdr": "Pregătit pentru MDR",
+        "mdr": "Fără certificat MDR UE — marcaj CE",
         "ce": "Marcaj CE",
         "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă"
       }
@@ -1484,8 +1494,8 @@
       "paragraph": "Filtrele noastre sunt proiectate și fabricate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE pentru piața UE",
-        "iso13485": "Private label and gift box",
-        "fda": "Suport pentru aprobarea FDA",
+        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "fda": "Suport pentru autorizarea FDA",
         "iec60601": "Siguranță electrică IEC 60601",
         "mdr": "Proces de conformitate MDR"
       }
@@ -1664,8 +1674,8 @@
       "paragraph": "Proiectate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE",
-        "iso13485": "Private label and gift box",
-        "fda": "Suport pentru aprobarea FDA",
+        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "fda": "Suport pentru autorizarea FDA",
         "iec60601": "IEC 60601",
         "mdr": "Conformitate MDR"
       }
@@ -1806,12 +1816,199 @@
       "meta": {
         "title": "Conformitate pentru programe IPL cu marcă proprie | iShine",
         "description": "Ce predă o fabrică IPL pentru un program cu marcă proprie: fișe tehnice, fișiere de grafică, rapoarte de testare și declarații de conformitate."
+      },
+      "hero": {
+        "eyebrow": "Predare conformitate",
+        "title1": "Dosarul tehnic din spatele",
+        "title2": "dispozitivului dumneavoastră de marcă proprie",
+        "description": "O marcă care semnează și finanțează o primă comandă de producție nu ar trebui să își construiască răspunsurile de conformitate câte un email de furnizor la un moment dat. Aceasta este predarea de la iShine, și exact momentul în care ajunge la dumneavoastră.",
+        "cta1": "Solicitați lista de documente",
+        "cta2": "Vedeți programul OEM/ODM"
+      },
+      "citable": {
+        "heading": "Ce predă un producător IPL pentru conformitate și documentație tehnică?",
+        "body": "Pentru un program IPL cu marcă proprie, iShine predă un set definit de documente în patru momente. La ofertă: fișa de specificații a platformei, cantitatea minimă de comandă, intervalul de preț unitar, costul matriței și termenul de livrare calculat de la primirea avansului. Înainte de matriță: setul de desene, șablonul de ambalaj și textul de etichetă sau mențiuni cerut de piața dumneavoastră. Înainte de expediere: rapoartele de testare pentru standardele impuse pe piața de destinație, declarația de conformitate și lista de ambalare cu dimensiunile măsurate ale cartoanelor. Odată cu expedierea: factura, lista de ambalare, certificatul de origine și conosamentul sau scrisoarea de transport aerian. Împărțirea responsabilităților este scrisă înainte de primul avans, ca nimeni să nu afle în luna a treia cine trebuie să semneze declarația de conformitate. Ce deține marca — afirmațiile, grafica de ambalaj, textul etichetei și deciziile privind piața de destinație — este separat de ce deține fabrica, adică producerea conform specificației aprobate și emiterea documentelor care decurg din ea."
+      },
+      "stages": {
+        "0": {
+          "title": "La ofertă",
+          "note": "Acesta este setul de documente care vă permite să comparați două fabrici pe aceeași bază: aceeași fișă de specificații, aceeași cantitate minimă de comandă, același interval de preț unitar și același termen de livrare calculat de la același reper."
+        },
+        "1": {
+          "title": "Înainte de matriță",
+          "note": "Banii pentru matriță reprezintă cea mai mare cheltuială ireversibilă din program. Sunt eliberați doar pe baza graficii aprobate, nu a unei confirmări verbale, iar fiecare aprobare este datată și poate fi atribuită unei persoane identificate din partea dumneavoastră."
+        },
+        "2": {
+          "title": "Înainte de expediere",
+          "note": "Rapoartele pe care piața dumneavoastră le impune ajung odată cu marfa, ca un agent de vămuire sau un importator să nu rămână să ceară documentație în săptămâna în care sosește containerul."
+        },
+        "3": {
+          "title": "Odată cu expedierea",
+          "note": "Documentele comerciale și de transport călătoresc împreună cu marfa. Dimensiunile măsurate ale cartoanelor trec pe lista de ambalare, în loc de a fi calculate ulterior, pentru că transportul se facturează pe baza cartonului măsurat."
+        },
+        "heading": "Patru predări, în ordinea în care se întâmplă",
+        "sub": "Fiecare predare este legată de un reper comercial, ca setul de documente să ajungă atunci când îl puteți folosi efectiv."
+      },
+      "files": {
+        "heading": "Documentele și cine semnează",
+        "sub": "Lista de mai jos este setul de predare pentru o comandă IPL standard cu marcă proprie. O altă piață sau altă configurație de etichetă schimbă ce este cerut, și confirmăm acest lucru pentru fiecare program.",
+        "colDocument": "Document",
+        "colOwner": "Cine produce și cine semnează",
+        "items": {
+          "0": {
+            "name": "Fișa de specificații a platformei, cantitatea minimă de comandă și intervalul de preț unitar",
+            "who": "O emite iShine; echipa dumneavoastră comercială aprobă numerele înainte de avans."
+          },
+          "1": {
+            "name": "Șablonul de ambalaj, fișierele logo-ului, valorile culorilor, textul manualului și blocul de afirmații",
+            "who": "Dumneavoastră furnizați și aprobați; iShine le transformă în fișiere de producție."
+          },
+          "2": {
+            "name": "Lista de materiale (BOM) și planul de inspecție și de eșantionare",
+            "who": "O emite iShine; devine anexă la acordul de calitate."
+          },
+          "3": {
+            "name": "Rapoartele de testare pentru standardele impuse de piața dumneavoastră",
+            "who": "iShine predă rapoartele; piața dumneavoastră decide care dintre ele sunt obligatorii."
+          },
+          "4": {
+            "name": "Declarația de conformitate și grafica etichetei",
+            "who": "Semnată de partea desemnată ca producător pe etichetă."
+          },
+          "5": {
+            "name": "Setul de documente de export, certificatul de origine și lista de ambalare",
+            "who": "Le emite iShine; importatorul sau agentul dumneavoastră le primește."
+          }
+        }
+      },
+      "split": {
+        "heading": "Cine semnează ce",
+        "sub": "Conformitatea la marcă proprie eșuează cel mai des pe un rol care nu a fost trecut niciodată pe hârtie. Acestea sunt cele trei roluri și unde se termină fiecare.",
+        "items": {
+          "0": {
+            "title": "iShine, în calitate de fabrică",
+            "body": "Produce conform specificației aprobate, desfășoară etapele de inspecție din acordul de calitate, emite rapoartele de testare și predă setul de documente de mai sus. Când un document cere semnătura unui producător, este semnat de partea care controlează efectiv produsul, iar eticheta spune acest lucru."
+          },
+          "1": {
+            "title": "Brandul dumneavoastră, ca agent de marketing, importator sau lanț de magazine",
+            "body": "Deține afirmațiile, grafica de ambalaj și textul etichetei, și decide ce standarde impune piața dumneavoastră. Când o etichetă de marcă proprie desemnează brandul drept producător, obligațiile acelui rol vă revin. Vă explicăm ce se schimbă înainte ca grafica să fie înghețată, nu după."
+          },
+          "2": {
+            "title": "Importatorul sau agentul dumneavoastră",
+            "body": "Se ocupă de vămuire, de înregistrarea sau listarea pe piața de destinație, acolo unde se aplică, și de regulile locale de etichetare. Îi trimitem dosarul tehnic direct, cu aprobarea dumneavoastră scrisă, ca nimic să nu rămână în așteptarea unui lanț de emailuri retrimise."
+          }
+        }
+      },
+      "reading": {
+        "heading": "Citiți înainte de a trimite brief-ul",
+        "items": {
+          "0": "Servicii de validare IPL: scara conformității de la primele o sută de unități la cinci mii pe lună",
+          "1": "Marcă proprie IPL în SUA: cine înregistrează ce și cum se adaugă un dispozitiv în GUDID",
+          "2": "GPSR în UE pentru dispozitive IPL: cine semnează, ce pune pe etichetă, ce predă fabrica",
+          "3": "Un audit la distanță de nouăzeci de minute al fabricii pentru dispozitive IPL"
+        }
+      },
+      "cta": {
+        "heading": "Solicitați lista de documente înainte de a cere un preț",
+        "body": "Trimiteți-ne platforma pe care o aveți în vedere și piața în care veți expedia. Răspundem cu fișa de specificații, setul de documente pentru acea piață, cantitatea minimă de comandă și termenul de livrare — ca prima discuție să fie despre dosarul pe care va trebui să îl semnați, nu doar despre prețul unitar.",
+        "primary": "Solicitați lista de documente",
+        "secondary": "Construiți un dispozitiv nou de la zero"
       }
     },
     "newCategoryEntry": {
       "meta": {
         "title": "Prima intrare pe piața epilării la domiciliu | iShine",
         "description": "Pentru brandurile mari care intră în epilarea la domiciliu: cele șase decizii de fixat înainte de alegerea platformei și ce predă de fapt fabrica."
+      },
+      "hero": {
+        "eyebrow": "Prima intrare în categorie",
+        "title1": "Primul dumneavoastră dispozitiv IPL de uz casnic,",
+        "title2": "pentru un brand care vinde electrocasnice",
+        "description": "Știți deja cum se lansează un produs în retail. Ce nu aveți încă este limbajul de parametri al unui dispozitiv pe bază de lumină, limitele de tip de piele care generează retururi sau traseul de conformitate al unei categorii care atinge pielea. Această pagină este partea pe care brandurile mari o greșesc cel mai des la prima încercare.",
+        "cta1": "Discutați planul de intrare",
+        "cta2": "Vedeți catalogul de platforme"
+      },
+      "citable": {
+        "heading": "Cum intră un brand mare în categoria epilării la domiciliu pentru prima dată?",
+        "body": "Intrare în epilarea la domiciliu ca brand consolidat este un proiect diferit de construirea unui dispozitiv. Categoria are trei restricții care nu se negociază și de care un brand din afara categoriei se lovește de obicei târziu: dispozitivul acționează asupra pielii, așa că segmentul deservit decide ce platformă se vinde și ce platformă generează retururi; afirmația de performanță este un număr măsurat, așa că densitatea energetică la fereastra de tratament trebuie comparată la fel între furnizori; iar dispozitivul este alimentat de la rețea și atinge pielea, așa că fiecare piață de lansare aduce propriile obligații de ștecăr, tensiune, etichetare și înregistrare. Un brand mare care vinde deja electrocasnice sau produse de îngrijire aduce cele două lucruri de care acest proiect are într-adevăr nevoie — un canal și o organizație de conformitate — și ar trebui să își direcționeze efortul către cele șase decizii de mai jos, nu către reînvățarea mecanicii de producție. Cantitatea minimă de comandă pentru producție este de 500 de unități pe model, cu o comandă de mostră de la o singură unitate pentru evaluarea dispozitivului și o primă comandă-pilot de la 100 de unități, discutată de la caz la caz."
+      },
+      "decisions": {
+        "heading": "Șase decizii de fixat înainte de a alege o platformă",
+        "sub": "Fiecare dintre ele schimbă ce platformă ar trebui să cumpărați. Rezolvați-le înainte de a compara ofertele, nu după ce a ajuns prima mostră.",
+        "items": {
+          "0": {
+            "title": "Cui îi este destinat dispozitivul",
+            "body": "IPL-ul de uz casnic nu este un singur produs. Nuanceța pielii, culoarea părului și zona corpului decid ce platformă se vinde și ce platformă produce retururi. Stabiliți întâi segmentul; platforma vine pe urmă."
+          },
+          "1": {
+            "title": "Lungimea de undă și densitatea energetică",
+            "body": "Două numere care sunt citate mereu izolat. Comparația utilă este densitatea energetică la fereastra de tratament, măsurată la fel între platforme, pentru că două valori luate pe arii diferite nu sunt aceeași mărime."
+          },
+          "2": {
+            "title": "Durata de viață a lămpii și ce se întâmplă după ea",
+            "body": "Orele de funcționare ale lămpii sunt un consumabil, iar schimbarea unei lămpi este un eveniment de service la care clientul dumneavoastră vă va contacta. Modelați traseul de service înainte de a alege platforma, nu după ce prima recenzie spune că dispozitivul pare slab."
+          },
+          "3": {
+            "title": "Răcirea",
+            "body": "Răcirea decide câtă energie poate folosi dispozitivul fără să devină inconfortabil. O platformă care are nevoie de o placă rece ca să rămână tolerabilă este o platformă despre care recenziile dumneavoastră vor vorbi în locul dumneavoastră, indiferent dacă ați vrut asta sau nu."
+          },
+          "4": {
+            "title": "Detectarea nuanței pielii",
+            "body": "Nu este o linie de caracteristici — este o poartă de siguranță. Întrebați ce face dispozitivul pe tipuri de piele pe care nu le poate trata, pentru că acel comportament devine coada dumneavoastră de suport. Documentăm acest lucru la fiecare platformă, în loc să-l listăm ca punct forte."
+          },
+          "5": {
+            "title": "Etichetă, ștecăr și tensiune pentru fiecare piață",
+            "body": "Același SKU nu se expediază în UE, Marea Britanie, Japonia și Golful fără modificări. Stabiliți piețele de lansare înainte ca grafica să fie înghețată, pentru că eticheta și blocul de avertismente sunt stabilite de piața de destinație, nu de fabrică."
+          }
+        }
+      },
+      "why": {
+        "heading": "De ce o primă categorie este un proiect diferit",
+        "sub": "Mecanica de a construi un dispozitiv este jumătatea ușoară. Acestea sunt cele trei puncte în care o primă intrare rămâne de obicei fără timp.",
+        "items": {
+          "0": {
+            "title": "Limba furnizorului dumneavoastră nu este limba dumneavoastră",
+            "body": "Fabricile vorbesc în jouli, filtre, moduri de fulgere și matrițe. Un brand vorbește în intervale de preț, scoruri de recenzii și retururi la o mie de unități. Cineva din partea dumneavoastră trebuie să stăpânească ambele limbi, altfel specificația pe care o aprobați nu va fi produsul pe care îl lansați."
+          },
+          "1": {
+            "title": "Echipa de conformitate pornește de la zero",
+            "body": "Un dispozitiv de uz casnic pe bază de lumină care atinge pielea este reglementat ca dispozitiv medical în majoritatea piețelor, nu ca electrocasnic. Traseul diferă de la o țară la alta și nu este traseul pe care îl urmează produsele dumneavoastră actuale. Stabiliți piața de destinație înainte de platformă, nu după mostră."
+          },
+          "2": {
+            "title": "Prima serie poartă numele brandului",
+            "body": "Prima comandă este, de obicei, cea pe care veți fi judecați. Merită să investiți efort suplimentar în prima serie de producție — aprobarea graficii, etapele de inspecție, planul de eșantionare — pentru că un prim lot care merge prost stabilește tonul tuturor comenzilor următoare."
+          }
+        }
+      },
+      "adjacent": {
+        "heading": "Ce construim deja în afara IPL-ului",
+        "body": "Epilarea la domiciliu nu este singura categorie pe bază de lumină pe care o fabricăm. Construim deja măști cu terapie LED și panouri LED pentru branduri de frumusețe, cu aceeași optică, aceeași carcasă, aceeași aplicație, aceeași ambalare și aceeași disciplină de predare de care are nevoie un dispozitiv IPL de uz casnic. Aceasta este partea din curba de învățare care nu este nouă pentru noi — și, mai util pentru dumneavoastră, este partea pe care o puteți inspecta înainte de a vă angaja.",
+        "items": {
+          "0": "Măști cu terapie LED 001A și 002A — altă categorie, aceeași construcție optică și de aplicație",
+          "1": "Panou cu terapie LED F618 — a doua categorie în afara epilării",
+          "2": "Aceeași disciplină de predare în ambele: aprobarea graficii, etapele de inspecție, setul de documente la expediere"
+        },
+        "cta": "Vedeți platforma de măști LED",
+        "cta2": "Vedeți platforma de panouri LED"
+      },
+      "boundary": {
+        "heading": "Ce declarăm și ce nu declarăm",
+        "body": "Nu am produs pentru un brand de electrocasnice cu nume, iar această pagină nu este un studiu de caz. Ce putem arăta este istoricul de construcție din categoria adiacentă de mai sus, platformele din catalog și procesul de predare descris pe pagina noastră de conformitate. Fiecare afirmație de conformitate pe care o facem despre o platformă poate fi urmărită până la specificație și până la rapoartele din spatele ei, și vă arătăm documentul înainte de a semna orice."
+      },
+      "reading": {
+        "heading": "Citiți înainte de a trimite brief-ul",
+        "items": {
+          "0": "Branduri de electrocasnice care adaugă o linie de dispozitive IPL de uz casnic: ce trebuie să stabilească prima comandă",
+          "1": "Aritmetica portofoliului: următorul război al brandurilor ține de gamă, nu de specificațiile lămpii",
+          "2": "Un dispozitiv, patru definiții: cum clasifică FDA, MDR, Health Canada și TGA un dispozitiv IPL de uz casnic",
+          "3": "Un distribuitor care adaugă un SKU de dispozitiv IPL cu alimentare"
+        }
+      },
+      "cta": {
+        "heading": "Începeți cu deciziile de categorie, nu cu oferta",
+        "body": "Spuneți-ne piețele în care intenționați să lansați și segmentul vizat. Revenim cu opțiunile de platformă care se potrivesc acestor două răspunsuri, cu cantitatea minimă de comandă și termenul de livrare, și cu traseul de conformitate pentru fiecare piață — ca prima schimbare să fie deja în limbajul categoriei dumneavoastră.",
+        "primary": "Discutați planul de intrare",
+        "secondary": "Găsiți un partener tehnologic"
       }
     },
     "breadcrumb": {
@@ -2859,7 +3056,7 @@
             "title": "Asigurarea calității",
             "description": "Sisteme cuprinzătoare de control al calității care asigură că fiecare produs respectă standardele și reglementările internaționale.",
             "features": [
-              "ISO 13485 valabil până în aprilie 2026",
+              "Certificare ISO 13485",
               "Proces de autorizare FDA",
               "Conformitate cu marcajul CE",
               "Testare 100 % a produselor"
@@ -2947,7 +3144,7 @@
         "scopeLabel": "Domeniu de aplicare:",
         "items": [
           {
-            "standard": "Private label and gift box",
+            "standard": "ISO 13485",
             "title": "Managementul calității pentru dispozitive medicale",
             "description": "Sistem cuprinzător de management al calității, conceput special pentru producția de dispozitive medicale.",
             "scope": "Proiectare, dezvoltare, producție și supraveghere după punerea pe piață"
@@ -2955,7 +3152,7 @@
           {
             "standard": "FDA 510(k)",
             "title": "Procesul de autorizare FDA",
-            "description": "Cale de reglementare pentru dispozitivele medicale substanțial echivalente cu dispozitivele aprobate existente.",
+            "description": "Cale de reglementare pentru dispozitivele medicale substanțial echivalente cu dispozitivele deja comercializate legal.",
             "scope": "Validarea siguranței și a eficacității pentru piața SUA"
           },
           {
@@ -3431,6 +3628,46 @@
         "heading": "Cum funcționează brandingul personalizat pentru o lansare IPL cu marcă proprie?",
         "body": "Imprimarea logo-ului și o cutie colorată personalizată sunt disponibile de la o singură unitate de mostră (1 unitate), astfel încât să vă puteți valida canalul și mesajele înainte de a vă angaja la volum. Personalizarea în volum începe de la 500 de unități. O configurare practică bazată pe mostră include cerințe clare de branding, conținut definit pentru ambalaj și manual, control stabil al listei de materiale (BOM) și un plan de reaprovizionare care susține termene de livrare previzibile pe măsură ce volumul crește. Scopul este reducerea riscului de lansare, păstrând în același timp o prezentare profesională a brandului."
       },
+      "customisation": {
+        "eyebrow": "Ce puteți schimba",
+        "heading": "Patru lucruri pe care le puteți schimba și vedea pe o singură unitate",
+        "sub": "O comandă de mostră (1 unitate) este suficientă ca să puneți logo-ul dumneavoastră pe dispozitiv, culoarea pe cutie și manualul în interior. Seriile de producție încep de la 500 de unități pe model, iar o primă comandă-pilot de la 100 de unități poate fi discutată.",
+        "items": {
+          "0": {
+            "title": "Imprimarea logo-ului",
+            "body": "Semnul dumneavoastră pe dispozitiv în sine. Aplicat pe o singură mostră, ca să puteți ține produsul cu branding-ul dumneavoastră în mână înainte de a semna orice altceva.",
+            "image": "/images/products/Venus/purple-venus-sapphire-ipl.webp",
+            "alt": "Dispozitiv IPL cu marcă proprie și logo imprimat"
+          },
+          "1": {
+            "title": "Cutie colorată și inserturi",
+            "body": "O cutie cadou în culoarea dumneavoastră, cu inserturile și tipografia dumneavoastră. Cutia se specifică după dimensiunea comenzii, nu înainte, pentru că cartonul și setul de inserturi urmează volumul.",
+            "image": "/images/products/Emerald/emerald%20ipl%20packaging.jpg",
+            "alt": "Ambalaj în culoare personalizată pentru un dispozitiv IPL"
+          },
+          "2": {
+            "title": "Manual de utilizare și avertismente",
+            "body": "Manualul dumneavoastră, limbile dumneavoastră și blocul de avertismente pe care îl cere piața dumneavoastră. Manualele scrise pentru dispozitiv, nu copiate dintr-un catalog, reduc retururile pe care va trebui să le gestionați ulterior.",
+            "image": "/images/service/ipl-hair-removal-device-mailer-box-ista-1a-drop-test.webp",
+            "alt": "Ambalaj tipărit și documente pentru un dispozitiv IPL"
+          },
+          "3": {
+            "title": "Culoarea carcasei",
+            "body": "Carcasa în paleta dumneavoastră de culori. Un degrade personalizat sau o carcasă rezervată brandului are nevoie de propria matriță, de aceea este cotată ca parte a platformei și nu ca opțiune gratuită.",
+            "image": "/images/products/Themis/golden-luxury-front-view.jpg",
+            "alt": "Dispozitiv IPL cu culoare personalizată a carcasei"
+          }
+        },
+        "note": "Aceste patru sunt personalizările care schimbă ce ține clientul în mână. Tot restul — răcirea, lampa, senzorul, aplicația, energia — este o decizie de platformă, iar este mai bine luată o dată decât reluată la fiecare comandă.",
+        "reading": {
+          "heading": "Ce să citiți în continuare",
+          "items": {
+            "0": "Dispozitive IPL de uz casnic cu degrade personalizat: două echipe de culoare, un singur prototip",
+            "1": "Grafica de imprimat: cele șapte fișiere de care are nevoie un proiect IPL cu marcă proprie",
+            "2": "Dumneavoastră proiectați, noi construim și ambalăm."
+          }
+        }
+      },
       "highlights": {
         "eyebrow": "Repere",
         "heading": "Ce primiți când începeți de la o singură mostră",
@@ -3814,7 +4051,7 @@
         },
         {
           "year": "2022",
-          "event": "Private label and gift box"
+          "event": "Autorizația FDA 510(k) K222537 acordată pentru platforma Lumi în octombrie 2022"
         },
         {
           "year": "2023",
@@ -3836,9 +4073,9 @@
     ],
     "overview": {
       "certStatus": {
-        "title": "Starea certificării (la data de 18 noiembrie 2026)",
+        "title": "Starea certificării (la data de 25 decembrie 2026)",
         "item1": "Autorizația FDA 510(k) K222537 — acordată în 2022 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. Nu toate modelele: SKN003PRO se află în afara scopului acestei autorizații.",
-        "item2": "ISO 13485 și MDSAP — au fost valabile până la 3 aprilie 2026; nu mai sunt în vigoare, iar recertificarea nu a fost reluată.",
+        "item2": "ISO 13485 și MDSAP — certificarea sistemului de management al calității pentru dispozitive medicale și Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
         "item3": "EU MDR — nu deținem încă un certificat MDR propriu. Suntem pe drumul obținerii certificării MDR și putem sprijini documentația tehnică pe care organismul notificat (Notified Body) al dumneavoastră va solicita."
       },
       "supplyChain": {
@@ -3860,7 +4097,7 @@
         "headquartersLabel": "Sediu central:",
         "headquartersValue": "Shenzhen, China.",
         "certificationsLabel": "Certificări:",
-        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP au fost valabile până la 3 aprilie 2026 și nu mai sunt în vigoare.",
+        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP.",
         "whatDoesLabel": "Ce face iShine:",
         "whatDoesValue": "Colaborează cu retaileri globali, branduri de frumusețe și profesioniști în achiziții pentru a proiecta, certifica, produce și livra dispozitive de epilare IPL cu marcă proprie. Acționează atât ca producător OEM (producție conform specificațiilor), cât și ca producător ODM (proiectare și producție).",
         "keyPartnersLabel": "Parteneri principali:",
@@ -3993,7 +4230,7 @@
         },
         "card4": {
           "title": "Standarde globale",
-          "description": "Produse cu aprobare FDA și certificare CE, care respectă standardele internaționale."
+          "description": "Produse cu autorizare FDA și certificare CE, care respectă standardele internaționale."
         }
       }
     },
@@ -4240,7 +4477,7 @@
       "heroTitle": "Să vorbim",
       "heroParagraph": "Spuneți-ne despre proiectul dvs. OEM/ODM. De obicei răspundem în 24-48 de ore cu recomandări pentru următorii pași.",
       "summaryTitle": "Cum încep o solicitare OEM/ODM IPL către iShine?",
-      "summaryDescription": "Pentru a începe o solicitare OEM/ODM IPL către iShine, trimiteți un brief scurt de proiect care să includă piața-țintă, poziționarea dorită, intervalul estimat al cantității de comandă și termenul de livrare. Detaliile utile includ conceptul dispozitivului (conectat la aplicație, axat pe răcire, cu detectare a pielii prin AI sau referința unui model specific), stilul preferat de ambalaj și orice cerințe de conformitate, cum ar fi configurații cu marcaj CE sau nevoi de documentație pentru căile de aprobare legate de FDA. Dacă aveți deja o listă de materiale (BOM), fotografii de referință sau referințe de la concurenți, includeți-le pentru a reduce schimburile de mesaje. După primirea brief-ului, următorul pas este de obicei selecția mostrelor și discutarea domeniului de personalizare, a cantității minime de comandă (MOQ), a termenului de livrare și a planificării documentației, astfel încât proiectul să poată trece la prototipare și programarea producției.",
+      "summaryDescription": "Pentru a începe o solicitare OEM/ODM IPL către iShine, trimiteți un brief scurt de proiect care să includă piața-țintă, poziționarea dorită, intervalul estimat al cantității de comandă și termenul de livrare. Detaliile utile includ conceptul dispozitivului (conectat la aplicație, axat pe răcire, cu detectare a pielii prin AI sau referința unui model specific), stilul preferat de ambalaj și orice cerințe de conformitate, cum ar fi configurații cu marcaj CE sau nevoi de documentație pentru căile de autorizare legate de FDA. Dacă aveți deja o listă de materiale (BOM), fotografii de referință sau referințe de la concurenți, includeți-le pentru a reduce schimburile de mesaje. După primirea brief-ului, următorul pas este de obicei selecția mostrelor și discutarea domeniului de personalizare, a cantității minime de comandă (MOQ), a termenului de livrare și a planificării documentației, astfel încât proiectul să poată trece la prototipare și programarea producției.",
       "imageAlt": "Dispozitiv IPL iShine",
       "form": {
         "title": "Să luăm legătura!",
@@ -4292,8 +4529,8 @@
           "description": "Cum descrie cercetarea reacțiile cutanate tipice și severitatea acestora, și de ce majoritatea efectelor secundare sunt ușoare și temporare atunci când dispozitivul este folosit corect."
         },
         "fdaContext": {
-          "title": "Context FDA: ce înseamnă de fapt „aprobat de FDA”",
-          "anchor": "Verificare FDA (ce înseamnă „aprobat de FDA”)",
+          "title": "Context FDA: ce înseamnă de fapt «autorizat FDA»",
+          "anchor": "Verificare FDA (ce înseamnă «autorizat FDA»)",
           "description": "Cum să interpretați limbajul FDA și de ce acesta susține afirmațiile de siguranță fără a exagera garanțiile oferite de autoritățile de reglementare."
         },
         "atHomeProtocol": {
@@ -4997,7 +5234,7 @@
         "ctaSecondary": "Vedeți cele cinci scenarii de cumpărător",
         "trust": {
           "0": {
-            "head": "Private label and gift box",
+            "head": "IEC 62471",
             "sub": "sistem de calitate"
           },
           "1": {
@@ -5005,7 +5242,7 @@
             "sub": "autorizat"
           },
           "2": {
-            "head": "CE (MDR)",
+            "head": "CE",
             "sub": "RoHS / REACH"
           },
           "3": {
@@ -5233,12 +5470,12 @@
       "compliance": {
         "eyebrow": "Calitate, conformitate și siguranța dispozitivului",
         "title": "Certificări, testare și un punct onest",
-        "standards": "Rapoarte fotobiologice IEC 62471 pentru fiecare platformă, aprobare FDA 510(k) pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi și documentație CE pentru platformele cu marcaj CE.",
+        "standards": "Rapoarte fotobiologice IEC 62471 pentru fiecare platformă, autorizare FDA 510(k) pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi și documentație CE pentru platformele cu marcaj CE.",
         "body": "Dispozitivele noastre IPL sunt construite pe o lampă cu xenon și cuarț, cu filtru de sticlă care blochează UV, iar fiecare suprafață care intră în contact cu pielea este calificată pentru biocompatibilitate — de aceea sunt autorizate pentru utilizare repetată acasă, pe piele. Construim conform acestor standarde și putem furniza, la cerere, date de testare de la terți.",
         "badges": {
           "0": {
-            "title": "Private label and gift box",
-            "body": "Sistem de management al calității pentru dispozitive medicale, care asigură o producție consecventă, repetabilă și auditabilă."
+            "title": "EN 60335-1 + 2-23",
+            "body": "Dosar de siguranță la tensiune joasă pentru platformele CE și UKCA: SKN002 Lumi, SKN003 Pro, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
           },
           "1": {
             "title": "ISO 10993-1/-5",
@@ -5259,7 +5496,7 @@
         "docs": {
           "0": "Fișă de specificații a platformei",
           "1": "Scrisoare de autorizare FDA 510(k)",
-          "2": "Certificat CE / MDR",
+          "2": "Declarație de conformitate CE",
           "3": "Certificat RoHS / REACH",
           "4": "Raport de testare IEC 60601-1",
           "5": "Raport de biocompatibilitate ISO 10993"
@@ -5692,7 +5929,7 @@
     "caseStudies": {
       "roseskin": {
         "title": "RoseSkinCo × iShine: Parteneriat IPL exclusiv în SUA",
-        "subtitle": "Cum am devenit furnizorul exclusiv IPL al celei mai importante mărci de frumusețe din America, livrând dispozitive aprobate FDA care le-au consolidat dominanța pe piață.",
+        "subtitle": "Cum am devenit furnizorul exclusiv IPL al celei mai importante mărci de frumusețe din America, livrând dispozitive cu autorizare FDA care le-au consolidat dominanța pe piață.",
         "snapshot": {
           "categoryValue": "Produse de frumusețe de larg consum (IPL)",
           "marketValue": "SUA (Comerț cu amănuntul și e-commerce)",
@@ -5710,7 +5947,7 @@
           },
           {
             "title": "Încredere sporită a clienților",
-            "description": "Dispozitivele aprobate FDA au sporit încrederea consumatorilor și vânzările"
+            "description": "Dispozitivele autorizate FDA au sporit încrederea consumatorilor și vânzările"
           },
           {
             "title": "Conformitate gata de comerț cu amănuntul",
@@ -5719,7 +5956,7 @@
         ],
         "challengeIntro": "RoseSkinCo, una dintre cele mai importante mărci de frumusețe din SUA, avea nevoie de un furnizor IPL de încredere pentru a-și menține poziția de lider pe piața competitivă de frumusețe din SUA. Fiind specialiști în nișa dispozitivelor IPL pentru epilare, s-au confruntat cu mai multe provocări critice:",
         "challengeBullets": [
-          "Aveau nevoie de dispozitive aprobate FDA, gata pentru comerțul cu amănuntul, care să respecte standardele stricte de reglementare din SUA",
+          "Aveau nevoie de dispozitive autorizate FDA, gata pentru comerțul cu amănuntul, care să respecte standardele stricte de reglementare din SUA",
           "Aveau nevoie de o diferențiere semnificativă într-o nișă IPL din ce în ce mai competitivă",
           "Căutau un parteneriat exclusiv pentru a asigura fiabilitatea lanțului de aprovizionare și avantajul pe piață"
         ],
@@ -5730,7 +5967,7 @@
         },
         "delivered": [
           {
-            "title": "Dispozitive IPL aprobate FDA",
+            "title": "Dispozitive IPL autorizate FDA",
             "description": "Am livrat dispozitive IPL pe deplin conforme, adaptate special cerințelor de brand și poziționării pe piață ale RoseSkinCo."
           },
           {
@@ -5818,7 +6055,7 @@
           },
           {
             "title": "Încredere sporită a consumatorilor",
-            "description": "Dispozitivele aprobate FDA și brandingul premium au crescut încrederea și loialitatea."
+            "description": "Dispozitivele autorizate FDA și brandingul premium au crescut încrederea și loialitatea."
           },
           {
             "title": "Poziționare îmbunătățită în comerțul cu amănuntul",
@@ -5826,7 +6063,7 @@
           }
         ],
         "testimonial": {
-          "quote": "Parteneriatul cu iShine a fost transformator pentru afacerea noastră. Expertiza lor în tehnologia IPL, combinată cu înțelegerea cerințelor pieței americane, ne-a ajutat să ne menținem poziția de lider, extinzându-ne în același timp capacitățile produselor. Dispozitivele aprobate FDA și brandingul personalizat au depășit așteptările noastre.",
+          "quote": "Parteneriatul cu iShine a fost transformator pentru afacerea noastră. Expertiza lor în tehnologia IPL, combinată cu înțelegerea cerințelor pieței americane, ne-a ajutat să ne menținem poziția de lider în timp ce extindem capacitățile produselor noastre. Dispozitivele cu autorizare FDA și brandingul personalizat au depășit așteptările noastre.",
           "cite": "VP Dezvoltare Produs, RoseSkinCo"
         },
         "cta": {
@@ -5837,7 +6074,7 @@
       },
       "ku2": {
         "title": "KU‑2 Cosmetics × iShine: Susținem succesul IPL în Germania",
-        "subtitle": "Cum am devenit furnizorul exclusiv IPL al KU‑2 Cosmetics, livrând dispozitive aprobate FDA cu tehnologie cu lampă dublă și branding personalizat pentru piața germană de frumusețe.",
+        "subtitle": "Cum am devenit furnizorul exclusiv IPL de KU‑2 Cosmetics, livrând dispozitive cu autorizare FDA cu tehnologie cu lampă dublă și branding personalizat pentru piața germană de frumusețe.",
         "snapshot": {
           "categoryValue": "Produse de frumusețe de larg consum (IPL)",
           "marketValue": "Germania (Comerț cu amănuntul și e-commerce)",
@@ -5855,7 +6092,7 @@
           },
           {
             "title": "Încredere sporită a clienților",
-            "description": "Dispozitive aprobate FDA cu conformitate CE pentru încrederea pe piața europeană"
+            "description": "Dispozitive autorizate FDA cu conformitate CE pentru încrederea pe piața europeană"
           },
           {
             "title": "Conformitate gata de comerț cu amănuntul",
@@ -5874,7 +6111,7 @@
         },
         "delivered": [
           {
-            "title": "Dispozitive aprobate FDA",
+            "title": "Dispozitive autorizate FDA",
             "description": "Dispozitive IPL gata pentru comerțul cu amănuntul, cu aprobare FDA completă și conformitate CE, pentru intrarea pe piața europeană."
           },
           {
@@ -5947,7 +6184,7 @@
           },
           {
             "title": "Încredere sporită",
-            "description": "Încredere sporită a consumatorilor și poziționare îmbunătățită în comerțul cu amănuntul, prin soluții aprobate FDA."
+            "description": "Încredere sporită a consumatorilor și poziționare îmbunătățită în comerțul cu amănuntul, prin soluții autorizate FDA."
           }
         ],
         "testimonial": {
@@ -5980,7 +6217,7 @@
           },
           {
             "title": "Încredere sporită a clienților",
-            "description": "Încredere sporită datorită dispozitivelor IPL aprobate FDA, gata pentru comerțul cu amănuntul"
+            "description": "Încredere sporită datorită dispozitivelor IPL autorizate FDA, gata pentru comerțul cu amănuntul"
           },
           {
             "title": "Conformitate gata de comerț cu amănuntul",
@@ -5989,7 +6226,7 @@
         ],
         "challengeBullets": [
           "HappySkinCo avea nevoie de un furnizor IPL de încredere pentru a-și menține poziția de lider pe piața competitivă de frumusețe din Australia.",
-          "Aveau nevoie de dispozitive aprobate FDA, gata pentru comerțul cu amănuntul, care să respecte standardele stricte de reglementare australiene și așteptările consumatorilor.",
+          "Aveau nevoie de dispozitive autorizate FDA, gata pentru comerțul cu amănuntul, care să respecte standardele stricte de reglementare australiene și așteptările consumatorilor.",
           "Diferențierea era crucială în nișa competitivă IPL pentru a-și menține reputația de lideri ai industriei."
         ],
         "challengeAside": {
@@ -5999,7 +6236,7 @@
         },
         "delivered": [
           {
-            "title": "Dispozitive IPL aprobate FDA",
+            "title": "Dispozitive IPL autorizate FDA",
             "description": "Dispozitive gata pentru comerțul cu amănuntul, cu aprobare FDA completă, adaptate standardelor de calitate HappySkinCo."
           },
           {
@@ -6804,20 +7041,20 @@
           "desc": "Conformitate cu piața europeană pentru distribuție fără probleme în statele membre UE."
         },
         "item3": {
-          "title": "ISO 13485 — nu mai este în vigoare",
+          "title": "ISO 13485",
           "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
         },
         "item4": {
-          "title": "Private label, logo printing and gift box, handled in one factory.",
-          "desc": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit; domeniul de audit pentru mai multe piețe se agreează proiect cu proiect."
+          "title": "MDSAP",
+          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
         },
         "cta": "Aflați despre procesul de calitate",
         "certified": "Certificat",
         "compliant": "Conform",
         "badgeFdaCleared": "Autorizat FDA 510(k)",
         "badgeCeMarked": "Marcat CE",
-        "badgeIso": "Private label",
-        "badgeMdsap": "Gift box"
+        "badgeIso": "ISO 13485",
+        "badgeMdsap": "MDSAP"
       },
       "expertise": {
         "label": "Capabilități de producție",
@@ -6893,7 +7130,7 @@
         "navComponents": "Componente",
         "navContact": "Contact",
         "companyInfo": "Fondată în Shenzhen în 2021, deservește branduri de frumusețe din întreaga lume cu producție IPL OEM/ODM.",
-        "certLine1": "Aprobarea FDA 510(k) K222537 acoperă SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. ISO 13485 și MDSAP au fost valabile până la 3 aprilie 2026 și nu mai sunt în vigoare.",
+        "certLine1": "Autorizarea FDA 510(k) K222537 acoperă SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. ISO 13485 și MDSAP.",
         "certLine2": "Suport documentar FDA 510(k)",
         "copyright": "© Shenzhen iShine Technology Co., Ltd. 2026 Toate drepturile rezervate.",
         "privacyPolicy": "Politica de confidențialitate",
@@ -7858,6 +8095,8 @@
         "logoPrinting": "Imprimare logo",
         "boxCustom": "Cutie personalizată",
         "dropshipping": "Dropshipping",
+        "complianceHandover": "Predare conformitate",
+        "newCategoryEntry": "Intrare în categorie",
         "noMoq": "Logo de la 1 unitate"
       },
       "viewAll": {
@@ -8016,19 +8255,19 @@
       "items": {
         "fdaCleared": {
           "title": "Dispozitive autorizate FDA 510(k)",
-          "desc": "Suport complet pentru procesul de aprobare FDA și documentație de conformitate continuă."
+          "desc": "Suport complet pentru procesul de autorizare FDA și documentație de conformitate continuă."
         },
         "ceMarking": {
           "title": "Marcaj CE",
           "desc": "Conformitate pentru piața europeană, care asigură o distribuție fără probleme în statele membre UE."
         },
         "iso13485": {
-          "title": "ISO 13485 — nu mai este în vigoare",
-          "desc": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit, așa că nu îl mai prezentăm ca pe o certificare activă."
+          "title": "ISO 13485",
+          "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
         },
         "mdsap": {
-          "title": "MDSAP — nu mai este în vigoare",
-          "desc": "A fost valabil până la 3 aprilie 2026 și nu a fost reînnoit; domeniul de audit pentru mai multe piețe se agreează proiect cu proiect."
+          "title": "MDSAP",
+          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
         }
       },
       "cta": "Aflați mai multe despre procesul de calitate",
@@ -8036,9 +8275,9 @@
         "certified": "Certificat",
         "fdaCleared": "Autorizat FDA 510(k)",
         "ceMarked": "Marcat CE",
-        "iso13485": "Private label and gift box",
+        "iso13485": "ISO 13485",
         "compliant": "Conform",
-        "mdsap": "Private label and gift box"
+        "mdsap": "MDSAP"
       }
     },
     "expertise": {
@@ -8120,7 +8359,7 @@
         "contact": "Contact"
       },
       "companyIntro": "Fondată în Shenzhen în 2021, compania deservește mărci de beauty din întreaga lume cu producție OEM/ODM de dispozitive IPL.",
-      "certInfo": "Aprobarea FDA 510(k) K222537 acoperă SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. ISO 13485 și MDSAP au fost valabile până la 3 aprilie 2026 și nu mai sunt în vigoare.",
+      "certInfo": "Autorizarea FDA 510(k) K222537 acoperă SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. ISO 13485 și MDSAP.",
       "fdaSupport": "",
       "copyright": "© Shenzhen iShine Technology Co., Ltd. 2026 Toate drepturile rezervate.",
       "privacyPolicy": "Politica de confidențialitate",
@@ -8141,7 +8380,7 @@
       "tagline": "Cel mai vândut produs RoseSkinCo",
       "description": "Lumi IPL este un dispozitiv personalizat construit de iShine pentru RoseSkinCo. Este proiectat, inginerit și fabricat ca un Lumi de generație nouă, care se diferențiază de modelul OG anterior al RoseSkinCo și concurează în categoria premium de dispozitive IPL din SUA.",
       "specs": {"clearance": {
-          "label": "Clearance FDA 510(k)",
+          "label": "Autorizare FDA 510(k)",
           "value": "K222537"
         },
 
@@ -8571,7 +8810,7 @@
       "tagline": "Dispozitiv IPL de înaltă eficiență",
       "description": "Dispozitivul Alpha IPL este proiectat pentru ședințe eficiente acasă, cu o arhitectură cu o singură lampă și o livrare stabilă și repetabilă a energiei, pentru programele de marcă proprie.",
       "specs": {"clearance": {
-          "label": "Clearance FDA 510(k)",
+          "label": "Autorizare FDA 510(k)",
           "value": "K222537"
         },
 
@@ -8677,6 +8916,10 @@
           "title": "Livrare eficientă a energiei",
           "description": "Interval de densitate energetică de 2-5 J/cm², cu 5 setări pentru programe de tratament flexibile."
         },
+        "singleLampArchitecture": {
+          "title": "Arhitectură cu o singură lampă",
+          "description": "O lampă de cuarț pe un traseu optic simplu, construită pentru o livrare de energie constantă pe toată seria de producție."
+        },
         "sapphireIceFeelingCooling": {
           
           
@@ -8706,7 +8949,7 @@
       "tagline": "Emerald Design IPL",
       "description": "Emerald IPL este proiectat pentru piele sensibilă, cu un interval blând de densitate energetică și o abordare a tratamentului care pune siguranța pe primul loc.",
       "specs": {"clearance": {
-          "label": "Clearance FDA 510(k)",
+          "label": "Autorizare FDA 510(k)",
           "value": "K222537"
         },
 
@@ -8833,7 +9076,7 @@
       "tagline": "Design compact și portabil",
       "description": "Euno IPL este un dispozitiv compact, potrivit pentru călătorii, proiectat pentru o utilizare convenabilă acasă, fără a compromite performanța.",
       "specs": {"clearance": {
-          "label": "Clearance FDA 510(k)",
+          "label": "Autorizare FDA 510(k)",
           "value": "K222537"
         },
 
@@ -9184,6 +9427,10 @@
         }
       },
       "features": {
+        "fiveEnergyLevels": {
+          "title": "Cinci niveluri de energie",
+          "description": "Cinci setări de energie de la 2–5,0 J/cm² oferă unui brand spațiu să construiască un protocol de tratament progresiv."
+        },
         "comfortIceFeeling": {
           
           
@@ -9600,6 +9847,10 @@
     "viewImage": "Vedeți imaginea {productName}",
     "galleryAlt": "Galerie {productName} {index}",
     "index": {
+      "b2bStrip": {
+        "label": "Pentru branduri și distribuitori: OEM/ODM, marcă proprie, MOQ de la 500 de unități și documente de conformitate.",
+        "link": "Vedeți serviciile OEM/ODM"
+      },
       "page": {
         "title": "Platforme de dispozitive IPL pentru marcă proprie",
         "description": "Explorați platformele de dispozitive IPL iShine pentru marcă proprie: dispozitive IPL de uz casnic cu răcire, control inteligent prin aplicație, modele portabile și colecții premium cu finisaj din lemn pentru brandurile din industria frumuseții."
@@ -10414,7 +10665,8 @@
     "priceRangeLabel": "Preț unitar indicativ (EXW)",
     "priceRangeNote": "Valoarea inferioară este prețul unitar pentru comenzi de 5.000 de unități sau mai mult; valoarea superioară este prețul pentru comenzi de 1–499 unități. Fiecare configurație se cotează separat, la cerere.",
     "gradeNote": "Gradul descrie sursa de alimentare și configurația, nu o omologare de reglementare. Fiecare configurație se cotizează în funcție de volumul comenzii.",
-    "warrantyExtension": "Garanția standard este de 12 luni. Acoperirea poate fi extinsă la 48 de luni pentru 5 USD pe unitate, facturat pentru fiecare dispozitiv din comandă."},
+    "warrantyExtension": "Garanția standard este de 12 luni. Acoperirea poate fi extinsă la 48 de luni pentru 5 USD pe unitate, facturat pentru fiecare dispozitiv din comandă.",
+    "clearedBadge": "Clearance FDA 510(k) — K222537"},
   "stickyContact": {
     "wechatTip": "Scrieți-ne pe WeChat — veți primi un răspuns în 10 minute",
     "whatsappTip": "Scrieți-ne pe WhatsApp — veți primi un răspuns în 10 minute",

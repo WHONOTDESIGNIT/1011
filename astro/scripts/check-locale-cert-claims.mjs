@@ -2,19 +2,23 @@
 // 语言包合规守卫：21 个语种不能把英文合规文案留在认证字段里。
 //
 // 背景（2026-12-24）：提交 b88a50ba（2026-11-03）把一句英文贴牌文案写进了
-// 21 个语言包的 607 个键，其中包含 ISO 13485 / MDSAP 相关的合规字段。同一轮里
-// 21 个语种还停留在更早的文案，仍然在宣称持有医疗器械质量管理体系认证。
-// 构建全绿、没有任何守卫报警 —— 直到有人把 21 个语言包逐字比对了一遍。
+// 21 个语言包的 607 个键，其中包含认证相关的合规字段。构建全绿、没有任何守卫报警 ——
+// 直到有人把 21 个语言包逐字比对了一遍。
 //
 // 规则：
 //   1. locale-forbidden.json 里登记的「键 -> 曾经的坏值」逐条比对，出现即失败。
 //   2. 那句被注入的英文营销文案不得出现在任何语言包的任何值里。
-//   3. 被监控的合规键在每个语种都必须有值，且不得与英文完全相同（= 没翻译）。
+//   3. 被监控的合规键在每个语种都必须有值，且不得与英文完全相同（= 没翻译）；
+//      例外：英文源本身就是一个标准名时，逐字相同是正确状态（标准名不翻译）。
+//
+// 这条守卫不判断任何一项认证的现状，也不写死任何一项认证。认证现状由业主裁定与
+// docs/claims-evidence.md 的证据台账控制；跨语种对齐由 check-cert-claim-parity.mjs 负责。
 //
 // 用法：node scripts/check-locale-cert-claims.mjs（只读 messages/，秒级）
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isPureStandardName } from './cert-claim-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MESSAGES = process.env.LOCALE_MESSAGES_DIR || path.resolve(__dirname, '../messages');
@@ -70,7 +74,10 @@ for (const [locale, keys] of Object.entries(forbidden)) {
       continue;
     }
     const enValue = get(en, key);
-    if (typeof enValue === 'string' && now === enValue) {
+    // 英文源本身是标准名时，逐字相同是正确状态（标准名不翻译），不是「没翻译」。
+    const identicalByDesign =
+      typeof enValue === 'string' && isPureStandardName(enValue);
+    if (typeof enValue === 'string' && now === enValue && !identicalByDesign) {
       problems.push(locale + ': ' + key + ' 与英文完全相同（未翻译）');
     }
   }
