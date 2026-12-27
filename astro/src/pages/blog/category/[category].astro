@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { t } from '../../../lib/i18n';
+import { t, tMaybe } from '../../../lib/i18n';
 import { getAllPosts, categoryHref, blogUrlPath, SUPPORTED_LOCALES } from '../../../lib/blog';
 import { BLOG_CATEGORIES, toCategorySlug, categoryLabelFromSlug } from '../../../lib/blog-categories';
 import { categoryDescription } from '../../../lib/category-descriptions';
@@ -36,10 +36,15 @@ const blogHref = locale === 'en' ? '/blog' : `/${blogUrlPath(locale)}/blog`;
 const canonical = `${resolveBaseUrl()}${categoryHref(locale, label)}`;
 // 确定性模板（含品牌，buildFinalTitle 不会再追加 | iShine）
 // 标题按语种模板生成；t() 缺键时回退英文，若模板不含占位符则用英文兜底
+// 分类页标题：优先用每个分类的独立标题键 blog.category.titles.<slug>，缺失时退回旧模板。
+// 旧模板只有一个变量，标题宽度 = 模板宽 + 英文分类名宽；21 个分类名宽度跨度 14 > 目标区间宽 10，
+// 单一模板无解（见 scripts/baseline.json 的 updateReason），因此改成按分类单独定标题。
+const categoryTitle = tMaybe(locale, `blog.category.titles.${Astro.params.category ?? ''}`);
 const titleTemplate = t(locale, 'blog.category.titleTemplate');
-const pageTitle = titleTemplate.includes('{category}')
-  ? titleTemplate.replace('{category}', label)
-  : `${label} Articles | iShine Blog`;
+const pageTitle = categoryTitle
+  ?? (titleTemplate.includes('{category}')
+    ? titleTemplate.replace('{category}', label)
+    : `${label} Articles | iShine Blog`);
 // 分类页描述按「语种模板 + 分类名」生成，保证 19 个分类页各自唯一
 // （此前所有分类页复用博客首页描述，构建产物里 399 个分类页只有 21 个不同的 description 值）
 const pageDescription = categoryDescription(locale, label);
