@@ -59,9 +59,14 @@
 - **令牌缺失不会报错，只会静默退化**：浏览器对未定义的 `var()` 是整条丢弃声明
   （不是回退到 fallback，除非写了 `var(--x, fallback)`）。2026-12-14 就出过
   「构建全绿但统计数字压在深色卡片上、对比度 1.01:1」的退化。
-- **6 个页面绕过 BaseLayout**：首页、`meet-the-team`、4 个 `services/*`。它们不加载
-  `global.css`，令牌必须自己内联。改动这几个页面时，务必确认令牌块还在
-  （守卫 `check-page-tokens.mjs` 管这个）。
+- **7 个页面绕过 BaseLayout**：首页、`marketplace`、`meet-the-team`、4 个 `services/*`。
+  它们不加载 `global.css`，令牌必须自己内联。**新增独立页时，
+  `check-page-tokens.mjs` 的名单与内联必须同步做** —— 名单漏一页，那一页的
+  `var(--color-*)` 就全是死引用。
+- **死引用不报错，只退回 initial 值**：`marketplace` 曾有 33 处 `var(--color-*)` 引用
+  而页面从未内联令牌块，浏览器把整条声明丢掉 → 页脚 `#b4b4b4` 浅灰字压白底，
+  对比度 2.08:1（几乎看不见），构建全绿、axe 在生产站能查到、但守卫查不到。
+  这是 2026-12-14 那次退化的同款，只是当年名单里没有这一页。
 - **`.context/task.md` 是任务状态，`.context/MEMORY.md` 是长期教训**。前者会被下一个任务
   整体替换，后者只追加。
 

@@ -19,8 +19,11 @@ import path from 'node:path';
 const DIST = path.join(process.cwd(), 'dist');
 
 // 绕过 BaseLayout、自己内联令牌的页面（新增同类页面时把产物路径加到这里）
+// 2026-12-27 补入 marketplace.html：它同样绕过 BaseLayout 且此前从未内联令牌块，
+// 页脚的 var(--color-black) 底色与 var(--ishine-*) 文字全部失效（实测页脚浅灰字压白底）。
 const PAGES = [
   'index.html',
+  'marketplace.html',
   'meet-the-team.html',
   'services/build-a-new-ipl.html',
   'services/find-a-technology-partner.html',

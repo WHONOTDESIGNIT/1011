@@ -9,6 +9,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 import BlogRecommendations from '../components/BlogRecommendations.astro';
 import QaAccordion from '../components/QaAccordion.astro';
 import fontsCss from '../styles/fonts.css?raw';
+import tokensCss from '../styles/tokens.css?raw';
 import Analytics from '../components/Analytics.astro';
 
 const locale = Astro.currentLocale ?? 'en';
@@ -58,6 +59,10 @@ const locale = Astro.currentLocale ?? 'en';
 </script>
 <SeoHead title={t(locale, 'auxPages.marketplace.pageTitle')} lang={locale} description={t(locale, 'auxPages.marketplace.pageDescription')} />
 {/* 字体内联（2026-08-21 CLS 优化）：替代 Google Fonts 外链，提前字体下载、避免 render-blocking */}
+<!-- 色彩令牌内联：本页绕过 BaseLayout，不加载 global.css。
+     没有这一块，本页所有 var(--color-*) / var(--ishine-*) 引用都会整条失效，
+     浏览器退回 initial 值 —— 页脚曾因此变成「浅灰字压白底」（对比度 2.08:1）。 -->
+<style is:inline set:html={tokensCss} />
 <style is:inline set:html={fontsCss} />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}

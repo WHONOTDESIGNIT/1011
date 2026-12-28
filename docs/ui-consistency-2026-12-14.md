@@ -88,6 +88,31 @@ npm run build  →  ✅ all checks passed（4467 页；meta 棘轮 2835/2865 未
 计算样式抽查：`.stat-number` = `rgb(255,255,255)`，`.site-footer` 底色 =
 `rgb(2,3,3)`，运费表容器 `tabindex=0` / `role=region` / `aria-label="DDP Shipping Rates"`。
 
+## 5.1 后续（2026-12-27，色彩主题改版时发现）
+
+同类退化还有**一处漏网**：`pages/marketplace.astro`。
+
+- 它绕过 BaseLayout，**且从未内联过令牌块**——`import tokensCss` 与
+  `<style is:inline set:html={tokensCss} />` 都不存在。
+- 后果：页面上 33 处 `var(--color-*)` / `var(--ishine-*)` 引用全是死引用，浏览器
+  把整条声明丢掉，退回 initial 值。页脚 `.footer-contact-text` 因此是
+  `#b4b4b4` 浅灰字压在**白底**上（不是深色底）——实测对比度 **2.08:1**，等于看不见。
+- 为什么没被发现：`check-page-tokens.mjs` 的 `PAGES` 名单里没有这一页。
+  当年（2026-12-14）修的时候只把当时存在的 6 个独立页加了进去；`marketplace`
+  是后来新建的页面，新建时没同步维护那份名单。
+
+**修法**（本轮色彩主题改版一并做掉）：
+
+1. `marketplace.astro` 补 `import tokensCss` 与 `<style is:inline set:html={tokensCss} />`。
+2. `check-page-tokens.mjs` 的 `PAGES` 名单补 `marketplace.html`，
+   从此新增独立页漏内联会直接构建失败。
+3. 验证：axe 扫 `/marketplace`，改版前 1 处 `color-contrast`，改版后 0 处。
+
+**教训**：`check-page-tokens.mjs` 那句注释「新增同类页面时把产物路径加到这里」
+不是提醒，是**硬要求**。名单是这类静默退化的唯一防线。
+
+---
+
 ## 6. 仍未做（按价值排序，各有前置条件）
 
 1. ~~导航 About 菜单漂移~~ **已修**（同分支后续提交）
