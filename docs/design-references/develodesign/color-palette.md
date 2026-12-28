@@ -1,5 +1,11 @@
 # Develo Design — Color Palette Reference
 
+> ⚠️ **这是参考与出处，不是本站规范。**
+> iShine 的色彩规范正文是 `docs/COLOR-THEME-SPEC.md`，色值事实源是
+> `astro/src/styles/tokens.css`。本文件里的 Develo 变量名**不可**直接用在本站代码里
+> —— 本站用 `--color-*`（原语）与 `--ishine-*`（语义）两层。
+> 本文件仅用于追溯本站色板的出处。
+
 > Extracted from: https://www.develodesign.co.uk/
 > Source: CSS custom properties from `variables.css`
 

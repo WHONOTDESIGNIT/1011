@@ -119,7 +119,7 @@ const headingId = 'real-results-title';
 
 <style>
   .results {
-    background: var(--color-cream-50, #f8f2e8);
+    background: var(--ishine-surface-warm);
     padding: 72px 0;
   }
   .results__inner {
@@ -133,7 +133,7 @@ const headingId = 'real-results-title';
   }
   .results__eyebrow {
     margin: 0 0 14px;
-    color: var(--color-primary, #563cfa);
+    color: var(--ishine-text-brand);
     font-family: Manrope, sans-serif;
     font-size: 12px;
     font-weight: 700;
@@ -142,7 +142,7 @@ const headingId = 'real-results-title';
   }
   .results__title {
     margin: 0;
-    color: var(--color-ink-900, #0f172a);
+    color: var(--ishine-text-heading);
     font-family: Syne, sans-serif;
     font-size: 48px;
     font-weight: 400;
@@ -152,7 +152,7 @@ const headingId = 'real-results-title';
   .results__lede {
     margin: 16px 0 0;
     max-width: 620px;
-    color: var(--color-gray-700, #374151);
+    color: var(--ishine-text-muted);
     font-family: Manrope, sans-serif;
     font-size: 18px;
     line-height: 28px;
@@ -167,7 +167,7 @@ const headingId = 'real-results-title';
     min-width: 0;
     border: 1px solid rgba(15, 23, 42, .08);
     border-radius: 20px;
-    background: var(--color-white, #fff);
+    background: var(--ishine-surface-raised);
     padding: 10px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px rgba(15, 23, 42, .06);
   }
@@ -177,7 +177,7 @@ const headingId = 'real-results-title';
     justify-content: space-between;
     direction: ltr;
     padding: 2px 4px 9px;
-    color: var(--color-gray-500, #6b7280);
+    color: var(--ishine-text-subtle);
     font-family: Manrope, sans-serif;
     font-size: 10px;
     font-weight: 700;
@@ -185,7 +185,7 @@ const headingId = 'real-results-title';
     text-transform: uppercase;
   }
   .ba__labels span:last-child {
-    color: var(--color-ink-900, #0f172a);
+    color: var(--ishine-text-heading);
   }
   .ba__labels span:last-child::before {
     content: "";
@@ -194,7 +194,7 @@ const headingId = 'real-results-title';
     height: 5px;
     margin-right: 6px;
     border-radius: 50%;
-    background: var(--color-primary, #563cfa);
+    background: var(--ishine-surface-brand);
     vertical-align: 1px;
   }
   .ba__frame {
@@ -203,7 +203,7 @@ const headingId = 'real-results-title';
     aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: 14px;
-    background: #f3ede4;
+    background: var(--ishine-surface-warm);
     outline: none;
     touch-action: pan-y;
     user-select: none;
@@ -229,7 +229,7 @@ const headingId = 'real-results-title';
     width: 2px;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, .72), #fff 14%, #fff 86%, rgba(255, 255, 255, .72));
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .72), var(--ishine-surface-raised) 14%, var(--ishine-surface-raised) 86%, rgba(255, 255, 255, .72));
     box-shadow: 0 0 0 1px rgba(15, 23, 42, .22), 0 0 16px rgba(15, 23, 42, .18);
     pointer-events: none;
   }
@@ -246,9 +246,9 @@ const headingId = 'real-results-title';
     transform: translate(-50%, -50%);
     border: 1px solid rgba(15, 23, 42, .12);
     border-radius: 999px;
-    background: var(--color-white, #fff);
+    background: var(--ishine-surface-raised);
     box-shadow: 0 6px 18px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .12);
-    color: var(--color-primary, #563cfa);
+    color: var(--ishine-text-brand);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -287,21 +287,21 @@ const headingId = 'real-results-title';
     padding: 12px 4px 3px;
   }
   .ba__caption strong {
-    color: var(--color-ink-900, #0f172a);
+    color: var(--ishine-text-heading);
     font-family: Manrope, sans-serif;
     font-size: 14px;
     font-weight: 700;
   }
   .ba__caption span {
-    color: var(--color-gray-500, #6b7280);
+    color: var(--ishine-text-subtle);
     font-family: Manrope, sans-serif;
     font-size: 12px;
   }
   .results__note {
     margin: 28px 0 0;
-    /* 12px 免责文案压在奶油底 #f8f2e8 上：gray-500 只有 4.29:1，不够 AA 的 4.5:1；
+    /* 12px 免责文案压在奶油底（--ishine-surface-warm）上：gray-500 只有 4.29:1，不够 AA 的 4.5:1；
        gray-600 在同一个底上是 7.0:1。 */
-    color: var(--color-gray-600, #4b5563);
+    color: var(--ishine-text-muted);
     font-family: Manrope, sans-serif;
     font-size: 12px;
     line-height: 18px;

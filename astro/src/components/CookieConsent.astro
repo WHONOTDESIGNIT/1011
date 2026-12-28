@@ -56,12 +56,12 @@ const consentKey = 'ishine_cookie_consent_v1';
     right: 0;
     bottom: 0;
     z-index: 9999;
-    background: var(--color-white, #ffffff);
-    border-top: 1px solid var(--border-color, #e5e5e5);
+    background: var(--ishine-surface-raised);
+    border-top: 1px solid var(--ishine-line-default);
     box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
     padding: 1rem 1.25rem;
     font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
-    color: var(--text-color, #333333);
+    color: var(--ishine-text-body);
     transform: translateY(0);
     transition: transform 0.35s ease, opacity 0.35s ease;
   }
@@ -88,14 +88,14 @@ const consentKey = 'ishine_cookie_consent_v1';
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.6;
-    color: var(--text-color, #333333);
+    color: var(--ishine-text-body);
   }
   .cc-privacy {
     display: inline-block;
     margin-top: 0.25rem;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--primary-color, #563cfa);
+    color: var(--ishine-text-brand);
     text-decoration: underline;
   }
   .cc-actions {
@@ -119,28 +119,28 @@ const consentKey = 'ishine_cookie_consent_v1';
     font-family: inherit;
   }
   .cc-btn-primary {
-    background: var(--primary-color, #563cfa);
-    color: var(--color-white, #ffffff);
+    background: var(--ishine-surface-brand);
+    color: var(--ishine-text-on-dark);
   }
   .cc-btn-primary:hover {
-    background: var(--primary-color-hover, #4a2fe0);
+    background: var(--ishine-surface-brand-hover);
   }
   .cc-btn-secondary {
-    background: var(--color-white, #ffffff);
-    color: var(--text-color, #333333);
-    border-color: var(--border-color, #e5e5e5);
+    background: var(--ishine-surface-raised);
+    color: var(--ishine-text-body);
+    border-color: var(--ishine-line-default);
   }
   .cc-btn-secondary:hover {
-    background: var(--section-bg, #f9fafb);
+    background: var(--ishine-surface-page);
   }
   .cc-btn-link {
     background: transparent;
-    color: var(--primary-color, #563cfa);
+    color: var(--ishine-text-brand);
     text-decoration: underline;
     padding: 0.625rem 0.5rem;
   }
   .cc-btn-link:hover {
-    color: var(--primary-color-hover, #4a2fe0);
+    color: var(--ishine-surface-brand-hover);
   }
 
   @media (max-width: 640px) {

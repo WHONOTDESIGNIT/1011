@@ -65,7 +65,7 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
   .qa-rec {
     margin: 0;
     font-family: inherit;
-    color: #0f172a;
+    color: var(--ishine-text-heading);
   }
   .qa-rec__head {
     display: flex;
@@ -74,7 +74,7 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
     justify-content: space-between;
     gap: 16px 24px;
     padding-bottom: 24px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid var(--ishine-line-default);
   }
   .qa-rec__head-copy {
     min-width: 0;
@@ -85,14 +85,14 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
     font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
-    color: #0f172a;
+    color: var(--ishine-text-heading);
   }
   .qa-rec__sub {
     margin: 8px 0 0;
     max-width: 640px;
     font-size: 14px;
     line-height: 1.625;
-    color: #525252;
+    color: var(--ishine-text-muted);
   }
   .qa-rec__more {
     display: inline-flex;
@@ -100,29 +100,29 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
     align-items: center;
     justify-content: center;
     border-radius: 16px;
-    border: 1px solid #e5e5e5;
-    background: #ffffff;
+    border: 1px solid var(--ishine-line-default);
+    background: var(--ishine-surface-raised);
     padding: 10px 20px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
-    color: #404040;
+    color: var(--ishine-text-muted);
     text-decoration: none;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   .qa-rec__more:hover {
-    border-color: #d4d4d4;
-    background: #fafafa;
+    border-color: var(--ishine-line-strong);
+    background: var(--ishine-surface-page);
   }
   .qa-rec__list {
     margin-top: 0;
   }
   .qa-rec__item {
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid var(--ishine-line-default);
   }
   .qa-rec__item:first-child {
-    border-top: 1px solid #e5e5e5;
+    border-top: 1px solid var(--ishine-line-default);
   }
   .qa-rec__q {
     display: flex;
@@ -135,7 +135,7 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
     font-size: 16px;
     font-weight: 600;
     line-height: 1.5;
-    color: #0f172a;
+    color: var(--ishine-text-heading);
     transition: color 0.2s ease;
   }
   .qa-rec__q::-webkit-details-marker {
@@ -143,7 +143,7 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
   }
   .qa-rec__q:hover,
   .qa-rec__item[open] .qa-rec__q {
-    color: #0369a1;
+    color: var(--ishine-text-brand);
   }
   .qa-rec__q-text {
     flex: 1 1 auto;
@@ -160,7 +160,7 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
     position: absolute;
     top: 50%;
     left: 50%;
-    background: #525252;
+    background: var(--ishine-text-muted);
     transition: transform 0.25s ease, background-color 0.2s ease;
   }
   .qa-rec__icon::before {
@@ -180,13 +180,13 @@ const contactLabel = t(locale, 'auxPages.faq.linkLabels.contactSupport');
   .qa-rec__q:hover .qa-rec__icon::after,
   .qa-rec__item[open] .qa-rec__icon::before,
   .qa-rec__item[open] .qa-rec__icon::after {
-    background: #0369a1;
+    background: var(--ishine-text-brand);
   }
   .qa-rec__a {
     padding: 0 4px 20px;
     font-size: 14px;
     line-height: 1.7;
-    color: #525252;
+    color: var(--ishine-text-muted);
   }
 
   @media (max-width: 767px) {

@@ -147,9 +147,9 @@ const effectiveTitle = pageTitleKey ? (tMaybe(lang, pageTitleKey) ?? title) : ti
         width: 42px;
         height: 42px;
         border-radius: 9px;
-        background: var(--section-bg, #F9FAFB);
-        color: var(--text-color, #333333);
-        border: 1px solid var(--border-color, #E5E5E5);
+        background: var(--ishine-surface-page);
+        color: var(--ishine-text-body);
+        border: 1px solid var(--ishine-line-default);
         cursor: pointer;
         z-index: 998;
         display: flex;
@@ -167,9 +167,9 @@ const effectiveTitle = pageTitleKey ? (tMaybe(lang, pageTitleKey) ?? title) : ti
       }
 
       #back-to-top:hover {
-        background: var(--primary-color, #563cfa);
-        color: var(--color-white, #FFFFFF);
-        border-color: var(--primary-color, #563cfa);
+        background: var(--ishine-surface-brand);
+        color: var(--ishine-text-on-dark);
+        border-color: var(--ishine-line-brand);
       }
 
       @media (max-width: 1024px) {
