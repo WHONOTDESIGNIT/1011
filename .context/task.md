@@ -175,6 +175,8 @@
       额外验证 careers **0**；另对 57 个改过/相关页面模板做广撒网复扫也是 **0**。测完已关闭预览服务器（4327 端口无监听残留）。
 - [x] 前后截图与视觉审阅：38 张同机位截图对比，所有全页截图高度与基线逐像素一致（零布局位移）；人工查看了
       `product-design`、`about/company-profile`、`client-ku2` 等改前改后图，确认品牌紫统一且文字清晰（本地预览 logo 图在基线与改后同样未加载，属既有本地静态资源怪癖，与本轮无关）。
+- [x] 提交与推送：主体提交 `ef0b9506`（78 文件，pre-commit 与 pre-push 钩子均通过、`clean_check.py --staged` 命中 0），
+      显式 refspec 推送后 `ls-remote` 与本地 SHA 一致；已通过 GitHub API 开出 **PR #185**（base `main`）。
 - [x] 文档与共享记忆：`docs/COLOR-THEME-SPEC.md` v2.0 全量重写（与 `tokens.css` 交叉核对 0 令牌遗漏）；`AGENTS.md`
       英文工作协议补全干净版（含 Treat the latest user instructions as authoritative 与审美决策/共享记忆条款）及 v2 守卫说明；
       `.context/MEMORY.md` 追加 v2 长期经验与 git 身份配置坑、修正 UI 描边过期简写；`ops/RUNBOOK.md` 补色彩守卫自测步骤；
@@ -184,7 +186,7 @@
 
 ### Remaining
 
-- 提交并推送分支 `feat/color-theme-spec-v2-2026`（显式 refspec + `ls-remote` 核对），开 PR 交业主合并（业主负责合入 `main`）。
+- 业主审阅并合并 PR #185（https://github.com/WHONOTDESIGNIT/1011/pull/185，分支 `feat/color-theme-spec-v2-2026`）。
 - PR 合并部署到 Netlify 后线上抽查若干页面计算样式与颜色表现。
 
 ### Blockers
