@@ -101,12 +101,16 @@ https://www.develodesign.co.uk/ 的配色方案为主要参考，把色值从「
 - [x] axe 复扫（11 个页面，含 6 个独立页）：**0 处 color-contrast 违规**。
       报出的违规全是既有结构问题（`region` 地标、`heading-order`、`landmark-one-main`），与色彩无关。
 - [x] meganav 基线按守卫指示重记（7 份复制关系导航同步改了同一处占位图底色，结构指纹未变）。
-- [ ] 提交 / 推送 / PR（待跑）
+- [x] 提交 / 推送 / PR：提交 `f7b25027`（44 文件，+1255/−445）→ 推送 `feat/color-theme-spec-2026`
+      → PR #184 https://github.com/WHONOTDESIGNIT/1011/pull/184（业主合并）。
+- [x] 结构未被触碰的证明：`git diff HEAD~1 HEAD -- astro/src` 里含标签的增行 80 条 / 减行 80 条，
+      一一对应且只差颜色值 —— 因此 axe 报出的 `region` / `heading-order` / `landmark-one-main`
+      必然是既有结构问题，与本次色彩改动无关。
 
 ### Remaining
 
-- 提交 → 推送 → PR（业主合并）
-- 生产站 axe 对照审计（跑完补进 State）
+- 业主合并 PR #184 → main
+- PR 合并后的线上复核（Netlify 部署 → 抽查若干页面的计算样式是否命中令牌）
 
 ### Blockers
 
