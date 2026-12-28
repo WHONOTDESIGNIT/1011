@@ -56,10 +56,10 @@ const toc = [
   <div class="mx-auto max-w-5xl px-6 py-12">
     <div class="space-y-10">
       <header class="space-y-6">
-        <Breadcrumb items={breadcrumbs} variant="dark" locale={locale} />
+        <Breadcrumb items={breadcrumbs} variant="light" locale={locale} />
         <div class="space-y-3">
-          <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">{t(locale, 'auxPages.privacy.privacyNotice')}</p>
-          <h1 class="text-4xl font-bold text-slate-950 md:text-5xl">{t(locale, 'auxPages.privacy.pageTitle')}</h1>
+          <p class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-muted">{t(locale, 'auxPages.privacy.privacyNotice')}</p>
+          <h1 class="text-4xl font-bold text-ishine-text-strong md:text-5xl">{t(locale, 'auxPages.privacy.pageTitle')}</h1>
           <p class="max-w-3xl text-lg leading-relaxed text-neutral-600">
             {t(locale, 'auxPages.privacy.lastUpdated')}
           </p>
@@ -114,12 +114,12 @@ const toc = [
         </p>
         <ul class="mt-4 list-disc space-y-2 pl-6 text-neutral-700">
           <li>
-            {t(locale, 'auxPages.privacy.noticeList1Before')} <a class="text-sky-700 underline" href={company.website}>{company.website}</a>{t(locale, 'auxPages.privacy.noticeList1After')}
+            {t(locale, 'auxPages.privacy.noticeList1Before')} <a class="text-ishine-text-brand underline" href={company.website}>{company.website}</a>{t(locale, 'auxPages.privacy.noticeList1After')}
           </li>
           <li>{t(locale, 'auxPages.privacy.noticeList2')}</li>
         </ul>
         <p class="mt-4 text-neutral-700">
-          {t(locale, 'auxPages.privacy.noticeIntro2Before')} <a class="text-sky-700 underline" href={`mailto:${company.email}`}>{company.email}</a> {t(locale, 'auxPages.privacy.noticeIntro2Mid')} <a class="text-sky-700 underline" href={`tel:+${company.phone.replaceAll('-', '')}`}>{company.phone}</a>.
+          {t(locale, 'auxPages.privacy.noticeIntro2Before')} <a class="text-ishine-text-brand underline" href={`mailto:${company.email}`}>{company.email}</a> {t(locale, 'auxPages.privacy.noticeIntro2Mid')} <a class="text-ishine-text-brand underline" href={`tel:+${company.phone.replaceAll('-', '')}`}>{company.phone}</a>.
         </p>
       </section>
 
@@ -127,7 +127,7 @@ const toc = [
         <h2 class="text-2xl font-bold text-ink-900">{t(locale, 'auxPages.privacy.tableOfContents')}</h2>
         <ol class="mt-6 list-decimal space-y-2 pl-6 text-neutral-700">
           {toc.map((item) => (
-            <li><a class="text-sky-700 underline" href={`#${item.id}`}>{item.label}</a></li>
+            <li><a class="text-ishine-text-brand underline" href={`#${item.id}`}>{item.label}</a></li>
           ))}
         </ol>
       </section>
@@ -236,7 +236,7 @@ const toc = [
           <h2 class="text-2xl font-bold text-ink-900">{t(locale, 'auxPages.privacy.sections.minors.title')}</h2>
           <p class="mt-3 text-neutral-700"><span class="font-semibold">{t(locale, 'auxPages.privacy.inShort')}</span> {t(locale, 'auxPages.privacy.sections.minors.inShort')}</p>
           <p class="mt-4 text-neutral-700">
-            {t(locale, 'auxPages.privacy.sections.minors.bodyBefore')} <a class="text-sky-700 underline" href={`mailto:${company.email}`}>{company.email}</a>.
+            {t(locale, 'auxPages.privacy.sections.minors.bodyBefore')} <a class="text-ishine-text-brand underline" href={`mailto:${company.email}`}>{company.email}</a>.
           </p>
         </section>
 
@@ -289,7 +289,7 @@ const toc = [
         <section id="contact" class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
           <h2 class="text-2xl font-bold text-ink-900">{t(locale, 'auxPages.privacy.sections.contact.title')}</h2>
           <p class="mt-4 text-neutral-700">
-            {t(locale, 'auxPages.privacy.contactIntroBefore')} <a class="text-sky-700 underline" href={`mailto:${company.email}`}>{company.email}</a>{t(locale, 'auxPages.privacy.contactIntroBetween')} <a class="text-sky-700 underline" href={`tel:+${company.phone.replaceAll('-', '')}`}>{company.phone}</a>{t(locale, 'auxPages.privacy.contactIntroAfter')}
+            {t(locale, 'auxPages.privacy.contactIntroBefore')} <a class="text-ishine-text-brand underline" href={`mailto:${company.email}`}>{company.email}</a>{t(locale, 'auxPages.privacy.contactIntroBetween')} <a class="text-ishine-text-brand underline" href={`tel:+${company.phone.replaceAll('-', '')}`}>{company.phone}</a>{t(locale, 'auxPages.privacy.contactIntroAfter')}
           </p>
 
           <div class="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-700">

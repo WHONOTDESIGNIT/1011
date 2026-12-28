@@ -123,12 +123,12 @@ const { withControls = false } = Astro.props;
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    background: rgba(17, 24, 39, 0.55);
+    border: 1px solid var(--ishine-line-on-dark-strong);
+    background: var(--ishine-surface-scrim);
     color: var(--ishine-text-on-dark);
     cursor: pointer;
     backdrop-filter: blur(2px);
   }
   .hero-video-toggle[hidden] { display: none; }
-  .hero-video-toggle:hover { background: rgba(17, 24, 39, 0.75); }
+  .hero-video-toggle:hover { background: var(--ishine-surface-scrim-hover); }
 </style>

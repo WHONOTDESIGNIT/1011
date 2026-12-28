@@ -102,7 +102,7 @@ const breadcrumbs = buildBreadcrumbs(locale, [
       <div class="grid gap-6 md:grid-cols-2">
         {qcFlow.map((step, idx) => (
           <div class="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-sky-600 text-sm font-bold text-white">
+            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-ishine-surface-brand text-sm font-bold text-white">
               {idx + 1}
             </div>
             <div>
@@ -120,7 +120,7 @@ const breadcrumbs = buildBreadcrumbs(locale, [
         <ul class="mt-6 space-y-3 text-neutral-700">
           {tests.map((item) => (
             <li class="flex items-start gap-3">
-              <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-sky-600" />
+              <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-ishine-surface-brand" />
               <span>{t(locale, item)}</span>
             </li>
           ))}
@@ -131,7 +131,7 @@ const breadcrumbs = buildBreadcrumbs(locale, [
         <ul class="mt-6 space-y-3 text-neutral-700">
           {certifications.map((c) => (
             <li class="flex items-start gap-3">
-              <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-sky-600" />
+              <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-ishine-surface-brand" />
               <span>{t(locale, c)}</span>
             </li>
           ))}

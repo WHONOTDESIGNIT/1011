@@ -1,18 +1,18 @@
 /* 全站色彩 / 版心令牌（单一事实源）。
    为什么单独成文件：首页、团队页与 5 个 services 页绕过 BaseLayout，不加载 global.css，
-   它们的样式里大量使用 var(--color-*) 与 var(--max-w-page)，却没有任何地方定义这些令牌，
-   于是那些声明被浏览器整条丢弃 —— 团队页的统计数字因此渲染成黑字压在深色卡片上
-   （实测对比度 1.01，等于不可见），页脚也丢了深色底。
-   现在令牌只在这里定义一次：global.css 不再重复，BaseLayout 与 6 个独立页都内联这份文件。
+   它们的样式里大量使用 var(--color-*) / var(--ishine-*) 与 var(--max-w-page)。
+   现在令牌只在这里定义一次：BaseLayout 与 7 个独立页都内联这份文件（marketplace 亦内联）。
 
    ═══════════════════════════════════════════════════════════════════════════
    业主自有色彩规范 —— 三层结构
      1) 原语层  --color-*     唯一允许出现 hex 的地方；改色值只改这里
-     2) 语义层  --ishine-*    组件唯一允许引用的东西；「这个颜色用来干什么」
-     3) 旧别名  --text-color / --border-color / --blog-* / --divider-color
-                  历史上散落各处的语义名，现在统一指向语义层（不改名，避免回归）
+                             （--rgb-* 为配对 RGB 通道，供透明度与 Tailwind <alpha-value> 使用，
+                              由守卫强制校验与原语 hex 逐通道相等）
+     2) 语义层  --ishine-*    组件颜色角色的唯一引用层；「这个颜色用来干什么」
+     3) 旧别名  --text-color / --color-primary / --blog-* 等
+                             历史名字保留指向语义层以兼容旧引用，新代码不再使用
    规范全文：docs/COLOR-THEME-SPEC.md
-   守卫：astro/scripts/check-theme-tokens.mjs（src/ 里出现色板以外的 hex 即构建失败）
+   守卫：astro/scripts/check-theme-tokens.mjs（源级）+ check-built-colors.mjs（产物 CSS）
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -24,18 +24,30 @@
   --color-brand-100: #edebfc;
   --color-brand-200: #e8e7ef;
 
-  /* 品牌阶 300–400：品牌中间调 */
+  /* 品牌阶 300–400：品牌浅紫与中间过渡调 */
   --color-brand-300: #c6bff8;
   --color-brand-400: #a1ace3;
 
-  /* 品牌阶 500：品牌主色。CTA、链接、焦点环、选中态都指向它 */
+  /* 品牌阶 500–900：主色 / hover / active / 深品牌底 / 最深品牌底 */
   --color-brand-500: #563cfa;
-  --color-brand-600: #4a2fe0;   /* hover */
-  --color-brand-700: #3a28c9;   /* active / 深强调 */
-  --color-brand-800: #1a2175;   /* 深色底 */
-  --color-brand-900: #330d6b;   /* 最深紫 */
+  --color-brand-600: #4a2fe0;
+  --color-brand-700: #3a28c9;
+  --color-brand-800: #1a2175;
+  --color-brand-900: #330d6b;
 
-  /* 中性灰阶：正文、边框、底色 */
+  /* 品牌阶配对 RGB 通道（与上方 hex 一一对应，守卫校验） */
+  --rgb-brand-50: 243 240 255;
+  --rgb-brand-100: 237 235 252;
+  --rgb-brand-200: 232 231 239;
+  --rgb-brand-300: 198 191 248;
+  --rgb-brand-400: 161 172 227;
+  --rgb-brand-500: 86 60 250;
+  --rgb-brand-600: 74 47 224;
+  --rgb-brand-700: 58 40 201;
+  --rgb-brand-800: 26 33 117;
+  --rgb-brand-900: 51 13 107;
+
+  /* 中性灰阶：全站唯一灰阶（Tailwind gray 与兼容别名 neutral 共用） */
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
@@ -47,28 +59,41 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
-  /* 正文色：比灰阶更暖，是全站出现频次最高的文字色 */
+  --rgb-gray-50: 249 250 251;
+  --rgb-gray-100: 243 244 246;
+  --rgb-gray-200: 229 231 235;
+  --rgb-gray-300: 209 213 219;
+  --rgb-gray-400: 156 163 175;
+  --rgb-gray-500: 107 115 128;
+  --rgb-gray-600: 75 85 99;
+  --rgb-gray-700: 55 65 81;
+  --rgb-gray-800: 31 41 55;
+  --rgb-gray-900: 17 24 39;
+
+  /* 正文色：比灰阶略暖，全站出现频次最高的文字色 */
   --color-text-body: #333333;
 
-  /* 站点近黑墨色（文字级，区别于纯黑 --color-black） */
+  /* 墨色与深标题色：全站唯一黑（纯黑 #000000 已按单黑规则收敛到 --color-ink） */
   --color-ink: #020303;
-  /* 深墨色标题（slate-900 归入 ink 族） */
   --color-ink-900: #0f172a;
+  --rgb-ink: 2 3 3;
+  --rgb-ink-900: 15 23 42;
 
-  /* 蓝灰辅助色（色相与 gray 系不同，保留为独立档位） */
-  --color-slate-500: #64748b;
-  /* 极深蓝黑（无 gray 对应档位） */
-  --color-slate-950: #020617;
-
+  /* 白：卡片、浮层、深底文字。Tailwind 的 white/black 也都走这里的通道 */
   --color-white: #FFFFFF;
-  --color-black: #000000;
+  --rgb-white: 255 255 255;
 
   /* 暖色（奶油底）：与冷色主色形成唯一的暖冷对撞 */
   --color-cream-50: #f8f2e8;
   --color-cream-100: #f0e0c3;
+  --rgb-cream-50: 248 242 232;
 
-  /* 强调色：统计卡四色中的暖色两枚。它们不是品牌色，
-     存在的理由是让四张统计卡互不相同；禁止挪作按钮或链接色。 */
+  /* 功能成功色（唯一绿）：只用于「已认证 / 测试通过」类实心徽标底（配白字 5.48:1）。
+     不作装饰圆点、不作按钮底、不作卡片彩虹主题色。 */
+  --color-success: #047857;
+
+  /* 强调色：统计卡暖色两枚。统计卡角色见 --ishine-accent-*；
+     其中 ember 另承担表单错误文字角色（--ishine-text-danger），共指同一原语不另增红色 hue。 */
   --color-accent-ember: #bf3918;
   --color-accent-umber: #35292b;
 
@@ -77,78 +102,97 @@
   --color-warn-amber-surface: #fffbeb;
   --color-warn-amber-border: #fde68a;
 
-  /* 参考色板中的预留档位（当前无组件使用；保留以便后续新组件取用） */
-  --color-bright-50: #e7eaf8;
-  --color-blue-400: #4a62d3;
-
-  /* ── 旧名别名（历史包袱）────────────────────────────────────────
-     保留是为了不破坏 tailwind.config 与既有文件里的引用；
-     新代码一律用语义层。 */
-
-  --color-primary: var(--color-brand-500);
-  --color-primary-100: var(--color-brand-300);
-  --color-primary-50: var(--color-brand-100);
-  --color-blue-200: var(--color-brand-400);
-  --color-blue-800: var(--color-brand-800);
-  --primary-color: var(--color-brand-500);
-  /* 2026-12-27 新增：此前 --primary-color-hover 从未定义，
-     CookieConsent 的 hover 一直靠字面量 #4a2fe0 撑着。 */
-  --primary-color-hover: var(--color-brand-600);
-
   /* ═══ 2 · 语义层 SEMANTIC（--ishine-*）═══════════════════════════════
-     组件只引用这一层。色值变更时，页面代码不需要改一行。 */
+     组件优先引用这一层。色值变更或角色换色时，页面代码不需要改一行。 */
 
   /* 表面 */
-  --ishine-surface-page: var(--color-gray-50);          /* 页面底 */
-  --ishine-surface-raised: var(--color-white);          /* 卡片、浮层 */
-  --ishine-surface-sunken: var(--color-gray-100);       /* 次级分区底 */
-  --ishine-surface-tint: var(--color-brand-50);         /* 品牌淡紫底 */
-  --ishine-surface-tint-deep: var(--color-brand-100);   /* 品牌淡紫底（深一档） */
-  --ishine-surface-tint-strong: var(--color-brand-200); /* 品牌淡紫底（再深一档） */
-  --ishine-surface-warm: var(--color-cream-50);         /* 奶油底 */
-  --ishine-surface-brand: var(--color-brand-500);       /* 品牌实底 */
-  --ishine-surface-brand-hover: var(--color-brand-600);
-  --ishine-surface-brand-deep: var(--color-brand-800);  /* 深色品牌底 */
-  --ishine-surface-brand-dark: var(--color-brand-900);  /* 最深紫底 */
-  --ishine-surface-inverse: var(--color-ink);           /* 反白底 / 深色芯片 */
-  --ishine-surface-brand-active: var(--color-brand-700); /* 品牌深强调底 */
-  --ishine-surface-caution: var(--color-warn-amber-surface); /* 提示框底 */
+  --ishine-surface-page: var(--color-gray-50);             /* 页面底 */
+  --ishine-surface-raised: var(--color-white);             /* 卡片、浮层 */
+  --ishine-surface-sunken: var(--color-gray-100);          /* 次级分区底 */
+  --ishine-surface-tint: var(--color-brand-50);            /* 品牌淡紫底 */
+  --ishine-surface-tint-deep: var(--color-brand-100);      /* 品牌淡紫底（深一档） */
+  --ishine-surface-tint-strong: var(--color-brand-200);    /* 品牌淡紫底（再深一档） */
+  --ishine-surface-warm: var(--color-cream-50);            /* 奶油暖底 */
+  --ishine-surface-brand: var(--color-brand-500);          /* 品牌实底 / 主 CTA */
+  --ishine-surface-brand-hover: var(--color-brand-600);    /* 品牌实底 hover */
+  --ishine-surface-brand-active: var(--color-brand-700);   /* 品牌 active / 深渐变停靠点 */
+  --ishine-surface-brand-deep: var(--color-brand-800);     /* 深色品牌底 */
+  --ishine-surface-brand-dark: var(--color-brand-900);     /* 最深品牌紫底 */
+  --ishine-surface-inverse: var(--color-ink);              /* 反白底 / 深色芯片 / 墨色胶囊 */
+  --ishine-surface-caution: var(--color-warn-amber-surface); /* 警示框底 */
+  --ishine-surface-success: var(--color-success);          /* 认证/测试通过实心徽标底（配白字） */
+  --ishine-surface-hover: rgb(var(--rgb-ink) / 0.04);      /* 浅底行/选项悬停薄罩（透明叠底可用） */
+  --ishine-surface-frosted: rgb(var(--rgb-white) / 0.85);  /* 吸顶毛玻璃 / 浅底浮标底 */
+  --ishine-surface-glass: rgb(var(--rgb-white) / 0.1);     /* 深底玻璃卡片填充 */
+  --ishine-surface-scrim: rgb(var(--rgb-ink) / 0.55);      /* 媒体控件底色（视频播放钮等） */
+  --ishine-surface-scrim-hover: rgb(var(--rgb-ink) / 0.75); /* 媒体控件 hover 底 */
+  --ishine-surface-scrim-soft: rgb(var(--rgb-ink) / 0.15); /* 导航下拉 / 轻量背景遮罩 */
 
   /* 文字 */
-  --ishine-text-strong: var(--color-ink);               /* 标题级 */
-  --ishine-text-heading: var(--color-ink-900);
-  --ishine-text-body: var(--color-text-body);           /* 正文 */
-  --ishine-text-muted: var(--color-gray-600);           /* 次级正文 */
-  --ishine-text-subtle: var(--color-gray-500);          /* 三级：标签、时间戳 */
-  --ishine-text-brand: var(--color-brand-500);          /* 链接、品牌字 */
-  --ishine-text-on-dark: var(--color-white);            /* 深底上的文字 */
-  --ishine-text-on-dark-muted: var(--color-gray-300);   /* 深底上的次级文字 */
-  --ishine-text-on-dark-subtle: var(--color-gray-400);  /* 深底上的三级文字 */
-  --ishine-text-caution: var(--color-warn-amber);
+  --ishine-text-strong: var(--color-ink);                  /* 最强标题 / 强标题字 */
+  --ishine-text-heading: var(--color-ink-900);             /* 次级深标题 */
+  --ishine-text-body: var(--color-text-body);              /* 正文 */
+  --ishine-text-muted: var(--color-gray-600);              /* 次级正文（浅底小字保底 ≥4.5:1 档） */
+  --ishine-text-subtle: var(--color-gray-500);             /* 三级：标签、时间戳（仅压白/gray-50） */
+  --ishine-text-brand: var(--color-brand-500);             /* 链接、品牌强调字 */
+  --ishine-text-brand-hover: var(--color-brand-600);       /* 链接/品牌字 hover（深一档） */
+  --ishine-text-on-dark: var(--color-white);               /* 深底主文字（纯白） */
+  --ishine-text-on-dark-muted: var(--color-gray-300);      /* 深底次级正文 */
+  --ishine-text-on-dark-subtle: var(--color-gray-400);     /* 深底三级文字（仅深底使用） */
+  --ishine-text-on-dark-accent: var(--color-brand-300);    /* 深底品牌眉题/kicker 点缀（浅品牌紫） */
+  --ishine-text-on-brand-muted: var(--color-brand-100);    /* 品牌实底上的次级文字（浅紫白） */
+  --ishine-text-caution: var(--color-warn-amber);          /* 警示标题与正文 */
+  --ishine-text-caution-on-dark: var(--color-warn-amber-border); /* 深底上的浅琥珀警示说明 */
+  --ishine-text-danger: var(--color-accent-ember);         /* 表单/交互错误提示文字（白底 5.51:1） */
 
-  /* 线条 */
-  --ishine-line-default: var(--color-gray-200);
-  --ishine-line-strong: var(--color-gray-300);
-  --ishine-line-subtle: var(--color-gray-100);
-  --ishine-line-brand: var(--color-brand-500);
-  --ishine-line-brand-soft: var(--color-brand-300);     /* 品牌淡紫底上的描边 */
-  --ishine-line-muted: var(--color-gray-400);           /* 弱描边（比 default 更浅） */
-  --ishine-line-caution: var(--color-warn-amber-border); /* 提示框描边 */
+  /* 线条（装饰线与功能描边分档见规范 §5） */
+  --ishine-line-default: var(--color-gray-200);            /* 默认卡片/分隔描边 */
+  --ishine-line-strong: var(--color-gray-300);             /* 强一档描边 / 表格分隔 */
+  --ishine-line-subtle: var(--color-gray-100);             /* 极浅分隔线 */
+  --ishine-line-brand: var(--color-brand-500);             /* 品牌描边 / 选中描边 / 焦点边框 */
+  --ishine-line-brand-soft: var(--color-brand-300);        /* 品牌淡紫底上的品牌描边 */
+  --ishine-line-muted: var(--color-gray-400);              /* 中性强描边（历史名；比 default 深，白底 2.54:1） */
+  --ishine-line-caution: var(--color-warn-amber-border);   /* 警示框细描边 */
+  --ishine-line-caution-strong: var(--color-warn-amber);   /* 警示框左侧强调条 / 粗强调描边 */
+  --ishine-line-on-dark: rgb(var(--rgb-white) / 0.15);     /* 深底玻璃卡/次级按钮弱描边 */
+  --ishine-line-on-dark-strong: rgb(var(--rgb-white) / 0.35); /* 深底控件强一档描边 */
 
-  /* 焦点环：唯一允许出现在 outline 上的品牌色 */
-  --ishine-focus-ring: var(--color-brand-500);
+  /* 焦点环 */
+  --ishine-focus-ring: var(--color-brand-500);             /* 唯一用于浅底 outline 的品牌色 */
+  --ishine-focus-ring-on-dark: var(--color-white);         /* 深底媒体控件 outline */
 
-  /* 氛围薄纱（veil）：页面环境渐变专用。极低透明度，只贡献氛围不承载信息。 */
-  --ishine-veil-brand: rgba(86, 60, 250, 0.09);      /* brand-500 */
-  --ishine-veil-support: rgba(74, 98, 211, 0.08);    /* brand-400 */
-  --ishine-veil-deep: rgba(58, 40, 201, 0.09);       /* brand-700 */
-  --ishine-veil-strong: rgba(74, 47, 224, 0.08);      /* brand-600 */
+  /* 氛围薄纱（veil）：浅底环境渐变专用，极低透明度只贡献氛围 */
+  --ishine-veil-brand: rgb(var(--rgb-brand-500) / 0.09);   /* brand-500 */
+  --ishine-veil-support: rgb(var(--rgb-brand-600) / 0.08); /* brand-600 */
+  --ishine-veil-deep: rgb(var(--rgb-brand-700) / 0.08);    /* brand-700 */
+  --ishine-veil-strong: rgb(var(--rgb-brand-800) / 0.08);  /* brand-800 */
 
-  /* 强调 */
+  /* 深底环境辉光（glow）：仅用于深色 hero 背景光斑（.ishine-ambient-veil-dark） */
+  --ishine-glow-brand: rgb(var(--rgb-brand-500) / 0.32);   /* brand-500 深底主光晕 */
+  --ishine-glow-support: rgb(var(--rgb-brand-700) / 0.36); /* brand-700 深底靛蓝辅光晕 */
+
+  /* 阴影色令牌（统一墨色基底，配合各组件自有偏移/模糊半径使用） */
+  --ishine-shadow-color-xs: rgb(var(--rgb-ink) / 0.06);
+  --ishine-shadow-color-sm: rgb(var(--rgb-ink) / 0.1);
+  --ishine-shadow-color-md: rgb(var(--rgb-ink) / 0.15);
+  --ishine-shadow-color-lg: rgb(var(--rgb-ink) / 0.2);
+  --ishine-shadow-color-xl: rgb(var(--rgb-ink) / 0.28);
+  --ishine-shadow-brand-glow: rgb(var(--rgb-brand-500) / 0.22); /* 品牌聚焦光圈，不与中性阴影混用 */
+
+  /* 组合渐变令牌 */
+  --ishine-gradient-work-scrim: linear-gradient(0deg, rgb(var(--rgb-ink) / 0.45) 0%, rgb(var(--rgb-ink) / 0) 60%);
+
+  /* 统计卡强调（四张统计卡专用，另两档为墨色 inverse 与品牌深色） */
   --ishine-accent-ember: var(--color-accent-ember);
   --ishine-accent-umber: var(--color-accent-umber);
 
-  /* ═══ 3 · 旧语义别名（指向语义层，保留旧名以免破坏既有引用）══════ */
+  /* ═══ 3 · 旧语义别名（指向语义层，保留旧名兼容历史引用；新代码勿用）══════ */
+  --color-primary: var(--ishine-surface-brand);
+  --color-primary-100: var(--ishine-line-brand-soft);
+  --color-primary-50: var(--ishine-surface-tint-deep);
+  --primary-color: var(--ishine-surface-brand);
+  --primary-color-hover: var(--ishine-surface-brand-hover);
+
   --text-color: var(--ishine-text-body);
   --border-color: var(--ishine-line-default);
   --lighter-text-color: var(--ishine-text-muted);
@@ -161,13 +205,12 @@
   --blog-author-role-bg-color: var(--ishine-surface-sunken);
   --blog-share-bg-color: var(--ishine-surface-sunken);
   --blog-share-icon-color: var(--ishine-text-muted);
-  /* 2026-12-27：由 gray-400 (#9ca3af, 白底仅 2.54:1) 改为 gray-500 (4.78:1) */
   --blog-nav-link-color: var(--ishine-text-subtle);
   --blog-all-articles-text-color: var(--color-gray-700);
   --blog-all-articles-border-color: var(--ishine-line-default);
   --blog-nav-hover-color: var(--ishine-text-heading);
 
-  /* ── 版心层级（3.1 版心统一）────────────────────────────── */
+  /* ── 版心层级（非颜色令牌）──────────────────────────────── */
   --max-w-page: 1843px;
   --max-w-content: 1382px;
 }

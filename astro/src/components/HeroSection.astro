@@ -66,7 +66,7 @@ const {
     position: relative;
     min-height: 660px;
     overflow: hidden;
-    background-color: var(--color-cream-50);
+    background-color: var(--ishine-surface-warm);
   }
 
   .hero-bg {
@@ -86,9 +86,9 @@ const {
     inset: 0;
     background: linear-gradient(
       to right,
-      rgba(248, 242, 232, 0.92) 0%,
-      rgba(248, 242, 232, 0.70) 50%,
-      rgba(248, 242, 232, 0.30) 100%
+      rgb(var(--rgb-cream-50) / 0.92) 0%,
+      rgb(var(--rgb-cream-50) / 0.7) 50%,
+      rgb(var(--rgb-cream-50) / 0.3) 100%
     );
   }
 
@@ -114,12 +114,12 @@ const {
     font-family: Manrope, sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--ishine-text-brand);
     letter-spacing: 0.08px;
     margin-bottom: 24px;
     padding: 6px 16px;
     border-radius: 100px;
-    background: rgba(86, 60, 250, 0.08);
+    background: var(--ishine-surface-tint);
   }
 
   .hero-heading {
@@ -128,7 +128,7 @@ const {
     font-weight: 400;
     line-height: 68px;
     letter-spacing: -0.61px;
-    color: var(--color-ink);
+    color: var(--ishine-text-strong);
     margin: 0;
     max-width: 680px;
   }
@@ -138,7 +138,7 @@ const {
     font-size: 18px;
     font-weight: 400;
     line-height: 28px;
-    color: var(--color-gray-600);
+    color: var(--ishine-text-muted);
     margin-top: 20px;
     max-width: 560px;
   }
@@ -165,8 +165,8 @@ const {
   }
 
   .hero-btn-primary {
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    background-color: var(--ishine-surface-brand);
+    color: var(--ishine-text-on-dark);
   }
 
   .hero-btn-primary:hover {
@@ -175,13 +175,13 @@ const {
 
   .hero-btn-secondary {
     background-color: transparent;
-    color: var(--color-ink);
-    border: 1px solid var(--color-gray-300);
+    color: var(--ishine-text-strong);
+    border: 1px solid var(--ishine-line-strong);
   }
 
   .hero-btn-secondary:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    border-color: var(--ishine-line-brand);
+    color: var(--ishine-text-brand);
   }
 
   /* ── Responsive ── */
@@ -210,9 +210,9 @@ const {
     .hero-overlay {
       background: linear-gradient(
         to top,
-        rgba(248, 242, 232, 0.95) 0%,
-        rgba(248, 242, 232, 0.60) 60%,
-        rgba(248, 242, 232, 0.20) 100%
+        rgb(var(--rgb-cream-50) / 0.95) 0%,
+        rgb(var(--rgb-cream-50) / 0.6) 60%,
+        rgb(var(--rgb-cream-50) / 0.2) 100%
       );
     }
 

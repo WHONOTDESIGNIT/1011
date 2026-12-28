@@ -49,6 +49,10 @@ const server = createServer(async (req, res) => {
       res.writeHead(404); res.end('404 Not Found'); return;
     }
     if (info.isDirectory()) {
+      // flatten-html 会把 foo/index.html 拍平成同级的 foo.html（与目录 foo/ 并存），
+      // 本地预览应优先命中 foo.html，与线上 Netlify 的扁平路由一致。
+      const flatHtmlPath = filePath + '.html';
+      if (existsSync(flatHtmlPath)) return serve(res, flatHtmlPath);
       const indexPath = join(filePath, 'index.html');
       const indexStat = await stat(indexPath).catch(() => null);
       if (!indexStat) { res.writeHead(404); res.end('404 Not Found'); return; }

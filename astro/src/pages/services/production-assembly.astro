@@ -14,7 +14,7 @@ const productionCapabilities = [
       t(locale, 'servicesPage.productionAssembly.capabilities.items.0.features.2'),
       t(locale, 'servicesPage.productionAssembly.capabilities.items.0.features.3'),
     ],
-    gradient: 'from-emerald-500 to-green-500',
+    gradient: 'from-ishine-surface-brand-active to-ishine-surface-brand-dark',
   },
   {
     title: t(locale, 'servicesPage.productionAssembly.capabilities.items.1.title'),
@@ -25,7 +25,7 @@ const productionCapabilities = [
       t(locale, 'servicesPage.productionAssembly.capabilities.items.1.features.2'),
       t(locale, 'servicesPage.productionAssembly.capabilities.items.1.features.3'),
     ],
-    gradient: 'from-sky-500 to-cyan-500',
+    gradient: 'from-ishine-surface-brand-hover to-ishine-surface-brand-deep',
   },
   {
     title: t(locale, 'servicesPage.productionAssembly.capabilities.items.2.title'),
@@ -36,7 +36,7 @@ const productionCapabilities = [
       t(locale, 'servicesPage.productionAssembly.capabilities.items.2.features.2'),
       t(locale, 'servicesPage.productionAssembly.capabilities.items.2.features.3'),
     ],
-    gradient: 'from-purple-500 to-pink-500',
+    gradient: 'from-ishine-surface-brand to-ishine-surface-brand-active',
   },
   {
     title: t(locale, 'servicesPage.productionAssembly.capabilities.items.3.title'),
@@ -47,7 +47,7 @@ const productionCapabilities = [
       t(locale, 'servicesPage.productionAssembly.capabilities.items.3.features.2'),
       t(locale, 'servicesPage.productionAssembly.capabilities.items.3.features.3'),
     ],
-    gradient: 'from-violet-600 to-fuchsia-600',
+    gradient: 'from-ishine-surface-brand to-ishine-surface-brand-active',
   },
 ];
 
@@ -194,17 +194,17 @@ const testingProcedures = [
 
 <BaseLayout title={t(locale, 'servicesPage.productionAssembly.meta.title')} lang={locale} description={t(locale, 'servicesPage.productionAssembly.meta.description')} blogRecPage="/services/production-assembly">
   <div class="space-y-60">
-    <section class="rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 px-8 py-16">
+    <section class="rounded-2xl bg-gradient-to-br from-ishine-surface-tint to-ishine-surface-tint-deep px-8 py-16">
       <div class="mx-auto max-w-4xl text-center">
         <h1 class="text-4xl font-bold text-ink-900 md:text-6xl">
           {t(locale, 'servicesPage.productionAssembly.hero.title1')}
-          <span class="block bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">{t(locale, 'servicesPage.productionAssembly.hero.title2')}</span>
+          <span class="block bg-gradient-to-r from-ishine-surface-brand-hover to-ishine-surface-brand-deep bg-clip-text text-transparent">{t(locale, 'servicesPage.productionAssembly.hero.title2')}</span>
         </h1>
         <p class="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-neutral-700">
           {t(locale, 'servicesPage.productionAssembly.hero.description')}
         </p>
         <div class="mt-10 flex justify-center">
-          <a class="rounded bg-emerald-600 px-6 py-3 text-sm font-medium text-white hover:bg-emerald-700" href={getLocalizedPath(locale, '/contact')}>{t(locale, 'servicesPage.productionAssembly.hero.cta')}</a>
+          <a class="rounded bg-ishine-surface-brand px-6 py-3 text-sm font-medium text-white hover:bg-ishine-surface-brand-hover" href={getLocalizedPath(locale, '/contact')}>{t(locale, 'servicesPage.productionAssembly.hero.cta')}</a>
         </div>
       </div>
     </section>
@@ -233,7 +233,7 @@ const testingProcedures = [
             <div class="mt-6 grid grid-cols-2 gap-3">
               {cap.features.map((f) => (
                 <div class="flex items-center gap-2 text-sm text-neutral-700">
-                  <span class="h-2 w-2 rounded-2xl bg-emerald-500" />
+                  <span class="h-2 w-2 rounded-2xl bg-ishine-surface-brand" />
                   <span>{f}</span>
                 </div>
               ))}
@@ -255,12 +255,12 @@ const testingProcedures = [
           <div class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-lg">
             <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
               <div class="flex items-center gap-6">
-                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600">
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-ishine-surface-brand-hover to-ishine-surface-brand-deep">
                   <span class="text-xl font-bold text-white">{stage.stage}</span>
                 </div>
                 <div>
                   <div class="text-xl font-bold text-ink-900">{stage.title}</div>
-                  <div class="mt-1 font-medium text-emerald-600">{stage.duration}</div>
+                  <div class="mt-1 font-medium text-ishine-text-brand">{stage.duration}</div>
                 </div>
               </div>
               <div>
@@ -268,7 +268,7 @@ const testingProcedures = [
                 <div class="mt-4 grid grid-cols-2 gap-2">
                   {stage.details.map((d) => (
                     <div class="flex items-center gap-2 text-sm text-neutral-700">
-                      <span class="h-2 w-2 rounded-2xl bg-emerald-400" />
+                      <span class="h-2 w-2 rounded-2xl bg-ishine-surface-brand" />
                       <span>{d}</span>
                     </div>
                   ))}
@@ -290,7 +290,7 @@ const testingProcedures = [
       <div class="grid gap-8 md:grid-cols-2">
         {qualityStandards.map((s) => (
           <div class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-lg transition-shadow hover:shadow-xl">
-            <div class="inline-flex rounded-2xl border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-medium text-sky-700">{s.standard}</div>
+            <div class="inline-flex rounded-2xl border border-brand-200 bg-ishine-surface-tint px-3 py-1 text-xs font-medium text-ishine-text-brand">{s.standard}</div>
             <h3 class="mt-4 text-xl font-bold text-ink-900">{s.title}</h3>
             <p class="mt-3 text-neutral-700">{s.description}</p>
             <div class="mt-4 text-sm text-neutral-600"><span class="font-semibold text-neutral-700">{t(locale, 'servicesPage.productionAssembly.standards.scopeLabel')}</span> {s.scope}</div>
@@ -299,7 +299,7 @@ const testingProcedures = [
       </div>
     </section>
 
-    <section class="rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 px-8 py-16">
+    <section class="rounded-2xl bg-gradient-to-br from-ishine-surface-tint to-ishine-surface-tint-deep px-8 py-16">
       <div class="text-center">
         <h2 class="text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'servicesPage.productionAssembly.metrics.heading')}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral-700">
@@ -309,7 +309,7 @@ const testingProcedures = [
       <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {productionMetrics.map((m) => (
           <div class="rounded-2xl border border-neutral-200 bg-white p-8 text-center shadow-lg">
-            <div class="text-4xl font-bold text-emerald-600">{m.metric}</div>
+            <div class="text-4xl font-bold text-ishine-text-brand">{m.metric}</div>
             <div class="mt-2 font-semibold text-ink-900">{m.label}</div>
             <div class="mt-2 text-sm text-neutral-700">{m.description}</div>
           </div>
@@ -331,7 +331,7 @@ const testingProcedures = [
             <ul class="mt-5 space-y-2 text-neutral-700">
               {t.tests.map((x) => (
                 <li class="flex items-start gap-3">
-                  <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-emerald-500" />
+                  <span class="mt-2 h-2 w-2 flex-shrink-0 rounded-2xl bg-ishine-surface-brand" />
                   <span>{x}</span>
                 </li>
               ))}
@@ -348,7 +348,7 @@ const testingProcedures = [
           {t(locale, 'servicesPage.productionAssembly.cta.description')}
         </p>
         <div class="mt-10 flex justify-center gap-3">
-          <a class="rounded bg-emerald-600 px-6 py-3 text-sm font-medium text-white hover:bg-emerald-700" href={getLocalizedPath(locale, '/contact')}>{t(locale, 'servicesPage.productionAssembly.cta.start')}</a>
+          <a class="rounded bg-ishine-surface-brand px-6 py-3 text-sm font-medium text-white hover:bg-ishine-surface-brand-hover" href={getLocalizedPath(locale, '/contact')}>{t(locale, 'servicesPage.productionAssembly.cta.start')}</a>
           <a class="rounded border border-white/30 px-6 py-3 text-sm font-medium text-white" href={getLocalizedPath(locale, '/services')}>{t(locale, 'servicesPage.productionAssembly.cta.back')}</a>
         </div>
       </div>

@@ -75,7 +75,7 @@ const notAvailable = AIR_UNSUPPORTED.map((code) => marketName(lang, code)).join(
   /* 720px 宽的表格在移动端横向滚动，可滚动区域没有可聚焦入口键盘用户进不去
      （axe: scrollable-region-focusable）。tabindex="0" 提供入口，这里给可见焦点环。 */
   .table-scroll:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--ishine-focus-ring);
     outline-offset: 2px;
   }
 </style>

@@ -50,11 +50,11 @@ const packagingAreas = [
 <BaseLayout title={t(locale, 'servicesPage.boxCustom.meta.title')} lang={locale} description={t(locale, 'servicesPage.boxCustom.meta.description')} blogRecPage="/services/box-custom">
   <div class="space-y-60">
     <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-50 via-white to-neutral-100 px-8 py-12 shadow-sm md:px-10 lg:px-12 lg:py-16">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(15,23,42,0.10),_transparent_28%),radial-gradient(circle_at_bottom_left,_rgba(56,189,248,0.10),_transparent_34%)]" />
+      <div class="absolute inset-0 ishine-ambient-veil" />
       <div class="relative mx-auto max-w-5xl">
         <h1 class="text-4xl font-bold text-ink-900 md:text-6xl">
           {t(locale, 'servicesPage.boxCustom.hero.title1')}
-          <span class="block bg-gradient-to-r from-ink-900 to-sky-600 bg-clip-text text-transparent">{t(locale, 'servicesPage.boxCustom.hero.title2')}</span>
+          <span class="block bg-gradient-to-r from-ink-900 to-ishine-surface-brand-hover bg-clip-text text-transparent">{t(locale, 'servicesPage.boxCustom.hero.title2')}</span>
         </h1>
         <p class="mt-6 max-w-3xl text-xl leading-relaxed text-neutral-700">
           {t(locale, 'servicesPage.boxCustom.hero.description')}
@@ -101,7 +101,7 @@ const packagingAreas = [
 
     <section class="mx-auto max-w-6xl px-6">
       <div class="max-w-3xl">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'servicesPage.boxCustom.flipBox.eyebrow')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'servicesPage.boxCustom.flipBox.eyebrow')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'servicesPage.boxCustom.flipBox.heading')}</h2>
         <p class="mt-4 text-lg leading-relaxed text-neutral-700">{t(locale, 'servicesPage.boxCustom.flipBox.sub')}</p>
       </div>
@@ -128,7 +128,7 @@ const packagingAreas = [
               <span class="text-sm font-semibold text-ink-900">{t(locale, `servicesPage.boxCustom.flipBox.finishes.${index}.name`)}</span>
               <span
                 class={finish.technique === 'techniqueFoil'
-                  ? 'rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200'
+                  ? 'rounded-full bg-ishine-surface-caution px-2.5 py-1 text-[11px] font-semibold text-ishine-text-caution ring-1 ring-ishine-line-caution'
                   : 'rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-neutral-600 ring-1 ring-neutral-200'}
               >
                 {t(locale, `servicesPage.boxCustom.flipBox.${finish.technique}`)}
@@ -152,7 +152,7 @@ const packagingAreas = [
         <div class="divide-y divide-neutral-200 border-y border-neutral-200">
           {flipOptions.map((option, index) => (
             <div class="grid gap-1 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-5">
-              <span class="text-xs font-semibold tabular-nums tracking-[0.18em] text-violet-700">{String(index + 1).padStart(2, '0')}</span>
+              <span class="text-xs font-semibold tabular-nums tracking-[0.18em] text-ishine-text-brand">{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h4 class="text-base font-semibold text-ink-900">{option.title}</h4>
                 <p class="mt-1 text-sm leading-relaxed text-neutral-700">{option.body}</p>
@@ -165,7 +165,7 @@ const packagingAreas = [
 
     <section class="space-y-10">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'servicesPage.boxCustom.scope.eyebrow')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'servicesPage.boxCustom.scope.eyebrow')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'servicesPage.boxCustom.scope.heading')}</h2>
         <p class="mt-4 text-lg text-neutral-700">{t(locale, 'servicesPage.boxCustom.scope.sub')}</p>
       </div>
@@ -177,7 +177,7 @@ const packagingAreas = [
             <ul class="mt-6 space-y-3 text-sm text-neutral-700">
               {card.points.map((item) => (
                 <li class="flex items-start gap-3">
-                  <span class="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-2xl bg-violet-500" />
+                  <span class="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-2xl bg-ishine-surface-brand" />
                   <span>{item}</span>
                 </li>
               ))}

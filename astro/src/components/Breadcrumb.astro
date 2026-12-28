@@ -36,7 +36,7 @@ const mobileButtonClass = variant === 'dark'
   : 'flex w-full items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-600 shadow-sm';
 
 const panelClass = variant === 'dark'
-  ? 'rounded-2xl border border-white/10 bg-slate-950 p-5 text-white shadow-2xl backdrop-blur'
+  ? 'rounded-2xl border border-white/10 bg-ishine-surface-inverse p-5 text-white shadow-2xl backdrop-blur'
   : 'rounded-2xl border border-neutral-200 bg-white p-5 text-ink-900 shadow-2xl';
 
 const subLinkClass = variant === 'dark'
@@ -78,7 +78,7 @@ const subLinkClass = variant === 'dark'
     <div class="absolute left-0 right-0 top-0 flex justify-center px-4 pt-8">
       <div class={`w-full max-w-sm ${panelClass}`.trim()}>
         <div class="mb-4 flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t(locale, 'common.breadcrumb')}</span>
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">{t(locale, 'common.breadcrumb')}</span>
           <button type="button" data-bc-close={id} class={variant === 'dark' ? 'rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white' : 'rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-700'}>
             {t(locale, 'common.close')}
           </button>
@@ -101,7 +101,7 @@ const subLinkClass = variant === 'dark'
         {subNavigation.length
           ? (
             <div class="mt-5 border-t border-neutral-200 pt-4">
-              <span class="mb-3 block px-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <span class="mb-3 block px-3 text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">
                 {t(locale, 'common.explore')}
               </span>
               <div class="space-y-0.5">
@@ -156,7 +156,7 @@ const subLinkClass = variant === 'dark'
 </nav>
 <style>
   .bc-ancestor {
-    color: var(--color-gray-600) !important;
+    color: var(--ishine-text-muted) !important;
   }
   .bc-ancestor:hover {
     color: var(--color-gray-800) !important;

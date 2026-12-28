@@ -1,73 +1,30 @@
-/* 令牌定义已移到 src/styles/tokens.css（单一事实源）：BaseLayout 与 6 个独立页面
-   都内联那一份。global.css 不再复制颜色 token，否则两边会漂移。 */
+/* 令牌定义只在 src/styles/tokens.css（单一事实源）：
+   BaseLayout 与 7 个独立页面都内联那一份。global.css 不复制颜色 token，
+   也不再写覆盖 Tailwind 类颜色的 !important 规则（2026-12-27 v2 移除旧 slate/sky/violet 影子映射）。
+   所有颜色类含义以 tailwind.config.mjs 白名单色板为准：类名写什么色，渲染就是什么色。 */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html,
 body {
-  background: var(--section-bg);
-  color: var(--text-color);
+  background: var(--ishine-surface-page);
+  color: var(--ishine-text-body);
 }
 
-.bg-slate-50 {
-  background-color: var(--section-bg) !important;
+/* 统一环境薄纱（替代各页原先散落的 Tailwind 任意值 rgba 径向渐变）。
+   只画氛围、不承载信息：浅底用低透明 veil 令牌，深底用 glow 令牌保证暗背景上仍有柔和紫罗兰辉光。
+   位于 Tailwind utilities 之后、无 !important，与页面其它背景类叠加关系保持稳定。 */
+.ishine-ambient-veil {
+  background-image:
+    radial-gradient(circle at top right, var(--ishine-veil-brand), transparent 28%),
+    radial-gradient(circle at bottom left, var(--ishine-veil-support), transparent 30%);
 }
 
-.bg-slate-100 {
-  background-color: var(--blog-author-role-bg-color) !important;
-}
-
-.bg-slate-900,
-.bg-slate-950 {
-  background-color: var(--color-black) !important;
-}
-
-.text-slate-900,
-.text-slate-950 {
-  color: var(--color-black) !important;
-}
-
-.text-slate-700 {
-  color: var(--text-color) !important;
-}
-
-.text-slate-800 {
-  color: var(--blog-author-name-color) !important;
-}
-
-.text-slate-600,
-.text-slate-500 {
-  color: var(--lighter-text-color) !important;
-}
-
-.text-slate-400 {
-  color: var(--blog-author-role-text-color) !important;
-}
-
-.border-slate-200,
-.border-slate-300 {
-  border-color: var(--border-color) !important;
-}
-
-.text-sky-700,
-.text-sky-600,
-.text-violet-700 {
-  color: var(--primary-color) !important;
-}
-
-.hover\:text-sky-600:hover,
-.hover\:text-sky-700:hover,
-.hover\:text-violet-700:hover {
-  color: var(--primary-color) !important;
-}
-
-.focus\:border-violet-500:focus {
-  border-color: var(--primary-color) !important;
-}
-
-.hover\:bg-slate-800:hover {
-  background-color: var(--primary-color) !important;
+.ishine-ambient-veil-dark {
+  background-image:
+    radial-gradient(circle at top right, var(--ishine-glow-brand), transparent 30%),
+    radial-gradient(circle at bottom left, var(--ishine-glow-support), transparent 34%);
 }
 
 section:has(> h2[class*="tracking-[0.22em]"][class*="text-slate-600"][class*="uppercase"][class*="font-semibold"][class*="text-sm"]) {

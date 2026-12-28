@@ -40,7 +40,8 @@
 
 - 正文 / 小字（< 24px，或 < 18.66px 粗体）：**≥ 4.5:1**
 - 大字（≥ 24px，或 ≥ 18.66px 粗体）：**≥ 3:1**
-- UI 描边 / 图形：**≥ 3:1**
+- 承担功能识别作用的描边 / 图形：**≥ 3:1**；纯装饰分隔线、卡片边框不设下限，
+  但不得作唯一可交互识别（修正此处早期「一律 3:1」简写，与规范 D17 对齐）
 - 焦点环：**≥ 3:1**，且与相邻两种表面都要成立
 
 已知不达标就别用：
@@ -85,3 +86,42 @@
 - 仓库内的写入一律用**正斜杠相对路径**；提交前 `clean_check.py --staged` 命中必须为 0
   （R1 禁绝对盘符）。
 - 行尾：仓库文件是 CRLF，`core.autocrlf=true`。用脚本改文件时按 CRLF 写回，别引入全文件 diff。
+---
+
+## 色彩主题 v2（2026-12-27 晚间追加，接 PR #184 合并后）
+
+1. **只扫源 hex 等于没管颜色**：v1 源级 hex 已清零，但 Tailwind 默认色板类（bg-sky-600、text-violet-700 等）
+   不含 hex，编译后往产物 CSS 里注入了 **33 个色板外 hex**；源里还留着 226 处数字 rgba()（75 个唯一值），
+   阴影黑底混了 4 种（#000 / #020303 / #0f172a / #101828）。v2 三层防线才堵住：源级 8 条规则 +
+   astro build 后立即扫外部 CSS hex + 独立页自动发现。
+2. **Tailwind 3.3 的 var() 颜色不能配斜杠透明度**：config 里写 bg: "var(--x)"，组件写 bg-var/80 会被
+   Tailwind **静默整类不生成**（实测基线已有 bg-neutral-50/60 等 4 处因此失效）。原语色阶用
+   rgb(var(--rgb-*) / <alpha-value>) 才能支持斜杠类与同色透明渐变终点；语义 ishine 类直接用 var()，
+   并用守卫禁止 ishine-* 斜杠类（别为每个语义再维护一套易漏改的 RGB 别名）。
+3. **global.css 的 !important 颜色覆盖是认知毒药**：v1 前把 text-sky-700 刷成品牌紫，bg-sky-600 却还是天蓝，
+   造成「代码写蓝渲染成紫、链接紫按钮蓝」的半迁移态。v2 已删掉全部颜色 !important 覆盖，并给
+   Tailwind config 做白名单 theme.colors（默认 sky/violet/purple/emerald 等色族从配置层彻底消失）。
+4. **手写名单必漏，源码标签自动发现才不漏**：check-page-tokens.mjs 现在从 src/pages 找不含 <BaseLayout
+   标签的路由页（注释里提 BaseLayout 不算），按 flatten-html 规则映射到 dist/*.html 查内联令牌块。
+   注意 MIN_EXPECTED=7 下限：若真把独立页迁回 BaseLayout 导致页数变少，要显式改下限而不是让它静默变松。
+5. **守卫自测不碰真文件**：npm run selftest:theme-guards 在 os.tmpdir() 造样本测 20 个正反用例。
+   守卫脚本本身支持传可选目录参数（node scripts/check-built-colors.mjs <dir>），这就是自测能秒跑的原因。
+6. **CSS 字面量 hex 不允许「在色板内就直接写」**：v2 源级守卫规定组件里非 SVG 处 hex 一律 0（色板内的也不许），
+   SVG 表现属性（fill/stroke 等）里的 hex 则必须是色板内值 —— v1 对 SVG 属性是完全跳过不查的，这是漏洞。
+7. **同一语义色可以有两个角色名**：如 --color-accent-ember 同时被 --ishine-accent-ember（统计卡）与
+   --ishine-text-danger（表单错误文字，白底 5.51:1）引用；同理只加 1 个成功绿 --color-success (#047857)
+   配白字 5.48:1，专门给认证通过徽标，装饰圆点和 CTA 一律回品牌紫。B 端深色 hero 的环境光斑用
+   --ishine-glow-*（brand-500/700 较高 alpha），浅底薄纱用 --ishine-veil-*（8–9% alpha），两者不能混用
+   （9% 深紫光斑压在深底上几乎看不见）。
+8. **对比度不能只看白底**：gray-500 (#6b7380) 压白 4.78、压页面底 gray-50 是 4.58（达标），但压 gray-100
+   是 4.35、压 brand-50 淡紫底是 4.26（不达标）；brand-300 浅紫作 --ishine-text-on-dark-accent 只能放深底
+   （压墨底 12.01、压 ink-900 10.38），放品牌主色 brand-500 实底上只有 3.57:1。
+9. **脚本一律写 .mjs 文件再 node 跑**（仓库外 scratch 目录）：bash heredoc 与 node -e 双引号都会吃掉一层
+   反斜杠，正则 d / s 写进脚本文件也变 d / s（JS 字符串未知转义吞反斜杠），曾导致枚举脚本返回 0 命中。
+10. **批量替换先干跑全量对账再落盘**：映射表必须「未映射 = 0、转换后残留 = 0、预期计数精确相等」全过才写文件；
+    替换多行块时判断原文件换行要用内容（t.includes("
+")）而不是文件路径字符串，否则 CRLF 里夹 LF。
+11. **git 提交作者变成 `--show-origin` 的原因**：共享 `.git/config` 里的 `user.name`/`user.email` 曾被错误命令写成
+    字面字符串 `--show-origin`（v1 两个本地提交 f3eac050/22adb7ba 作者因此是 `--show-origin`）。
+    2026-12-27 v2 已 `git config --unset user.name` 与 `--unset user.email` 移除这两个坏的仓库级覆盖，
+    回退到用户全局 `.gitconfig`（WHONOTDESIGNIT）。若以后又遇到，先 `git config --list --show-origin | grep user.` 定位。

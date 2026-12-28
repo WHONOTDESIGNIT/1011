@@ -165,11 +165,11 @@ const headingId = 'real-results-title';
   .ba {
     margin: 0;
     min-width: 0;
-    border: 1px solid rgba(15, 23, 42, .08);
+    border: 1px solid var(--ishine-line-default);
     border-radius: 20px;
     background: var(--ishine-surface-raised);
     padding: 10px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px rgba(15, 23, 42, .06);
+    box-shadow: 0 1px 2px var(--ishine-shadow-color-xs), 0 14px 34px var(--ishine-shadow-color-xs);
   }
   .ba__labels {
     display: flex;
@@ -229,8 +229,8 @@ const headingId = 'real-results-title';
     width: 2px;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, .72), var(--ishine-surface-raised) 14%, var(--ishine-surface-raised) 86%, rgba(255, 255, 255, .72));
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, .22), 0 0 16px rgba(15, 23, 42, .18);
+    background: linear-gradient(to bottom, var(--ishine-surface-frosted), var(--ishine-surface-raised) 14%, var(--ishine-surface-raised) 86%, var(--ishine-surface-frosted));
+    box-shadow: 0 0 0 1px var(--ishine-shadow-color-lg), 0 0 16px var(--ishine-shadow-color-lg);
     pointer-events: none;
   }
   .ba__handle {
@@ -244,10 +244,10 @@ const headingId = 'real-results-title';
     width: 44px;
     height: 44px;
     transform: translate(-50%, -50%);
-    border: 1px solid rgba(15, 23, 42, .12);
+    border: 1px solid var(--ishine-line-default);
     border-radius: 999px;
     background: var(--ishine-surface-raised);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .12);
+    box-shadow: 0 6px 18px var(--ishine-shadow-color-lg), 0 1px 2px var(--ishine-shadow-color-md);
     color: var(--ishine-text-brand);
     opacity: 0;
     visibility: hidden;
@@ -273,11 +273,11 @@ const headingId = 'real-results-title';
     transform: translate(-50%, -50%) scale(1.04);
   }
   .ba__frame[data-ready="true"]:focus-visible .ba__handle {
-    box-shadow: 0 0 0 4px rgba(86, 60, 250, .22), 0 6px 18px rgba(15, 23, 42, .18), 0 1px 2px rgba(15, 23, 42, .12);
+    box-shadow: 0 0 0 4px var(--ishine-shadow-color-lg), 0 6px 18px var(--ishine-shadow-color-lg), 0 1px 2px var(--ishine-shadow-color-md);
   }
   .ba__frame[data-dragging="true"] .ba__handle {
     transform: translate(-50%, -50%) scale(.98);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, .24), 0 1px 2px rgba(15, 23, 42, .12);
+    box-shadow: 0 8px 24px var(--ishine-shadow-color-lg), 0 1px 2px var(--ishine-shadow-color-md);
   }
   .ba__caption {
     display: flex;
