@@ -104,8 +104,10 @@ https://www.develodesign.co.uk/ 的配色方案为主要参考，把色值从「
 - [x] meganav 基线按守卫指示重记（7 份复制关系导航同步改了同一处占位图底色，结构指纹未变）。
 - [x] 顺带修掉一个既有缺陷：`marketplace` 页补内联令牌块（此前 33 处色彩引用全是死引用），
       并把它加进 `check-page-tokens.mjs` 名单防复发。
-- [x] 提交 / 推送 / PR：提交 `f7b25027`（44 文件，+1255/−445）→ 推送 `feat/color-theme-spec-2026`
-      → PR #184 https://github.com/WHONOTDESIGNIT/1011/pull/184（业主合并）。
+- [x] 提交 / 推送 / PR：3 个提交 —— `f7b25027`（主体，44 文件 +1255/−445）、
+      `230bb06e`（State 收尾）、`22adb7ba`（marketplace 令牌修复）
+      → 推送 `feat/color-theme-spec-2026` → PR #184 https://github.com/WHONOTDESIGNIT/1011/pull/184
+      → PR head = `22adb7ba`（业主合并）。
 - [x] 结构未被触碰的证明：`git diff HEAD~1 HEAD -- astro/src` 里含标签的增行 80 条 / 减行 80 条，
       一一对应且只差颜色值 —— 因此 axe 报出的 `region` / `heading-order` / `landmark-one-main`
       必然是既有结构问题，与本次色彩改动无关。
