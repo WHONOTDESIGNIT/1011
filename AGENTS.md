@@ -127,3 +127,35 @@ tree with real history is exactly the disease this cleanup removed.
   content-planning agenda; if no decision is taken by that date, archive it.
 - ~~`chore/english-only`~~ — judged dead on 2026-10-21: its CTA-gradient direction was
   superseded by the hero fixes. Branch deleted, patches kept in the archive.
+
+## Working protocol for every agent
+
+Read `.context/task.md` first if it exists. Use it to guide the task and assess
+whether the work meets the intended outcome.
+
+Create or update `.context/task.md` to capture the ongoing task's goal, expected
+behavior, scope, constraints, acceptance criteria, current state, and unresolved
+questions. Keep it concise and clarify their intent. Distinguish explicit
+assumptions.
+
+Record decisions with their reasons; mark superseded ones rather than deleting
+them. Keep a `State` section on progress toward the goal: what is done and
+verified, what remains, and any blockers. Keep a `Dead ends` section listing
+failed approaches and why. Update `State` at milestones and before stopping.
+
+When implementing, surface the aesthetic and design decisions you made that the
+prompt did not specify. At the end, output those decisions together with the
+alternatives you considered and rejected.
+
+`.context/MEMORY.md` is the shared memory for every agent working in this repo:
+read it before you start, and append durable lessons (verified commands, dead
+ends, gotchas) to it when you finish. Read before you append; one writer per
+file section at a time.
+
+## Color theme (added 2026-12-27)
+
+All site colors have a single source of truth: `astro/src/styles/tokens.css`
+(primitives `--color-*` → semantics `--ishine-*` → legacy aliases).
+Components reference the semantic layer only. A hardcoded hex outside the
+palette fails the build (`astro/scripts/check-theme-tokens.mjs`). Spec:
+`docs/COLOR-THEME-SPEC.md`.

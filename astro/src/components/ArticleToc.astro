@@ -69,7 +69,7 @@ const total = String(h2Total).padStart(2, '0');
   /* ---- 共享底座 ---- */
   .art-toc {
     font-family: inherit;
-    color: #333333;
+    color: var(--ishine-text-body);
   }
   .art-toc__list {
     list-style: none;
@@ -86,7 +86,7 @@ const total = String(h2Total).padStart(2, '0');
     color: inherit;
   }
   .art-toc__item:focus-visible {
-    outline: 2px solid #563cfa;
+    outline: 2px solid var(--ishine-focus-ring);
     outline-offset: 2px;
   }
   .art-toc__name {
@@ -101,14 +101,14 @@ const total = String(h2Total).padStart(2, '0');
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
-    background: #f1f0f6;
-    color: #6b7280;
+    background: var(--ishine-surface-tint);
+    color: var(--ishine-text-subtle);
     transition: background 0.18s ease, color 0.18s ease;
   }
   .art-toc__fill {
     height: 100%;
     border-radius: 999px;
-    background: #563cfa;
+    background: var(--ishine-surface-brand);
     transition: width 0.3s ease;
   }
 
@@ -129,8 +129,8 @@ const total = String(h2Total).padStart(2, '0');
       margin-block: 0 18px;
       margin-inline: auto;
       padding: 2px 2px 10px;
-      background: #f7f7fa;
-      border-bottom: 1px solid #ededf2;
+      background: var(--ishine-surface-page);
+      border-bottom: 1px solid var(--ishine-surface-tint-deep);
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -152,18 +152,18 @@ const total = String(h2Total).padStart(2, '0');
     .art-toc__item {
       gap: 7px;
       padding: 6px 12px 6px 7px;
-      border: 1px solid #e7e5ef;
+      border: 1px solid var(--ishine-surface-tint-strong);
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--ishine-surface-raised);
       white-space: nowrap;
       transition: border-color 0.18s ease, background-color 0.18s ease;
     }
     .art-toc__item:hover {
-      border-color: #c9c1f5;
+      border-color: var(--ishine-line-brand-soft);
     }
     .art-toc__item.is-active {
-      border-color: #563cfa;
-      background: #f3f0ff;
+      border-color: var(--ishine-line-brand);
+      background: var(--ishine-surface-tint);
     }
     .art-toc__no {
       width: 22px;
@@ -176,10 +176,10 @@ const total = String(h2Total).padStart(2, '0');
       text-overflow: ellipsis;
       font-size: 12.5px;
       font-weight: 500;
-      color: #52525b;
+      color: var(--ishine-text-muted);
     }
     .art-toc__item.is-active .art-toc__name {
-      color: #26262b;
+      color: var(--ishine-text-heading);
       font-weight: 600;
     }
     .art-toc__item--sub {
@@ -188,7 +188,7 @@ const total = String(h2Total).padStart(2, '0');
     .art-toc__item--sub .art-toc__name {
       font-size: 12px;
       font-weight: 400;
-      color: #71717a;
+      color: var(--ishine-text-subtle);
     }
   }
 
@@ -213,8 +213,8 @@ const total = String(h2Total).padStart(2, '0');
       max-height: min(620px, calc(100vh - 96px));
       margin: 0;
       padding: 14px 12px 12px;
-      background: #ffffff;
-      border: 1px solid #e8e7ef;
+      background: var(--ishine-surface-raised);
+      border: 1px solid var(--ishine-surface-tint-strong);
       border-radius: 18px;
       box-shadow: 0 10px 28px rgba(2, 3, 3, 0.08);
     }
@@ -224,27 +224,27 @@ const total = String(h2Total).padStart(2, '0');
       justify-content: space-between;
       gap: 10px;
       padding: 2px 6px 10px;
-      border-bottom: 1px solid #f0eef6;
+      border-bottom: 1px solid var(--ishine-surface-tint);
     }
     .art-toc__title {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #9a9aa3;
+      color: var(--ishine-text-subtle);
     }
     .art-toc__counter {
       flex: none;
       font-size: 12px;
       font-weight: 600;
-      color: #8a8a93;
+      color: var(--ishine-text-subtle);
       font-variant-numeric: tabular-nums;
     }
     .art-toc__track {
       height: 4px;
       margin: 10px 6px;
       border-radius: 999px;
-      background: #edecef;
+      background: var(--ishine-surface-tint-deep);
       overflow: hidden;
     }
     .art-toc__list {
@@ -253,7 +253,7 @@ const total = String(h2Total).padStart(2, '0');
       overflow-y: auto;
       padding: 2px;
       scrollbar-width: thin;
-      scrollbar-color: #d8d6e3 transparent;
+      scrollbar-color: var(--ishine-line-strong) transparent;
     }
     .art-toc__list > li + li {
       margin-top: 2px;
@@ -265,10 +265,10 @@ const total = String(h2Total).padStart(2, '0');
       transition: background-color 0.18s ease;
     }
     .art-toc__item:hover {
-      background: #faf9ff;
+      background: var(--ishine-surface-page);
     }
     .art-toc__item.is-active {
-      background: #f3f0ff;
+      background: var(--ishine-surface-tint);
     }
     .art-toc__no {
       width: 24px;
@@ -279,11 +279,11 @@ const total = String(h2Total).padStart(2, '0');
       font-size: 13px;
       font-weight: 500;
       line-height: 1.4;
-      color: #4b4b55;
+      color: var(--ishine-text-muted);
       transition: color 0.18s ease;
     }
     .art-toc__item.is-active .art-toc__name {
-      color: #232327;
+      color: var(--ishine-text-heading);
       font-weight: 600;
     }
     /* h3 子项：缩进 + 短横线标记，不占序号位（逻辑属性，RTL 自动镜像） */
@@ -300,19 +300,19 @@ const total = String(h2Total).padStart(2, '0');
       width: 7px;
       height: 1.5px;
       border-radius: 999px;
-      background: #d4d2df;
+      background: var(--ishine-line-strong);
       transition: background 0.18s ease;
     }
     .art-toc__item--sub.is-active::before {
-      background: #563cfa;
+      background: var(--ishine-surface-brand);
     }
     .art-toc__item--sub .art-toc__name {
       font-size: 12.5px;
       font-weight: 400;
-      color: #6b6b76;
+      color: var(--ishine-text-subtle);
     }
     .art-toc__item--sub.is-active .art-toc__name {
-      color: #3b3b45;
+      color: var(--ishine-text-heading);
       font-weight: 600;
     }
   }

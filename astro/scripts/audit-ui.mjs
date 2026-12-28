@@ -7,14 +7,27 @@ import AxeBuilder from '@axe-core/playwright';
 import { designTokens } from '../design-tokens.config.mjs';
 import fs from 'node:fs';
 
-const BASE = process.env.AUDIT_BASE_URL || 'http://localhost:4321';
+const PROD = 'https://iplmanufacturer.com';
+const BASE = process.env.AUDIT_BASE_URL || PROD;
 const PAGES = [
-  'https://iplmanufacturer.com/',
-  'https://iplmanufacturer.com/tr',
-  'https://iplmanufacturer.com/de',
-  'https://iplmanufacturer.com/products/helix',
-  'https://iplmanufacturer.com/blog',
+  `${PROD}/`,
+  `${PROD}/tr`,
+  `${PROD}/de`,
+  `${PROD}/products/helix`,
+  `${PROD}/blog`,
+  // 6 个绕过 BaseLayout 的独立页：它们自带 body 样式与令牌内联，
+  // 色彩改版动过它们的 body 底色/文字色，必须单独复核。
+  `${PROD}/meet-the-team`,
+  `${PROD}/marketplace`,
+  `${PROD}/services/build-a-new-ipl`,
+  `${PROD}/services/find-a-technology-partner`,
+  `${PROD}/services/maintain-or-fix-ipl-project`,
+  `${PROD}/services/private-label`,
 ];
+
+/** 指定 AUDIT_BASE_URL 时，把生产站路径映射到本地构建的同一路径 */
+const toUrl = (p) =>
+  BASE === PROD ? p : BASE.replace(/\/+$/, '') + p.slice(PROD.length);
 
 const tokenColors = Object.values(designTokens.colors).map((c) => c.toLowerCase());
 const tokenFonts = Object.values(designTokens.typography).map((t) => t.family.toLowerCase());
@@ -36,7 +49,7 @@ const run = async () => {
   const results = { generatedAt: new Date().toISOString(), pages: [] };
 
   for (const path of PAGES) {
-    const url = /^https?:/.test(path) ? path : BASE + path;
+    const url = toUrl(path);
     // @axe-core/playwright 要求页面来自 browser.newContext()
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();

@@ -562,7 +562,7 @@ const faqSchema = post.faqs.length
   .blog-content {
     font-size: 1.0625rem;
     line-height: 1.8;
-    color: var(--text-color, #333333);
+    color: var(--ishine-text-body);
   }
   .blog-content > :first-child {
     margin-top: 0;
@@ -573,7 +573,7 @@ const faqSchema = post.faqs.length
     font-size: 1.875rem;
     font-weight: 700;
     line-height: 1.2;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content h1:first-child {
     margin-top: 0;
@@ -584,7 +584,7 @@ const faqSchema = post.faqs.length
     font-size: 1.625rem;
     font-weight: 700;
     line-height: 1.3;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content h2:first-child {
     margin-top: 0;
@@ -595,7 +595,7 @@ const faqSchema = post.faqs.length
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content h3:first-child {
     margin-top: 0;
@@ -606,7 +606,7 @@ const faqSchema = post.faqs.length
     font-size: 1.125rem;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content h4:first-child {
     margin-top: 0;
@@ -619,20 +619,20 @@ const faqSchema = post.faqs.length
     margin-top: 0;
   }
   /* ---- 博客内链配色逻辑（2026-09-07）----
-     颜色：#1155cc（品牌主色 #563cfa 深色变体）——纯黑正文上对比清晰、
+     颜色：var(--ishine-text-brand)（直接用品牌主色，不再另设深色变体）——正文上对比清晰、
      可辨识但不刺眼；站内/站外链接统一着色。
      粗细：不加粗（随正文 400），与正文加粗关键词各司其职，避免视觉噪音竞争。
      下划线：恒定标准下划线（与文字同色），保证长文中「哪里可点」明确，
      悬停不做颜色变化。  */
   .blog-content a {
-    color: #1155cc;
+    color: var(--ishine-text-brand);
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 3px;
   }
   .blog-content strong {
     font-weight: 600;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content ul,
   .blog-content ol {
@@ -661,7 +661,7 @@ const faqSchema = post.faqs.length
     margin-top: 0;
   }
   .blog-content li::marker {
-    color: var(--blog-nav-link-color, #9ca3af);
+    color: var(--ishine-text-on-dark-subtle);
   }
   .blog-content ul ul,
   .blog-content ol ol,
@@ -674,16 +674,16 @@ const faqSchema = post.faqs.length
     margin-top: 1.75rem;
     margin-bottom: 1.75rem;
     padding-left: 1.25rem;
-    border-left: 3px solid var(--border-color, #E5E5E5);
+    border-left: 3px solid var(--ishine-line-default);
     font-style: italic;
-    color: var(--blog-author-body-color, #374151);
+    color: var(--ishine-text-muted);
   }
   .blog-content hr {
     margin-top: 2.5rem;
     margin-bottom: 2.5rem;
     border: 0;
     height: 1px;
-    background: var(--divider-color, #eeeeee);
+    background: var(--ishine-line-default);
   }
   .blog-content img {
     margin-top: 1.5rem;
@@ -699,14 +699,14 @@ const faqSchema = post.faqs.length
   .blog-content figcaption {
     margin-top: 0.5rem;
     font-size: 0.875rem;
-    color: var(--lighter-text-color, #7B7B7B);
+    color: var(--ishine-text-muted);
     text-align: center;
   }
   /* ---- 博客表格配色决策树（2026-09-07 全局应用至所有 blog MDX 表格） ----
-     表头：#563cfa 品牌主色 + 白字 → 权威感与品牌识别
-     行标签（第一列）：#f4f2ff 浅紫底 + #563cfa 文字 → 区分「维度」与「数据」
-     正文行：#fff 与 #faf9ff 极低对比度交替 → 长表可读性，不干扰数据对比
-     边框与分割线：#d9d9e3 中性灰 → 弱化边框，让内容成为视觉焦点  */
+     表头：品牌主色底 + 白字 → 权威感与品牌识别
+     行标签（第一列）：品牌淡紫底 + 品牌主色文字 → 区分「维度」与「数据」
+     正文行：白底与近白底极低对比度交替 → 长表可读性，不干扰数据对比
+     边框与分割线：中性灰 → 弱化边框，让内容成为视觉焦点  */
   .blog-content table {
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
@@ -716,57 +716,57 @@ const faqSchema = post.faqs.length
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    border: 1px solid #d9d9e3;
+    border: 1px solid var(--ishine-line-strong);
     border-radius: 0.75rem;
-    background: #ffffff;
+    background: var(--ishine-surface-raised);
   }
   .blog-content th,
   .blog-content td {
     padding: 0.625rem 0.75rem;
-    border-bottom: 1px solid #d9d9e3;
+    border-bottom: 1px solid var(--ishine-line-strong);
   }
   .blog-content thead th {
     text-align: start;
     font-weight: 600;
-    color: #ffffff;
-    background: #563cfa;
+    color: var(--ishine-text-on-dark);
+    background: var(--ishine-surface-brand);
   }
   .blog-content tbody tr:nth-child(odd) {
-    background: #ffffff;
+    background: var(--ishine-surface-raised);
   }
   .blog-content tbody tr:nth-child(even) {
-    background: #faf9ff;
+    background: var(--ishine-surface-page);
   }
   .blog-content tbody td:first-child {
-    color: #563cfa;
+    color: var(--ishine-text-brand);
     font-weight: 600;
-    background: #f4f2ff;
+    background: var(--ishine-surface-tint);
   }
   .blog-content td {
-    color: var(--blog-all-articles-text-color, #334155);
+    color: var(--ishine-text-heading);
   }
   /* 若单元格内还有代码/强调等内联元素，避免继承品牌色造成视觉噪音 */
   .blog-content tbody td:first-child code {
-    color: #563cfa;
+    color: var(--ishine-text-brand);
     background: rgba(86, 60, 250, 0.08);
   }
   .blog-content code {
     font-size: 0.875rem;
     padding: 0.125rem 0.375rem;
-    background: var(--section-bg, #F9FAFB);
+    background: var(--ishine-surface-page);
     border-radius: 0.25rem;
-    color: var(--color-black, #000000);
+    color: var(--ishine-text-body);
   }
   .blog-content pre {
     margin-top: 1.25rem;
     margin-bottom: 1.25rem;
     padding: 1rem;
-    background: var(--blog-nav-hover-color, #0f172a);
+    background: var(--ishine-text-heading);
     border-radius: 0.75rem;
     overflow-x: auto;
     font-size: 0.875rem;
     line-height: 1.6;
-    color: var(--color-white, #FFFFFF);
+    color: var(--ishine-text-on-dark);
   }
   .blog-content pre code {
     background: none;

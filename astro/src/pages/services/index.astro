@@ -299,15 +299,15 @@ const servicesWorkflowImage = responsiveImageSources(
       <div
         class="pointer-events-none absolute inset-y-0 left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]"
         aria-hidden="true"
-        style="background:linear-gradient(135deg,#f8fafc,#ffffff,#f5f3ff),radial-gradient(circle at top right,rgba(168,85,247,.12),transparent 25%),radial-gradient(circle at bottom left,rgba(56,189,248,.12),transparent 30%)"
+        style="background:linear-gradient(135deg,var(--ishine-surface-page),var(--ishine-surface-raised),var(--ishine-surface-tint)),radial-gradient(circle at top right,rgba(168,85,247,.12),transparent 25%),radial-gradient(circle at bottom left,rgba(56,189,248,.12),transparent 30%)"
       ></div>
       <div class="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
           <Breadcrumb items={breadcrumbs} locale={locale} />
           <div class="mt-8 max-w-3xl">
-            <h1 class="text-4xl font-bold text-[#020303] md:text-5xl">
+            <h1 class="text-4xl font-bold text-[var(--ishine-text-strong)] md:text-5xl">
               {t(locale, 'servicesPage.index.heroTitle1')}
-              <span class="block text-[#020303]">
+              <span class="block text-[var(--ishine-text-strong)]">
                 {t(locale, 'servicesPage.index.heroTitle2')}
               </span>
             </h1>

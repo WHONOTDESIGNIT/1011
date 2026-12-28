@@ -114,16 +114,16 @@ const workImg = (path: string) => {
   :root{--nav-h:56px;--pad-100:var(--pad-24)}
 }
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:Manrope,-apple-system,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;color:#000;background:var(--color-white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:Manrope,-apple-system,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;color:var(--ishine-text-body);background:var(--ishine-surface-page);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{text-decoration:none;color:inherit}
 
 /* ═══ GLOBAL BACKGROUND GRADIENT ═══ */
 .gradient-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 20% 30%,rgba(0,56,255,.09) 0%,transparent 45%),
-    radial-gradient(ellipse at 70% 50%,rgba(55,127,255,.08) 0%,transparent 45%),
-    radial-gradient(ellipse at 15% 70%,rgba(127,48,255,.09) 0%,transparent 45%),
-    radial-gradient(ellipse at 80% 80%,rgba(242,80,110,.08) 0%,transparent 45%)}
+  background:radial-gradient(ellipse at 20% 30%,var(--ishine-veil-brand) 0%,transparent 45%),
+    radial-gradient(ellipse at 70% 50%,var(--ishine-veil-support) 0%,transparent 45%),
+    radial-gradient(ellipse at 15% 70%,var(--ishine-veil-deep) 0%,transparent 45%),
+    radial-gradient(ellipse at 80% 80%,var(--ishine-veil-strong) 0%,transparent 45%)}
 .overflow-x-hidden{overflow-x:hidden}
 
 /* ═══ Diamond icon ═══ */
@@ -548,8 +548,8 @@ a{text-decoration:none;color:inherit}
 .work-card img{width:100%;height:338px;object-fit:cover;display:block}
 .work-card-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;opacity:0;transition:opacity .3s ease;border-radius:16px}
 .work-card:hover .work-card-overlay{opacity:1}
-.work-card-tag{font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:var(--color-white);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:inline-block;background:#aeaeae;padding:4px 12px;border-radius:100px;width:fit-content}
-.work-card-overlay h3{font-family:Syne,sans-serif;font-size:21px;font-weight:400;line-height:27px;color:var(--color-white);margin:0;background:#aeaeae;padding:6px 16px;border-radius:100px;width:fit-content;margin-top:4px}
+.work-card-tag{font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:var(--color-white);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:inline-block;background:var(--ishine-surface-inverse);padding:4px 12px;border-radius:100px;width:fit-content}
+.work-card-overlay h3{font-family:Syne,sans-serif;font-size:21px;font-weight:400;line-height:27px;color:var(--color-white);margin:0;background:var(--ishine-surface-inverse);padding:6px 16px;border-radius:100px;width:fit-content;margin-top:4px}
 @media(max-width:1279px){.our-work-container{padding:0 var(--pad-40)}}
 @media(max-width:959px){
   .work-grid{grid-template-columns:repeat(2,1fr)}
@@ -612,7 +612,7 @@ a{text-decoration:none;color:inherit}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:60px}
 .footer-col h4{font-family:Manrope,sans-serif;font-size:18px;font-weight:600;color:var(--color-white);line-height:27px;margin-bottom:16px}
 .footer-col a{display:block;font-family:Manrope,sans-serif;font-size:16px;font-weight:400;color:var(--color-white);line-height:25px;padding:6px 0;transition:color .2s}
-.footer-col a:hover{color:#b4b4b4}
+.footer-col a:hover{color:var(--ishine-text-on-dark-subtle)}
 .footer-col-cta h4{font-size:42px;line-height:50px;font-weight:600;margin-bottom:12px}
 .footer-col-cta p{font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:25px;color:var(--black)}
 .footer-col-cta .btn-primary{color:var(--color-white);background:var(--blue)}
@@ -834,7 +834,7 @@ a{text-decoration:none;color:inherit}
             </div>
             <div class="mega-right">
               <div class="mega-card">
-                <div class="mega-card-img" style="background:#d1d5db url('/images/home/meet-the-team-card.webp') center/cover no-repeat;border-radius:10px;width:100%;height:160px"></div>
+                <div class="mega-card-img" style="background:var(--ishine-surface-sunken) url('/images/home/meet-the-team-card.webp') center/cover no-repeat;border-radius:10px;width:100%;height:160px"></div>
                 <h4 class="mega-card-heading">{t(locale, 'homepage.mega.about.card.heading')}</h4>
                 <p class="mega-card-desc">{t(locale, 'homepage.mega.about.card.desc')}</p>
                 <a class="mega-card-btn" href={loc("/meet-the-team")}>{t(locale, 'homepage.mega.about.card.cta')} <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 4H12V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -858,7 +858,7 @@ a{text-decoration:none;color:inherit}
             </div>
             <div class="mega-right">
               <div class="mega-card">
-                <div class="mega-card-img" style="background:#d1d5db;border-radius:10px;width:100%;height:160px"></div>
+                <div class="mega-card-img" style="background:var(--ishine-surface-sunken);border-radius:10px;width:100%;height:160px"></div>
                 <h4 class="mega-card-heading">{t(locale, 'homepage.mega.audit.title')}</h4>
                 <p class="mega-card-desc">{t(locale, 'homepage.mega.audit.desc')}</p>
                 <a class="mega-card-btn" href={loc("/contact")}>{t(locale, 'homepage.mega.audit.cta')} <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 4H12V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -969,7 +969,7 @@ a{text-decoration:none;color:inherit}
   <div class="hero-white-container">
     <div class="hero-content-card">
       <div class="hero-heading">
-        <h1 style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:normal;color:#020303;margin:0;display:flex;align-items:center;gap:12px;padding:3px 0">
+        <h1 style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:normal;color:var(--ishine-text-strong);margin:0;display:flex;align-items:center;gap:12px;padding:3px 0">
           <svg class="diamond-icon" width="16" height="17" viewBox="0 0 16 17" fill="none"><path d="M8.00004 0.5L16.0001 8.50004L8.00004 16.5001L0 8.50004L8.00004 0.5Z" fill="#020303"/></svg>
           {t(locale, 'servicesPage.buildANewIpl.hero.eyebrow')}
         </h1>
@@ -1143,22 +1143,22 @@ a{text-decoration:none;color:inherit}
       </div>
     </div>
     <div class="stat-cards-grid" id="stat-cards-grid">
-      <div class="stat-card" style="background:#35292b">
+      <div class="stat-card" style="background:var(--ishine-accent-umber)">
         <div class="stat-number">500K+</div>
         <div class="stat-label">{t(locale, 'homepage.stats.card1Label')}</div>
         <a class="stat-card-cta" href={loc("/products")}>{t(locale, 'homepage.stats.viewProducts')} &rarr;</a>
       </div>
-      <div class="stat-card" style="background:#020303">
+      <div class="stat-card" style="background:var(--ishine-surface-inverse)">
         <div class="stat-number">{t(locale, 'homepage.stats.certValue')}</div>
         <div class="stat-label">{t(locale, 'homepage.stats.card2Label')}</div>
         <a class="stat-card-cta" href={loc("/about/quality-control")}>{t(locale, 'homepage.stats.qualityProcess')} &rarr;</a>
       </div>
-      <div class="stat-card" style="background:#bf3918">
+      <div class="stat-card" style="background:var(--ishine-accent-ember)">
         <div class="stat-number">50+</div>
         <div class="stat-label">{t(locale, 'homepage.stats.card3Label')}</div>
         <a class="stat-card-cta" href={loc("/clients")}>{t(locale, 'homepage.stats.clientStories')} &rarr;</a>
       </div>
-      <div class="stat-card" style="background:#330d6b">
+      <div class="stat-card" style="background:var(--ishine-surface-brand-dark)">
         <div class="stat-number">20+</div>
         <div class="stat-label">{t(locale, 'homepage.stats.card4Label')}</div>
         <a class="stat-card-cta" href={loc("/services/packaging-logistics")}>{t(locale, 'homepage.stats.globalLogistics')} &rarr;</a>
@@ -1176,7 +1176,7 @@ a{text-decoration:none;color:inherit}
   <div class="expertise-container">
     <div class="small-title" style="margin-bottom:24px">
       <svg class="diamond-icon" width="16" height="17" viewBox="0 0 16 17" fill="none"><path d="M8.00004 0.5L16.0001 8.50004L8.00004 16.5001L0 8.50004L8.00004 0.5Z" fill="#fff"/></svg>
-      <span style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:25px;color:#fff">{t(locale, 'homepage.mega.about.manufacturing.title')}</span>
+      <span style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:25px;color:var(--ishine-text-on-dark)">{t(locale, 'homepage.mega.about.manufacturing.title')}</span>
     </div>
     <div class="expertise-left">
       <h2 class="expertise-heading">{t(locale, 'homepage.expertise.heading')}</h2>
@@ -1248,7 +1248,7 @@ a{text-decoration:none;color:inherit}
   <div class="our-work-container">
     <div class="small-title" style="margin-bottom:24px">
       <svg class="diamond-icon" width="16" height="17" viewBox="0 0 16 17" fill="none"><path d="M8.00004 0.5L16.0001 8.50004L8.00004 16.5001L0 8.50004L8.00004 0.5Z" fill="#fff"/></svg>
-      <span style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:25px;color:#fff">{t(locale, 'homepage.work.kicker')}</span>
+      <span style="font-family:Manrope,sans-serif;font-size:16px;font-weight:400;line-height:25px;color:var(--ishine-text-on-dark)">{t(locale, 'homepage.work.kicker')}</span>
     </div>
     <div class="our-work-header">
       <h2 class="our-work-heading">{t(locale, 'homepage.work.heading')}</h2>
@@ -1297,7 +1297,7 @@ a{text-decoration:none;color:inherit}
       </div>
       <p class="testimonial-quote">"{t(locale, 'home.clients.costco.testimonial')}"</p>
       <div class="testimonial-author">
-        <img src={logoImg('/images/logos/mandyskin-logo.webp').src} srcset={logoImg('/images/logos/mandyskin-logo.webp').srcset} sizes="48px" alt={t(locale, 'homepage.clients.mandyskinAlt')} loading="lazy" decoding="async" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;padding:4px" />
+        <img src={logoImg('/images/logos/mandyskin-logo.webp').src} srcset={logoImg('/images/logos/mandyskin-logo.webp').srcset} sizes="48px" alt={t(locale, 'homepage.clients.mandyskinAlt')} loading="lazy" decoding="async" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--ishine-surface-raised);padding:4px" />
         <div>
           <span class="testimonial-author-name">{t(locale, 'homepage.testimonials.authorName')}</span>
           <span class="testimonial-author-role">{t(locale, 'homepage.testimonials.authorRole')}</span>
@@ -1342,7 +1342,7 @@ a{text-decoration:none;color:inherit}
         <a class="footer-contact-link" href="mailto:service@ishineco.com">service@ishineco.com</a>
         <a class="footer-contact-link" href="tel:+8615012891148">+86 150 1289 1148</a>
         <span class="footer-contact-text">{t(locale, 'homepage.footer.address')}</span>
-        <span class="footer-contact-text" style="font-size:12px;color:#b4b4b4">{t(locale, 'homepage.footer.companyName')}</span>
+        <span class="footer-contact-text" style="font-size:12px;color:var(--ishine-text-on-dark-subtle)">{t(locale, 'homepage.footer.companyName')}</span>
       </div>
       <div class="footer-col">
         <a href={loc("/products")}>{t(locale, 'footer.products')}</a>
@@ -1356,7 +1356,7 @@ a{text-decoration:none;color:inherit}
       <div class="footer-col footer-col-info">
         <p class="footer-company-info">{t(locale, 'homepage.footer.companyIntro')}</p>
         <p class="footer-company-info">{t(locale, 'home.qualitySection.items.2.title')} · {t(locale, 'home.qualitySection.items.3.title')}<br/>{t(locale, 'homepage.footer.fdaSupport')}</p>
-        <p class="footer-company-info" style="margin-top:12px">{t(locale, 'footer.copyright')} <a href={loc("/privacy-policy")} style="display:inline;text-decoration:underline;text-decoration-color:#563cfa;text-underline-offset:3px">{t(locale, 'footer.privacyPolicy')}</a>. <a href={loc("/faq")} style="display:inline;text-decoration:underline;text-decoration-color:#563cfa;text-underline-offset:3px">{t(locale, 'nav.faq')}</a>. <a href={loc("/return-policy")} style="display:inline;text-decoration:underline;text-decoration-color:#563cfa;text-underline-offset:3px">Return Policy</a>.</p>
+        <p class="footer-company-info" style="margin-top:12px">{t(locale, 'footer.copyright')} <a href={loc("/privacy-policy")} style="display:inline;text-decoration:underline;text-decoration-color:var(--ishine-line-brand);text-underline-offset:3px">{t(locale, 'footer.privacyPolicy')}</a>. <a href={loc("/faq")} style="display:inline;text-decoration:underline;text-decoration-color:var(--ishine-line-brand);text-underline-offset:3px">{t(locale, 'nav.faq')}</a>. <a href={loc("/return-policy")} style="display:inline;text-decoration:underline;text-decoration-color:var(--ishine-line-brand);text-underline-offset:3px">Return Policy</a>.</p>
       </div>
     </div>
   </div>
