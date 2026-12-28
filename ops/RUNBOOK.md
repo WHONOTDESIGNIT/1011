@@ -79,6 +79,43 @@ node scripts/check-llms-coverage.mjs                  # 期望 exit 1 并点名�
 
 ---
 
+### 色彩主题守卫（`check-theme-tokens.mjs` / `check-built-colors.mjs` / `check-page-tokens.mjs`）
+
+**一条命令跑全部正反自测（推荐，20 个用例）**：
+
+```powershell
+cd astro
+npm run selftest:theme-guards
+# 期望最后一行：[selftest-theme] ✓ 全部 20 个正反用例符合预期
+```
+
+自测在系统临时目录造样本，不碰真实 `src/` 和 `dist/`，测完自动清理。
+
+**单条手动验证（正向 + 反向）**：
+
+```powershell
+cd astro
+# 反向：产物里塞一个 Tailwind 默认 sky 色 hex，应 exit 1 并点名文件
+$probe = 'node_modules/.cache/built-color-probe'
+New-Item -ItemType Directory -Force -Path "$probe/_astro" | Out-Null
+'.bg-sky-600{background-color:#0284c7}' | Set-Content "$probe/_astro/probe.css" -Encoding ascii
+node scripts/check-built-colors.mjs $probe
+# 期望 exit 1（报告 #0284c7 色板外）；测完删除
+Remove-Item $probe -Recurse -Force
+
+# 正向：清掉坏样本后放回合法色板色值，应 exit 0
+```
+
+**`check-page-tokens.mjs` 报「只发现 N 个独立页」**：
+该守卫从 `src/pages` 自动找「不含 `<BaseLayout` 标签」的路由页（不靠手工名单），
+要求数量 ≥ `MIN_EXPECTED`（当前 7）。若你有意把某个独立页迁回 BaseLayout 导致数量下降，
+在核对其它独立页仍正常内联令牌后，同步下调该下限；若是误删了 `<BaseLayout` 或删了页面，先恢复页面。
+
+**构建链位置**：`check-theme-tokens.mjs` 在最前（扫 `src/`）；`check-built-colors.mjs` 紧跟 `astro build`
+（只扫 `dist/**/*.css` 外部样式表，秒级完成）；`check-page-tokens.mjs` 在 `flatten-html.mjs` 后（读扁平 `.html`）。
+
+---
+
 ## 3. 提交时钩子拦截的处理原则
 
 `ops/seo/git-hooks/pre-commit` 调用 `clean_check.py --staged`，只扫**暂存文件**（刻意如此：全量扫描会让人开始加 `--no-verify`）。

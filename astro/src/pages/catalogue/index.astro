@@ -201,7 +201,7 @@ const catalogueFaq = [
   blogRecPage="/catalogue"
 >
   <div class="space-y-36">
-    <section class="rounded-2xl bg-gradient-to-br from-neutral-50 via-white to-sky-50 px-8 py-12 shadow-sm md:px-10">
+    <section class="rounded-2xl bg-gradient-to-br from-neutral-50 via-white to-ishine-surface-tint-deep px-8 py-12 shadow-sm md:px-10">
       <Breadcrumb items={breadcrumbs} locale={locale} />
       <div class="mt-8 max-w-4xl">
         <h1 class="text-4xl font-bold text-ink-900 md:text-5xl">{t(locale, 'clientPage.catalogue.heroTitle')}</h1>
@@ -219,7 +219,7 @@ const catalogueFaq = [
             {t(locale, 'clientPage.catalogue.exploreServices')}
           </a>
         </div>
-        <p class="mt-3 text-sm text-slate-500">
+        <p class="mt-3 text-sm text-ishine-text-muted">
           {t(locale, 'clientPage.catalogue.oemNote')}
         </p>
       </div>
@@ -227,7 +227,7 @@ const catalogueFaq = [
 
     <section class="space-y-10">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'clientPage.catalogue.howToChoose')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'clientPage.catalogue.howToChoose')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'clientPage.catalogue.howToChooseTitle')}</h2>
         <p class="mt-4 text-lg text-neutral-700">
           {t(locale, 'clientPage.catalogue.howToChooseDescription')}
@@ -241,8 +241,8 @@ const catalogueFaq = [
             <ul class="mt-6 space-y-3 text-sm font-semibold text-ink-900">
               {track.links.map((link) => (
                 <li>
-                  <a class="inline-flex items-center gap-2 text-ink-900 transition hover:text-violet-700" href={link.href}>
-                    <span class="h-2.5 w-2.5 rounded-2xl bg-violet-500" />
+                  <a class="inline-flex items-center gap-2 text-ink-900 transition hover:text-ishine-text-brand-hover" href={link.href}>
+                    <span class="h-2.5 w-2.5 rounded-2xl bg-ishine-surface-brand" />
                     <span>{link.label}</span>
                   </a>
                 </li>
@@ -286,12 +286,12 @@ const catalogueFaq = [
     <section class="overflow-x-auto px-4 md:px-0">
       <div class="overflow-hidden rounded-2xl border border-neutral-200">
         <div class="grid min-w-[880px] grid-cols-[200px_repeat(5,minmax(0,1fr))] gap-px bg-neutral-200">
-          <div class="bg-neutral-50 p-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t(locale, 'clientPage.catalogue.model')}</div>
+          <div class="bg-neutral-50 p-4 text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">{t(locale, 'clientPage.catalogue.model')}</div>
           {catalogueItems.map((item) => (
             <div class="bg-neutral-50 p-4 text-center text-sm font-semibold text-ink-900">
-              <a class="transition hover:text-violet-700" href={getLocalizedPath(locale, `/products/${item.slug}`)}>{item.name}</a>
+              <a class="transition hover:text-ishine-text-brand-hover" href={getLocalizedPath(locale, `/products/${item.slug}`)}>{item.name}</a>
               <div class="mt-2">
-                <a class="text-xs font-semibold text-neutral-600 transition hover:text-violet-700" href={getLocalizedPath(locale, `/products/${item.slug}`)}>
+                <a class="text-xs font-semibold text-neutral-600 transition hover:text-ishine-text-brand-hover" href={getLocalizedPath(locale, `/products/${item.slug}`)}>
                   {t(locale, 'clientPage.catalogue.seeDetails')}
                 </a>
               </div>
@@ -300,7 +300,7 @@ const catalogueFaq = [
 
           {compareRowKeys.map((rowKey) => (
             <>
-              <div class="bg-white p-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t(locale, `clientPage.catalogue.compare.${rowKey}`)}</div>
+              <div class="bg-white p-4 text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">{t(locale, `clientPage.catalogue.compare.${rowKey}`)}</div>
               {catalogueItems.map((item) => (
                 <div class="bg-white p-4 text-center text-sm text-neutral-700">{item[rowKey]}</div>
               ))}
@@ -308,7 +308,7 @@ const catalogueFaq = [
           ))}
         </div>
       </div>
-      <p class="mt-3 text-xs leading-relaxed text-slate-500">
+      <p class="mt-3 text-xs leading-relaxed text-ishine-text-muted">
         * {t(locale, 'clientPage.catalogue.compare.rspNote')}
       </p>
     </section>
@@ -316,19 +316,19 @@ const catalogueFaq = [
     {/* LED 光疗品类（2026-10-13）：单独一节，只对比 001A 与 002A 两款面罩 */}
     <section class="space-y-8">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'clientPage.catalogue.led.label')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'clientPage.catalogue.led.label')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'clientPage.catalogue.led.title')}</h2>
         <p class="mt-4 text-lg text-neutral-700">{t(locale, 'clientPage.catalogue.led.description')}</p>
       </div>
       <div class="overflow-x-auto px-4 md:px-0">
         <div class="overflow-hidden rounded-2xl border border-neutral-200">
           <div class="grid min-w-[720px] grid-cols-[200px_repeat(2,minmax(0,1fr))] gap-px bg-neutral-200">
-            <div class="bg-neutral-50 p-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t(locale, 'clientPage.catalogue.led.model')}</div>
+            <div class="bg-neutral-50 p-4 text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">{t(locale, 'clientPage.catalogue.led.model')}</div>
             {ledCatalogueItems.map((item) => (
               <div class="bg-neutral-50 p-4 text-center text-sm font-semibold text-ink-900">
-                <a class="transition hover:text-violet-700" href={getLocalizedPath(locale, `/products/${item.slug}`)}>{item.name}</a>
+                <a class="transition hover:text-ishine-text-brand-hover" href={getLocalizedPath(locale, `/products/${item.slug}`)}>{item.name}</a>
                 <div class="mt-2">
-                  <a class="text-xs font-semibold text-neutral-600 transition hover:text-violet-700" href={getLocalizedPath(locale, `/products/${item.slug}`)}>
+                  <a class="text-xs font-semibold text-neutral-600 transition hover:text-ishine-text-brand-hover" href={getLocalizedPath(locale, `/products/${item.slug}`)}>
                     {t(locale, 'clientPage.catalogue.seeDetails')}
                   </a>
                 </div>
@@ -337,7 +337,7 @@ const catalogueFaq = [
 
             {ledCompareRowKeys.map((rowKey) => (
               <>
-                <div class="bg-white p-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t(locale, `clientPage.catalogue.led.compare.${rowKey}`)}</div>
+                <div class="bg-white p-4 text-xs font-semibold uppercase tracking-[0.18em] text-ishine-text-muted">{t(locale, `clientPage.catalogue.led.compare.${rowKey}`)}</div>
                 {ledCatalogueItems.map((item) => (
                   <div class="bg-white p-4 text-center text-sm text-neutral-700">{item[rowKey]}</div>
                 ))}
@@ -345,9 +345,9 @@ const catalogueFaq = [
             ))}
           </div>
         </div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-500">* {t(locale, 'clientPage.catalogue.led.priceNote')}</p>
+        <p class="mt-3 text-xs leading-relaxed text-ishine-text-muted">* {t(locale, 'clientPage.catalogue.led.priceNote')}</p>
         <p class="mt-4 text-sm">
-          <a class="font-semibold text-ink-900 transition hover:text-violet-700" href={getLocalizedPath(locale, '/products/led-therapy-panel-f618')}>
+          <a class="font-semibold text-ink-900 transition hover:text-ishine-text-brand-hover" href={getLocalizedPath(locale, '/products/led-therapy-panel-f618')}>
             {t(locale, 'clientPage.catalogue.led.panelNote')}
           </a>
         </p>
@@ -356,27 +356,27 @@ const catalogueFaq = [
 
     <section class="space-y-10">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'clientPage.catalogue.modelsLabel')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'clientPage.catalogue.modelsLabel')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'clientPage.catalogue.modelsTitle')}</h2>
         <p class="mt-4 text-lg text-neutral-700">{t(locale, 'clientPage.catalogue.modelsDescription')}</p>
       </div>
       <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
         {catalogueItems.map((item) => (
           <article class="rounded-[1.75rem] border border-neutral-200 bg-white p-7 shadow-sm">
-            <div class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">{t(locale, 'clientPage.catalogue.model')}</div>
+            <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-muted">{t(locale, 'clientPage.catalogue.model')}</div>
             <h3 class="mt-3 text-2xl font-semibold text-ink-900">{item.name}</h3>
             <p class="mt-3 text-sm leading-relaxed text-neutral-700">{item.bestFor}</p>
             <dl class="mt-6 grid gap-3 text-sm text-neutral-700">
               <div class="flex items-center justify-between gap-4">
-                <dt class="text-slate-500">{t(locale, 'clientPage.catalogue.cooling')}</dt>
+                <dt class="text-ishine-text-muted">{t(locale, 'clientPage.catalogue.cooling')}</dt>
                 <dd class="font-semibold text-ink-900">{item.cooling}</dd>
               </div>
               <div class="flex items-center justify-between gap-4">
-                <dt class="text-slate-500">{t(locale, 'clientPage.catalogue.compare.window')}</dt>
+                <dt class="text-ishine-text-muted">{t(locale, 'clientPage.catalogue.compare.window')}</dt>
                 <dd class="font-semibold text-ink-900">{item.window}</dd>
               </div>
               <div class="flex items-center justify-between gap-4">
-                <dt class="text-slate-500">{t(locale, 'clientPage.catalogue.compare.launch')}</dt>
+                <dt class="text-ishine-text-muted">{t(locale, 'clientPage.catalogue.compare.launch')}</dt>
                 <dd class="font-semibold text-ink-900">{item.launch}</dd>
               </div>
             </dl>
@@ -402,17 +402,17 @@ const catalogueFaq = [
       </div>
       <div class="mt-10 grid gap-6 md:grid-cols-3">
         <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-6">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-sky-700">1</div>
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-ishine-surface-tint-deep text-lg font-bold text-ishine-text-brand">1</div>
           <h3 class="mt-4 text-lg font-semibold text-ink-900">{t(locale, 'clientPage.catalogue.howToRead.0.title')}</h3>
           <p class="mt-2 text-sm leading-relaxed text-neutral-700">{t(locale, 'clientPage.catalogue.howToRead.0.description')}</p>
         </div>
         <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-6">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-sky-700">2</div>
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-ishine-surface-tint-deep text-lg font-bold text-ishine-text-brand">2</div>
           <h3 class="mt-4 text-lg font-semibold text-ink-900">{t(locale, 'clientPage.catalogue.howToRead.1.title')}</h3>
           <p class="mt-2 text-sm leading-relaxed text-neutral-700">{t(locale, 'clientPage.catalogue.howToRead.1.description')}</p>
         </div>
         <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-6">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-sky-700">3</div>
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-ishine-surface-tint-deep text-lg font-bold text-ishine-text-brand">3</div>
           <h3 class="mt-4 text-lg font-semibold text-ink-900">{t(locale, 'clientPage.catalogue.howToRead.2.title')}</h3>
           <p class="mt-2 text-sm leading-relaxed text-neutral-700">{t(locale, 'clientPage.catalogue.howToRead.2.description')}</p>
         </div>
@@ -434,7 +434,7 @@ const catalogueFaq = [
 
     <section class="space-y-8">
       <div class="mx-auto max-w-3xl text-center">
-        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-violet-700">{t(locale, 'clientPage.catalogue.faqLabel')}</div>
+        <div class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-brand">{t(locale, 'clientPage.catalogue.faqLabel')}</div>
         <h2 class="mt-3 text-3xl font-bold text-ink-900 md:text-4xl">{t(locale, 'clientPage.catalogue.faqTitle')}</h2>
         <p class="mt-4 text-lg text-neutral-700">{t(locale, 'clientPage.catalogue.faqDescription')}</p>
       </div>
@@ -444,7 +444,7 @@ const catalogueFaq = [
             <summary class="cursor-pointer list-none text-lg font-semibold text-ink-900">
               <div class="flex items-start justify-between gap-4">
                 <span>{item.question}</span>
-                <span class="mt-1 text-slate-500 transition group-open:rotate-45">+</span>
+                <span class="mt-1 text-ishine-text-muted transition group-open:rotate-45">+</span>
               </div>
             </summary>
             <div class="mt-4 space-y-4 text-sm leading-relaxed text-neutral-700">

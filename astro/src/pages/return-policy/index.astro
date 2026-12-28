@@ -53,10 +53,10 @@ const contact = {
   <div class="mx-auto max-w-5xl px-6 py-12">
     <div class="space-y-10">
       <header class="space-y-6">
-        <Breadcrumb items={breadcrumbs} variant="dark" locale={locale} />
+        <Breadcrumb items={breadcrumbs} variant="light" locale={locale} />
         <div class="space-y-3">
-          <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">{tr('companyName')}</p>
-          <h1 class="text-4xl font-bold text-slate-950 md:text-5xl">{tr('h1')}</h1>
+          <p class="text-sm font-semibold uppercase tracking-[0.22em] text-ishine-text-muted">{tr('companyName')}</p>
+          <h1 class="text-4xl font-bold text-ishine-text-strong md:text-5xl">{tr('h1')}</h1>
           <p class="max-w-3xl text-lg leading-relaxed text-neutral-600">{tr('lastUpdated')}</p>
         </div>
       </header>
@@ -65,7 +65,7 @@ const contact = {
         <h2 class="text-sm font-semibold uppercase tracking-[0.22em] text-neutral-600">{tr('tocTitle')}</h2>
         <ol class="mt-6 list-decimal space-y-2 pl-6 text-neutral-700">
           {toc.map((item) => (
-            <li><a class="text-sky-700 underline" href={`#${item.id}`}>{item.label}</a></li>
+            <li><a class="text-ishine-text-brand underline" href={`#${item.id}`}>{item.label}</a></li>
           ))}
         </ol>
       </section>
@@ -110,7 +110,7 @@ const contact = {
           <h2 class="text-2xl font-bold text-ink-900">{tr('s3Title')}</h2>
           <ol class="mt-6 list-decimal space-y-4 pl-6 text-neutral-700">
             <li>
-              <span class="font-semibold text-ink-900">{tr('s3i1Lead')}</span> {tr('s3i1Mid')} <a class="text-sky-700 underline" href={`mailto:${contact.email}`}>{contact.email}</a> {tr('s3i1After')}
+              <span class="font-semibold text-ink-900">{tr('s3i1Lead')}</span> {tr('s3i1Mid')} <a class="text-ishine-text-brand underline" href={`mailto:${contact.email}`}>{contact.email}</a> {tr('s3i1After')}
               <ul class="mt-2 list-disc space-y-1 pl-6">
                 <li>{tr('s3i1l1')}</li>
                 <li>{tr('s3i1l2')}</li>
@@ -210,9 +210,9 @@ const contact = {
           <h2 class="text-2xl font-bold text-ink-900">{tr('s11Title')}</h2>
           <div class="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-700">
             <p class="font-semibold text-ink-900">{tr('companyName')}</p>
-            <p>{tr('s11emailLabel')} <a class="text-sky-700 underline" href={`mailto:${contact.email}`}>{contact.email}</a></p>
-            <p>{tr('s11websiteLabel')} <a class="text-sky-700 underline" href="https://iplmanufacturer.com/" target="_blank" rel="noopener">{contact.website}</a></p>
-            <p>{tr('s11phoneLabel')} <a class="text-sky-700 underline" href="tel:+8615012891148">{contact.phone}</a></p>
+            <p>{tr('s11emailLabel')} <a class="text-ishine-text-brand underline" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+            <p>{tr('s11websiteLabel')} <a class="text-ishine-text-brand underline" href="https://iplmanufacturer.com/" target="_blank" rel="noopener">{contact.website}</a></p>
+            <p>{tr('s11phoneLabel')} <a class="text-ishine-text-brand underline" href="tel:+8615012891148">{contact.phone}</a></p>
           </div>
           <p class="mt-4 text-neutral-700">{tr('s11outro')}</p>
         </section>

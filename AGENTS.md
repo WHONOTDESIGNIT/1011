@@ -131,12 +131,13 @@ tree with real history is exactly the disease this cleanup removed.
 ## Working protocol for every agent
 
 Read `.context/task.md` first if it exists. Use it to guide the task and assess
-whether the work meets the intended outcome.
+whether the work meets the intended outcome. Treat the latest user instructions
+as authoritative.
 
 Create or update `.context/task.md` to capture the ongoing task's goal, expected
-behavior, scope, constraints, acceptance criteria, current state, and unresolved
-questions. Keep it concise and clarify their intent. Distinguish explicit
-assumptions.
+behavior, scope, constraints, acceptance criteria, current state from user
+requirements, and unresolved questions. Keep it concise and clarify their intent.
+Distinguish explicit assumptions.
 
 Record decisions with their reasons; mark superseded ones rather than deleting
 them. Keep a `State` section on progress toward the goal: what is done and
@@ -152,10 +153,23 @@ read it before you start, and append durable lessons (verified commands, dead
 ends, gotchas) to it when you finish. Read before you append; one writer per
 file section at a time.
 
-## Color theme (added 2026-12-27)
+## Color theme (added 2026-12-27; v2 same day)
 
 All site colors have a single source of truth: `astro/src/styles/tokens.css`
-(primitives `--color-*` → semantics `--ishine-*` → legacy aliases).
-Components reference the semantic layer only. A hardcoded hex outside the
-palette fails the build (`astro/scripts/check-theme-tokens.mjs`). Spec:
-`docs/COLOR-THEME-SPEC.md`.
+(primitives `--color-*` with paired `--rgb-*` channels → semantics `--ishine-*` →
+legacy aliases). Components reference the semantic layer (`--ishine-*` or the
+`ishine-*` Tailwind classes). `tailwind.config.mjs` uses a whitelist `theme.colors`
+— default Tailwind color families (`sky`/`violet`/`emerald`/…) are removed and
+banned by source guard.
+
+Build guards:
+- `astro/scripts/check-theme-tokens.mjs` (first in build chain): no hex outside
+  tokens.css except in-palette SVG presentation attributes, no numeric `rgb/rgba`
+  literals, no default Tailwind color classes or `ishine-*/*` slash classes, no
+  undefined `var(--color-*)`/`var(--ishine-*)`, `--rgb-*` must equal hex channels.
+- `astro/scripts/check-built-colors.mjs` (right after `astro build`): every hex in
+  emitted `dist/**/*.css` must belong to the palette.
+- `astro/scripts/check-page-tokens.mjs`: auto-discovers standalone pages from
+  `src/pages` (no `<BaseLayout` tag) and checks their built HTML inlined tokens.
+- Self-tests: `cd astro; npm run selftest:theme-guards` (20 positive/negative cases).
+Spec: `docs/COLOR-THEME-SPEC.md`.

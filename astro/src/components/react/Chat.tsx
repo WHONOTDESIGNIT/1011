@@ -288,7 +288,7 @@ export default function Chat() {
 
           <div className="flex-1 overflow-y-auto bg-neutral-50 px-4 py-4">
             {isHistoryLoading ? (
-              <div className="mb-3 rounded-2xl border border-neutral-200 bg-white p-3 text-sm text-slate-500">
+              <div className="mb-3 rounded-2xl border border-neutral-200 bg-white p-3 text-sm text-ishine-text-muted">
                 Loading saved conversation...
               </div>
             ) : null}
@@ -307,7 +307,7 @@ export default function Chat() {
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
                       message.role === 'user'
-                        ? 'bg-sky-600 text-white'
+                        ? 'bg-ishine-surface-brand text-white'
                         : 'bg-white text-neutral-800 ring-1 ring-neutral-200'
                     }`}
                   >
@@ -320,7 +320,7 @@ export default function Chat() {
           </div>
 
           <div className="border-t border-neutral-200 bg-white px-4 py-3">
-            {error ? <p className="mb-2 text-xs text-red-600">{error}</p> : null}
+            {error ? <p className="mb-2 text-xs text-ishine-text-danger">{error}</p> : null}
             <form onSubmit={handleSubmit} className="flex items-end gap-2">
               <input
                 ref={inputRef}
@@ -329,7 +329,7 @@ export default function Chat() {
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask anything..."
                 disabled={isLoading || isHistoryLoading}
-                className="min-h-11 flex-1 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-neutral-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 disabled:cursor-not-allowed disabled:bg-neutral-100"
+                className="min-h-11 flex-1 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-neutral-400 focus:border-ishine-line-brand focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-neutral-100"
               />
               <button
                 type="submit"

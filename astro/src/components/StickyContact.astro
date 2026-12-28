@@ -151,7 +151,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
     display: flex;
     flex-direction: column;
     width: 44px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 20px var(--ishine-shadow-color-md);
   }
 
   .contact-part:first-child {
@@ -208,7 +208,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
     opacity: 0;
     pointer-events: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px var(--ishine-shadow-color-md);
     line-height: 1.4;
   }
 
@@ -242,12 +242,12 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
   .contact-part[data-type="email"] .tooltip,
   .contact-part[data-type="whatsapp"] .tooltip {
     --tooltip-bg: var(--color-white);
-    background: var(--color-white);
-    color: var(--color-ink-900);
-    border: 1px solid var(--color-gray-200);
+    background: var(--ishine-surface-raised);
+    color: var(--ishine-text-heading);
+    border: 1px solid var(--ishine-line-default);
     padding: 10px 14px;
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 24px var(--ishine-shadow-color-md);
     pointer-events: auto;
   }
 
@@ -270,10 +270,10 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
     font-family: Manrope, sans-serif;
     font-size: 13px;
     font-weight: 600;
-    color: var(--color-ink-900);
+    color: var(--ishine-text-heading);
     line-height: 1.5;
     text-decoration: underline;
-    text-decoration-color: var(--color-primary);
+    text-decoration-color: var(--ishine-text-brand);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
     white-space: nowrap;
@@ -283,7 +283,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
     text-decoration-color: transparent;
   }
   .popup-link:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--ishine-focus-ring);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -320,7 +320,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
   }
 
   .contact-part + .contact-part {
-    border-top: 1px solid var(--color-primary);
+    border-top: 1px solid var(--ishine-line-brand);
   }
 
   .overlay {
@@ -343,7 +343,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
   .overlay-backdrop {
     position: absolute;
     inset: 0;
-    background: var(--lighter-text-color);
+    background: var(--ishine-text-muted);
     opacity: 0.85;
   }
 
@@ -354,7 +354,7 @@ const locale = Astro.currentLocale ?? (Astro.url.pathname.startsWith('/tr') ? 't
     height: 500px;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 40px var(--ishine-shadow-color-xl);
   }
 
   .overlay-content img {
