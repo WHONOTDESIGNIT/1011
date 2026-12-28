@@ -41,10 +41,10 @@
   "seoPagesChecked": 4693,
   "seoIssues": [],
   "createdAt": "2026-10-20T11:58:59.199Z",
-  "updatedAt": "2026-12-26T16:16:49.321Z",
-  "updateReason": "Adds Hindi (hi) as the 23rd locale: full 123-post blog translation, complete messages/hi.json (6289 leaf keys), and atomic enablement across astro.config locales, config/i18n.ts, lib/i18n.ts, lib/locale.ts, lib/blog.ts, rehype-locale-links.mjs, SeoHead (23 hreflang + x-default), 6 standalone-head pages, 8 script locale lists, verify-baseline/check-fda-wording/locale-forbidden, and llms.txt. Numbers below are measured, not estimated: htmlTotal 4489 -> 4693 (23 locales x 204 new pages), blogPerLocale gains hi=123, nonIndexablePages 23 -> 24 (hi adds its own 404 page), sitemap 1 index + 22 -> 23 language files. The hi blog titles are 41-60 code points by construction; titleOutOfRange stays 2846 because the 21 blog category-page titles are template-generated from blog.category.titleTemplate plus the English category name, so a single template cannot keep all 21 inside the 50-60 band.",
+  "updatedAt": "2026-12-27T00:57:23.590Z",
+  "updateReason": "Title-length round: every page title now lands in the 50-60 display-width band that scripts/check-meta-length.mjs measures (CJK counts as 2). Previously titleOutOfRange was 2846 of 4669 pages: 1633 article titles (mostly too long after translation), 467 category landing pages (all too short - a single {category} template cannot fit all 21 category names into a 10-wide band, so each category now carries its own title under blog.category.titles.<slug>), and 746 standalone pages. Standalone pages split in two: page-specific title keys were rewritten in place; pages whose title came from shared UI copy (nav labels, mega-menu card headings, footer links) now use dedicated pageTitle.* keys so the shared copy is left untouched (astro/src/lib/page-titles.ts holds the path->key map, 31 entries). Article titles were rewritten per locale in-language - same topic, same keyword, tightened to the band, no mid-word truncation and no new claims. The guard measures the HTML Astro writes, not the title string: & becomes &amp; (+4), ' becomes &#39; (+4), \" becomes &quot; (+5). 104 of the last 216 titles were in range on screen but out of range in the guard for that reason alone; they were fixed by removing the entity or shortening the visible text, not by changing the guard. Both the escaped width and the logical width measured by scripts/check-new-titles.mjs were held to the band. Numbers below are measured by scripts/check-meta-length.mjs on this build, not estimated.",
   "metaLength": {
-    "titleOutOfRange": 2846,
+    "titleOutOfRange": 0,
     "descriptionOverLimit": 1
   }
 }

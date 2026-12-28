@@ -48,6 +48,21 @@ const PATH_TO_LOCALE: Array<{ prefix: string; locale: string }> = [
   { prefix: 'hi', locale: 'hi' },
 ];
 
+/**
+ * 去掉 URL 里的语种前缀，返回站内的规范路径（en 无前缀）。
+ *
+ * 为什么不用 astro:i18n 的 getPathByLocale：i18n 回退重写（某语种没有该页面时按英文渲染）
+ * 会让 Astro.url.pathname 变成无前缀路径，此时 getPathByLocale 直接抛 i18nNoLocaleFoundInPath。
+ * 本模块已经有完整的前缀表，就地判断最稳。
+ */
+export function stripLocalePrefix(pathname: string): string {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  for (const { prefix } of PATH_TO_LOCALE) {
+    if (clean === `/${prefix}`) return '/';
+    if (clean.startsWith(`/${prefix}/`)) return clean.slice(prefix.length + 1);
+  }
+  return clean;
+}
 export function getPageLocale(currentLocale: string | undefined, pathname: string): string {
   if (currentLocale) return currentLocale;
 
