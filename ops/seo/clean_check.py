@@ -83,6 +83,12 @@ PATH_VALUE_ALLOW = {
     'astro/public/llms.txt': {
         'R5 邮箱': {'service@ishineco.com'},
     },
+    # 机器可读的供应商档案（2026-12-29 增）：与 llms.txt 同理，这个文件的职责就是公开
+    # 联系邮箱，让第三方 B2B 目录的 AI Agent 读到就能联系上厂家。
+    # 同样只放行这一个已声明的值，文件里其余邮箱与其余规则照常检查。
+    'astro/public/supplier.json': {
+        'R5 邮箱': {'service@ishineco.com'},
+    },
     # 本规则文件自身：白名单必须把要放行的值原样写在代码里，否则无法匹配。
     # 只放行这一个值，本文件里的其他内容（路径、凭据等）照常受其余规则约束。
     'ops/seo/clean_check.py': {

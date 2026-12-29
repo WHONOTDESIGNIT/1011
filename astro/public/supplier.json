@@ -1,0 +1,272 @@
+{
+  "$schema": "https://iplmanufacturer.com/supplier.json",
+  "description": "Machine-readable B2B supplier profile for Shenzhen iShine Technology Co., Ltd. Every value is taken from the product pages; astro/scripts/check-supplier-json.mjs fails the build if this file drifts from them.",
+  "lastUpdated": "2026-12-29",
+  "entity": {
+    "legalName": "Shenzhen iShine Technology Co., Ltd.",
+    "legalNameZh": "深圳市爱诗恩科技有限公司",
+    "tradeName": "iShine",
+    "alternateNames": [
+      "iShine Technology Ltd",
+      "Shenzhen iShine Technology",
+      "爱诗恩",
+      "Aisien",
+      "Aishien"
+    ],
+    "entityType": "OEM and ODM contract manufacturer",
+    "founded": "2021",
+    "website": "https://iplmanufacturer.com",
+    "identifiers": {
+      "unifiedSocialCreditCode": "91440300MA5GW6335H",
+      "dunsNumber": "620658743",
+      "fdaEstablishmentRegistration": "3021338880"
+    },
+    "address": {
+      "street": "Room 401, Building 5, No.37 Makan Road, Xili Street, Bao'an District",
+      "city": "Shenzhen",
+      "region": "Guangdong",
+      "postalCode": "518071",
+      "country": "CN",
+      "factoryAddress": true
+    },
+    "contact": {
+      "email": "service@ishineco.com",
+      "phone": "+86 150 1289 1148",
+      "phoneNote": "phone / WhatsApp / WeChat",
+      "workingLanguages": [
+        "English",
+        "Chinese"
+      ]
+    },
+    "exportMarkets": [
+      "US",
+      "CA",
+      "DE",
+      "TR",
+      "AE",
+      "SA",
+      "GB",
+      "FR",
+      "ES",
+      "JP",
+      "KR"
+    ]
+  },
+  "category": {
+    "primary": "Home-use IPL hair removal devices",
+    "secondary": [
+      "LED light therapy masks and panels"
+    ],
+    "capabilities": [
+      "Product design and industrial design",
+      "Electronics, firmware and optics selection",
+      "Tooling and moulding",
+      "Assembly and in-process inspection",
+      "Final QC and batch testing",
+      "Custom housing, logo marking, manuals and packaging",
+      "Export documentation and freight coordination"
+    ]
+  },
+  "tradeTerms": {
+    "orderLadder": {
+      "sample": "1 unit",
+      "pilotProductionFrom": "100 units",
+      "productionMoq": "500 units"
+    },
+    "pricing": "Each product page publishes one indicative unit-price range (the lower figure is the unit price at 5,000 units and above, the upper figure the price for orders of 1-499 units; USD, EXW, untaxed); the configuration grade table still reads on request. Every configuration is quoted per order volume, per unit FOB Shenzhen, excluding freight, duties and any certification the destination market requires.",
+    "paymentMethods": [
+      "PayPal",
+      "Bank Transfer",
+      "Stripe",
+      "Alipay",
+      "Mastercard",
+      "VISA",
+      "JCB",
+      "Discover",
+      "Diners Club",
+      "American Express"
+    ],
+    "localPaymentAccounts": [
+      "Eurozone",
+      "United Kingdom",
+      "Denmark",
+      "Latin America",
+      "Brazil",
+      "Vietnam",
+      "Thailand",
+      "Indonesia",
+      "India",
+      "Malaysia",
+      "Africa",
+      "International (SWIFT / T/T)"
+    ],
+    "warranty": "Standard warranty is 12 months. Coverage can be extended to 48 months at USD 5 per unit, charged per device on the order.",
+    "deliveryTerms": [
+      "FOB Shenzhen",
+      "CIF",
+      "DDP (duties paid)"
+    ],
+    "sampleLeadTime": "Prototype sampling can often begin in 1-4 weeks depending on scope.",
+    "developmentLeadTime": "253 days across 14 stages for a new platform."
+  },
+  "compliance": {
+    "fda": {
+      "status": "510(k) cleared",
+      "number": "K222537",
+      "note": "A clearance, not an approval. It covers SKN001 (Euno), SKN002 (Lumi), SKN005 (Alpha), SKN006 (Emerald) and the RoseSkinCo Lumi.",
+      "database": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+    },
+    "ce": {
+      "status": "CE marked",
+      "note": "Models outside the K222537 scope are supplied under CE and market-specific documentation for the destination market."
+    },
+    "iso13485": {
+      "standard": "ISO 13485",
+      "status": "current certification",
+      "scope": "medical device quality management systems"
+    },
+    "mdsap": {
+      "standard": "MDSAP",
+      "status": "current certification",
+      "scope": "multi-market regulatory acceptance"
+    },
+    "photobiological": {
+      "standard": "IEC 62471",
+      "note": "Per-platform photobiological reports from a CNAS-accredited laboratory, one per model code: SKN001, SKN002, SKN005, SKN006, RoseSkinCo Lumi."
+    },
+    "companyReported": {
+      "note": "Company-reported, not independently verified.",
+      "devicesProduced": "500,000+",
+      "brandClients": "50+",
+      "countriesShipped": "20+"
+    }
+  },
+  "products": [
+    {
+      "slug": "lumi",
+      "name": "Lumi IPL",
+      "url": "https://iplmanufacturer.com/products/lumi",
+      "energy": "1.5-5 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.3 cm²",
+      "wavelength": "510-1100 nm",
+      "platformCode": "SKN002",
+      "fda510k": "K222537"
+    },
+    {
+      "slug": "lumi-2",
+      "name": "Lumi 2 IPL",
+      "url": "https://iplmanufacturer.com/products/lumi-2",
+      "energy": "2.33-5.33 J/cm²",
+      "flashes": "999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100nm"
+    },
+    {
+      "slug": "venus",
+      "name": "Venus IPL",
+      "url": "https://iplmanufacturer.com/products/venus",
+      "energy": "2-6 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100 nm"
+    },
+    {
+      "slug": "hestia",
+      "name": "Hestia IPL",
+      "url": "https://iplmanufacturer.com/products/hestia",
+      "energy": "2-5.0 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.3 cm²",
+      "wavelength": "510-1100 nm"
+    },
+    {
+      "slug": "alpha",
+      "name": "Alpha IPL",
+      "url": "https://iplmanufacturer.com/products/alpha",
+      "energy": "2-5 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.3 cm²",
+      "wavelength": "510-1100 nm",
+      "platformCode": "SKN005",
+      "fda510k": "K222537"
+    },
+    {
+      "slug": "emerald",
+      "name": "Emerald IPL",
+      "url": "https://iplmanufacturer.com/products/emerald",
+      "energy": "2-5.0 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.3 cm²",
+      "wavelength": "510-1100 nm",
+      "platformCode": "SKN006",
+      "fda510k": "K222537"
+    },
+    {
+      "slug": "euno",
+      "name": "Euno IPL",
+      "url": "https://iplmanufacturer.com/products/euno",
+      "energy": "2-4.5 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.3 cm²",
+      "wavelength": "510-1100 nm",
+      "platformCode": "SKN001",
+      "fda510k": "K222537"
+    },
+    {
+      "slug": "themis",
+      "name": "Themis IPL",
+      "url": "https://iplmanufacturer.com/products/themis",
+      "energy": "1.5-5.5 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100 nm"
+    },
+    {
+      "slug": "hebe",
+      "name": "Hebe IPL",
+      "url": "https://iplmanufacturer.com/products/hebe",
+      "energy": "2-5.0 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100 nm"
+    },
+    {
+      "slug": "helix",
+      "name": "Helix IPL",
+      "url": "https://iplmanufacturer.com/products/helix",
+      "energy": "2-5.0 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100 nm"
+    },
+    {
+      "slug": "eirene",
+      "name": "Eirene IPL",
+      "url": "https://iplmanufacturer.com/products/eirene",
+      "energy": "5-7 J/cm²",
+      "flashes": "800,000 flashes",
+      "window": "4.0 cm²",
+      "wavelength": "570-1200nm"
+    },
+    {
+      "slug": "wooden",
+      "name": "Golden Luxury IPL (Wooden)",
+      "url": "https://iplmanufacturer.com/products/wooden",
+      "energy": "1-5 J/cm²",
+      "flashes": "Delivers 999,999 flashes",
+      "window": "3.0 cm²",
+      "wavelength": "510-1100 nm"
+    }
+  ],
+  "directoryProfiles": [
+    {
+      "name": "gotosuppliers",
+      "url": "https://www.gotosuppliers.com/supplier/ishineipl/profile.html"
+    },
+    {
+      "name": "suppliergo",
+      "url": "https://www.suppliergo.com/supplier/ishineco.html"
+    }
+  ]
+}

@@ -49,11 +49,11 @@
 ├── netlify.toml              部署配置：base=astro/, 缓存头, CSP(Report-Only), 404 兜底, /en/* 301
 ├── site-urls.txt             构建产物：可索引 URL 清单（4,202 行），不入 git
 ├── astro/                    ← 站点本体，Netlify 的 base 目录
-│   ├── package.json          build = 19 步链（见 §4）
+│   ├── package.json          build = 30 步链（29 个脚本 + astro build，见 §4）
 │   ├── astro.config.mjs      site/i18n/trailingSlash/concurrency=1/rehype 内链语言前缀插件
 │   ├── messages/*.json       22 个语言包（UI 文案 + 各页 meta）
-│   ├── public/               robots.txt, llms.txt(42KB), _redirects, _headers, sitemap-*.xml
-│   ├── scripts/              构建守卫 19 个 + 工具（见附录 B）
+│   ├── public/               robots.txt, llms.txt(55KB), supplier.json, _redirects, _headers, sitemap-*.xml
+│   ├── scripts/              构建守卫 25 个 + 工具（见附录 B）
 │   ├── src/
 │   │   ├── content/blog/<locale>/<slug>.mdx   2,486 篇
 │   │   ├── pages/            41 个 .astro → 56 条路由
@@ -502,7 +502,7 @@ primary_keyword / secondary_keywords: schema 里有，但 113 篇里只有 5 篇
 
 ## 附录 B · 脚本与守卫
 
-**构建链（`astro/scripts/`）**：`check-frontmatter` `check-meganav-drift` `generate-site-urls` `check-site-urls` `check-claims-parity` `check-claims-messages` `flatten-html` `check-hero-video-autoplay` `check-robots` `check-llms` `check-llms-coverage` `check-llms-specs` `check-jsonld` `generate-sitemap` `check-meta-length` `check-claims-dist` `verify-baseline` `submit-indexnow`
+**构建链（`astro/scripts/`）**：`check-theme-tokens` `check-results-claim` `check-frontmatter` `check-meganav-drift` `generate-site-urls` `check-site-urls` `check-claims-parity` `check-claims-messages` `check-locale-cert-claims` `check-locale-key-parity` `check-fda-wording` `check-cert-claim-parity` `check-product-pricing` `check-built-colors` `flatten-html` `check-page-tokens` `check-i18n-meta` `check-hero-video-autoplay` `check-robots` `check-llms` `check-llms-coverage` `check-llms-specs` `check-supplier-json` `check-jsonld` `generate-sitemap` `check-meta-length` `check-claims-dist` `verify-baseline` `submit-indexnow`
 **工具**：`audit-titles` `check-links` `check-content-sitemap-parity` `measure-baseline` `normalize-categories` `extract-blog` `visual-qa` `hero-deep` `blog-deep`
 
 **运维（`ops/seo/`）**：`seo_daily.py`（收录提交 + 日报，任务当前禁用）`gsc_run.mjs` / `gsc_daily_merge.py` / `gsc_request_index.mjs`（GSC）`bing_daily_batch.py`（Bing 批处理）`clean_check.py`（pre-commit）`preflight.py`（配置模式定义）`run-task.ps1`（计划任务唯一入口）
