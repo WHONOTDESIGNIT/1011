@@ -17,7 +17,21 @@ function organizationJsonLd(lang: string) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': 'https://iplmanufacturer.com/#organization',
-    name: 'iShine Technology Ltd',
+    // 2026-12-29：主体名改为工商登记全称，与 docs/claims-evidence.md 的实体基线一致。
+    // 此前这里写的是 'iShine Technology Ltd' —— 与全站口径
+    // 'Shenzhen iShine Technology Co., Ltd.' 不是同一种写法；采购方的 AI Agent 做实体归一时
+    // 拿到的是第三个变体，归一直接失败。别名与标识符分开列，不再混在 name 里。
+    name: 'Shenzhen iShine Technology Co., Ltd.',
+    legalName: 'Shenzhen iShine Technology Co., Ltd. (深圳市爱诗恩科技有限公司)',
+    alternateName: [
+      'iShine',
+      'iShine Technology Ltd',
+      'Shenzhen iShine Technology',
+      '爱诗恩',
+      '深圳市爱诗恩科技有限公司',
+      'Aisien',
+      'Aishien',
+    ],
     url: 'https://iplmanufacturer.com',
     logo: {
       '@type': 'ImageObject',
@@ -45,12 +59,25 @@ function organizationJsonLd(lang: string) {
       availableLanguage: ['English', 'Chinese'],
     },
     areaServed: ['US', 'CA', 'DE', 'TR', 'AE', 'SA', 'GB', 'FR', 'ES', 'JP', 'KR'],
+    // 主体标识符：三个值都已公开在 llms.txt「Entity & branding」，分别可在国家企业信用
+    // 信息公示系统、D-U-N-S Lookup、FDA 机构注册库核到。AI Agent 用它们做实体归一，
+    // 比拿一个品牌名去猜要准得多。
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'USCC', value: '91440300MA5GW6335H' },
+      { '@type': 'PropertyValue', propertyID: 'DUNS', value: '620658743' },
+      { '@type': 'PropertyValue', propertyID: 'FDA FEI', value: '3021338880' },
+    ],
     sameAs: [
       'https://www.linkedin.com/company/ishine-technology',
       'https://www.youtube.com/@ishinetech',
       'https://www.facebook.com/ishinetech',
       'https://twitter.com/ishinetech',
       'https://www.instagram.com/ishinetech',
+      // 第三方 B2B 目录上的本公司档案页：sameAs 即「同一主体」，供 AI Agent 交叉核对。
+      // go4worldbusiness 的档案页目前把属地标成 Hong Kong、主体名也不符工商登记，
+      // 更正之前不挂 —— 挂上去等于把错误属地写进自己的实体标识。
+      'https://www.gotosuppliers.com/supplier/ishineipl/profile.html',
+      'https://www.suppliergo.com/supplier/ishineco.html',
     ],
     knowsAbout: [
       'IPL hair removal device manufacturing',

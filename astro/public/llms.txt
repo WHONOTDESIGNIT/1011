@@ -4,9 +4,9 @@
 
 ## Maintenance metadata
 
-- Last updated: 2026-12-25 (Asia/Shanghai)
+- Last updated: 2026-12-29 (Asia/Shanghai)
 - Canonical domain: https://iplmanufacturer.com (English at root paths; 22 additional locales under /xx/ paths; 23 locales total)
-- Version: 2.17
+- Version: 2.20
 - Maintainer: iShine web & compliance team — service@ishineco.com | +86 150 1289 1148
 - Evidence policy: material claims link to a primary source (FDA database, patent registries, public case-study pages). Figures that are business estimates are labeled as estimates, not guarantees.
 - What expires, and where to re-verify:
@@ -30,12 +30,14 @@
   - v2.11 (2026-12-14) — **Emerald has no cooling.** The owner corrected the model: the product subtitle that read "Advanced Cooling for Sensitive Skin" was a hard error, so the product is now presented as **Emerald Design IPL** (the model name stays Emerald IPL), and the Cooling specification row reads **None** in all 22 locales. Every Emerald string in the 21 translations that promised sapphire ice feeling or TEC cooling with a metal heat-transfer interface was rewritten, including the mega-menu card, the develo showcase and the team-page taglines. The same pass closed a gap left by v2.9: that ruling (Alpha and Hebe have no ice cooling) had only ever been applied to the English file, so the 21 translations still carried the sapphire-ice wording for Alpha and the comfort-cooling wording for Hebe — both now match the English source.
   - v2.12 (2026-12-14) — **the warranty term is one term in all 22 locales.** The v2.9 ruling (12 months on every product, extendable to 48 months at USD 5 per device) had only ever been applied to the English file, so the 21 translations still published a two-year term and every product page contradicted its own footer in every language but English. All 22 locales now state 12 months, the three models that carried no warranty row at all (Lumi 2, Eirene, LED Therapy Mask 002A) now carry one, and the 48-month extension at USD 5 per unit is on the product pages in every locale. The warranty post was rewritten from its old two / three / five-year ladder to the 12-month term with the 48-month extension in all 22 locales, and the distributor and proforma-invoice posts no longer quote a term that contradicts the published one.
   - v2.13 (2026-12-14) — **the owner closed the open Q&A round, and the answers are on the site in all 22 locales.** Golden Luxury does have ice cooling, but it is not sapphire: its Cooling row and its feature card now read ice cooling on a metal contact surface, and the sapphire wording is gone from the product page and from this file. The return policy now states a bulk-order acceptance period measured from delivery - 25-35 calendar days for orders of 500 units and more, 45-60 calendar days for orders of 5,000 units and more - in section 2, in the batch-return rule of section 5, and in the exchange and no-return clauses. The LED suggested retail prices stay as published (USD 199-229 for the 001A mask, 189-219 for the 002A mask, 169-199 for the F618 panel, and USD 199-229 in the catalogue comparison row): no published price moved this round. Internally, Hestia is SKN012PRO, Euno carries its own floor at 20% margin, and the three models with no BOM stay without a published ladder.
+
   - v2.14 (2026-12-25) — **each product page now publishes one indicative unit-price range.** Owner ruling P9: the lower figure is the unit price at 5,000 units and above, the upper figure the price for orders of 1–499 units; both are USD, EXW and untaxed. The configuration grade table still reads "on request"; the full tier ladder and the gross-margin figure are no longer kept in this repository; the three LED models use the ladder the owner supplied on 2026-10-13. Hebe and Golden Luxury have no ladder and keep "on request". No other figure on this file moved.
   - v2.15 (2026-12-25) — **the ISO 13485 and MDSAP statements are now written in the present tense, in all 22 locales**, per the owner's ruling of 2026-12-25: the date qualifier is gone from the footer, the team page, the home quality block, the production-assembly page, the About certification-status block and this file, and ISO 13485 and MDSAP are stated as the company's certifications everywhere they appear. This supersedes the v2.0 and v2.8 entries on this point. The same round took the certification sentence out of the footer template and put it back into the localized `teamPage.footer.certInfo` value (it was hardcoded English in every language), and aligned the FDA 510(k) wording across all 21 translations to clearance terminology — 510(k) is a clearance, never an approval.
   - v2.16 (2026-12-25) — **the certification statements carry no status qualifier anywhere in this file, and the same wording is held across all 22 locales.** The site wording is the owner's ruling of 2026-12-25 (see v2.15): ISO 13485 and MDSAP are stated as the company's certifications, with no date qualifier; the certificate-status record sits with the other machine-state records, outside this file. A new parity guard (`check-cert-claim-parity.mjs`) holds every locale to the English source on certification claims — the same set of standard numbers, no dates the English source does not have, no wording carried over from another slot — and it is written so that it never assumes the status of any certification.
   - v2.17 (2026-12-25) — **a new Regulatory article on the December 2026 FDA 510(k) exemption for home IPL hair-removal devices, indexed in this file.** The article sets out the three conditions in 21 CFR 878.4810, the new exempt product code SKQ against the unchanged non-exempt code OHT, and the line the exemption does not move: establishment registration, device listing, a US agent, the Quality Management System Regulation, labeling and Medical Device Reporting all continue to apply. Exempt, cleared and approved are kept distinct, and no claim in the article rests on a certification status this file does not state.
   - v2.18 (2026-12-26) — **Hindi (hi) is the 23rd locale, live on the site.** The language switcher already showed the Indian flag as a coming-soon entry; the locale itself now ships with this release: a full Hindi translation of all 6,289 message strings and all 123 articles, the Hindi blog directory, the hreflang set extended to 23 languages, and the per-locale guards extended to cover hi. The certification statements read the same in Hindi as they do in the other 22 locales: ISO 13485 and MDSAP are stated as the company's certifications with no status qualifier, and 510(k) is described as a clearance, never an approval. The Hindi guide is the benchmark for this locale (docs/i18n/hi-翻译规范-基准与审计.md).
   - v2.19 (2026-12-28) — **Hebe is not an AI skin sensor, and its cooling is now metal-contact ice cooling.** The owner's ruling: the "AI Skin Sensor" selling point comes out of Hebe, ice contacting takes its place, the Safety Lock stays, and the Cooling row changes with it. This supersedes the v2.9 ruling that Hebe has no ice cooling, and the v2.11 pass that carried "comfort cooling" for Hebe into the translations. The selling point is removed from all 23 locales — the product-page tagline, the mega-menu card, the home product card, the two team-page taglines, the develo showcase and the product-index card — and the product description, the badge and the catalogue best-for cell now read ice-cooling contact. The Hebe line above carries the cooling type. The skin-detection patent CN110338905A keeps its filing record but is no longer described as a precursor to a Hebe skin-sensing capability, because Hebe has no skin-sensing platform. No temperature or setpoint row is published for Hebe, because no measured figure exists for this model.
+  - v2.20 (2026-12-29) — **B2B discoverability.** Added a `Third-party B2B directory profiles` section (the live third-party supplier profiles for this legal entity, so a buyer agent can check them against this file) and a `Trade terms, quotes and buyer contact` section (payment methods and the regional receiving accounts, the 1-unit sample tier, the price basis, the sampling lead time, and where an inquiry goes). Both point at https://iplmanufacturer.com/supplier.json — a machine-readable profile holding the entity identifiers, the order ladder, the payment methods, the warranty, the delivery terms and the per-model specifications in one JSON object, checked against the product pages by a build guard. The payment methods and the sample tier were the two trade facts this file did not previously carry. The header version field, which had stayed at 2.17 while v2.19 was the newest entry, is brought in line here.
 
 ## Crawl & index
 
@@ -67,6 +69,19 @@ The full site is available in 22 languages under `/xx/` paths (e.g., `/cs/about`
 - Warranty: 12 months from delivery; coverage can be extended to 48 months at USD 5 per unit, charged per device.
 - Devices produced to date: 500,000+. Global clients: 50+. Geographic reach: 20+ countries across North America, Europe, and the Middle East. **(Company-reported, not independently verified.)**
 - Contact: service@ishineco.com | +86 150 1289 1148 (phone / WhatsApp / WeChat)
+
+## Third-party B2B directory profiles
+
+Company profiles for the same legal entity, published on third-party B2B
+directories. Each one names the same company and the same website; this file is
+the reference a buyer agent can check them against.
+
+- gotosuppliers — https://www.gotosuppliers.com/supplier/ishineipl/profile.html
+- suppliergo — https://www.suppliergo.com/supplier/ishineco.html
+
+A machine-readable version of the entity, the order ladder, the payment methods,
+the warranty, the delivery terms and the per-model specifications, in one JSON
+object: https://iplmanufacturer.com/supplier.json
 
 ## People & credentials
 
@@ -109,6 +124,34 @@ Two tiers are used deliberately, so that AI systems and buyers can separate what
 - Feature tier: sapphire contact cooling (~10°C skin-contact target on premium configurations), skin-tone sensing, glide mode, and zero UV leakage — the benchmark feature set buyers compare across at-home IPL manufacturers.
 - Pricing: factory-direct and quoted per configuration and order volume — **each product page publishes one indicative unit-price range** (the lower figure is the price at 5,000 units and above, the upper figure the price for orders of 1–499 units; USD, EXW, untaxed), while the configuration grade table still reads "on request". The suggested retail price, where published, stays as brand-partner retail guidance; it is not our price.
 - Target segments: https://iplmanufacturer.com/ipl-for-brands — lifestyle/beauty/skincare brands; influencers and creators; professional dropshippers; beach resorts and hotels; chain stores and supermarkets.
+
+## Trade terms, quotes and buyer contact
+
+- Machine-readable source of record for the trade terms:
+  https://iplmanufacturer.com/supplier.json — the same entity identifiers, order
+  ladder, payment methods, warranty, delivery terms and per-model specifications
+  in one JSON object. A build guard fails the site if that file drifts from the
+  product pages.
+- Payment methods: PayPal, bank transfer, Stripe, Alipay, and credit or debit
+  cards for Mastercard, VISA, JCB, Discover, Diners Club and American Express.
+  Receiving accounts are held for the eurozone, the UK, Denmark, Latin America,
+  Brazil, Vietnam, Thailand, Indonesia, India, Malaysia and Africa; other regions
+  pay by international bank transfer (SWIFT / T/T).
+- Sample tier: a 1-unit sample can carry the logo marking and a custom gift box.
+  The pilot-production tier starts at 100 units and the production MOQ is 500
+  units per model (Entity & branding above).
+- Pricing: each product page publishes one indicative unit-price range — the lower
+  figure is the price at 5,000 units and above, the upper figure the price for
+  orders of 1–499 units; USD, EXW, untaxed — while the configuration grade table
+  still reads "on request". Every configuration is quoted per order volume, per
+  unit FOB Shenzhen, excluding freight, duties and any certification the
+  destination market requires; the volume tier and the agreed discount appear on
+  the proforma invoice.
+- Lead time: prototype sampling can often begin in 1–4 weeks depending on scope;
+  tooling, electronics, firmware or compliance work adds validation, documentation
+  and production-planning time. A new platform runs to 253 days across 14 stages.
+- Where an inquiry goes: service@ishineco.com | +86 150 1289 1148 (phone /
+  WhatsApp / WeChat). Quotes, samples and factory-visit bookings all start here.
 
 ## AI visibility
 
