@@ -1,0 +1,498 @@
+{
+  "agentsJson": "0.1.0",
+  "info": {
+    "title": "iShine B2B Procurement Agent Flows (MCP OpenAPI Wrapper)",
+    "version": "0.2.0",
+    "description": "Wildcard agents-json v0.1.0 OpenAPI-flow wrapper around the iShine official MCP JSON-RPC endpoint and Server Card. Convenience mapping layer: authoritative real-time tool schemas come from MCP tools/list and tools/call. Primary ecosystem discovery is via ARD (/.well-known/ard.json and /.well-known/ai-catalog.json) and the MCP Server Card. IMPORTANT SIDE-EFFECT BOUNDARY: flows containing submit_pricing_application perform REAL write actions (persist lead record + email owner Maurice) and must only run with explicit buyer consent and verified buyer data. Separately, the live MCP server also exposes API-key-protected write tools submit_custom_project_brief and submit_mockup_revision (active pricing key in HTTP header required; they persist PI/project and revision records and email the iShine team — only call on explicit buyer instruction, never include recipient PII without buyer direction). Public read-only flows never return factory prices; factory prices and key-gated submissions require an issued pricing key in HTTP headers (Authorization: Bearer <key> or x-api-key), never in chat prompts or tool arguments. Logo .ai files of 10–100 MB must never be sent as MCP tool body/arguments — use a cloud download link."
+  },
+  "sources": [
+    {
+      "id": "ishine_mcp_http",
+      "path": "https://iplmanufacturer.com/.well-known/mcp-openapi.json",
+      "description": "OpenAPI 3.1 document describing getMcpServerCard and callMcpTool"
+    }
+  ],
+  "flows": [
+    {
+      "id": "public_product_prescreen",
+      "title": "Public product selection, MOQ and pricing-access pre-screening",
+      "description": "Read-only Step 1: call MCP tools/call list_products (optionally filtered by category ipl or led) to compare public models, MOQ and RSP guidance. Read-only Step 2: call get_product with a chosen model slug/name/public platform code to get full public specs and official product page URL (for fetching images). Both tools are read-only and return zero factory unit prices.",
+      "actions": [
+        {
+          "id": "list_products",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "list_products",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "list_products",
+              "arguments": {}
+            }
+          }
+        },
+        {
+          "id": "get_product",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_product",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {
+              "name": "get_product",
+              "arguments": {
+                "model": "lumi-2"
+              }
+            }
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "category",
+            "description": "Optional product category filter accepted by list_products.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "model",
+            "description": "Model slug, name or public platform code passed to get_product (for example lumi-2, venus, SKN005).",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "description": "Parsed MCP tool results from list_products and get_product."
+          },
+          "example": {
+            "note": "Read content[0].text JSON from each MCP tools/call result; it contains product specs, MOQ, RSP and URLs, never factory unit prices."
+          }
+        }
+      },
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.category"
+          },
+          "target": {
+            "actionId": "list_products",
+            "fieldPath": "requestBody.params.arguments.category"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.model"
+          },
+          "target": {
+            "actionId": "get_product",
+            "fieldPath": "requestBody.params.arguments.model"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "get_product",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.productJsonText"
+          }
+        }
+      ]
+    },
+    {
+      "id": "terms_policy_and_compliance_check",
+      "title": "Verify order terms, MOQ printing rules, return boundaries and certifications",
+      "description": "Runs read-only public MCP tools get_order_terms, get_return_policy and get_certifications to give the buyer agent the owner-confirmed MOQ/four-color vs digital printing rules, <0.5% defect standard and B2B next-order replacement flow (no iShine international freight), exact FDA 510(k) K222537 model scope and current non-held status of ISO 13485 and MDSAP.",
+      "actions": [
+        {
+          "id": "get_order_terms",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_order_terms",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 10,
+            "method": "tools/call",
+            "params": {
+              "name": "get_order_terms",
+              "arguments": {}
+            }
+          }
+        },
+        {
+          "id": "get_return_policy",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_return_policy",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 11,
+            "method": "tools/call",
+            "params": {
+              "name": "get_return_policy",
+              "arguments": {}
+            }
+          }
+        },
+        {
+          "id": "get_certifications",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_certifications",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 12,
+            "method": "tools/call",
+            "params": {
+              "name": "get_certifications",
+              "arguments": {}
+            }
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [],
+        "responses": {
+          "success": {
+            "type": "object",
+            "description": "Tool outputs for order terms, return policy and certifications."
+          }
+        }
+      },
+      "links": [
+        {
+          "origin": {
+            "actionId": "get_order_terms",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.orderTermsJsonText"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "get_return_policy",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.returnPolicyJsonText"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "get_certifications",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.certificationsJsonText"
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit_pricing_key_application",
+      "title": "Submit a real factory-price API key application with explicit buyer consent (WRITES LEAD RECORD)",
+      "description": "SIDE-EFFECTING WRITE FLOW — do NOT run for testing, scraping, or without explicit human buyer consent. Step 1 reads get_pricing_access_guide to confirm current requirements. Step 2 calls submit_pricing_application with real buyer-provided fields (never invent names, phone numbers, websites or emails): company_website (http/https URL), contact_full_name (2-100 chars), contact_mobile_phone (with country code, 7-30 chars), contact_email (valid email), plus optional brand_or_company_name and target_products_and_quantity (keep under 190 characters to stay below transport per-string limit). Effects: persists a lead record in iShine lead storage (Netlify Blobs), indexes by hashed email, and emails owner Maurice for manual review. Rate limit: max 4 new applications per IP per hour. Deduplication rule: if the email already has a pending or approved application, returns already_exists=true WITHOUT re-issuing claim_token or resending notification. On first success, returns application_id and secret claim_token (returned ONLY this once) — buyer agent MUST store both securely and never share claim_token publicly. Review is manual by Maurice (typically 1-2 business days, not instant, approval not guaranteed). Fallback channel: email maurice@ishineco.com or service@ishineco.com with subject \"[MCP Pricing Key Application]\".",
+      "actions": [
+        {
+          "id": "get_pricing_access_guide",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_pricing_access_guide",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 20,
+            "method": "tools/call",
+            "params": {
+              "name": "get_pricing_access_guide",
+              "arguments": {}
+            }
+          }
+        },
+        {
+          "id": "submit_pricing_application",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "submit_pricing_application",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 21,
+            "method": "tools/call",
+            "params": {
+              "name": "submit_pricing_application",
+              "arguments": {
+                "company_website": "https://buyer-brand.example.com",
+                "contact_full_name": "Alex Buyer (Illustrative Example Only)",
+                "contact_mobile_phone": "+1-202-555-0143",
+                "contact_email": "buyer@example.com"
+              }
+            }
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "company_website",
+            "description": "Buyer company or brand official website URL (https://...). Required, real buyer website only.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "contact_full_name",
+            "description": "Inquiry initiator full name (2–100 characters). Required, buyer-confirmed.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "contact_mobile_phone",
+            "description": "Inquiry initiator mobile phone with country code (e.g. +1...). Required, buyer-confirmed.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "contact_email",
+            "description": "Business email to receive review result and API key. Required, deduplicated per email.",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "brand_or_company_name",
+            "description": "Optional brand or company display name (1–120 characters).",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "target_products_and_quantity",
+            "description": "Optional target models and quantities (keep under 190 characters due to transport string limit).",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "description": "Submit response: application_id, application_no, status (pending_review / already_exists), claim_token (first submission only), owner_notified_by_email and next_steps_for_ai."
+          }
+        }
+      },
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.company_website"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.company_website"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.contact_full_name"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.contact_full_name"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.contact_mobile_phone"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.contact_mobile_phone"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.contact_email"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.contact_email"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.brand_or_company_name"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.brand_or_company_name"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.target_products_and_quantity"
+          },
+          "target": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "requestBody.params.arguments.target_products_and_quantity"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "get_pricing_access_guide",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.pricingGuideJsonText"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "submit_pricing_application",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.applicationResultJsonText"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tier3_custom_project_guide",
+      "title": "Read Tier 3 PI quotation inputs, buyer payment fees, sample credit and mockup loop rules (read-only)",
+      "description": "Read-only flow calling get_custom_project_guide (no key required, no writes). Use it to brief the buyer on Tier 3 required fields for submit_custom_project_brief (recipient name/phone/address with postal code, model, quantity, plug US/EU/AU/UK, shipping DDP/DAP/china_forwarder, payment_method), buyer-borne payment surcharges (bank transfer USD 30 per transaction, PayPal 5% of goods value, credit card 4.5% of goods value — quote ONLY these rates, never 4.40% background platform cost), sample credit (<=USD 200 full, >USD 200 up to USD 200 toward next >=1,000-unit order, credit note not cash), and mockup revision options A/B. Actual submission via submit_custom_project_brief or submit_mockup_revision requires the buyer's pricing API key in the HTTP header and explicit buyer instruction (not part of this keyless flow).",
+      "actions": [
+        {
+          "id": "get_custom_project_guide",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "get_custom_project_guide",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 40,
+            "method": "tools/call",
+            "params": {
+              "name": "get_custom_project_guide",
+              "arguments": {}
+            }
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [],
+        "responses": {
+          "success": {
+            "type": "object",
+            "description": "Verbatim get_custom_project_guide JSON text from MCP content[0].text."
+          }
+        }
+      },
+      "links": [
+        {
+          "origin": {
+            "actionId": "get_custom_project_guide",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.guideJsonText"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check_pricing_application_status",
+      "title": "Check pricing-key application review status (token-gated, read-only)",
+      "description": "Calls read-only check_application_status with application_id and secret claim_token from the first submission response. Poll sparingly: at most once every 6+ hours (or next business day); never tight-poll. Statuses: pending_review (keep waiting), approved (returns pricing_api_key + HTTP header configuration; key also emailed to buyer contact_email — configure as Authorization: Bearer <key> or x-api-key header, NEVER inside tool arguments), rejected (contact Maurice), key_revoked (request a new key from Maurice), not_found (id/token mismatch — never brute-force or guess tokens).",
+      "actions": [
+        {
+          "id": "check_application_status",
+          "sourceId": "ishine_mcp_http",
+          "operationId": "callMcpTool",
+          "mcpTool": "check_application_status",
+          "jsonRpcBody": {
+            "jsonrpc": "2.0",
+            "id": 30,
+            "method": "tools/call",
+            "params": {
+              "name": "check_application_status",
+              "arguments": {
+                "application_id": "app_0123456789ab",
+                "claim_token": "ct_REPLACE_WITH_YOUR_OWN_CLAIM_TOKEN"
+              }
+            }
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "application_id",
+            "description": "Application ID returned by submit_pricing_application (format app_ followed by 12 hex chars).",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "claim_token",
+            "description": "Secret claim token returned only once on initial submission (ct_ + 48 hex chars). Treat as a credential.",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "description": "Status response including status and, only when approved, pricing_api_key and header setup instructions."
+          }
+        }
+      },
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.application_id"
+          },
+          "target": {
+            "actionId": "check_application_status",
+            "fieldPath": "requestBody.params.arguments.application_id"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.claim_token"
+          },
+          "target": {
+            "actionId": "check_application_status",
+            "fieldPath": "requestBody.params.arguments.claim_token"
+          }
+        },
+        {
+          "origin": {
+            "actionId": "check_application_status",
+            "fieldPath": "response.result.content.0.text"
+          },
+          "target": {
+            "actionId": null,
+            "fieldPath": "responses.success.statusResultJsonText"
+          }
+        }
+      ]
+    }
+  ]
+}

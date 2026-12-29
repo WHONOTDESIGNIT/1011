@@ -4,6 +4,8 @@ import { t } from '../../lib/i18n';
 import { getLocalizedPath } from '../../lib/breadcrumbs';
 import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
 import { getResultsContent } from '../../lib/results-content';
+import agentContract from '../../data/agent-contract.json';
+const publicProductNames = new Map(agentContract.products.map((item) => [item.slug, item.name]));
 
 const locale = Astro.currentLocale ?? 'en';
 
@@ -206,12 +208,15 @@ const siteBaseUrl = (
   lang={locale}
   description={t(locale, 'productDetail.index.page.description')}
   blogRecPage="/products"
+  schemaPageType="CollectionPage"
+  schemaBreadcrumbs={[{ label: t(locale, 'common.home'), href: '/' }, { label: t(locale, 'nav.products') }]}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: t(locale, 'productDetail.index.page.title'),
+      numberOfItems: products.length,
       itemListElement: products.map((product, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -219,7 +224,7 @@ const siteBaseUrl = (
           // 列表页不标记为 Product：Google 产品富结果要求 offers/review/aggregateRating 三者其一，
           // 且技术规范仅支持单一产品页。列表页用 Thing 保持 ItemList 有效（见 product snippet 文档）。
           '@type': 'Thing',
-          name: t(locale, product.nameKey),
+          name: publicProductNames.get(product.slug) || t(locale, product.nameKey),
           url: new URL(getLocalizedPath(locale, `/products/${product.slug}`), `${siteBaseUrl}/`).href.replace(/\/+$/, ''),
           image: new URL(product.firstImage, `${siteBaseUrl}/`).href,
         },

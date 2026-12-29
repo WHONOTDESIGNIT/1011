@@ -1,0 +1,241 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "iShine Official MCP JSON-RPC over Streamable HTTP",
+    "version": "0.2.0",
+    "description": "Thin OpenAPI description of the actual MCP HTTP transport and static Server Card. JSON-RPC envelope, not per-tool REST routes. Call POST on the MCP endpoint with method \"tools/call\" and params { name, arguments }. 8 public read-only tools require no key and never return factory prices. submit_pricing_application is a side-effecting write tool: it persists an application to lead storage and emails iShine owner Maurice — invoke ONLY after explicit human buyer consent with real data (anonymous limit: 4 new applications per IP per hour). check_application_status requires application_id + claim_token (poll sparingly, e.g. every 6+ hours). get_factory_pricing requires an iShine-issued key in HTTP header Authorization (Bearer) or x-api-key — never in tool arguments. submit_custom_project_brief and submit_mockup_revision are API-key-protected WRITE tools (active pricing key in HTTP header required; they persist PI/project or mockup revision records and email the iShine team — only call on explicit buyer instruction). Anonymous tool calls are rate-limited (burst 8 per 5s, 30 per 60s); respect 429 Retry-After. Max HTTP body 32 KB and single string arg 200 chars."
+  },
+  "servers": [
+    {
+      "url": "https://iplmanufacturer.com",
+      "description": "iShine main website"
+    }
+  ],
+  "paths": {
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "operationId": "getMcpServerCard",
+        "summary": "Fetch the SEP-2127 MCP Server Card document",
+        "responses": {
+          "200": {
+            "description": "MCP Server Card JSON",
+            "content": {
+              "application/mcp-server-card+json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "$schema",
+                    "name",
+                    "version",
+                    "description"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpTool",
+        "summary": "Invoke an MCP JSON-RPC method (initialize, tools/list, tools/call)",
+        "servers": [
+          {
+            "url": "https://ishine-mcp.netlify.app",
+            "description": "Verified iShine MCP origin"
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional HTTP header credential for pricing access (Bearer scheme followed by issued key). Public tools do not require it. Never pass keys in chat text or tool arguments."
+          },
+          {
+            "in": "header",
+            "name": "x-api-key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Alternative HTTP header for an issued iShine pricing API key (header transport only)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "initialize",
+                      "tools/list",
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "description": "For tools/list pass {}; for tools/call pass { name: <tool name>, arguments: { ...tool inputSchema arguments } }. Call initialize first per MCP streamable-http rules.",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "list_products",
+                          "get_product",
+                          "get_order_terms",
+                          "get_return_policy",
+                          "get_certifications",
+                          "get_company_profile",
+                          "get_pricing_access_guide",
+                          "submit_pricing_application",
+                          "check_application_status",
+                          "get_custom_project_guide",
+                          "submit_custom_project_brief",
+                          "submit_mockup_revision",
+                          "get_factory_pricing"
+                        ]
+                      },
+                      "arguments": {
+                        "type": "object"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "examples": {
+                "listTools": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/list",
+                    "params": {}
+                  }
+                },
+                "callPublicCatalog": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "list_products",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "callGetProduct": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_product",
+                      "arguments": {
+                        "model": "lumi-2"
+                      }
+                    }
+                  }
+                },
+                "callPricingGuide": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 4,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_pricing_access_guide",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "submitPricingApplication": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 5,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "submit_pricing_application",
+                      "arguments": {
+                        "company_website": "https://buyer-brand.example.com",
+                        "contact_full_name": "Alex Buyer (Illustrative Example Only)",
+                        "contact_mobile_phone": "+1-202-555-0143",
+                        "contact_email": "buyer@example.com",
+                        "brand_or_company_name": "Example Buyer Brand",
+                        "target_products_and_quantity": "Lumi 2: 100 trial units"
+                      }
+                    }
+                  }
+                },
+                "checkApplicationStatus": {
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 6,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "check_application_status",
+                      "arguments": {
+                        "application_id": "app_0123456789ab",
+                        "claim_token": "ct_REPLACE_WITH_YOUR_OWN_CLAIM_TOKEN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response (application/json or SSE data frame per MCP streamable-http transport)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "jsonrpc"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded — back off according to the Retry-After response header before retrying"
+          }
+        }
+      }
+    }
+  }
+}

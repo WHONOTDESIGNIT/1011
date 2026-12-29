@@ -171,7 +171,7 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={t(locale, 'servicesPage.oemOdm.meta.title')} lang={locale} description={t(locale, 'servicesPage.oemOdm.meta.description')} blogRecPage="/services/oem-odm">
+<BaseLayout schemaPageType="Service" title={t(locale, 'servicesPage.oemOdm.meta.title')} lang={locale} description={t(locale, 'servicesPage.oemOdm.meta.description')} blogRecPage="/services/oem-odm">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>

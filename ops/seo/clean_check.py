@@ -83,6 +83,23 @@ PATH_VALUE_ALLOW = {
     'astro/public/llms.txt': {
         'R5 邮箱': {'service@ishineco.com'},
     },
+    # MCP 契约快照（由 sync-agent-contract.mjs 从线上 MCP 工具原样抓取）：含 iShine 公示销售/客服
+    # 邮箱与销售电话（去空格形态）。只放行这一个文件的两个公示邮箱与一个公示手机号，其余值照常拦截。
+    'astro/src/data/agent-contract.json': {
+        'R5 邮箱': {'service@ishineco.com', 'maurice@ishineco.com'},
+        'R5 手机号': {'15012891148'},
+    },
+    # 发现层生成器与 agents.json：描述审核与删除路径时引用 iShine 对外公示的两个商务邮箱，
+    # 只放行这两个邮箱值，文件内其它邮箱、手机号与凭据规则照常检查。
+    'astro/scripts/generate-discovery.mjs': {
+        'R5 邮箱': {'service@ishineco.com', 'maurice@ishineco.com'},
+    },
+    'astro/scripts/generate-llms-full.mjs': {
+        'R5 邮箱': {'service@ishineco.com', 'maurice@ishineco.com'},
+    },
+    'astro/public/.well-known/agents.json': {
+        'R5 邮箱': {'service@ishineco.com', 'maurice@ishineco.com'},
+    },
     # 机器可读的供应商档案（2026-12-29 增）：与 llms.txt 同理，这个文件的职责就是公开
     # 联系邮箱，让第三方 B2B 目录的 AI Agent 读到就能联系上厂家。
     # 同样只放行这一个已声明的值，文件里其余邮箱与其余规则照常检查。
@@ -92,7 +109,8 @@ PATH_VALUE_ALLOW = {
     # 本规则文件自身：白名单必须把要放行的值原样写在代码里，否则无法匹配。
     # 只放行这一个值，本文件里的其他内容（路径、凭据等）照常受其余规则约束。
     'ops/seo/clean_check.py': {
-        'R5 邮箱': {'service@ishineco.com', 'john@company.com', 'mario@azienda.com', 'rahul@company.com', 'i@izs.me'},
+        'R5 邮箱': {'service@ishineco.com', 'maurice@ishineco.com', 'john@company.com', 'mario@azienda.com', 'rahul@company.com', 'i@izs.me'},
+        'R5 手机号': {'15012891148'},
     },
     # 翻译文件同理（2026-10-20 增）：站点公示的联系邮箱本就出现在产品与联系文案里，
     # 每次改 messages/*.json 都会被 R5 拦住 —— 结果只能是 --no-verify，规则形同虚设。

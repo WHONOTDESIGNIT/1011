@@ -328,6 +328,8 @@ const ogImageUrl = buildOgImage(image);
 <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
 {BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} />}
 <link rel="canonical" href={canonicalUrl} />
+<link rel="ard" href="https://iplmanufacturer.com/.well-known/ard.json" type="application/ai-catalog+json" />
+<link rel="ai-catalog" href="https://iplmanufacturer.com/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
 {pageHreflangs.map((h) => (
   <link rel="alternate" hreflang={h.locale} href={h.href} />
 ))}

@@ -16,6 +16,7 @@ import ProductStickyQuote from '../../components/ProductStickyQuote.astro';
 import ProductStickyColumn from '../../components/ProductStickyColumn.astro';
 import { getResultsContent } from '../../lib/results-content';
 import { getPublishedPriceRangeText } from '../../lib/product-pricing';
+import agentContract from '../../data/agent-contract.json';
 
 const locale = Astro.currentLocale ?? 'en'; const { slug } = Astro.params;
 // 肤色 / 毛发适配性文案（22 语种，见 src/lib/skin-hair-suitability.ts）
@@ -538,55 +539,28 @@ const breadcrumbSchema = {
   itemListElement: breadcrumbs.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    name: item.label,
+    name: index === breadcrumbs.length - 1 ? product.name : item.label,
     item: item.href ? `https://iplmanufacturer.com${item.href}` : canonical,
   })),
 };
 
-// —— offers 增强字段：商家退换货政策 + 物流信息（Google Merchant Listing 富媒体增强）
-// 数据来源：https://iplmanufacturer.com/return-policy（15 天退货窗口、缺陷品免退货运费、非缺陷品买家承担运费）
-const merchantReturnPolicy = {
-  '@type': 'MerchantReturnPolicy',
-  applicableCountry: 'US',
-  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-  merchantReturnDays: 15,
-  returnMethod: 'https://schema.org/ReturnByMail',
-  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-  merchantReturnLink: 'https://iplmanufacturer.com/return-policy',
-};
-
-// 全球直邮：处理 0-1 个工作日 + 国际运输 5-14 个工作日（与 messages/en.json 物流 deliveryTime 一致）
-const shippingDetails = {
-  '@type': 'OfferShippingDetails',
-  shippingRate: {
-    '@type': 'MonetaryAmount',
-    value: '0',
-    currency: 'USD',
-  },
-  shippingDestination: {
-    '@type': 'DefinedRegion',
-    addressCountry: 'US',
-  },
-  deliveryTime: {
-    '@type': 'ShippingDeliveryTime',
-    handlingTime: {
-      '@type': 'QuantitativeValue',
-      minValue: 0,
-      maxValue: 1,
-      unitCode: 'DAY',
-    },
-    transitTime: {
-      '@type': 'QuantitativeValue',
-      minValue: 5,
-      maxValue: 14,
-      unitCode: 'DAY',
-    },
-  },
-};
+// B2B 产品结构化数据：不挂零售 Offer / 价格 / 0 元运费模板，也不把营销徽章写进 award。
+// 公开 platform_code 来自 MCP 契约（8 个公开编码，含业主公开的 Alpha SKN005 与 Venus SKN010；其余型号不输出 model）。
+const contractProduct = agentContract.products.find((item) => item.slug === slug);
+const BAD_SPEC_VALUES = new Set(['', 'none', 'n/a', 'null', 'undefined']);
+const additionalProperty = product.specs
+  .filter((s) => s.label && s.value && !BAD_SPEC_VALUES.has(String(s.value).trim().toLowerCase()))
+  .map((s) => ({
+    '@type': 'PropertyValue',
+    name: s.label,
+    value: s.value,
+  }));
 
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': `${canonical}#product`,
+  url: canonical,
   name: product.name,
   description: product.description,
   image: product.gallery.map((img) => `https://iplmanufacturer.com${img}`),
@@ -594,16 +568,14 @@ const productSchema = {
     '@type': 'Brand',
     name: 'iShine',
   },
-  // 2026-12-12 业主裁定不公开单价；2026-12-25 裁定 P9 改为在页面上公开一个模糊区间。
-  // schema 仍不带 price / priceCurrency：那个区间跨配置与数量，不是可执行的报价单。
-  // 这里只保留可库存状态、退换货政策与物流信息。
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    hasMerchantReturnPolicy: merchantReturnPolicy,
-    shippingDetails,
+  manufacturer: {
+    '@type': 'Organization',
+    '@id': 'https://iplmanufacturer.com/#organization',
+    name: 'Shenzhen iShine Technology Co., Ltd.',
   },
-  ...(product.badge ? { award: product.badge } : {}),
+  category: isLedProduct ? 'LED light therapy beauty device' : 'Home-use IPL hair removal device',
+  ...(contractProduct?.platform_code ? { model: contractProduct.platform_code } : {}),
+  ...(additionalProperty.length ? { additionalProperty } : {}),
 };
 ---
 

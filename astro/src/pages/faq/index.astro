@@ -414,7 +414,7 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={pageTitle} lang={locale} description={pageDescription} canonical={canonical} blogRecPage="/faq">
+<BaseLayout title={pageTitle} lang={locale} description={pageDescription} canonical={canonical} blogRecPage="/faq" schemaBreadcrumbs={breadcrumbs}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
