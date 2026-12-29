@@ -125,3 +125,28 @@
     字面字符串 `--show-origin`（v1 两个本地提交 f3eac050/22adb7ba 作者因此是 `--show-origin`）。
     2026-12-27 v2 已 `git config --unset user.name` 与 `--unset user.email` 移除这两个坏的仓库级覆盖，
     回退到用户全局 `.gitconfig`（WHONOTDESIGNIT）。若以后又遇到，先 `git config --list --show-origin | grep user.` 定位。
+
+---
+
+## B2B 目录收录（2026-12-29 建立）
+
+1. **目录收录的价值判据是「档案页路径是否被 robots.txt 允许」，不是平台权重。** 实测：europages.co.uk 与 wlw.de 对
+   `User-agent: *` 是 `Disallow: /`（全站封杀），kompass.com 封 `Disallow: /c/`（档案页路径即 `/c/<slug>/`）——
+   这三家权重最高，但挂牌对 AI Agent 零价值。而 made-in-china / exportersindia / dir.indiamart / supplier.alibaba
+   的档案页允许被读。**先查 robots 再决定投哪个平台**。
+2. **平台侧 MCP 基本都要钱**：mambabuilt(europages) 401、importyeti-scraper 401（$2/1k）、alibaba-supplier-intel 402、
+   全部 Apify 系 1688/MiC scraper 401。真正免 key 的只有自建索引与 pipeworx 的 Made-in-China 网关。
+   → 收录的理由应写成「档案页能被任意 agent 读到」，而不是「能被某个 MCP 查到」。
+3. **Requstory 的域名校验并不强制**：弹窗写「work email at iplmanufacturer.com」，但填 ishineco.com 域邮箱被接受并收到
+   一次性登录链接。**平台规则必须逐个实测，不能互相推断** —— 同一个「认领」在 Requstory 与 OpenFirmList 是两套规则。
+4. **ishineco.com 邮箱是活的**（MX = mxbiz1/mxbiz2.qq.com，SPF include:spf.mail.qq.com）；打不开的是网站（无 A 记录）。
+   `iplmanufacturer.com` 才是**没有 MX** 的那个。前五轮把这两个搞反了，导致差点让业主把唯一的收件域名换掉。
+5. **D-U-N-S / USCC 这类主体标识符应该直接进 Organization JSON-LD 的 `identifier` 数组**（PropertyValue + propertyID），
+   并在 llms.txt 与 supplier.json 里各写一份，用构建守卫 `check-supplier-json.mjs` 四方比对（档案 / 语言包 / llms.txt / JSON-LD）。
+   同理，JSON-LD 的 `name` 若与全站口径是第三个写法，AI Agent 的实体归一会直接失败 —— 别名要进 `alternateName`。
+6. **多平台注册的通用门槛是手机 OTP**：exportersindia / indiamart / tradekey / alibaba 实测均命中手机要求，
+   而免费档往往是「能建号但档案页被降权」（exportersindia 的 `/view_free_member_mobile.php` 就被 robots 单独屏蔽）。
+   → 正确做法是让业主在一个窗口内批量做完，Agent 预先备好载荷；不要逐个平台零散地打断业主。
+7. **PowerShell 5.1 读无 BOM 的 UTF-8 文件会按 ANSI 解码**：`Get-Content -Raw` 把 UTF-8 中文读成乱码，
+   写回后文件就毁了（本轮在成果册上踩过一次）。读文件用 `[System.IO.File]::ReadAllText` / node 的 `readFileSync(..., 'utf8')`。
+   同理，`.ps1` 脚本文件本身若无 BOM，PS 5.1 也按 ANSI 解释脚本里的中文字面量 → 脚本里的中文匹配会静默失效。
