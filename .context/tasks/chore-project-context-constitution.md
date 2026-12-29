@@ -102,6 +102,10 @@
       Requstory 认领已发起（登录链接已发至公司公开联系邮箱（收件域名 `ishineco.com`，完整地址公示于 `astro/public/llms.txt`））。
 - [x] 文件：`.context/principles.md`、`.context/research/2026-12-29-free-b2b-listing-channels.md`、本文件、
       `README.md` 更新、`.context/MEMORY.md` 追加一条。
+- [x] 提交与验证（2026-12-29）：分支 `chore/project-context-constitution`，提交 `722b1995`，PR #190；
+      `clean_check.py --staged` 合计命中 0；`npm run build` → ✅ all checks passed（htmlTotal 4693，与基线一致）；
+      `git ls-remote` 核对远端 SHA 与本地 HEAD 一致。
+      守卫首次命中 10 处（盘符路径 + 邮箱），按 RUNBOOK 处理：**改文档、不动守卫**（D6）。
 
 ### Remaining & blockers
 
@@ -109,6 +113,8 @@
   ② Reevol 的 6 位验证码（过期可重发）；③ 给 `iplmanufacturer.com` 补 MX（保留 `ishineco.com` 不动）。
 - **业主决策**：是否批量注册 5 个免费平台（ExportersIndia / IndiaMART / TradeKey / Made-in-China 免费档 / Alibaba 免费号）——
   需业主手机号 OTP 与企业营业执照配合，属业主动作；本轮未自动推进。
+- **待业主合并**：PR #190（本任务：宪法 / 实证报告 / 状态追踪）；PR #189（B2B 站点侧 supplier.json + 实体标识）仍 open。
+  PR #186（Hebe 冰触冷）与 PR #187（产品页画廊）已于 2026-12-29 合并。
 - **Pilot 待跑**：P1 档案页可读性矩阵（12 平台各抓 1 个真实供应商页）、P3 提交一致性抽检、P4 买家命中复测。
 - **未实测**：TradeKey / Gulfyp / CoolTrade 的 robots `*` 组（本机 WAF 拦截）；各平台档案页是否服务端渲染。
 - **未建追踪**：目录页→询盘转化、买家 Agent 真实查询词分布（当前用自拟 6 词）。
