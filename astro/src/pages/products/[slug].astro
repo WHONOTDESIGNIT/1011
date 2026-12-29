@@ -11,6 +11,7 @@ import { LED_PRODUCT_PATHS } from '../../lib/faq-recommendations';
 import { getLumi2Technology, LUMI2_REFERENCES } from '../../lib/lumi2-skin-sensing';
 import { getPrimaryPaymentRegions, getOtherPaymentRegions, getPaymentRegionRows } from '../../lib/payment-solutions';
 import BeforeAfterResults from '../../components/BeforeAfterResults.astro';
+import ProductImageViewer from '../../components/ProductImageViewer.astro';
 import ProductStickyQuote from '../../components/ProductStickyQuote.astro';
 import ProductStickyColumn from '../../components/ProductStickyColumn.astro';
 import { getResultsContent } from '../../lib/results-content';
@@ -490,6 +491,18 @@ if (!PRODUCT_ASSETS[slug]) {
 const product = buildProduct(slug);
 const productGallery = product.gallery.map((image) => responsiveImageSources(image));
 const heroImageSources = responsiveImageSources(product.heroImage, [400, 800, 1200], 1200);
+// 近全屏查看器的图集：主图用更大一档的宽度（1600），缩略条用 320。
+const viewerImages = product.gallery.map((image, index) => {
+  const large = responsiveImageSources(image, [800, 1200, 1600, 2000], 1600);
+  const small = responsiveImageSources(image, [160, 320], 320);
+  return {
+    src: large.src,
+    webp: large.webpSrcSet,
+    avif: large.avifSrcSet,
+    thumb: small.src,
+    alt: fill(t(locale, 'productDetail.galleryAlt'), { productName: product.name, index: index + 1 }),
+  };
+});
 
 // 气球实验 GIF：每个机型一段实拍（暗气球被击破、透明气球不受影响），均 <500 KB。
 // 文案见 messages/<locale>.json 的 productDetail.balloon.*（22 语种）。
@@ -616,42 +629,57 @@ const productSchema = {
         <div class="min-w-0 space-y-4" data-product-gallery>
           <ProductStickyColumn>
           <div class="overflow-hidden rounded-2xl bg-neutral-100">
-            <picture>
-              <source
-                id="product-hero-image-avif"
-                srcset={heroImageSources.avifSrcSet}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                type="image/avif"
-              />
-              <source
-                id="product-hero-image-webp"
-                srcset={heroImageSources.webpSrcSet}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                type="image/webp"
-              />
-              <img
-                id="product-hero-image"
-                src={heroImageSources.src}
-                srcset={heroImageSources.webpSrcSet}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                alt={product.name}
-                class="h-full w-full object-cover"
-                style="aspect-ratio:1/1;max-height:500px;"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                width="1200"
-                height="1200"
-              />
-            </picture>
+            <button
+              type="button"
+              class="product-gallery__trigger"
+              data-image-viewer-open="0"
+              aria-label={fill(t(locale, 'productDetail.viewImage'), { productName: product.name })}
+            >
+              <picture>
+                <source
+                  id="product-hero-image-avif"
+                  srcset={heroImageSources.avifSrcSet}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  type="image/avif"
+                />
+                <source
+                  id="product-hero-image-webp"
+                  srcset={heroImageSources.webpSrcSet}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  type="image/webp"
+                />
+                <img
+                  id="product-hero-image"
+                  src={heroImageSources.src}
+                  srcset={heroImageSources.webpSrcSet}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={product.name}
+                  class="h-full w-full object-cover"
+                  style="aspect-ratio:1/1;max-height:500px;"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  width="1200"
+                  height="1200"
+                />
+              </picture>
+              <span class="product-gallery__hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M15.8 15.8 20.5 20.5" stroke-linecap="round" />
+                </svg>
+                <span>{t(locale, 'productDetail.imageViewerHint')}</span>
+              </span>
+            </button>
           </div>
           {product.gallery.length > 1 && (
             <div class="flex gap-3 overflow-x-auto pb-2">
               {productGallery.map((img, index) => (
                 <button
                   type="button"
-                  class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-neutral-100"
+                  class="product-gallery__thumb h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-neutral-100"
                   data-product-gallery-thumb
+                  data-gallery-index={index}
                   data-img={img.src}
                   data-img-srcset={img.webpSrcSet}
                   data-img-avif-srcset={img.avifSrcSet}
@@ -1132,4 +1160,22 @@ const productSchema = {
       </div>
     </section>
   </div>
+
+  {/* 电商主图近全屏查看器：必须挂在页面根层。
+      产品图所在那一列是 sticky/fixed 容器（ProductStickyColumn），
+      ��建立自己的层叠上下文 —— 浮层关在里面就压不过吸顶导航（z-index 110）。
+      根层 + z-index 10000 才能真正盖住整屏（cookie 条 9999、联系栏 999、导航 110）。 */}
+  <Fragment slot="overlay">
+    <ProductImageViewer
+      images={viewerImages}
+      labels={{
+        title: fill(t(locale, 'productDetail.imageViewerTitle'), { productName: product.name }),
+        close: t(locale, 'productDetail.imageViewerClose'),
+        previous: t(locale, 'productDetail.imageViewerPrevious'),
+        next: t(locale, 'productDetail.imageViewerNext'),
+        counter: t(locale, 'productDetail.imageViewerCounter'),
+        hint: t(locale, 'productDetail.imageViewerHint'),
+      }}
+    />
+  </Fragment>
 </BaseLayout>

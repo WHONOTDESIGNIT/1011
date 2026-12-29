@@ -57,7 +57,7 @@
 │   ├── src/
 │   │   ├── content/blog/<locale>/<slug>.mdx   2,486 篇
 │   │   ├── pages/            41 个 .astro → 56 条路由
-│   │   ├── components/       27 个（SeoHead 是全站 head 的唯一出口）
+│   │   ├── components/       30 个（SeoHead 是全站 head 的唯一出口）
 │   │   ├── lib/              blog.ts(内容引擎) / seo-title.ts / i18n.ts / blog-recommendations.ts
 │   │   ├── layouts/          BaseLayout.astro（唯一布局）
 │   │   └── middleware/index.ts   写 language cookie（无实际路由逻辑）

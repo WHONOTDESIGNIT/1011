@@ -195,5 +195,11 @@ const effectiveTitle = pageTitleKey ? (tMaybe(lang, pageTitleKey) ?? title) : ti
       }
     </style>
     <script defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+
+    <!-- 页面级浮层插槽：产品页的电商主图查看器挂在这里。
+         必须直接挂在 body 下 —— main.content-area 的直接子元素会吃到
+         .content-area>*+*{margin-top:6rem}，把 fixed 浮层整体顶下去 96px，
+         吸顶导航正好从那条缝里露出来。 -->
+    <slot name="overlay" />
   </body>
 </html>
