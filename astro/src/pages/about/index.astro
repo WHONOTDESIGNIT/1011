@@ -32,7 +32,14 @@ const aboutFacilityImage = responsiveImageSources(
 );
 ---
 
-<BaseLayout title={seoTitle} lang={locale} description={pageDescription} blogRecPage="/about">
+<BaseLayout
+  title={seoTitle}
+  lang={locale}
+  description={pageDescription}
+  blogRecPage="/about"
+  schemaPageType="AboutPage"
+  schemaBreadcrumbs={[{ label: t(locale, 'common.home'), href: '/' }, { label: pageTitle }]}
+>
   <style is:inline>
     /* ═══ iShine About — iShine 风格（对齐 blog/index.astro） ═══ */
     .about-page{background: var(--ishine-surface-raised);color: var(--ishine-text-strong);font-family:Manrope,-apple-system,Roboto,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}

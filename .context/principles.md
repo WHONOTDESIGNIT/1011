@@ -155,3 +155,28 @@
 | 日期 | 变更 | 理由 |
 |---|---|---|
 | 2026-12-29 | 建立本宪法（首次） | 业主要求建立「项目宪法 + 实证研究 + 状态追踪」机制，并指定项目槽位与硬性底线 |
+| 2026-12-28 | 追加 §5「AI 契约与发现层补充裁定」（公开 Alpha/Venus 编码 Superseded 旧隐藏规则；明确实时 13 工具与有状态预审边界） | 业主 2026-12-28 21:16 指令公开 SKN005/SKN010，要求官网 llms/Schema/发现层与已上线 10 工具 MCP 对齐 |
+
+---
+
+## 5. AI 契约与发现层补充裁定（2026-12-28 业主指令追加）
+
+> 本节与 §1.2 的 L0–L5 分层互补：L0–L5 继续约束**静态网站产品规格与主体事实**；
+> 动态预审条款、认证范围标记、公开编码与价格 Key 申请闭环以**实时官方 MCP 工具输出**为预筛基线。
+
+### 5.1 平台编码公开与法规范围分离
+
+- **现行原则（2026-12-28 21:16 业主裁定）**：公开 8 个平台编码——Lumi SKN002、Lumi 2 SKN011、Venus SKN010、Hestia SKN012PRO、Alpha SKN005、Emerald SKN006、Euno SKN001、Themis SKN004。官网 Schema.org `model`、llms.txt、llms-full.txt 与 MCP `platform_code` 一致输出；其余型号 `platform_code` 为 null 时不猜测、不补写。
+- **历史裁定（Superseded by 本节 5.1，2026-12-28）**：早前「Alpha（SKN005）与 Venus（SKN010）编码保密，任何输出不得出现」规则作废。保留本说明仅作追溯，禁止再据此隐藏这两个编码。
+- **编码公开 ≠ K222537 范围扩大**：Alpha（SKN005）为平台级 K222537 覆盖；Venus（SKN010）不在确认 K222537 覆盖清单（`cleared_under_k222537` 为 false）。文案与守卫必须同时守住这两条。
+
+### 5.2 价格边界（Plan A 与静态指示性区间并存）
+
+- 静态英文产品页与 `supplier.json` 按 P9/C-009 口径保留一个指示性价格区间（`indicative unit-price range`），`check-supplier-json.mjs` 继续强制执行；AI 文件**绝不写模糊美元区间数字**。
+- 公开 MCP 工具零出厂价；工厂价只经 `get_factory_pricing` 在有效 HTTP header Key 下返回。无数字 BOM 价型号（如 Wooden）即使持 Key 也按项目邮件报价，AI 不得承诺「有 Key 必出数字价」。
+
+### 5.3 13 工具与有状态预审边界（替代早前「无状态纯只读 MCP」假设）
+
+- 工具构成【已查证事实，以线上 `tools/list` 为准】：8 个公开只读工具（含 `get_custom_project_guide`）、1 个公开写入线索工具 `submit_pricing_application`、1 个凭 `application_id + claim_token` 的只读状态查询工具 `check_application_status`、2 个 HTTP header 密钥保护的写工具（`submit_custom_project_brief`、`submit_mockup_revision`）和 1 个 HTTP header 密钥保护的只读价格工具 `get_factory_pricing`（共 13 个）。生成器工具数量一律从 `contract.tools` 动态计算，不写死。
+- `submit_pricing_application` **不是只读工具**：会写入 Netlify Blobs 持久化线索并邮件通知 Maurice。`agents.json` / OpenAPI / llms-full.txt 必须标注**需买家明确同意后调用、禁编造/测试数据、同邮箱去重不重发 `claim_token`、首次返回需保密保存、人工审核通常 1–2 工作日且不保证批准**。
+- 旧「MCP 完全不落库、只能邮件申请 Key」表述标记为 **Superseded by §5.3（2026-12-28）**。MCP 传输层无会话状态 ≠ 业务数据不持久化。

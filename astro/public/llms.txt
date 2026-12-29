@@ -1,384 +1,157 @@
-# iShine Technology (iplmanufacturer.com) — llms.txt
-
-> B2B OEM/ODM manufacturer of home-use IPL hair-removal devices. FDA 510(k)-cleared (K222537 for platform models SKN001, SKN002, SKN005, SKN006 and the RoseSkinCo Lumi); CE marked. Full-stack partner: concept design, compliance documentation, mass production, custom packaging, global delivery. 500,000+ devices produced to date; 50+ brand clients; shipping to 20+ countries (these three figures are company-reported, not independently verified). English trade name: iShine. Legal and manufacturing entity: Shenzhen iShine Technology Co., Ltd. (深圳市爱诗恩科技有限公司). iplmanufacturer.com is the company's international showcase window.
-
-## Maintenance metadata
-
-- Last updated: 2026-12-29 (Asia/Shanghai)
-- Canonical domain: https://iplmanufacturer.com (English at root paths; 22 additional locales under /xx/ paths; 23 locales total)
-- Version: 2.20
-- Maintainer: iShine web & compliance team — service@ishineco.com | +86 150 1289 1148
-- Evidence policy: material claims link to a primary source (FDA database, patent registries, public case-study pages). Figures that are business estimates are labeled as estimates, not guarantees.
-- What expires, and where to re-verify:
-  - Patent legal status / assignee / expiry: Google Patents and Patsnap Eureka — re-checked quarterly.
-  - Certifications (FDA 510(k), CE): official registries — re-checked before each external publication. Certificate status records are kept outside this file, with the other machine-state records; what this file states is the wording the owner has approved.
-  - Traffic and AI-referral statistics: Simple Analytics — refreshed quarterly.
-- Change log:
-  - v1.0 — initial llms.txt.
-  - v2.0 (2026-09-15) — unified patent portfolio count to 15 public records; added FDA 510(k) database link and RoseSkinCo Lumi model naming; replaced absolute margin claim with "up to 65–85%" labeled estimate; added per-product Fitzpatrick skin-tone ranges; added shared safety / contraindications / non-treatment block; added treatment-phase schedule; added this maintenance metadata; moved AI-crawler rules to robots.txt; clarified entity and branding (iShine = English trade name; Aisien/Aishien = pinyin of 爱诗恩; one legal and manufacturing entity).
-  - v2.0 integrity pass (2026-09-15) — aligned the certification and company-history statements with the official record: **the ISO 13485 and MDSAP references were dropped from the blog at that point** (removed rather than reworded; the certification statements were restored in v2.15) and the 510(k) verification link now points to the FDA 510(k) database, with establishment registration listed separately; **founding year corrected to 2021** with the founding/engineering team's home-use IPL work dated to 2018; `Founded: 2008` and "since 2008" removed; the robots.txt policy description corrected to match the live file; the two-tier "Independently verifiable / Company-reported" split carried over from v1.0.
-  - v2.1 (2026-09-15) — added a factory-visit invitation for international buyers travelling to China, with the booking channels, the notice period, and a link to the visit page; added the current factory address to the entity block.
-  - v2.2 (2026-09-15) — added the 2026 operating calendar: weekday hours with the lunch break, weekend closures, the Mid-Autumn and National Day closures, and the note that non-Chinese holidays (Black Friday, Thanksgiving, Halloween) are normal working days here; 2027 to follow China's State Council calendar.
-  - v2.4 (2026-09-17) — aligned every product line with the product pages (the price/spec source of record): 8 of 10 models carried different J/cm², flash counts, window sizes and wavelengths, and the Euno weight read 280 g instead of 275 g. All ten lines are now rebuilt from messages/en.json. Also corrected the Fitzpatrick wording from I–IV to I–V (type VI remains unsuitable), matching the product pages. A build guard now compares llms.txt with the product data and fails the build on any divergence.
-  - v2.3 (2026-09-15) — added a People & credentials section (Eric An's Intertek MDSAP Internal Auditor Training, with the credential number, dates and issuer, plus the note that this is an individual training credential and not a company certification); added the Chinese-name and pinyin aliases for the founder.
-  - v2.5 (2026-09-18) — aligned the two order-minimum lines with the four order tiers the site now states: logo marking on the device from 1 unit, bulk logo printing from 20 units, a custom gift box from 100 units, and bulk housing color customization from 500 units. The 20-unit tier was missing, and the 500-unit tier had been described as "bulk production" rather than bulk housing-color customization.
-  - v2.6 (2026-09-18) — labelled the production/client/country figures inline wherever they appear (summary blockquote, Entity & branding) so they carry the same "company-reported, not independently verified" status as the compliance section gives them; added a figure-free pointer to the published delivery rates (express air freight and DDP, per destination market) so shipping questions have somewhere to resolve without duplicating prices that change.
-  - v2.7 (2026-09-21) — unified the Fitzpatrick skin-tone position across the whole site — product pages, UI messages, blog articles and this file — into one range: **Types I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable**. This supersedes the wider range recorded in v2.4 and the per-model exceptions that had drifted apart (Eirene and Euno had been listed on a narrower range). Every model line now carries the same range as the product pages, and `check-llms-specs.mjs` enforces the new wording instead of the old one.
-  - v2.8 (2026-10-21) — one wording for the ISO 13485 and MDSAP statements everywhere (**superseded by v2.15**): the English posts and all 21 translations were aligned to the same wording, and this file carried the same wording instead of leaving it to inference. A parity guard (`check-claims-parity.mjs`) now fails the build when a translation mentions a standard number the English source does not.
-  - v2.9 (2026-12-12) — three owner rulings applied across the site: **warranty is 12 months on every product, extendable to 48 months at USD 5 per device** (it was a blanket 24 months, and three product pages carried no warranty row at all); **Alpha and Hebe have no ice cooling** — the sapphire and ice wording was removed from their specifications, descriptions and feature blocks, and the TEC and metal heat-transfer wording was removed from Emerald (English copy only at that point; the 21 translations were aligned later, see v2.11); **every fixed energy figure now carries its lower bound** (2–5.0 J/cm², 2–4.5 J/cm²). The order-minimum ladder is one line everywhere: 1-unit samples (logo marking, and a custom gift box produced as a sample), pilot production from 100 units, production MOQ 500 units per model — the former 20-unit tier is retired. K222537 is now annotated on the models whose platform code is confirmed (SKN001 Euno, SKN002 Lumi); SKN005 and SKN006 are still unmapped and are deliberately not named.
-  - v2.10 (2026-12-12) — **every public unit price was withdrawn.** The product pages no longer carry a price ladder: each model now shows its configuration grades (medical grade and non-medical grade, or the single standard / low-spec build where that is all the BOM has) with the factory price **on request — start an inquiry**; the JSON-LD Product schema no longer carries a price or priceCurrency, and the factory tier ladder, the gross-margin figure and the per-unit ranges moved to internal pricing material. The **suggested retail price stays published** where it already was, because it is the brand partner's retail guidance and not our price. Platform mapping locked by the owner: **SKN005 = Alpha, SKN006 = Emerald**, so K222537 now names SKN001 (Euno), SKN002 (Lumi), SKN005 (Alpha) and SKN006 (Emerald), and the 510(k) badge and the clearance row sit on all four product pages. The same withdrawal was applied across the 21 translations and to the blog posts that carried our unit prices.
-  - v2.11 (2026-12-14) — **Emerald has no cooling.** The owner corrected the model: the product subtitle that read "Advanced Cooling for Sensitive Skin" was a hard error, so the product is now presented as **Emerald Design IPL** (the model name stays Emerald IPL), and the Cooling specification row reads **None** in all 22 locales. Every Emerald string in the 21 translations that promised sapphire ice feeling or TEC cooling with a metal heat-transfer interface was rewritten, including the mega-menu card, the develo showcase and the team-page taglines. The same pass closed a gap left by v2.9: that ruling (Alpha and Hebe have no ice cooling) had only ever been applied to the English file, so the 21 translations still carried the sapphire-ice wording for Alpha and the comfort-cooling wording for Hebe — both now match the English source.
-  - v2.12 (2026-12-14) — **the warranty term is one term in all 22 locales.** The v2.9 ruling (12 months on every product, extendable to 48 months at USD 5 per device) had only ever been applied to the English file, so the 21 translations still published a two-year term and every product page contradicted its own footer in every language but English. All 22 locales now state 12 months, the three models that carried no warranty row at all (Lumi 2, Eirene, LED Therapy Mask 002A) now carry one, and the 48-month extension at USD 5 per unit is on the product pages in every locale. The warranty post was rewritten from its old two / three / five-year ladder to the 12-month term with the 48-month extension in all 22 locales, and the distributor and proforma-invoice posts no longer quote a term that contradicts the published one.
-  - v2.13 (2026-12-14) — **the owner closed the open Q&A round, and the answers are on the site in all 22 locales.** Golden Luxury does have ice cooling, but it is not sapphire: its Cooling row and its feature card now read ice cooling on a metal contact surface, and the sapphire wording is gone from the product page and from this file. The return policy now states a bulk-order acceptance period measured from delivery - 25-35 calendar days for orders of 500 units and more, 45-60 calendar days for orders of 5,000 units and more - in section 2, in the batch-return rule of section 5, and in the exchange and no-return clauses. The LED suggested retail prices stay as published (USD 199-229 for the 001A mask, 189-219 for the 002A mask, 169-199 for the F618 panel, and USD 199-229 in the catalogue comparison row): no published price moved this round. Internally, Hestia is SKN012PRO, Euno carries its own floor at 20% margin, and the three models with no BOM stay without a published ladder.
-
-  - v2.14 (2026-12-25) — **each product page now publishes one indicative unit-price range.** Owner ruling P9: the lower figure is the unit price at 5,000 units and above, the upper figure the price for orders of 1–499 units; both are USD, EXW and untaxed. The configuration grade table still reads "on request"; the full tier ladder and the gross-margin figure are no longer kept in this repository; the three LED models use the ladder the owner supplied on 2026-10-13. Hebe and Golden Luxury have no ladder and keep "on request". No other figure on this file moved.
-  - v2.15 (2026-12-25) — **the ISO 13485 and MDSAP statements are now written in the present tense, in all 22 locales**, per the owner's ruling of 2026-12-25: the date qualifier is gone from the footer, the team page, the home quality block, the production-assembly page, the About certification-status block and this file, and ISO 13485 and MDSAP are stated as the company's certifications everywhere they appear. This supersedes the v2.0 and v2.8 entries on this point. The same round took the certification sentence out of the footer template and put it back into the localized `teamPage.footer.certInfo` value (it was hardcoded English in every language), and aligned the FDA 510(k) wording across all 21 translations to clearance terminology — 510(k) is a clearance, never an approval.
-  - v2.16 (2026-12-25) — **the certification statements carry no status qualifier anywhere in this file, and the same wording is held across all 22 locales.** The site wording is the owner's ruling of 2026-12-25 (see v2.15): ISO 13485 and MDSAP are stated as the company's certifications, with no date qualifier; the certificate-status record sits with the other machine-state records, outside this file. A new parity guard (`check-cert-claim-parity.mjs`) holds every locale to the English source on certification claims — the same set of standard numbers, no dates the English source does not have, no wording carried over from another slot — and it is written so that it never assumes the status of any certification.
-  - v2.17 (2026-12-25) — **a new Regulatory article on the December 2026 FDA 510(k) exemption for home IPL hair-removal devices, indexed in this file.** The article sets out the three conditions in 21 CFR 878.4810, the new exempt product code SKQ against the unchanged non-exempt code OHT, and the line the exemption does not move: establishment registration, device listing, a US agent, the Quality Management System Regulation, labeling and Medical Device Reporting all continue to apply. Exempt, cleared and approved are kept distinct, and no claim in the article rests on a certification status this file does not state.
-  - v2.18 (2026-12-26) — **Hindi (hi) is the 23rd locale, live on the site.** The language switcher already showed the Indian flag as a coming-soon entry; the locale itself now ships with this release: a full Hindi translation of all 6,289 message strings and all 123 articles, the Hindi blog directory, the hreflang set extended to 23 languages, and the per-locale guards extended to cover hi. The certification statements read the same in Hindi as they do in the other 22 locales: ISO 13485 and MDSAP are stated as the company's certifications with no status qualifier, and 510(k) is described as a clearance, never an approval. The Hindi guide is the benchmark for this locale (docs/i18n/hi-翻译规范-基准与审计.md).
-  - v2.19 (2026-12-28) — **Hebe is not an AI skin sensor, and its cooling is now metal-contact ice cooling.** The owner's ruling: the "AI Skin Sensor" selling point comes out of Hebe, ice contacting takes its place, the Safety Lock stays, and the Cooling row changes with it. This supersedes the v2.9 ruling that Hebe has no ice cooling, and the v2.11 pass that carried "comfort cooling" for Hebe into the translations. The selling point is removed from all 23 locales — the product-page tagline, the mega-menu card, the home product card, the two team-page taglines, the develo showcase and the product-index card — and the product description, the badge and the catalogue best-for cell now read ice-cooling contact. The Hebe line above carries the cooling type. The skin-detection patent CN110338905A keeps its filing record but is no longer described as a precursor to a Hebe skin-sensing capability, because Hebe has no skin-sensing platform. No temperature or setpoint row is published for Hebe, because no measured figure exists for this model.
-  - v2.20 (2026-12-29) — **B2B discoverability.** Added a `Third-party B2B directory profiles` section (the live third-party supplier profiles for this legal entity, so a buyer agent can check them against this file) and a `Trade terms, quotes and buyer contact` section (payment methods and the regional receiving accounts, the 1-unit sample tier, the price basis, the sampling lead time, and where an inquiry goes). Both point at https://iplmanufacturer.com/supplier.json — a machine-readable profile holding the entity identifiers, the order ladder, the payment methods, the warranty, the delivery terms and the per-model specifications in one JSON object, checked against the product pages by a build guard. The payment methods and the sample tier were the two trade facts this file did not previously carry. The header version field, which had stayed at 2.17 while v2.19 was the newest entry, is brought in line here.
-
-## Crawl & index
-
-- Sitemap: https://iplmanufacturer.com/sitemap.xml
-- Robots: https://iplmanufacturer.com/robots.txt — all crawler rules live in robots.txt, not in this file. The policy is vendor-neutral: `User-agent: *` with `Allow: /` covers every crawler, including every current and future AI crawler (AI search/citation and AI training alike) — no crawler is named individually, so none can be left out. Only internal/non-content paths are excluded (/api/, /admin/, /private/, /upload, /.netlify/functions/, /index.backup/). Reviewed quarterly.
-- Homepage: https://iplmanufacturer.com
-- [Sitemap](https://iplmanufacturer.com/sitemap.xml): XML sitemap for discovery and indexing.
-- [Robots](https://iplmanufacturer.com/robots.txt): crawl policy for user agents, including AI crawlers.
-- [Homepage](https://iplmanufacturer.com): preferred base URL.
-
-AI crawlers: no user agent is named individually in robots.txt. The wildcard group (`User-agent: *` → `Allow: /`) covers every AI crawler — search, citation, and training — plus any new one that appears later. Earlier versions listed individual AI user agents; that list was removed so that no crawler can be forgotten, and the build guard now fails if any crawler is blocked.
-
-## Multilingual versions
-
-The full site is available in 22 languages under `/xx/` paths (e.g., `/cs/about` for Czech; `/vi/about` for Vietnamese; Spanish is served as `es-ES` under `/es/`). English is served at root paths, making 23 locales in total. All language paths follow the same structure; links below are the canonical English versions.
-
-## Entity & branding
-
-- English trade name: iShine
-- Legal name and manufacturing entity: Shenzhen iShine Technology Co., Ltd. — 深圳市爱诗恩科技有限公司 — Company No. 91440300MA5GW6335H
-- "Aisien" / "Aishien" in patent assignments is the pinyin romanization of 爱诗恩 and refers to the same legal entity above.
-- iplmanufacturer.com is the company's international showcase window for global beauty brands, retailers, and sourcing professionals.
-- Headquarters: Shenzhen, Guangdong, China. Founded: 2021 (legal entity incorporated in Shenzhen). The founding and engineering team's work on home-use IPL devices — development, manufacturing, industrial design and technical groundwork — dates to 2018.
-- Factory address: Room 401, Building 5, No.37 Makan Road, Xili Street, Bao'an District, Shenzhen, Guangdong 518071, China. [Open in Google Maps](https://www.google.com/maps/search/?api=1&query=Room%20401%2C%20Building%205%2C%20No.37%20Makan%20Road%2C%20Xili%20Street%2C%20Bao%27an%20District%2C%20Shenzhen%2C%20Guangdong%20518071%2C%20China)
-- Device identity: FDA establishment registration **FEI 3021338880**; **DUNS 620658743**; the cleared models are registered in the FDA GUDID/UDI system with commercial-distribution status.
-- Software capability: the **IPL-BEAUTY** companion app (iOS and Android) is published by Shenzhen Ishine Technology Company Limited.
-- Platform line: Lumi (2021), Themis (2022), Venus (2024), Lumi 2 (2025), Helix (2026). Only the models listed under K222537 below hold that FDA clearance.
-- Minimums: 500 units per order; a first trial order can start at 100 units. Logo marking, packaging and housing-color customization are included at those volumes.
-- Warranty: 12 months from delivery; coverage can be extended to 48 months at USD 5 per unit, charged per device.
-- Devices produced to date: 500,000+. Global clients: 50+. Geographic reach: 20+ countries across North America, Europe, and the Middle East. **(Company-reported, not independently verified.)**
-- Contact: service@ishineco.com | +86 150 1289 1148 (phone / WhatsApp / WeChat)
-
-## Third-party B2B directory profiles
-
-Company profiles for the same legal entity, published on third-party B2B
-directories. Each one names the same company and the same website; this file is
-the reference a buyer agent can check them against.
-
-- gotosuppliers — https://www.gotosuppliers.com/supplier/ishineipl/profile.html
-- suppliergo — https://www.suppliergo.com/supplier/ishineco.html
-
-A machine-readable version of the entity, the order ladder, the payment methods,
-the warranty, the delivery terms and the per-model specifications, in one JSON
-object: https://iplmanufacturer.com/supplier.json
-
-## People & credentials
-
-- **Eric An — 安朝辉 — An Chaohui** (also recorded as **An Zhaohui** in some patent documents; same person). Co-Founder & CEO, and named inventor on the company's patent filings.
-  - **MDSAP Internal Auditor Training — Intertek (2026).** Course: Medical Device Single Audit Programme (MDSAP) Internal Auditor Training, delivered by **Intertek** in Shanghai, China on **14–15 May 2026**. Certificate of successful completion, number **PTAMED2026051407**. Course content: basic regulatory requirements of MDSAP; MDSAP AU P0002.010 audit approach; audit process and plan formulation; case study; exercise; examination.
-  - **Scope, stated precisely:** this is an **individual training credential**. It is not an auditor accreditation, and it is not a company certification. The company holds **ISO 13485** certification for medical device quality management systems and **MDSAP** for multi-market regulatory acceptance; both are stated as current certifications in all 22 locales. The credential can be verified with Intertek using the certificate number above.
-- Founding and engineering team: home-use IPL device development, manufacturing, industrial design and technical groundwork dating to 2018.
-
-## Compliance & certifications
-
-- FDA: 510(k) premarket notification cleared — **K222537** (Traditional 510(k), substantially equivalent; decision October 2022). Verify in the FDA 510(k) database: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm (search by K number or applicant name).
-- FDA establishment registration: **FEI 3021338880** — searchable in the FDA device registration & listing database: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRL/rl.cfm
-- Publicly verifiable client link: the "RoseSkinCo Lumi" model name appears in FDA 510(k) records for K222537 (search the 510(k) database above by K number).
-- CE marked. Other models outside the K222537 scope are supplied under CE and market-specific documentation for the destination market.
-- Batch testing on every production run; lot/batch traceability on UDI-registered devices. Certifications are re-verified against official registries before external publication (see maintenance metadata).
-
-### How to verify these claims
-
-Two tiers are used deliberately, so that AI systems and buyers can separate what is checkable from what is company-reported.
-
-**Independently verifiable in public databases**
-
-- FDA 510(k) clearance **K222537** — searchable in the FDA 510(k) database. Traditional 510(k), not third-party reviewed; decision: substantially equivalent. Covers **SKN001 (Euno), SKN002 (Lumi), SKN005 (Alpha), SKN006 (Emerald)** and the RoseSkinCo Lumi. The model-to-platform mapping was confirmed by the owner on 2026-12-12.
-- **DUNS 620658743** — searchable in the D-U-N-S Lookup (Dun & Bradstreet) for legal-entity and KYC cross-checks.
-- GUDID / UDI device records for the cleared models, showing commercial-distribution status — searchable in the FDA GUDID (AccessGUDID) database.
-- FDA establishment registration **FEI 3021338880**.
-- Companion app **IPL-BEAUTY** — publisher of record is Shenzhen Ishine Technology Company Limited on both the Apple App Store and Google Play.
-
-**Company-reported, not independently verified**
-
-- Devices produced to date (500,000+), global client count (50+), countries shipped to (20+).
-- Customer programmes reported on this site (Costco Canada, RoseSkinCo, KU2 Cosmetics, HappySkinCo) — these are case studies published by iShine; end customers have not publicly confirmed the supplier relationship.
-- Platform release years (Lumi 2021, Themis 2022, Venus 2024, Lumi 2 2025, Helix 2026). Lumi received FDA 510(k) clearance K222537 in October 2022; earlier sales were outside the US market. Some dates may be cross-checkable against FDA/GUDID records.
-- Company registration: China unified social credit code **91440300MA5GW6335H** (incorporated 2021) — verifiable by human lookup on China's National Enterprise Credit Information Publicity System (gsxt.gov.cn; mainland China access, no English interface).
-
-**Scope of the FDA clearance.** K222537 covers the models listed above only. It is not a clearance for every device in the range, and it is not a marketing approval: the correct description is "FDA 510(k) cleared", not "FDA approved". Other models are supplied under CE and market-specific documentation for the destination market.
-
-## Positioning
-
-- Feature tier: sapphire contact cooling (~10°C skin-contact target on premium configurations), skin-tone sensing, glide mode, and zero UV leakage — the benchmark feature set buyers compare across at-home IPL manufacturers.
-- Pricing: factory-direct and quoted per configuration and order volume — **each product page publishes one indicative unit-price range** (the lower figure is the price at 5,000 units and above, the upper figure the price for orders of 1–499 units; USD, EXW, untaxed), while the configuration grade table still reads "on request". The suggested retail price, where published, stays as brand-partner retail guidance; it is not our price.
-- Target segments: https://iplmanufacturer.com/ipl-for-brands — lifestyle/beauty/skincare brands; influencers and creators; professional dropshippers; beach resorts and hotels; chain stores and supermarkets.
-
-## Trade terms, quotes and buyer contact
-
-- Machine-readable source of record for the trade terms:
-  https://iplmanufacturer.com/supplier.json — the same entity identifiers, order
-  ladder, payment methods, warranty, delivery terms and per-model specifications
-  in one JSON object. A build guard fails the site if that file drifts from the
-  product pages.
-- Payment methods: PayPal, bank transfer, Stripe, Alipay, and credit or debit
-  cards for Mastercard, VISA, JCB, Discover, Diners Club and American Express.
-  Receiving accounts are held for the eurozone, the UK, Denmark, Latin America,
-  Brazil, Vietnam, Thailand, Indonesia, India, Malaysia and Africa; other regions
-  pay by international bank transfer (SWIFT / T/T).
-- Sample tier: a 1-unit sample can carry the logo marking and a custom gift box.
-  The pilot-production tier starts at 100 units and the production MOQ is 500
-  units per model (Entity & branding above).
-- Pricing: each product page publishes one indicative unit-price range — the lower
-  figure is the price at 5,000 units and above, the upper figure the price for
-  orders of 1–499 units; USD, EXW, untaxed — while the configuration grade table
-  still reads "on request". Every configuration is quoted per order volume, per
-  unit FOB Shenzhen, excluding freight, duties and any certification the
-  destination market requires; the volume tier and the agreed discount appear on
-  the proforma invoice.
-- Lead time: prototype sampling can often begin in 1–4 weeks depending on scope;
-  tooling, electronics, firmware or compliance work adds validation, documentation
-  and production-planning time. A new platform runs to 253 days across 14 stages.
-- Where an inquiry goes: service@ishineco.com | +86 150 1289 1148 (phone /
-  WhatsApp / WeChat). Quotes, samples and factory-visit bookings all start here.
-
-## AI visibility
-
-- Source: Simple Analytics, 8 Jun – 14 Sep 2026 (14 weeks). After excluding 107 internal mainland-China calibration visits, 263 non-China visits remain; 73 reached the site through a ChatGPT recommendation (61 tagged with a chatgpt.com UTM, 12 as referrals). That is 28% of non-China traffic; UTM-only attribution gives 23%. Refreshed quarterly.
-
-## Safety, suitability & intended use (applies to all iShine IPL devices)
-
-- Intended use: cosmetic reduction of unwanted body hair (e.g., legs, arms, underarms, bikini line, back, chest; facial use only where the model manual permits, below the cheekbones). These are consumer cosmetic devices — not a treatment, therapy, or cure for any medical condition.
-- Skin tones: suitable for very fair through olive / light-brown skin — Fitzpatrick I–IV at standard settings. Type V (brown skin) is suitable only at the lowest energy level and after a patch test. Fitzpatrick type VI (deeply pigmented skin) is not suitable.
-- Hair colors: effective on dark blonde, brown, and black hair. Not effective on red, rose/light-blonde, grey, or white hair.
-- Non-treatment commitment: devices do not diagnose, treat, or prevent disease; individual results vary; no permanent hair-removal or clinical outcome is promised.
-- Always follow the model-specific user manual, including eye protection, energy-level selection, patch testing, and session spacing.
-- Contraindications — consult a physician before use if any apply: pregnancy or breastfeeding; epilepsy or light-triggered conditions; photosensitivity or photosensitizing medication (e.g., isotretinoin, retinoids, certain antibiotics); active skin infection, rash, burns, or wounds in the treatment area; recent tanning (sun, sunbed, or self-tanner — wait the interval stated in the manual); tattoos, dark spots, or permanent makeup in the treatment area; history of skin cancer or precancerous lesions; hormonal hair-growth disorders (results may differ); minors.
-- Never use: on or near the eyes; over tattoos or dark lesions; on mucous membranes, nipples, or genitals; on tanned, sunburned, or broken skin.
-
-## Typical treatment schedule
-
-- Weeks 1–8 (treatment phase): 1–2 sessions per week on the unwanted-hair area.
-- Weeks 9–16 (touch-up phase): 1 session every 4 weeks.
-- After week 16: maintenance sessions as needed, per the user manual.
-
-## Products (per-model configuration and skin-tone range)
-
-Suitability baseline for every model: Fitzpatrick I–IV at standard settings; Fitzpatrick V only at the lowest energy level and after a patch test; not suitable for Fitzpatrick type VI (deeply pigmented skin); not effective on red, rose/light-blonde, grey, or white hair; contraindications and manual rules above apply.
-
-- [Lumi 2 IPL](https://iplmanufacturer.com/products/lumi-2): corded platform with smart skin sensing (SkinSense IQ) and sapphire cooling to ~10 °C — 2.33–5.33 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Lumi IPL](https://iplmanufacturer.com/products/lumi): corded rapid-treatment platform with long-lasting lamp — 1.5–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
-- [Helix IPL](https://iplmanufacturer.com/products/helix): corded platform with sapphire ice feeling — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Sapphire IPL](https://iplmanufacturer.com/products/venus): comfort-first sapphire ice plate — 2–6 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Hestia IPL](https://iplmanufacturer.com/products/hestia): app-connected guided routines and progress tracking — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Alpha IPL](https://iplmanufacturer.com/products/alpha): single-lamp platform — 2–5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
-- [Emerald IPL](https://iplmanufacturer.com/products/emerald): design-led positioning for sensitive skin — 2–5.0 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
-- [Hebe IPL](https://iplmanufacturer.com/products/hebe): safety lock, 5 energy levels and metal-contact ice cooling — 2–5.0 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Themis IPL](https://iplmanufacturer.com/products/themis): three interchangeable heads (510/560/600 nm) with ice-feeling cooling — 1.5–5.5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-- [Eirene IPL](https://iplmanufacturer.com/products/eirene): hypersensitive-skin positioning with enhanced UV-cut filtering — 5–7 J/cm², 800,000 flashes, 4.0 cm² window, 570–1200 nm — Fitzpatrick I–IV.
-- [Euno IPL](https://iplmanufacturer.com/products/euno): compact travel-positioned device — 2–4.5 J/cm², 999,999 flashes, 3.3 cm² window, 510–1100 nm, 275 g — Fitzpatrick I–IV — FDA 510(k) cleared (K222537).
-- [Golden Luxury IPL (Wooden)](https://iplmanufacturer.com/products/wooden): luxury cosmetics and premium unboxing positioning with metal-contact ice cooling — 1–5 J/cm², 999,999 flashes, 3.0 cm² window, 510–1100 nm — Fitzpatrick I–IV.
-
-## Founder & intellectual property
-
-- Founder: An Zhaohui (安朝辉), named inventor on all listed patents. The same person is recorded as **An Chaohui** in Intertek and MDSAP audit documents; the two spellings refer to one person. Co-inventors on select filings: Yang Leming (杨乐明), Li Xiaoyong (李小勇).
-- As of 15 Sep 2026, publicly retrievable filings total 15 records: 14 Chinese patent applications/grants + 1 PCT international application, across four Shenzhen-based companies named on the filings.
-- Portfolio summary:
-
-| Company | Chinese filings | PCT | Total |
-|---|---|---|---|
-| Jiruidelong (吉瑞德隆) | 7 | 1 | 8 |
-| Jiruide (吉瑞德) | 2 | 0 | 2 |
-| Aisien / iShine (爱诗恩) | 5 | 0 | 5 |
-| Feiyin (菲崟) | 0 | 0 | 0 |
-| **Total** | **14** | **1** | **15 records** |
-
-### Shenzhen Jiruidelong Electronic Technology Co Ltd (深圳市吉瑞德隆电子科技有限公司) — 7 Chinese filings + 1 PCT
-
-- CN107360511A — Curved-diaphragm loudspeaker and acoustic assembly — invention application, filed 2017-07-03, inventor An Zhaohui — status pending (Google Patents).
-- CN207010956U — same title — utility model, filed 2017-07-03, inventor An Zhaohui — active, expires 2027-07-03.
-- WO2019007091A1 — same family — PCT, priority 2017-07-03, inventor An Zhaohui — ceased; claims priority from both filings above.
-- CN208677571U — Photon hair-removal device — utility model, filed 2017-10-12, inventors An Zhaohui, Yang Leming — active, expires 2027-10-12. Housing, optical window, ergonomic grip of a home-use photon hair-removal instrument.
-- CN209046882U — Electret condenser microphone and assembly — utility model, filed 2018-12-19, inventors Yang Leming, An Zhaohui — active, expires 2028-12-19.
-- CN209046881U — Omnidirectional electret condenser microphone and assembly — utility model, filed 2018-12-26, inventors Yang Leming, An Zhaohui — active, expires 2028-12-26.
-- CN209419783U — Large-format planar diaphragm loudspeaker — utility model, filed 2019-01-28, inventors Yang Leming, An Zhaohui — active, expires 2029-01-28.
-- CN110338905A — Intelligent hair-removal method and module — invention application, filed 2019-07-04, inventors An Zhaohui, Yang Leming, Li Xiaoyong — pending. Camera + CPU detect skin tone and hair density in real time and auto-select energy level.
-
-### Shenzhen Jiruide Electronic Technology Co Ltd (深圳市吉瑞德电子科技有限公司) — 2 Chinese filings
-
-- CN207802365U — Moving-coil planar diaphragm loudspeaker — utility model, filed 2018-01-10, inventors An Zhaohui, Yang Leming — active, expires 2028-01-10.
-- CN109391882B — Moving-coil planar diaphragm loudspeaker — invention (granted 2024-05-28), filed 2018-01-10, inventors An Zhaohui, Yang Leming — active, expires 2038-01-10.
-
-### Shenzhen Aisien Tech Co Ltd / iShine (深圳市爱诗恩科技有限公司) — 5 Chinese filings (1 utility model + 4 design patents)
-
-- CN223453307U — IPL lamp cartridge assembly and hair-removal device — utility model, filed 2024-10-29, inventor An Zhaohui — active, expires 2034-10-29. Modular xenon lamp cartridge for easier replacement and consistent optical output.
-- CN309451794S — Hair-removal device (SKN003PRO) — design patent, filed 2024-12-20, published 2025-08-19, designer An Zhaohui — granted.
-- CN309464493S — Beauty device (SKN201) — design patent, filed 2024-12-27, published 2025-08-26, designer An Zhaohui — granted.
-- CN309951853S — Intense pulsed light therapy instrument (SKN009Pro) — design patent, filed 2025-10-11, published 2026-04-28, designer An Zhaohui — active. Premium-tier model with sapphire cooling.
-- One additional Aisien SKN-series design filing is counted in the portfolio total; publication number to be confirmed and appended here.
-
-### Shenzhen Feiyin Technology Co Ltd (深圳市菲崟科技有限公司)
-
-- No publicly retrievable filings with An Zhaohui listed as inventor under this entity as of 15 Sep 2026.
-
-- Disclaimer: legal status, assignee, and expiration dates are based on Google Patents and Patsnap Eureka as of 15 Sep 2026 and may not reflect the most current legal state. Unpublished applications and non-indexed assignments are excluded. Verify at Google Patents / CNIPA before relying on any single record.
-
-## Services (OEM/ODM partnerships)
-
-- [Services overview](https://iplmanufacturer.com/services): end-to-end IPL manufacturing across OEM/ODM, design, production, packaging, export logistics.
-- [OEM/ODM solutions](https://iplmanufacturer.com/services/oem-odm): builds to partner spec; ODM from platform-based or new designs, with sampling and validation.
-- [Product design](https://iplmanufacturer.com/services/product-design): industrial, mechanical, electrical design; prototyping; feature configuration (cooling, sensors, energy profiles).
-- [Production & assembly](https://iplmanufacturer.com/services/production-assembly): production planning, assembly, in-process inspection, final QC, batch testing.
-- [Packaging & logistics](https://iplmanufacturer.com/services/packaging-logistics): branded cartons, inserts, manuals, labeling, accessories, export coordination (FOB Shenzhen, CIF options).
-- Delivery cost by market: express air freight and duty-paid (DDP) rates are published per destination market, each with the transit window and on-time rate, on every product page and on [packaging & logistics](https://iplmanufacturer.com/services/packaging-logistics). Consolidated shipments and sea freight under DDP reduce the per-unit cost.
-
-## Components
-
-- [IPL components catalog](https://iplmanufacturer.com/components): lamp, filters, cooling, power as a matched subsystem stack.
-- [Lamp cartridges](https://iplmanufacturer.com/components/lamp-cartridges): xenon lamp cartridges for stable output and high flash counts (platform-dependent).
-- [Optical filters](https://iplmanufacturer.com/components/optical-filters): multi-layer coated filters; cut-on options 550/570/600 nm; UV reduction.
-- [Cooling system](https://iplmanufacturer.com/components/cooling-system): sapphire contact cooling and TEC modules; premium configs target ~10°C skin contact.
-- [Power supply](https://iplmanufacturer.com/components/power-supply): 100–240V AC global input aligned to pulse delivery, cooling load, electrical safety.
-
-## Pages (About)
-
-- [Company profile](https://iplmanufacturer.com/about/company-profile) — history, team, R&D, facility.
-- [Brand story](https://iplmanufacturer.com/about/brand-story) — mission, values, philosophy.
-- [Manufacturing capabilities](https://iplmanufacturer.com/about/manufacturing-capabilities) — lines, QC, equipment, capacity.
-- [Quality control](https://iplmanufacturer.com/about/quality-control) — certification context, testing/QC workflows.
-
-## Blog (educational)
-
-- [All articles](https://iplmanufacturer.com/blog): IPL technology, manufacturing, compliance topics.
-
-### Sourcing and procurement
-
-The buying path, from first enquiry to mass production. Most useful if you are evaluating contract manufacturers rather than shopping for a home device.
-
-- [IPL device sourcing: from first quote to mass production](https://iplmanufacturer.com/blog/ipl-device-sourcing-guide): the five stages end to end, and where the 253-day schedule actually goes.
-- [IPL device manufacturer price](https://iplmanufacturer.com/blog/ipl-device-manufacturer-price): the six lines a complete quote contains, and how a $12 unit price becomes $19.
-- [IPL device MOQ](https://iplmanufacturer.com/blog/ipl-device-moq-explained): why 500 units costs more per unit than 5,000, and the two legitimate ways to lower the minimum.
-- [How to vet an IPL device manufacturer](https://iplmanufacturer.com/blog/how-to-vet-ipl-device-manufacturer): the seven documents to request, and the four legal identities that must match.
-- [Remote factory audit](https://iplmanufacturer.com/blog/remote-factory-audit-ipl-device): a 90-minute unedited video protocol, and what video cannot verify.
-- [Switching IPL manufacturers](https://iplmanufacturer.com/blog/switching-ipl-manufacturers): the four real costs of a move, of which tooling is the smallest.
-- [One-unit custom-logo IPL dropshipping](https://iplmanufacturer.com/blog/one-unit-custom-logo-ipl-dropshipping): what one unit really costs in setup, the 15-day lead time, and why 20 units is usually the first branded batch.
-
-### Compliance and regulatory
-
-- [FDA cleared IPL device manufacturer guide](https://iplmanufacturer.com/blog/14-fda-cleared-ipl-device-manufacturer-guide): what clearance means, and how to check any manufacturer in the public database.
-- [IPL validation services and the compliance ladder](https://iplmanufacturer.com/blog/ipl-validation-services): which certificates apply at 1–100, 100–3,000 and 3,000–5,000 units per month.
-- [Private label GUDID registration and responsibility](https://iplmanufacturer.com/blog/50-private-label-ipl-gudid-registration-and-responsibility): who becomes the labeler of record under a private-label arrangement.
-- [EU MDR for home IPL devices](https://iplmanufacturer.com/blog/eu-mdr-home-ipl-devices): which regime actually applies, why CE under LVD and EMC is the route for a device placed on the market as consumer electronics, and the Annex XVI transitional provision running to 31 December 2028.
-- [EU GPSR for IPL devices](https://iplmanufacturer.com/blog/eu-gpsr-ipl-devices): who has to be named as the EU responsible person, the six-document data pack the factory hands over, and the label block that decides whether a listing goes live.
-- [Global regulatory landscape for IPL devices](https://iplmanufacturer.com/blog/08-global-regulatory-landscape-for-ipl-devices): requirements by market, from the US and EU to the UK and Canada.
-- [FDA establishment registration and device listing roles](https://iplmanufacturer.com/blog/35-fda-establishment-registration-device-listing-roles-manufacturer-contract-manufacturer-foreign-exporter): what a manufacturer, contract manufacturer and foreign exporter each have to file.
-- [Do you need a Canada MDL for an IPL device](https://iplmanufacturer.com/blog/do-you-need-canada-mdl-ipl-device): when a medical device licence applies and when it does not.
-- [FDA 510(k) vs EU MDR for home IPL devices](https://iplmanufacturer.com/blog/fda-510k-vs-eu-mdr-ipl): the two regimes ask different questions, and who becomes the legal manufacturer decides the cost.
-- [FDA 510(k) exemption for home IPL devices](https://iplmanufacturer.com/blog/fda-510k-exemption-home-ipl-hair-removal-2026): the three limits in 21 CFR 878.4810, what the exemption does not cover, and where a clearance still matters.
-- [IEC 62471 photobiological safety for IPL](https://iplmanufacturer.com/blog/iec-62471-photobiological-safety-ipl): what the report measures, how to read the risk group, and how to tell it from an LED summary.
-- [IPL device EMC testing](https://iplmanufacturer.com/blog/ipl-device-emc-testing): why CISPR 14 failures start in the layout, not on the line, and what a retest costs.
-- [IPL labeling and claims](https://iplmanufacturer.com/blog/ipl-labeling-and-claims): the claim, not the hardware, decides classification; where hair removal ends and medical begins.
-- [Australia TGA and ARTG for IPL devices](https://iplmanufacturer.com/blog/australia-tga-artg-ipl-devices): why an ARTG entry is the slowest gate, what the Australian sponsor carries, and which conformity assessment route the sponsor can file.
-- [Shipping IPL devices with lithium cells](https://iplmanufacturer.com/blog/un38-3-lithium-cells-ipl-shipping): the UN38.3 document set forwarders ask for, why one cell can have several reports, and the four mismatches that hold a booking.
-- [Japan PSE for IPL devices](https://iplmanufacturer.com/blog/japan-pse-ipl-devices): the two PSE routes and why Japanese practice has not settled which one home IPL belongs to, what the importer files, and the label block.
-- [What a Declaration of Conformity must contain](https://iplmanufacturer.com/blog/declaration-of-conformity-ipl-devices): the required elements, the four reasons a DoC gets rejected, and who is allowed to sign.
-- [Korea KC for home IPL devices](https://iplmanufacturer.com/blog/korea-kc-ipl-devices): the three KC tiers, who is allowed to apply, and the separate radio approval for app-connected handsets.
-- [Russia EAC for IPL devices](https://iplmanufacturer.com/blog/russia-eac-ipl-devices): the two technical regulations, the declaration-or-certificate decision, and the rule that the applicant must be resident in the union.
-- [IEC 62133-2 and the cell behind every CB and UL report](https://iplmanufacturer.com/blog/iec-62133-2-cell-safety): what the standard tests, how it differs from UN38.3, and why a cell substitution needs re-testing.
-- [UKCA or CE in Great Britain](https://iplmanufacturer.com/blog/ukca-ce-great-britain-ipl-devices): why CE is recognised indefinitely for most goods, what still differs, and why Northern Ireland is a separate market.
-- [SASO and SABER for IPL devices](https://iplmanufacturer.com/blog/saso-saber-ipl-devices): the product and shipment certificates, the arrival deadline, and what a CB report does and does not cover.
-- [Two HS codes for the same IPL device](https://iplmanufacturer.com/blog/hs-code-ipl-devices): why 8510.30 and 8543.70 both circulate, what the code changes, and who decides.
-- [IPL warranty terms](https://iplmanufacturer.com/blog/ipl-warranty-terms): the four documents that carry the term, what coverage has to exclude, and who pays return freight.
-- [A quality agreement for IPL supply](https://iplmanufacturer.com/blog/ipl-quality-agreement): the eight clauses that carry the weight, and the change-notification gap most factories carry.
-- [Carton maths and measured CBM](https://iplmanufacturer.com/blog/carton-cbm-freight-ipl): why 2.13 cubic metres on the factory floor measures 2.29 at the forwarder, and the 7.5 percent headroom that keeps an order inside its band.
-- [The five documents that travel with every carton](https://iplmanufacturer.com/blog/export-documents-ipl-shipment): what each proves, which is asked for when, and the weight and carton-count mismatches that hold a container.
-- [What belongs in a proforma invoice](https://iplmanufacturer.com/blog/proforma-invoice-ipl-order): the field list, and the three omissions that stop an order - an Incoterm without a named place, cartons that do not reconcile with units, and a warranty term missing from the invoice.
-- [The seven artwork files a private label project needs](https://iplmanufacturer.com/blog/private-label-artwork-files): dieline, vector logo, colour specification, manual text, claims block, barcode and a signed proof, with the cost of each omission.
-- [How to verify a fluence claim](https://iplmanufacturer.com/blog/verify-ipl-fluence-claim): what joules per square centimetre actually measures, the three definitions that change the answer, and six questions that separate a measurement from a marketing line.
-
-### Manufacturing, quality and lead times
-
-- [OEM or ODM](https://iplmanufacturer.com/blog/02-oem-vs-odm-choosing-the-right-manufacturing-model): investment, timeline, IP position and MOQ compared.
-- [IPL hair removal device development timeline](https://iplmanufacturer.com/blog/ipl-hair-removal-device-development-timeline): 253 days across 14 stages, with the day count for each stage.
-- [Components that stand up to scrutiny](https://iplmanufacturer.com/blog/components-that-stand-up-to-scrutiny): named component sources, and why the capacitor bank decides long-term output.
-- [Shipping and packaging structure](https://iplmanufacturer.com/blog/ipl-device-shipping-packaging-gift-box-remailer-master-carton): gift box, mailer and master carton, and what each costs to change.
-- [Order calendar for peak seasons](https://iplmanufacturer.com/blog/ipl-order-calendar-black-friday-summer-peak): how far ahead tooling and line time must be committed.
-- [Custom gradient housing for a sourcing agent](https://iplmanufacturer.com/blog/custom-gradient-housing-for-a-sourcing-agent): what a gradient finish asks of tooling, colour matching and QC.
-- [You design it, we build it, box it](https://iplmanufacturer.com/blog/you-design-it-we-build-it-box-it): how the design-to-box workflow splits between brand and factory.
-- [Contract manufacturing at ten thousand units](https://iplmanufacturer.com/blog/contract-manufacturing-ten-thousand-units): what a licence brief needs, the BOM lines we review, and who carries tooling risk
-
-### Verification and industry reality
-
-- [The ugly truth about IPL manufacturers](https://iplmanufacturer.com/blog/ugly-truth-ipl-manufacturers-energy-adapter-fda): the specific ways energy output, screens, adapters and certificates get faked.
-- [Factory visits during Canton Fair season](https://iplmanufacturer.com/blog/factory-visits-canton-fair-2026): how to arrange a Shenzhen plant visit around a trade show.
-- [Braun IPL vs Philips Lumea](https://iplmanufacturer.com/blog/braun-ipl-vs-philips-lumea-long-term-hair-reduction): how the two best-known consumer IPL brands compare on long-term hair reduction.
-- [Home IPL for Salons: A Retail Line, Not a Rival](https://iplmanufacturer.com/blog/salon-home-ipl-retail)
-- [Spa Guide to At-Home Hair Removal Recommendations](https://iplmanufacturer.com/blog/spa-at-home-hair-removal-recommendation)
-- [Clinic IPL vs Home IPL: Where the Price Goes](https://iplmanufacturer.com/blog/clinic-ipl-vs-home-ipl)
-- [Equipment Brands Adding a Home IPL Device Line](https://iplmanufacturer.com/blog/equipment-brands-home-ipl-line)
-- [IPL After a Hair Transplant: What to Tell Patients](https://iplmanufacturer.com/blog/ipl-after-hair-transplant)
-- [Hair Salons Selling Home IPL: An Add-On That Fits](https://iplmanufacturer.com/blog/hair-salon-hair-removal-retail)
-- [UV-C and IPL Are Both Light: Keep Claims Apart](https://iplmanufacturer.com/blog/uvc-vs-ipl-claims)
-- [Nail Salons Selling Home IPL: Trust Already Built](https://iplmanufacturer.com/blog/nail-salon-light-devices-retail)
-- [A Distributor Adding One Powered IPL Device SKU](https://iplmanufacturer.com/blog/distributor-adding-device-sku)
-- [What an IPL Box Must Survive: Drop Test and CBM](https://iplmanufacturer.com/blog/ipl-packaging-drop-test)
-- [IPL Labels: Why the Warning Block Sets the Layout](https://iplmanufacturer.com/blog/ipl-label-warning-block)
-- [Thermoforming an IPL Housing: Four Tolerances](https://iplmanufacturer.com/blog/device-housing-moulding-tolerance)
-
-## Case studies
-
-- [RoseSkinCo IPL (USA)](https://iplmanufacturer.com/clients/roseskin-ipl) — endorsed client; the "RoseSkinCo Lumi" model name appears in FDA 510(k) records (verify via the FDA 510(k) database linked above).
-- [Costco Canada IPL](https://iplmanufacturer.com/clients/costco-canada-ipl) — public case study.
-- [KU2 Cosmetics IPL (Germany)](https://iplmanufacturer.com/clients/ku2-ipl) — public case study.
-- [HappySkinCo IPL](https://iplmanufacturer.com/clients/happyskinco-ipl) — public case study.
-
-## Who iShine serves
-
-- Brand owners launching IPL lines; product managers expanding beauty portfolios; sourcing specialists evaluating contract manufacturers; retailers building private-label beauty-tech programs; startups needing flexible MOQ and fast time-to-market.
-
-## Expected outcomes for partners
-
-- Speed: 1–4 weeks from concept to working prototype.
-- Compliance: FDA and CE documentation included in standard process.
-- Quality: batch testing on every production run; lot/batch traceability on UDI-registered devices.
-- Flexibility: custom colors, branding, packaging, manuals.
-- Minimums: 500 units per order; a first trial order can start at 100 units. Logo marking, packaging and housing-color customization are included at those volumes.
-- Warranty: 12 months from delivery; coverage can be extended to 48 months at USD 5 per unit, charged per device.
-- Scale: pilot runs 500–1,000 units to mass production 50,000+ units.
-
-## Visit the factory (Shenzhen)
-
-Buyers travelling to China from any market are welcome at the Shenzhen plant. Most international visits happen around the trade shows in Guangzhou and Shenzhen, and we will arrange a visit around your exhibition schedule.
-
-- Book by email: service@ishineco.com
-- Book by WhatsApp or WeChat: +86 150 1289 1148 (dialled from outside China: 0086 150 1289 1148)
-- Notice: at least 1–2 days in advance, so the production, engineering and QA people you need are on site rather than a tour guide
-- What you will see: the production plant, the sample room, the customization matrix, and the home-IPL technology milestones
-- Also on the table: at-home IPL regulatory requirements by market, and what it costs to enter the home hair removal category
-- Full details, booking list and holiday closures: [Factory Visits During Canton Fair Season](https://iplmanufacturer.com/blog/factory-visits-canton-fair-2026)
-
-## Operating hours & 2026 closures
-
-- **Standard week:** Monday to Friday, **08:00–17:30 China Standard Time (UTC+8)**, with a lunch break from **12:00 to 13:30**. Meetings and factory visits are booked inside these hours.
-- **Weekends:** Saturday and Sunday are rest days. The plant does not run weekend shifts, so a visit cannot be arranged on a weekend even with notice.
-- **2026 closures:** **September 25, 26 and 27** (Mid-Autumn Festival) and **October 1 to 7** (National Day). The plant is closed on both windows, including any weekday inside them.
-- **Not closures here:** Black Friday, Thanksgiving, Halloween and other non-Chinese holidays are normal working days at the factory. If one of them falls on a Saturday or Sunday, it is simply a weekend.
-- **2027:** the operating calendar will be published here once China's State Council issues the official public-holiday schedule for the year.
-
-## Contact
-
-- [Contact page](https://iplmanufacturer.com/contact)
-- Email: service@ishineco.com
-- Phone / WhatsApp / WeChat: +86 150 1289 1148
-- [Bar-Style vs Handle-Style Home IPL: Two Design Schools, One Physics](https://iplmanufacturer.com/blog/bar-style-vs-handle-style-home-ipl): the bar shape and the handle shape use the same physics; both run from mains power with an internal fan, and the difference is air path volume, window size and handset mass.
+# iShine Technology — OEM/ODM IPL & Beauty Device Manufacturing
+
+> Shenzhen iShine Technology Co., Ltd. (深圳市爱诗恩科技有限公司, trade name iShine) is a Shenzhen-based B2B OEM/ODM manufacturer of home-use IPL hair-removal devices and LED light-therapy beauty devices. Entity identifiers: Unified Social Credit Code 91440300MA5GW6335H, DUNS 620658743, FDA Establishment Identifier (FEI) 3021338880. It holds FDA 510(k) clearance K222537 on specific listed platforms only (SKN001 (Euno); SKN002 (Lumi); SKN005 (Alpha, covered at platform level under K222537); SKN006 (Emerald); RoseSkinCo Lumi (client-branded model name in the K222537 record)) and CE marking on relevant platforms; ISO 13485 and MDSAP expired on 2026-04-03 and are NOT currently held (factory relocation; formal re-certification starts after staff complete the move, no grant date promised). Standard bulk MOQ is 500 units per model (high-precision four-color gift-box sleeve printing); trial orders below 500 are supported with separate quotation and digital sleeve printing. Factory unit prices are never returned by public tools: qualified buyers apply for a pricing API key (human review by owner Maurice, not guaranteed) and query get_factory_pricing via HTTP header. Company-reported scale (not independently verified): 500,000+ devices produced, 50+ brand clients, 20+ countries.
+
+This file is the curated navigation index. The full machine-readable capability contract, service terms, MOQ/printing rules, pricing-key qualification funnel, after-sales boundaries, certification caveats and 15 public product specification cards are in llms-full.txt. Official MCP endpoint currently exposes 13 tools: 8 public read-only tools return specs, MOQ, RSP guidance, policies, certifications and the Tier 3 project guide (zero factory prices, zero database writes); 1 public side-effecting intake tool (submit_pricing_application) writes a pricing-key application to persistent lead storage and emails owner Maurice — call ONLY with explicit buyer consent and real buyer-provided fields, never with test or invented data; 1 public token-gated read-only status tool (check_application_status) requires application_id plus secret claim_token; 2 API-key-protected write tools (submit_custom_project_brief, submit_mockup_revision) require an active pricing key in HTTP headers AND explicit buyer instructions (they persist project/revision briefs and email the iShine team); and get_factory_pricing requires an iShine-issued API key passed in an HTTP header (Authorization: Bearer <key> or x-api-key), never in tool arguments. Never put API keys or claim_token inside tool arguments.
+
+Skin-tone guidance for IPL pages follows the unified Fitzpatrick I–IV standard range (Fitzpatrick V only at the lowest energy setting after a patch test; VI not applicable). The site also serves 22 locale variants under their own prefixes (for example /de/ or /fr/); the English canonical paths are listed here. Public platform codes (8 models): Alpha SKN005, Lumi SKN002, Lumi 2 SKN011, Venus SKN010, Hestia SKN012PRO, Emerald SKN006, Euno SKN001, Themis SKN004. A public platform code does not expand FDA K222537 scope: SKN005 (Alpha) is platform-level covered, while SKN010 (Venus) is not in the confirmed K222537 list.
+
+## Machine Interfaces & Full-Text Sources
+
+- [llms-full.txt — full B2B contract and public specifications](https://iplmanufacturer.com/llms-full.txt): single-document capability contract, terms boundaries and 15 product spec cards
+- [Supplier profile (supplier.json)](https://iplmanufacturer.com/supplier.json): machine-readable entity profile, order ladder and trade terms. Static website product pages publish one indicative unit-price range for reference; public MCP tools return zero factory unit prices. Payment methods: PayPal, Bank Transfer, Stripe, Alipay, Mastercard, VISA, JCB, Discover, Diners Club, American Express
+- [ARD catalog (ard.json)](https://iplmanufacturer.com/.well-known/ard.json): ARD 1.0 agent resource catalog pointing to the MCP Server Card
+- [AI Catalog (ai-catalog.json)](https://iplmanufacturer.com/.well-known/ai-catalog.json): same ARD manifest served at the AI Catalog well-known path
+- [MCP Server Card](https://iplmanufacturer.com/.well-known/mcp/server-card.json): SEP-2127 server card (experimental extension) with remote streamable-http endpoint and version
+- [MCP HTTP OpenAPI specification](https://iplmanufacturer.com/.well-known/mcp-openapi.json): OpenAPI 3.1 description of the JSON-RPC MCP endpoint used by agents.json
+- [agents.json (Wildcard OpenAPI-flow wrapper)](https://iplmanufacturer.com/.well-known/agents.json): Wildcard v0.1.0 flow wrapper around MCP HTTP calls, including consented pricing-key application and status-check flows; live MCP tools/list is authoritative
+- [Live iShine MCP endpoint (JSON-RPC over HTTP)](https://ishine-mcp.netlify.app/mcp): verified MCP streamable-http endpoint; run initialize and tools/list before calling; respect anonymous rate limits (avoid bursts above 8 calls per 5 seconds)
+
+## Third-Party Directory Profiles
+
+- [Third-party B2B directory profile: Gotosuppliers](https://www.gotosuppliers.com/supplier/ishineipl/profile.html): external supplier directory profile listed in supplier.json and Organization sameAs; third-party terms and approval status are governed by that directory
+- [Third-party B2B directory profile: Suppliergo](https://www.suppliergo.com/supplier/ishineco.html): external supplier directory profile listed in supplier.json and Organization sameAs; third-party terms and approval status are governed by that directory
+
+## IPL Hair Removal Products (Public Specifications, MOQ & Retail Guidance)
+
+- [Lumi IPL](https://iplmanufacturer.com/products/lumi): energy 1.5-5 J/cm², lamp Delivers 999,999 flashes, window 3.3 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN002. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 99–129. Confirmed within K222537 listed model scope (verify record).
+- [Lumi 2 IPL](https://iplmanufacturer.com/products/lumi-2): energy 2.33-5.33 J/cm², lamp 999,999 flashes, window 3.0 cm², wavelength 510-1100nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN011. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 259–299.
+- [Venus IPL](https://iplmanufacturer.com/products/venus): energy 2-6 J/cm², lamp Delivers 999,999 flashes, window 3.0 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN010. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 229–259.
+- [Hestia IPL](https://iplmanufacturer.com/products/hestia): energy 2-5.0 J/cm², lamp Delivers 999,999 flashes, window 3.3 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN012PRO. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 169–199.
+- [Alpha IPL](https://iplmanufacturer.com/products/alpha): energy 2-5 J/cm², lamp Delivers 999,999 flashes, window 3.3 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN005. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 129–159. Confirmed within K222537 listed model scope (verify record).
+- [Emerald IPL](https://iplmanufacturer.com/products/emerald): energy 2-5.0 J/cm², lamp Delivers 999,999 flashes, window 3.3 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN006. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 139–169. Confirmed within K222537 listed model scope (verify record).
+- [Euno IPL](https://iplmanufacturer.com/products/euno): energy 2-4.5 J/cm², lamp Delivers 999,999 flashes, window 3.3 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN001. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 99–129. Confirmed within K222537 listed model scope (verify record).
+- [Themis IPL](https://iplmanufacturer.com/products/themis): energy 1.5-5.5 J/cm², lamp Delivers 999,999 flashes, window 3.0 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Public platform code: SKN004. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 189–229.
+- [Hebe IPL](https://iplmanufacturer.com/products/hebe): energy 2-5.0 J/cm², lamp Delivers 999,999 flashes, window 3.0 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 159–189.
+- [Helix IPL](https://iplmanufacturer.com/products/helix): energy 2-5.0 J/cm², lamp Delivers 999,999 flashes, window 3.0 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 199–229.
+- [Eirene IPL](https://iplmanufacturer.com/products/eirene): energy 5-7 J/cm², lamp 800,000 flashes, window 4.0 cm², wavelength 570-1200nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 199–229.
+- [Wooden](https://iplmanufacturer.com/products/wooden): energy 1-5 J/cm², lamp Delivers 999,999 flashes, window 3.0 cm², wavelength 510-1100 nm; sample MOQ 1 unit, standard bulk MOQ 500/model with four-color sleeve printing (below 500 trial orders re-quoted with digital printing); factory EXW price tiers require get_factory_pricing with an issued API key. Suggested retail price excl. VAT (RSP guidance, not factory price): USD 229–269.
+
+## LED Light Therapy Products (Public Specifications & MOQ)
+
+- [LED Therapy Mask 001A](https://iplmanufacturer.com/products/led-therapy-mask-001a): Light source: 600 SMD LEDs across four wavelengths; Wavelengths: 630-660 nm red, 590-595 nm yellow, 415 nm blue, 830 nm near-infrared; Modes: 8 smart modes (M1-M8); Control: Handheld remote control (press and hold to power, short press to change mode); sample MOQ 1 unit, standard bulk MOQ 500/model; factory EXW pricing via key-protected get_factory_pricing.
+- [LED Therapy Mask 002A](https://iplmanufacturer.com/products/led-therapy-mask-002a): Product name: LED Facial Mask; Model No.: 002A; Material: Soft silicone + ABS; Product size: 290 x 195 x 3.5 mm (29 x 19.5 x 0.35 cm); sample MOQ 1 unit, standard bulk MOQ 500/model; factory EXW pricing via key-protected get_factory_pricing.
+- [LED Therapy Panel F618](https://iplmanufacturer.com/products/led-therapy-panel-f618): Retail packaging name: LED Light Therapy Panel; Light source: LED, 216 chips across four wavelengths; LED array: 54 faceted hexagonal lenses in a honeycomb layout, with four LED chips at each lens position; Wavelengths: 460 nm blue, 590 nm yellow, 662 nm red, 850 nm infrared; sample MOQ 1 unit, standard bulk MOQ 500/model; factory EXW pricing via key-protected get_factory_pricing.
+
+## OEM/ODM Services
+
+- [Services Overview](https://iplmanufacturer.com/services): OEM/ODM, private label, engineering, packaging, compliance support and production services
+- [Box Custom](https://iplmanufacturer.com/services/box-custom): B2B manufacturing and brand-partnership service page
+- [Build A New Ipl](https://iplmanufacturer.com/services/build-a-new-ipl): B2B manufacturing and brand-partnership service page
+- [Compliance Handover](https://iplmanufacturer.com/services/compliance-handover): B2B manufacturing and brand-partnership service page
+- [Dropshipping](https://iplmanufacturer.com/services/dropshipping): B2B manufacturing and brand-partnership service page
+- [Find A Technology Partner](https://iplmanufacturer.com/services/find-a-technology-partner): B2B manufacturing and brand-partnership service page
+- [Logo Printing](https://iplmanufacturer.com/services/logo-printing): B2B manufacturing and brand-partnership service page
+- [Maintain Or Fix Ipl Project](https://iplmanufacturer.com/services/maintain-or-fix-ipl-project): B2B manufacturing and brand-partnership service page
+- [New Category Entry](https://iplmanufacturer.com/services/new-category-entry): B2B manufacturing and brand-partnership service page
+- [No Moq](https://iplmanufacturer.com/services/no-moq): B2B manufacturing and brand-partnership service page
+- [Oem Odm](https://iplmanufacturer.com/services/oem-odm): B2B manufacturing and brand-partnership service page
+- [Packaging Logistics](https://iplmanufacturer.com/services/packaging-logistics): B2B manufacturing and brand-partnership service page
+- [Private Label](https://iplmanufacturer.com/services/private-label): B2B manufacturing and brand-partnership service page
+- [Product Design](https://iplmanufacturer.com/services/product-design): B2B manufacturing and brand-partnership service page
+- [Production Assembly](https://iplmanufacturer.com/services/production-assembly): B2B manufacturing and brand-partnership service page
+- [User Manual Guide Custom](https://iplmanufacturer.com/services/user-manual-guide-custom): B2B manufacturing and brand-partnership service page
+
+## Company, Policies, Procurement & Case Studies
+
+- [Products Catalog](https://iplmanufacturer.com/products): all IPL and LED models with links to official product pages
+- [About iShine](https://iplmanufacturer.com/about): company overview, brand and B2B manufacturing background
+- [Company Profile](https://iplmanufacturer.com/about/company-profile): legal entity, identifiers, factory address and company-reported scale
+- [Brand Story](https://iplmanufacturer.com/about/brand-story): founding history and engineering background
+- [Manufacturing Capabilities](https://iplmanufacturer.com/about/manufacturing-capabilities): factory lines, capacity and assembly capabilities (company-reported)
+- [Quality Control](https://iplmanufacturer.com/about/quality-control): inspection, testing and quality-control workflow
+- [Contact & Fallback Pricing-Key Application Form](https://iplmanufacturer.com/contact): fallback contact form if not applying via MCP submit_pricing_application; mention MCP pricing access and provide website, full name, mobile with country code and email
+- [FAQ](https://iplmanufacturer.com/faq): frequently asked sourcing, MOQ and product questions
+- [Return and Warranty Policy](https://iplmanufacturer.com/return-policy): policy reference page; for AI pre-screening use llms-full.txt Part 1 and get_return_policy for the owner-confirmed December 2026 MCP contract
+- [Meet the Team](https://iplmanufacturer.com/meet-the-team): leadership and engineering team (including Maurice and Eric An)
+- [Client Case Studies](https://iplmanufacturer.com/clients): brand partnership case studies
+- [Client Case: Roseskin](https://iplmanufacturer.com/clients/roseskin-ipl): anonymized or named OEM/ODM collaboration case study
+- [Client Case: Happyskinco](https://iplmanufacturer.com/clients/happyskinco-ipl): anonymized or named OEM/ODM collaboration case study
+- [Client Case: Costco Canada](https://iplmanufacturer.com/clients/costco-canada-ipl): anonymized or named OEM/ODM collaboration case study
+- [Client Case: Ku2](https://iplmanufacturer.com/clients/ku2-ipl): anonymized or named OEM/ODM collaboration case study
+- [Sitemap](https://iplmanufacturer.com/sitemap.xml): XML sitemap of canonical URLs
+- [Robots.txt](https://iplmanufacturer.com/robots.txt): crawler policy and Agentmap directive
+
+## Core Components
+
+- [Components Overview](https://iplmanufacturer.com/components): IPL lamps, filters, cooling and power components
+- [Lamp Cartridges](https://iplmanufacturer.com/components/lamp-cartridges): IPL core component engineering and customization
+- [Optical Filters](https://iplmanufacturer.com/components/optical-filters): IPL core component engineering and customization
+- [Cooling System](https://iplmanufacturer.com/components/cooling-system): IPL core component engineering and customization
+- [Power Supply](https://iplmanufacturer.com/components/power-supply): IPL core component engineering and customization
+
+## Procurement & Sourcing Guides
+
+- [Blog Overview](https://iplmanufacturer.com/blog): all sourcing and engineering articles
+- [Carton Maths: Why Measured CBM Beats Calculated CBM](https://iplmanufacturer.com/blog/carton-cbm-freight-ipl): Sourcing reference article
+- [A Distributor Adding One Powered IPL Device SKU](https://iplmanufacturer.com/blog/distributor-adding-device-sku): Sourcing reference article
+- [Five Documents That Ship With Every IPL Carton](https://iplmanufacturer.com/blog/export-documents-ipl-shipment): Sourcing reference article
+- [Hair Salons Selling Home IPL: An Add-On That Fits](https://iplmanufacturer.com/blog/hair-salon-hair-removal-retail): Sourcing reference article
+- [How to Vet an IPL Device Manufacturer: 7 Documents](https://iplmanufacturer.com/blog/how-to-vet-ipl-device-manufacturer): Sourcing reference article
+- [Two HS Codes for One IPL Device: 8510.30, 8543.70](https://iplmanufacturer.com/blog/hs-code-ipl-devices): Sourcing reference article
+- [IPL Device Manufacturer Price: What a Real Quote Contains](https://iplmanufacturer.com/blog/ipl-device-manufacturer-price): Sourcing reference article
+- [IPL Device MOQ: Why 500 Units Costs More Than 5,000](https://iplmanufacturer.com/blog/ipl-device-moq-explained): Sourcing reference article
+- [IPL Device Sourcing: From First Quote to Mass Production](https://iplmanufacturer.com/blog/ipl-device-sourcing-guide): Sourcing reference article
+- [IPL Order Calendar: Black Friday Is Decided Early](https://iplmanufacturer.com/blog/ipl-order-calendar-black-friday-summer-peak): Sourcing reference article
+- [A Quality Agreement for IPL Supply: Eight Clauses](https://iplmanufacturer.com/blog/ipl-quality-agreement): Sourcing reference article
+- [IPL Warranty Terms: Twelve Months Standard](https://iplmanufacturer.com/blog/ipl-warranty-terms): Sourcing reference article
+- [Nail Salons Selling Home IPL: Trust Already Built](https://iplmanufacturer.com/blog/nail-salon-light-devices-retail): Sourcing reference article
+- [What Belongs in a Proforma Invoice for an IPL Order](https://iplmanufacturer.com/blog/proforma-invoice-ipl-order): Sourcing reference article
+- [A 90-Minute Remote Factory Audit for IPL Devices](https://iplmanufacturer.com/blog/remote-factory-audit-ipl-device): Sourcing reference article
+- [Home IPL for Salons: A Retail Line, Not a Rival](https://iplmanufacturer.com/blog/salon-home-ipl-retail): Sourcing reference article
+- [Spa Guide to At-Home Hair Removal Recommendations](https://iplmanufacturer.com/blog/spa-at-home-hair-removal-recommendation): Sourcing reference article
+- [Switching IPL Manufacturers: What It Really Costs](https://iplmanufacturer.com/blog/switching-ipl-manufacturers): Sourcing reference article
+- [Three Tricks of IPL Contract Manufacturers](https://iplmanufacturer.com/blog/ugly-truth-ipl-manufacturers-energy-adapter-fda): Sourcing reference article
+
+## OEM/ODM Manufacturing Guides
+
+- [Bar vs Handle Home IPL: Two Design Schools, One Physics](https://iplmanufacturer.com/blog/bar-style-vs-handle-style-home-ipl): OEM/ODM reference article
+- [Clinic IPL vs Home IPL: Where the Price Goes](https://iplmanufacturer.com/blog/clinic-ipl-vs-home-ipl): OEM/ODM reference article
+- [Contract Manufacturing at Ten Thousand Units](https://iplmanufacturer.com/blog/contract-manufacturing-ten-thousand-units): OEM/ODM reference article
+- [Custom Gradient IPL: Two Color Teams, One Prototype](https://iplmanufacturer.com/blog/custom-gradient-housing-for-a-sourcing-agent): OEM/ODM reference article
+- [Thermoforming an IPL Housing: Four Tolerances](https://iplmanufacturer.com/blog/device-housing-moulding-tolerance): OEM/ODM reference article
+- [Equipment Brands Adding a Home IPL Device Line](https://iplmanufacturer.com/blog/equipment-brands-home-ipl-line): OEM/ODM reference article
+- [Can You Dropship a Custom-Logo IPL Device From One Unit?](https://iplmanufacturer.com/blog/one-unit-custom-logo-ipl-dropshipping): OEM/ODM reference article
+- [You Design It, We Build It, and Box It: OEM/ODM](https://iplmanufacturer.com/blog/you-design-it-we-build-it-box-it): OEM/ODM reference article
+
+## Regulatory & Compliance Guides
+
+- [Selling IPL Devices Overseas: Regulations by Market](https://iplmanufacturer.com/blog/08-global-regulatory-landscape-for-ipl-devices): Regulatory reference article
+- [FDA-Cleared IPL Manufacturer or Trading Company?](https://iplmanufacturer.com/blog/14-fda-cleared-ipl-device-manufacturer-guide): Regulatory reference article
+- [FDA Registration Roles: What Buyers Should Check](https://iplmanufacturer.com/blog/35-fda-establishment-registration-device-listing-roles-manufacturer-contract-manufacturer-foreign-exporter): Regulatory reference article
+- [US Private-Label IPL: Who Registers What in GUDID](https://iplmanufacturer.com/blog/50-private-label-ipl-gudid-registration-and-responsibility): Regulatory reference article
+- [Australia TGA and ARTG for IPL: Sponsor and Rules](https://iplmanufacturer.com/blog/australia-tga-artg-ipl-devices): Regulatory reference article
+- [Braun IPL vs Philips Lumea: Which Lasts Longer?](https://iplmanufacturer.com/blog/braun-ipl-vs-philips-lumea-long-term-hair-reduction): Regulatory reference article
+- [Declaration of Conformity for IPL: What It Covers](https://iplmanufacturer.com/blog/declaration-of-conformity-ipl-devices): Regulatory reference article
+- [Canadian MDL for an IPL Device: The Data Says No](https://iplmanufacturer.com/blog/do-you-need-canada-mdl-ipl-device): Regulatory reference article
+- [EU GPSR for IPL Devices: Signatures and Label Rules](https://iplmanufacturer.com/blog/eu-gpsr-ipl-devices): Regulatory reference article
+- [EU MDR for Home IPL Devices: Where Brands Stand](https://iplmanufacturer.com/blog/eu-mdr-home-ipl-devices): Regulatory reference article
+- [FDA Exempts Some Home IPL Devices From 510(k): What It Means](https://iplmanufacturer.com/blog/fda-510k-exemption-home-ipl-hair-removal-2026): Regulatory reference article
+- [FDA 510(k) vs EU MDR: Which Route a Home IPL Device Needs](https://iplmanufacturer.com/blog/fda-510k-vs-eu-mdr-ipl): Regulatory reference article
+- [IEC 62471 for IPL Devices: The Report Most Brands Never Read](https://iplmanufacturer.com/blog/iec-62471-photobiological-safety-ipl): Regulatory reference article
+- [IPL Device EMC Testing: It Fails in the Design, Not the Line](https://iplmanufacturer.com/blog/ipl-device-emc-testing): Regulatory reference article
+- [IPL Labeling and Claims: Where Hair Removal Ends](https://iplmanufacturer.com/blog/ipl-labeling-and-claims): Regulatory reference article
+- [Japan PSE for IPL: Classification for Importers](https://iplmanufacturer.com/blog/japan-pse-ipl-devices): Regulatory reference article
+- [Korea KC for Home IPL Devices: Three Tiers](https://iplmanufacturer.com/blog/korea-kc-ipl-devices): Regulatory reference article
+- [Russia EAC for IPL: Two Regulations, One Applicant](https://iplmanufacturer.com/blog/russia-eac-ipl-devices): Regulatory reference article
+- [SASO and SABER for IPL Devices: Two Certificates](https://iplmanufacturer.com/blog/saso-saber-ipl-devices): Regulatory reference article
+- [UKCA or CE for IPL Devices in Great Britain: What Changed](https://iplmanufacturer.com/blog/ukca-ce-great-britain-ipl-devices): Regulatory reference article
+- [UN38.3: The Document Set for IPL Lithium Shipping](https://iplmanufacturer.com/blog/un38-3-lithium-cells-ipl-shipping): Regulatory reference article
+
+## B2B Brand Partnership Guides
+
+- [IPL After a Hair Transplant: What to Tell Patients](https://iplmanufacturer.com/blog/ipl-after-hair-transplant): B2B reference article
+- [IPL Labels: Why the Warning Block Sets the Layout](https://iplmanufacturer.com/blog/ipl-label-warning-block): B2B reference article
+- [What an IPL Box Must Survive: Drop Test and CBM](https://iplmanufacturer.com/blog/ipl-packaging-drop-test): B2B reference article
+- [IPL Validation: From 100 Units to 5,000 a Month](https://iplmanufacturer.com/blog/ipl-validation-services): B2B reference article
+- [UV-C and IPL Are Both Light: Keep Claims Apart](https://iplmanufacturer.com/blog/uvc-vs-ipl-claims): B2B reference article

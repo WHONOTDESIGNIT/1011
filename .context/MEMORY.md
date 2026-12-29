@@ -150,3 +150,14 @@
 7. **PowerShell 5.1 读无 BOM 的 UTF-8 文件会按 ANSI 解码**：`Get-Content -Raw` 把 UTF-8 中文读成乱码，
    写回后文件就毁了（本轮在成果册上踩过一次）。读文件用 `[System.IO.File]::ReadAllText` / node 的 `readFileSync(..., 'utf8')`。
    同理，`.ps1` 脚本文件本身若无 BOM，PS 5.1 也按 ANSI 解释脚本里的中文字面量 → 脚本里的中文匹配会静默失效。
+
+---
+
+## AI 契约与发现层工程教训（2026-12-28）
+
+1. **线上 MCP 与 main 都可能在任务中途被另一路 agent 推进**：本任务开始时 MCP 是 8 工具只读，实测已升级为 10 工具有状态预审（Blobs 存线索 + SMTP 审批 + claim_token）。做任何 llms-full / agents.json 前必须现场 tools/list + 读最新 leads/service.ts 与 mcpGuard.ts，不要信上一轮摘要里的工具数和「无状态」假设。
+2. **mcpGuard 实际约束比 zod schema 更严**：字符串参数单值 >200 字符会被守卫拦截（即使 inputSchema 写 max 500）；匿名突发 8 次/5s 会返回非 JSON 的 429。同步脚本必须串行 sleep ≥800ms、处理 Retry-After、先检查 res.ok。
+3. **AJV 编译带 $defs 的官方 schema 不能漏 $ref**：只传整个 schema 对象而不引用 #/$defs/ServerCard 时顶层没有约束，所有样本都会「通过」。注册后用 getSchema(baseId + "#/$defs/X") 或写 { $ref: ... } 包装，并永远跑一个必失败的负向样本自证守卫有效。
+4. **页脚认证文案可能在语言包里有两处同值键**：teamPage.footer.certInfo 与 develoCore.clone.footer.certLine1 共用同一字符串。改页脚旧认证口径时按字符串值全局定位所有键；替换后跑 check-cert-claim-parity.mjs 与 check-fda-wording.mjs。
+5. **check-llms-specs.mjs 在基线里残留过时型号标签**：遇到「找不到 [label]( 行」先看标签本身是否已退役/过时，按 RUNBOOK 只校准标签映射，不删规格比对断言。
+6. **与 supplier.json 守卫共存**：llms.txt 必须含小写短语 indicative unit-price range、全部 10 种付款方式、3 个主体标识符、中文法定名及 directoryProfiles 全部 URL；同时禁裸 URL，所以付款方式放进 supplier.json 链接后的 note 文本、目录外链单列分节即可双过。

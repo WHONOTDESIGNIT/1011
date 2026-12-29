@@ -1,0 +1,71 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://iplmanufacturer.com",
+    "displayName": "iShine Technology (Shenzhen iShine Technology Co., Ltd.)",
+    "documentationUrl": "https://iplmanufacturer.com/llms.txt",
+    "logoUrl": "https://iplmanufacturer.com/images/logos/ishine-logo.webp"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:iplmanufacturer.com:ishine-b2b:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://iplmanufacturer.com/.well-known/mcp/server-card.json",
+      "displayName": "iShine B2B Manufacturing & Product Contract MCP",
+      "description": "Official MCP server (v0.2.0, 13 tools) for iShine OEM/ODM IPL and LED sourcing. 8 public read-only tools return catalog specs, MOQ/printing rules, RSP guidance (never factory price), order/return/warranty terms, certification scope, pricing-key instructions and the Tier 3 project guide. submit_pricing_application is a public side-effecting intake tool (writes persistent lead records and emails owner Maurice; explicit buyer consent required), check_application_status checks status with application_id + claim_token, get_factory_pricing requires a pricing API key in an HTTP header, and 2 key-protected write tools (submit_custom_project_brief, submit_mockup_revision) require an active pricing key header plus explicit buyer instruction and email the iShine team.",
+      "version": "0.2.0",
+      "capabilities": [
+        "list_products",
+        "get_product",
+        "get_order_terms",
+        "get_return_policy",
+        "get_certifications",
+        "get_company_profile",
+        "get_pricing_access_guide",
+        "submit_pricing_application",
+        "check_application_status",
+        "get_custom_project_guide",
+        "submit_custom_project_brief",
+        "submit_mockup_revision",
+        "get_factory_pricing"
+      ],
+      "representativeQueries": [
+        "What are the energy, flash count and window specs of iShine Lumi 2 IPL and its MOQ?",
+        "How do I submit a factory price API key application via MCP and check its approval status?",
+        "Which models are covered by FDA 510(k) K222537 and does iShine currently hold ISO 13485?",
+        "What is iShine B2B bulk defect replacement policy for defective IPL units below 0.5% standard?",
+        "Does iShine support trial orders below 500 units and how does printing change?"
+      ],
+      "tags": [
+        "ipl",
+        "led-beauty-device",
+        "oem",
+        "odm",
+        "b2b-manufacturing",
+        "private-label",
+        "mcp-tools"
+      ],
+      "publisher": {
+        "identifier": "https://iplmanufacturer.com",
+        "displayName": "Shenzhen iShine Technology Co., Ltd.",
+        "identityType": "domain"
+      },
+      "metadata": {
+        "mcpEndpoint": "https://ishine-mcp.netlify.app/mcp",
+        "transport": "streamable-http",
+        "serverCardUrl": "https://iplmanufacturer.com/.well-known/mcp/server-card.json",
+        "llmsTxt": "https://iplmanufacturer.com/llms.txt",
+        "llmsFullTxt": "https://iplmanufacturer.com/llms-full.txt",
+        "publicReadOnlyToolCount": 8,
+        "publicIntakeWriteToolCount": 1,
+        "publicStatusToolCount": 1,
+        "protectedPricingToolCount": 1,
+        "apiKeyWriteToolCount": 2,
+        "pricingKeyHeaderOnly": true,
+        "factoryPricesInPublicTools": false,
+        "leadIntakePersistsRecords": true,
+        "contractSyncedAt": "2026-12-29T05:42:34.669Z"
+      }
+    }
+  ]
+}

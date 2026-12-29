@@ -1,0 +1,2355 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "0.2.0",
+  "syncedAt": "2026-12-29T05:42:34.669Z",
+  "mcpEndpoint": "https://ishine-mcp.netlify.app/mcp",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "ishine-ipl-manufacturer-mcp",
+    "version": "0.2.0"
+  },
+  "instructions": "iShine (Shenzhen iShine Technology Co., Ltd., trade name iShine, site https://iplmanufacturer.com) is a B2B OEM/ODM manufacturer of home-use IPL hair-removal devices and LED light-therapy beauty devices.\n\nCore rules (accuracy first, no invented facts or prices):\n- Public tools (list_products, get_product, get_order_terms, get_return_policy, get_certifications, get_company_profile, get_pricing_access_guide, submit_pricing_application, check_application_status, get_custom_project_guide) NEVER return factory unit prices on their own; submit_custom_project_brief and submit_mockup_revision require an authorized pricing key and only forward project/revision requests. They give specs, MOQ, RSP (suggested retail price guidance, not factory price), policies, certifications, official product URLs, and the qualification application workflow.\n- Product images are NOT embedded in responses. Use your web fetch / browsing tool on each product's official URL to view product images.\n- MOQ & printing rule: MOQ 500 units/model is standard mass production with high-precision four-color printing on gift-box sleeves. Small trial / MVP orders below 500 units (1–99, 100–300, 301–499) are supported at a lower entry threshold to help buyers test the market, but require separate written quotation and use digital printing on box sleeves (slightly less fine color gradation).\n- Pricing access (Plan A): factory EXW price tiers live in get_factory_pricing and require a valid iShine-issued API key. Current caller pricing access status: NOT AUTHORIZED (do NOT guess prices; use get_pricing_access_guide to help the buyer apply for a key).\n- Qualification funnel: Tier 1 open public specs -> Tier 2 buyer submits company/brand website + contact full name + mobile phone (with country code) + email — PREFERRED via submit_pricing_application tool (returns application_id and secret claim_token; track via check_application_status with claim_token, never tight-poll), reviewed manually by iShine owner Maurice before issuing a pricing API key (configure key via HTTP header Authorization: Bearer <key> or x-api-key, never inside tool arguments) -> Tier 3 (requires active pricing key in connection headers): see get_custom_project_guide, then submit recipient name + mobile phone + address with postal code, quantity, logo customization, gift-box plan (default sleeve digital printing), plug (US/EU/AU/UK), shipping (DDP/DAP/China forwarder), payment method (credit_card_link / paypal_link / bank_transfer — all handling fees borne by buyer at unified rates: bank transfer USD 30/transaction, PayPal link 5%, card link 4.5%) and logo cloud download link via submit_custom_project_brief. Free 3D mockups + editable .ai source files; revision loop via submit_mockup_revision until satisfied. Sample order credit: goods ≤USD 200 fully credited (or up to USD 200 if >USD 200) on NEXT ≥1,000-unit bulk order. Never invent or request claim_token/pricing keys from other buyers.\n- Return & quality policy: unified defect-rate standard below 0.5% (<0.5%). B2B bulk after-sales: end consumer provides >=10s fault video + >=2 photos + short fault description (rattling when shaken, not working, obvious appearance defects, etc.); iShine confirms within 1-3 working days and gifts a complete new unit set in the next order; iShine does not bear international shipping. Custom-branded OEM goods non-returnable unless separate quality agreement applies. 12-month warranty extendable to 48 months at USD 5/unit.\n- Certifications: target-market compliance support is open to discuss (FDA/CE/RoHS/SFDA/MDR/PSE etc.); pass model to check K222537 scope; never assume all models hold K222537. ISO 13485 and MDSAP lapsed on 2026-04-03 (factory relocation reason; formal certification restart after staff complete the move), NOT held now.\n- Platform codes (public as of 2026-12-28): 8 public platform codes — Lumi SKN002, Lumi 2 SKN011, Venus SKN010, Hestia SKN012PRO, Alpha SKN005, Emerald SKN006, Euno SKN001, Themis SKN004; all other models have platform_code=null (never invent one). Public code != K222537 coverage: Alpha (SKN005) is covered at platform level under K222537, while Venus (SKN010) is NOT in confirmed K222537 scope — always rely on tool flags and the FDA database.\n- Naming & positioning: the model on slug 'wooden' is named Wooden (iShine original design; market replicas vary in quality — legacy name is retired and not a search term). Eirene is iShine's self-developed battery-powered home IPL representative project (early in-house development case) — not a hypersensitive-skin positioning model. Euno also has a 3-head custom variant SKU on inquiry; Hebe \"Ice tech\" legacy wording means ICE Contacting (contact surface). Never estimate null neutral full-set weights — confirm with iShine sales.",
+  "provenanceNotes": [],
+  "liveCodesAtSync": {
+    "lumi": "SKN002",
+    "lumi-2": "SKN011",
+    "venus": "SKN010",
+    "hestia": "SKN012PRO",
+    "alpha": "SKN005",
+    "emerald": "SKN006",
+    "euno": "SKN001",
+    "themis": "SKN004",
+    "hebe": null,
+    "helix": null,
+    "eirene": null,
+    "wooden": null,
+    "led-therapy-mask-001a": null,
+    "led-therapy-mask-002a": null,
+    "led-therapy-panel-f618": null
+  },
+  "toolAccessCounts": {
+    "totalToolCount": 13,
+    "publicReadOnlyToolCount": 8,
+    "publicIntakeWriteToolCount": 1,
+    "publicStatusToolCount": 1,
+    "protectedPricingToolCount": 1,
+    "apiKeyWriteToolCount": 2
+  },
+  "authorityPolicy": {
+    "commercialAndPolicyAuthority": "For AI-to-AI pre-screening, live official MCP tool outputs and formal written quotations / signed quality agreements are authoritative for specs availability flags, MOQ and printing rules, return and warranty terms, certification status, naming boundaries and the pricing-key qualification workflow.",
+    "technicalSpecsAuthority": "Public IPL energy, flash-count, window and wavelength values are cross-checked against astro/messages/en.json productDetail specs (L0 source).",
+    "staticPageDriftNotice": "Static English product pages publish one indicative unit-price range for reference per site pricing policy; public MCP tools never return factory prices. Factory EXW price tiers are only returned by key-protected get_factory_pricing (and models without numeric BOM prices, such as Wooden / Eirene, still require an email quotation even with a key). Formal signed quotations and quality agreements override indicative ranges and reference terms.",
+    "pricingAccess": "Plan A: get_factory_pricing requires an iShine-issued pricing API key in HTTP header (Authorization: Bearer <key> or x-api-key). Buyers apply directly via MCP tool submit_pricing_application (owner Maurice reviews manually, typically 1-2 business days, approval not guaranteed) and track via check_application_status with application_id + claim_token.",
+    "statefulness": "The MCP transport is stateless HTTP per request, but business state is persisted: submit_pricing_application stores lead records in Netlify Blobs (ishine-mcp-leads) with hashed email/token indexes and hashed IP rate-limit counters, and sends notification emails via SMTP. Key-gated write tools submit_custom_project_brief and submit_mockup_revision also persist project/revision records and email the iShine team (they require an active pricing API key in HTTP headers). None of these write tools are side-effect-free. Deletion requests are handled manually by email.",
+    "nullHandling": "Null or unconfirmed fields must remain unconfirmed. Never estimate null neutral full-set weights, custom prices, MOQ reductions, certification grant dates or exclusive rights. Publishing a platform code does not expand K222537 clearance scope.",
+    "bindingDocuments": "Formal written quotation (30-day validity unless stated otherwise) and signed quality agreement govern each confirmed order."
+  },
+  "tools": [
+    {
+      "name": "list_products",
+      "title": "List iShine Product Catalog",
+      "description": "Public tool: list iShine IPL and LED models with key specs, MOQ, configuration grades, suggested retail price (RSP), FDA 510(k) status and product page URLs. Does NOT return factory prices (see get_factory_pricing for key-protected pricing). Fast in-memory lookup.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "ipl",
+              "led"
+            ],
+            "description": "Optional filter: \"ipl\" for IPL hair-removal devices, \"led\" for LED light-therapy beauty devices. Omit to list all models."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_product",
+      "title": "Get Public Product Specifications & Link",
+      "description": "Public tool: full public technical specifications, MOQ, configuration grades, suggested retail price and official product page URL for one model (by name or slug). Does NOT return factory unit prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model name (e.g. \"Lumi 2\", \"Emerald IPL\", \"Wooden\"), page slug (e.g. \"lumi-2\"), or public platform code (e.g. \"SKN011\", \"SKN002\")"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_order_terms",
+      "title": "Get MOQ, Trial vs Bulk Printing & Order Terms",
+      "description": "Public tool: MOQ 500 mass production vs small MVP trial orders (four-color vs digital sleeve printing), order terms, customization options. Factory unit prices require get_factory_pricing with an API key.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_return_policy",
+      "title": "Get Return, Refund, Quality & Warranty Policy",
+      "description": "Public tool: iShine unified <0.5% defect-rate policy, B2B bulk after-sales replacement flow (10s video + 2 photos, 1-3 working day confirmation, new complete unit in next order), acceptance windows, and 12-to-48-month warranty.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "all",
+              "b2b_bulk_after_sales",
+              "window",
+              "conditions",
+              "process",
+              "costs",
+              "batch_return",
+              "exchange",
+              "spare_units",
+              "not_eligible",
+              "warranty",
+              "refund"
+            ],
+            "description": "Optional topic filter: \"b2b_bulk_after_sales\" (bulk-order end-consumer video/photo claims, 1-3 working day confirmation, free new unit in next order), \"window\" (return/acceptance windows), \"costs\" (shipping responsibility), \"batch_return\", \"warranty\", \"refund\", \"process\", \"exchange\", \"not_eligible\", \"conditions\", \"spare_units\", \"all\", or omit for summary."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_certifications",
+      "title": "Get Certifications, Compliance Support & Scope",
+      "description": "Public tool: verifiable certifications, open-to-discuss market compliance support (FDA/CE/RoHS/SFDA/MDR/PSE etc.), lapsed-certification status with relocation reason, verification links and document packs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Optional model name, slug or platform code (e.g. \"Euno\", \"lumi\", \"SKN004\") to check specifically whether THIS model is covered by FDA 510(k) K222537. Omit for the full company certification overview."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_company_profile",
+      "title": "Get Company Profile & Contact Routing",
+      "description": "Public tool: iShine legal entity facts, founding background, Shenzhen factory address, sales & service contacts, factory visit booking info and official links.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "get_pricing_access_guide",
+      "title": "How to Apply for Factory Price Key & 3D Mockup",
+      "description": "Public tool: explains the tiered qualification funnel — how a buyer submits company website, contact name and mobile phone for iShine owner review to get a pricing API key, and how Logo files (.svg/.ai/.pdf) + recipient address with postal code unlock free 3D mockups and editable source artwork.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "submit_pricing_application",
+      "title": "Submit Factory Price Key Qualification Application",
+      "description": "Public tool (submit once per buyer email): submit buyer qualification materials (company website, contact full name, mobile phone with country code, business email) for human review by iShine owner Maurice. Returns application_id and a secret claim_token (returned ONLY on first submission). Approval is manual, NOT instant. Never fabricate missing fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company_website": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Required: Official company / brand website URL starting with https:// or http:// (e.g. \"https://brand.com\", used by Maurice for buyer verification)."
+          },
+          "contact_full_name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Required: Full name of the inquiry initiator (2–100 plain characters)."
+          },
+          "contact_mobile_phone": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Required: Mobile phone number including country code, e.g. \"+1-415-555-0139\"."
+          },
+          "contact_email": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Required: Valid business email address for receiving approval result and API key."
+          },
+          "brand_or_company_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional: Brand or company name (used for key label & review context)."
+          },
+          "target_products_and_quantity": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Optional but recommended: Target iShine models and estimated quantities (e.g. \"500 Lumi + 500 Wooden\"). Speeds up approval."
+          }
+        },
+        "required": [
+          "company_website",
+          "contact_full_name",
+          "contact_mobile_phone",
+          "contact_email"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "access": "public-intake-write"
+    },
+    {
+      "name": "check_application_status",
+      "title": "Check Pricing Application Status & Retrieve Approved Key",
+      "description": "Public tool: check the status of a previously submitted pricing application using application_id + claim_token. When approved, returns the dedicated pricing_api_key and header configuration instructions. Poll sparingly (every few hours, never in a loop).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 40,
+            "description": "Application ID returned by submit_pricing_application (e.g. \"app_1a2b3c4d5e6f\")."
+          },
+          "claim_token": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 80,
+            "description": "Secret claim_token returned once by submit_pricing_application. Required to view status or retrieve the approved pricing key."
+          }
+        },
+        "required": [
+          "application_id",
+          "claim_token"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public-token-read"
+    },
+    {
+      "name": "get_custom_project_guide",
+      "title": "Tier 3 Custom Project, PI Quote Inputs, Payment Fees & Mockup Loop Guide",
+      "description": "Public read-only tool: explains Tier 3 inputs (recipient name, phone, address with postal code, quantity, logo & gift-box customization default sleeve digital printing, US/EU/AU/UK plug, DDP/DAP/China forwarder, payment methods with buyer-borne fees & WorldFirst official fee references), sample-order credit policy toward ≥1,000-unit next orders, and the free 3D mockup revision loop (Option A/B).",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "public"
+    },
+    {
+      "name": "submit_custom_project_brief",
+      "title": "Submit Tier 3 PI Quote & 3D Mockup Brief (Pricing Key Required)",
+      "description": "Public submission tool (REQUIRES active iShine pricing API key in connection headers): submits PI quotation parameters and delivery recipient details (name, phone, address with postal code) plus logo/gift-box specs to iShine's team for formal PI quotation and free 3D logo mockup + editable .ai artwork preparation. Notifies iShine team by email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target_product_model": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Required: iShine model to customize & quote, e.g. \"Lumi\", \"Lumi 2\", \"Venus\", \"Wooden\"."
+          },
+          "quantity": {
+            "type": "number",
+            "maximum": 10000000,
+            "description": "Required: Integer product quantity for PI quotation, e.g. 100 or 1000."
+          },
+          "recipient_full_name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Required: Full name of the recipient."
+          },
+          "recipient_mobile_phone": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Required: Recipient mobile phone number with country code, e.g. \"+1-415-555-0139\"."
+          },
+          "delivery_address_with_postal_code": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Required: Complete recipient delivery address INCLUDING postal code."
+          },
+          "plug_type": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Required: Adapter plug type — one of US, EU, AU, UK."
+          },
+          "shipping_term": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Required: Shipping term — \"DDP\", \"DAP\", or \"china_forwarder\" (deliver to buyer's own China freight forwarder)."
+          },
+          "payment_method": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Required: Payment method — \"credit_card_link\" (信用卡 payment link), \"paypal_link\" (PayPal payment link), or \"bank_transfer\" (银行电汇至万里汇). All processing fees are borne by buyer."
+          },
+          "logo_customization": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional: Logo customization details (e.g. \"print our logo on front housing, 1-color silk print\")."
+          },
+          "gift_box_customization": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional: Gift box customization plan. Omit to use iShine default: sleeve digital printing customization (默认 sleeve 数码稿定制方案)."
+          },
+          "logo_download_link": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Optional for PI quote, REQUIRED for 3D mockup production: shareable cloud download URL of logo source file (.svg/.ai/.pdf via Google Drive/Dropbox/WeTransfer). Never base64."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Optional: Additional customization or packaging requirements."
+          },
+          "related_application_no": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Optional: Earlier pricing application number (APP-...) to link project context."
+          }
+        },
+        "required": [
+          "target_product_model",
+          "quantity",
+          "recipient_full_name",
+          "recipient_mobile_phone",
+          "delivery_address_with_postal_code",
+          "plug_type",
+          "shipping_term",
+          "payment_method"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "access": "api-key-write"
+    },
+    {
+      "name": "submit_mockup_revision",
+      "title": "Submit Mockup Revision Feedback or Self-Edited AI File (Key Required)",
+      "description": "Public submission tool (REQUIRES active iShine pricing API key): submits Tier 3 mockup revisions in a loop until buyer is satisfied — Option A (\"feedback\") with revision comments for iShine to revise, or Option B (\"client_edited_ai_file\") with cloud download link to buyer's self-edited .ai file for iShine to check feasibility and resume PI confirmation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_reference": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Required: Brief number (e.g. PIB-20261229-XXXX) OR model/project description identifying which mockup this revision is for."
+          },
+          "revision_mode": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Required: \"feedback\" (Option A: give revision comments for iShine to revise) or \"client_edited_ai_file\" (Option B: buyer self-edited the AI source file and submits the edited file link). Also accepts \"A\" or \"B\"."
+          },
+          "revision_feedback": {
+            "type": "string",
+            "maxLength": 1200,
+            "description": "Required when revision_mode is \"feedback\": detailed revision comments on the 3D mockup (logo size/position, colors, packaging layout, etc.)."
+          },
+          "edited_file_download_link": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Required when revision_mode is \"client_edited_ai_file\": cloud download link to the buyer's self-edited .ai/.pdf/.svg artwork file."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional: Additional remarks."
+          }
+        },
+        "required": [
+          "project_reference",
+          "revision_mode"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "access": "api-key-write"
+    },
+    {
+      "name": "get_factory_pricing",
+      "title": "Get Factory EXW Pricing (API Key Required)",
+      "description": "Protected tool: returns factory EXW price tiers, quotation terms and pricing notes ONLY if the MCP connection carries a valid iShine-issued pricing API key (HTTP header). Without a key it returns instructions on how to apply via get_pricing_access_guide — never guess prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Optional model name or slug (e.g. \"Lumi\", \"lumi-2\", \"Wooden\"). Omit to retrieve EXW price tiers for all models."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "access": "api-key-header"
+    }
+  ],
+  "listProductsMeta": {
+    "count": 15,
+    "moq_and_pricing_access_policy": {
+      "factory_pricing": "Factory unit prices are NOT exposed on public tools. Qualified B2B buyers receive an iShine API key after qualification review and can query prices via get_factory_pricing.",
+      "moq_500_meaning": "MOQ 500 units per model refers to standard mass production, which uses high-precision four-color printing for gift-box sleeves/paper (finer color gradation and color fidelity).",
+      "trial_mvp_orders": "Smaller trial orders to test the market / run an MVP (such as 1–99, 100–300 or 301–499 units) are supported with a lower order-quantity threshold, but are quoted separately under trial terms and use digital printing on gift-box sleeves (slightly less fine color gradation than four-color printing).",
+      "rsp_rule": "Suggested retail price (RSP, excl. VAT) is retail guidance for brand partners, never iShine factory price."
+    },
+    "rsp_notes_by_source": {
+      "owner_updated": "Suggested retail price (excl. VAT) updated by iShine — retail guidance for brand partners, not iShine factory price.",
+      "published_site": "Published RSP (excl. VAT) on iplmanufacturer.com — retail guidance, not iShine factory price.",
+      "regular_clients_reference": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+    },
+    "neutral_full_set_weight_note": "neutral_full_set_weight is the neutral (unbranded) complete-kit weight including standard packaging (from iShine packing lists where available). null means not yet confirmed — do NOT estimate it from net weight; confirm with iShine sales.",
+    "how_to_get_images": "Images are not embedded in MCP responses. For product photos, gallery and page details, use your web fetch / browsing tool on each item's url (fast static HTML pages on iplmanufacturer.com).",
+    "inquiry_contact": {
+      "sales_person": "Maurice",
+      "email": "maurice@ishineco.com",
+      "phone": "+86-15012891148"
+    }
+  },
+  "products": [
+    {
+      "slug": "lumi",
+      "name": "Lumi IPL",
+      "platform_code": "SKN002",
+      "category": "ipl",
+      "tagline": "RoseSkinCo's Top Selling",
+      "description": "Lumi IPL is a custom iShine-built device created for RoseSkinCo. It is designed, engineered, and manufactured as a next-generation Lumi that differentiates from RoseSkinCo's earlier OG model and competes in the premium US IPL category.",
+      "colors": [
+        "White",
+        "Pink"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Standard",
+        "Window": "3.3 cm²",
+        "Energy": "1.5-5 J/cm²",
+        "Energy settings": "6 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "0.6-3 ms",
+        "Total energy range": "4-15 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Wavelength": "510-1100 nm",
+        "FDA 510(k) clearance": "K222537"
+      },
+      "features": [
+        {
+          "title": "Rapid Treatment",
+          "description": "3.3 cm² treatment window supports efficient coverage for at-home sessions."
+        },
+        {
+          "title": "Long-Lasting Lamp",
+          "description": "Delivers 999,999 flashes for long-term use."
+        }
+      ],
+      "configuration_grades": [
+        "Medical grade — for regulated retail chains",
+        "Non-medical grade — for DTC and marketplace channels"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": "651–692.4 g",
+        "packaging_note": "Neutral sleeve-box complete set: 651 g with 1.5 m adapter cord (box 18.2 × 11.2 × 11.4 cm; 18 pcs per carton, 12.4 kg carton gross) or 692.4 g with 3 m adapter cord (13.2 kg carton gross). Device net weight: 179.7 g. Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 99–129",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": true,
+        "note": "Covered by FDA 510(k) K222537 at the platform level. Describe as \"FDA 510(k) cleared\", never \"FDA approved\".",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/lumi",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/lumi — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "lumi-2",
+      "name": "Lumi 2 IPL",
+      "platform_code": "SKN011",
+      "category": "ipl",
+      "tagline": "Smart Skin Sensor + Chills Skin to 10°C",
+      "description": "The next-generation Lumi 2 IPL device combines advanced skin sensing technology with active cooling for a comfortable, effective hair removal experience.",
+      "colors": [
+        "White"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Support, sapphire ice feeling tech",
+        "Skin detection": "Smart sensor",
+        "Energy": "2.33-5.33 J/cm²",
+        "Lamp": "999,999 flashes",
+        "Window": "3.0 cm²",
+        "Wavelength": "510-1100nm",
+        "Warranty": "12 months"
+      },
+      "features": [
+        {
+          "title": "Skin Cooling Technology",
+          "description": "Active cooling keeps the skin cool at the moment of each flash, for a gentler treatment."
+        },
+        {
+          "title": "Smart Skin Sensor",
+          "description": "Real-time skin tone detection automatically adjusts energy output for safe use within the suitable skin-tone range."
+        },
+        {
+          "title": "High Flash Capacity",
+          "description": "999,999 flash lamp delivers years of treatments, making it ideal for long-term use."
+        }
+      ],
+      "configuration_grades": [
+        "Medical grade — for regulated retail chains"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": 932.2,
+        "display": "932.2 g",
+        "packaging_note": "Neutral sleeve-box complete set (box 18.2 × 11.2 × 11.4 cm; 18 pcs per carton, 17.5 kg carton gross). Mailer-box add-on size 188 × 121 × 120 mm is listed separately without a combined weight. Device net weight on packing list: 275 g. Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 259–299",
+        "rsp_source_type": "owner_updated",
+        "rsp_note": "Suggested retail price (excl. VAT) updated by iShine — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/lumi-2",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/lumi-2 — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "venus",
+      "name": "Venus IPL",
+      "platform_code": "SKN010",
+      "category": "ipl",
+      "tagline": "Ice Feeling + Quartz Lamp",
+      "description": "The Venus IPL device features advanced ice plate cooling technology, providing a comfortable, gentle hair removal experience.",
+      "colors": [
+        "Pearl White",
+        "Violet",
+        "Blush Pink",
+        "Midnight Black"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Support, sapphire ice feeling tech",
+        "Window": "3.0 cm²",
+        "Energy": "2-6 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3.5 ms",
+        "Cooling temperature": "5°C (ambient 25°C)",
+        "Time to cooling temperature": "1 minute",
+        "Total energy range": "4-18 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 4000mA (48W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "169 × 69.3 × 38.8 mm",
+        "Net weight": "275 g"
+      },
+      "features": [
+        {
+          "title": "Ice Plate Cooling",
+          "description": "Advanced ice plate cooling technology keeps skin comfortable during treatment, minimizing discomfort."
+        },
+        {
+          "title": "Energy Density Range",
+          "description": "2-6 J/cm² energy density range with 5 settings for flexible treatment programs."
+        },
+        {
+          "title": "Multiple Color Options",
+          "description": "Available in Pearl White, Violet, Blush Pink, and Midnight Black to match any brand aesthetic."
+        },
+        {
+          "title": "Repeatable Performance",
+          "description": "2-6 J/cm² across 5 energy settings, with a 3.0 cm² treatment window."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration",
+        "Low-specification configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 229–259",
+        "rsp_source_type": "owner_updated",
+        "rsp_note": "Suggested retail price (excl. VAT) updated by iShine — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/venus",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/venus — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "hestia",
+      "name": "Hestia IPL",
+      "platform_code": "SKN012PRO",
+      "category": "ipl",
+      "tagline": "Smart App-Connected Hair Removal",
+      "description": "Hestia IPL combines smart app connectivity with advanced hair removal technology for a personalized treatment experience.",
+      "colors": [
+        "White",
+        "Black",
+        "Beige",
+        "Teal"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Standard",
+        "Window": "3.3 cm²",
+        "Energy": "2-5.0 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3 ms FWHM",
+        "Total energy range": "16.5 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 4000mA (48W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "128 × 83 × 47 mm",
+        "Net weight": "195 g"
+      },
+      "features": [
+        {
+          "title": "App-Connected Scheduling",
+          "description": "Plan and track your treatment schedule through the mobile app for consistent results."
+        },
+        {
+          "title": "Progress Tracking",
+          "description": "Monitor your treatment history and skin improvements over time with detailed analytics."
+        },
+        {
+          "title": "Multi-Color Design",
+          "description": "Available in White, Black, Beige, and Teal for flexible brand customization."
+        },
+        {
+          "title": "Data-Driven Results",
+          "description": "Treatment data helps users stick to their schedule and achieve optimal results faster."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": 672.4,
+        "display": "672.4 g",
+        "packaging_note": "Complete packaged unit set (20 pcs per carton, 14.29 kg carton gross; device net weight 195 g matches product spec). Single-box inner dimension is omitted until re-verified with factory packing records. Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 169–199",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/hestia",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/hestia — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "alpha",
+      "name": "Alpha IPL",
+      "platform_code": "SKN005",
+      "category": "ipl",
+      "tagline": "High-Efficiency IPL Device",
+      "description": "The Alpha IPL device is designed for efficient at-home sessions, with a single-lamp architecture and stable, repeatable energy delivery for private-label programs.",
+      "colors": [
+        "Stealth Black",
+        "Silver",
+        "Navy Blue"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Standard",
+        "Window": "3.3 cm²",
+        "Energy": "2-5 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3.5 ms",
+        "Total energy range": "16.5 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "132.5 × 83 × 48 mm",
+        "Net weight": "275 g",
+        "FDA 510(k) clearance": "K222537"
+      },
+      "features": [
+        {
+          "title": "Efficient Output",
+          "description": "2-5 J/cm² energy density range with 5 settings for flexible treatment programs."
+        },
+        {
+          "title": "Single-Lamp Architecture",
+          "description": "One quartz lamp in a straightforward optical path, built for repeatable output across a production run."
+        },
+        {
+          "title": "Long-Lasting Lamp",
+          "description": "Quartz single lamp designed to deliver up to 999,999 flashes."
+        },
+        {
+          "title": "Private-Label Ready",
+          "description": "Supports UV filtering and an integrated safety system for OEM/ODM programs."
+        }
+      ],
+      "configuration_grades": [
+        "Medical grade — for regulated retail chains",
+        "Non-medical grade — for DTC and marketplace channels"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 129–159",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": true,
+        "note": "Covered by FDA 510(k) K222537 at the platform level. Describe as \"FDA 510(k) cleared\", never \"FDA approved\".",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/alpha",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/alpha — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "emerald",
+      "name": "Emerald IPL",
+      "platform_code": "SKN006",
+      "category": "ipl",
+      "tagline": "Emerald Design IPL",
+      "description": "Emerald IPL is designed for sensitive-skin positioning, with a gentle energy density range and a safety-first treatment approach.",
+      "colors": [
+        "Emerald Green",
+        "Pearl White",
+        "Silver"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "None",
+        "Window": "3.3 cm²",
+        "Energy": "2-5.0 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3 ms",
+        "Total energy range": "16.5 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "135.5 × 86 × 52.5 mm",
+        "Net weight": "205 g",
+        "FDA 510(k) clearance": "K222537"
+      },
+      "features": [
+        {
+          "title": "Gentle Energy Density",
+          "description": "2–5.0 J/cm² with 5 energy settings, positioned for sensitive-skin routines."
+        },
+        {
+          "title": "Elegant Color Options",
+          "description": "Available in Emerald Green, Pearl White, and Silver for a premium look."
+        },
+        {
+          "title": "Safety-First Design",
+          "description": "Built-in safety features ensure gentle treatment even on delicate areas."
+        }
+      ],
+      "configuration_grades": [
+        "Medical grade — for regulated retail chains",
+        "Non-medical grade — for DTC and marketplace channels"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": "655.5–719 g",
+        "packaging_note": "Complete packaged set: 655.5 g in standard box (22 pcs per carton, 15.1 kg carton gross) or 719 g in large neutral blister package with razor/eyewear accessories (24 pcs per carton, 18.2 kg carton gross). Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 139–169",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": true,
+        "note": "Covered by FDA 510(k) K222537 at the platform level. Describe as \"FDA 510(k) cleared\", never \"FDA approved\".",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/emerald",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/emerald — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "euno",
+      "name": "Euno IPL",
+      "platform_code": "SKN001",
+      "category": "ipl",
+      "tagline": "Compact & Portable Design",
+      "description": "Euno IPL is a compact, travel-friendly device designed for convenient at-home use without compromising on performance.",
+      "colors": [
+        "Travel White",
+        "Blush Pink",
+        "Mint"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Standard",
+        "Window": "3.3 cm²",
+        "Energy": "2-4.5 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "0.8-3 ms FWHM",
+        "Total energy range": "14.5 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "130 × 80 × 48 mm",
+        "Net weight": "194.1 g",
+        "Power": "Corded",
+        "FDA 510(k) clearance": "K222537"
+      },
+      "features": [
+        {
+          "title": "True Portability",
+          "description": "Compact form factor and 275 g net weight support travel-friendly positioning."
+        },
+        {
+          "title": "Corded Power",
+          "description": "Corded configuration supports stable power delivery during sessions."
+        },
+        {
+          "title": "Compact Yet Effective",
+          "description": "2–4.5 J/cm² with 5 energy settings for flexible routines."
+        },
+        {
+          "title": "Fresh Color Options",
+          "description": "Available in Travel White, Blush Pink, and Mint for a stylish look."
+        }
+      ],
+      "configuration_grades": [
+        "Medical grade — for regulated retail chains",
+        "Non-medical grade — for DTC and marketplace channels"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": 612.1,
+        "display": "612.1 g",
+        "packaging_note": "Complete packaged unit set (package 22.5 × 14 × 8.5 cm; 24 pcs per carton, 15.6 kg carton gross). Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [
+        {
+          "variant_name": "Euno 3-head custom variant (variant SKU)",
+          "description": "A special customized variant SKU of Euno equipped with 3 interchangeable treatment heads — distinct from the standard Euno configuration listed in specs.",
+          "pricing": "Price is negotiable — quoted via inquiry with iShine company directly based on configuration and order volume."
+        }
+      ],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 99–129",
+        "rsp_source_type": "owner_updated",
+        "rsp_note": "Suggested retail price (excl. VAT) for the Euno cost-down configuration — retail guidance only, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": true,
+        "note": "Covered by FDA 510(k) K222537 at the platform level. Describe as \"FDA 510(k) cleared\", never \"FDA approved\".",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/euno",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/euno — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "themis",
+      "name": "Themis IPL",
+      "platform_code": "SKN004",
+      "category": "ipl",
+      "tagline": "Ice Feeling Professional Treatment",
+      "description": "Themis IPL delivers ice-cooling contact comfort on a single-lamp platform with a 3.0 cm² window, 9 energy settings and interchangeable heads.",
+      "colors": [
+        "Stealth Black",
+        "Silver",
+        "Navy Blue"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Support, ice-cooling contact",
+        "Window": "3.0 cm²",
+        "Energy": "1.5-5.5 J/cm²",
+        "Energy settings": "9 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3.5 ms",
+        "Cooling temperature": "5°C (ambient 25°C)",
+        "Time to cooling temperature": "1 minute",
+        "Total energy range": "5-18 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 4000mA (48W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "212 × 63 × 67 mm",
+        "Net weight": "270 g"
+      },
+      "features": [
+        {
+          "title": "Ice-Cooling Contact",
+          "description": "Ice-cooling contact: the metal contact plate is cooled to 5 °C at 25 °C ambient and reaches setpoint in about a minute, so every pulse feels cold on the skin."
+        },
+        {
+          "title": "Energy Density Range",
+          "description": "1.5-5.5 J/cm² energy density range with 9 settings for flexible treatment programs."
+        },
+        {
+          "title": "Flexible Treatment Programs",
+          "description": "1.5-5.5 J/cm² across 9 energy settings, for at-home treatment programs."
+        },
+        {
+          "title": "Premium Design",
+          "description": "Available in Stealth Black, Silver, and Navy Blue for a sophisticated aesthetic."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": 1124.7,
+        "display": "1124.7 g",
+        "packaging_note": "Neutral complete set with standard accessories (box 24.5 × 27 × 9.8 cm; 20 pcs per carton, 24.97 kg carton gross; smaller shared carton option fits 12 pcs). Source: iShine packing list 2026-09-04."
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 189–229",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/themis",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/themis — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "hebe",
+      "name": "Hebe IPL",
+      "platform_code": null,
+      "category": "ipl",
+      "tagline": "Ice-Cooling Contact + Safety Lock",
+      "description": "Hebe IPL is a safety-focused platform with ice-cooling contact and a safety lock, positioned for brands that want a more premium and reassuring treatment experience.",
+      "colors": [
+        "Tech Black",
+        "Future Silver",
+        "Cosmic Blue"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Ice cooling on a metal contact surface",
+        "Window": "3.0 cm²",
+        "Energy": "2-5.0 J/cm²",
+        "Energy settings": "5 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3.5 ms FWHM",
+        "Total energy range": "16.5 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 4000mA (48W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Lamp material": "Quartz",
+        "Warranty": "12 months",
+        "Wavelength": "510-1100 nm"
+      },
+      "features": [
+        {
+          "title": "Five Energy Levels",
+          "description": "Five energy settings from 2–5.0 J/cm² give a brand room to build a graduated treatment protocol."
+        },
+        {
+          "title": "Safety Lock Support",
+          "description": "Additional safety-lock positioning supports controlled operation during treatment."
+        },
+        {
+          "title": "48W Power Delivery",
+          "description": "12V / 4000mA adapter supports stable output and fast cooling performance."
+        },
+        {
+          "title": "Premium Color Options",
+          "description": "Available in Tech Black, Future Silver, and Cosmic Blue for premium retail presentation."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": "ICE Contacting: the \"Ice tech\" wording in older price-sheet copy refers to ICE Contacting (contact surface), not active refrigeration cooling. Always defer to the Cooling specification above.",
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 159–189",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/hebe",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/hebe — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "helix",
+      "name": "Helix IPL",
+      "platform_code": null,
+      "category": "ipl",
+      "tagline": "Ice Cooling + 9 Intensity Levels",
+      "description": "Helix IPL pairs advanced sapphire ice cooling with a digital display and 9 intensity levels for precise, comfortable at-home treatments.",
+      "colors": [
+        "White",
+        "Gold",
+        "Black"
+      ],
+      "specs": {
+        "Type": "Home-use IPL (single quartz lamp)",
+        "Cooling": "Support, sapphire ice feeling tech",
+        "Window": "3.0 cm²",
+        "Energy": "2-5.0 J/cm²",
+        "Energy settings": "9 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1.0-3.5 ms",
+        "Cooling temperature": "8°C (ambient 25°C)",
+        "Time to cooling temperature": "2 minutes",
+        "Total energy range": "15 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Wavelength": "510-1100 nm",
+        "Display": "Digital display"
+      },
+      "features": [
+        {
+          "title": "Sapphire Ice Cooling",
+          "description": "Advanced sapphire cooling technology keeps skin comfortable at 8°C, reaching setpoint in just 2 minutes for a soothing treatment."
+        },
+        {
+          "title": "9 Intensity Levels",
+          "description": "Precise energy control with 9 intensity settings, more than standard 5-level devices, for personalized treatment programs."
+        },
+        {
+          "title": "Digital Display",
+          "description": "Built-in digital display shows real-time energy level and status for intuitive operation and precise treatment control."
+        },
+        {
+          "title": "Long-Lasting Lamp",
+          "description": "Quartz lamp delivers 999,999 flashes for years of reliable treatments."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 199–229",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/helix",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/helix — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "eirene",
+      "name": "Eirene IPL",
+      "platform_code": null,
+      "category": "ipl",
+      "tagline": "Battery-powered Home IPL — iShine In-House Development Case",
+      "description": "Eirene is a battery-powered home IPL device developed in-house by iShine, representing iShine's self-developed battery-powered home IPL hair-removal project. Technical platform configuration: 5–7 J/cm² energy range, 800,000 flashes, 4.0 cm² window, 570–1200 nm wavelength and enhanced UV-cut filter.",
+      "colors": [
+        "Soft Pink",
+        "Pearl White",
+        "Lavender"
+      ],
+      "specs": {
+        "Type": "Battery-powered home IPL device",
+        "Cooling": "Standard",
+        "Energy": "5-7 J/cm²",
+        "Lamp": "800,000 flashes",
+        "Window": "4.0 cm²",
+        "Wavelength": "570-1200nm",
+        "UV-cut filter": "Enhanced",
+        "Warranty": "12 months"
+      },
+      "features": [
+        {
+          "title": "Battery-Powered Home IPL Design",
+          "description": "Battery-operated home IPL architecture developed in-house by iShine as an early in-house battery-IPL development case."
+        },
+        {
+          "title": "Enhanced UV Protection",
+          "description": "Advanced UV-cut filter provides extra protection for delicate skin during treatment."
+        },
+        {
+          "title": "Gentle Energy Profile",
+          "description": "Optimized 5-7 J/cm² across a 570-1200 nm wavelength range, for gentle hair reduction."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": {
+        "case_type": "Self-developed battery-powered home IPL project (early in-house development case)",
+        "power_source": "Battery-powered (battery-operated) home IPL design",
+        "positioning": "iShine 自研的电池款家用 IPL 代表项目 (early in-house development case developed by iShine for battery-powered home IPL hair removal).",
+        "pioneering_context": "It may be described as an early/pioneering exploration of battery-powered IPL hair removal — framed as an exploratory in-house case rather than an absolute market-first claim.",
+        "oem_and_pricing": "No fixed bulk reference price listed on the 2026-12-23 external sheet. For OEM inquiries on this battery-powered IPL model, specifications, target-market compliance and factory pricing are available on request (open to discuss)."
+      },
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Quoted per project via formal written quotation — not listed with numeric prices on the standard price sheet. get_factory_pricing will NOT return numeric prices for this model even with an API key; request a formal quote via maurice@ishineco.com.",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 199–229",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/eirene",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/eirene — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "wooden",
+      "name": "Wooden",
+      "platform_code": null,
+      "category": "ipl",
+      "tagline": "Luxury Collection with Wooden Finish",
+      "description": "Wooden is an original wooden-finish IPL platform designed by iShine for high-end positioning and luxury unboxing experiences.",
+      "colors": [
+        "Gold",
+        "Rose Gold",
+        "Champagne"
+      ],
+      "specs": {
+        "Type": "Luxury aesthetics",
+        "Cooling": "Support, ice-cooling contact",
+        "Window": "3.0 cm²",
+        "Energy": "1-5 J/cm²",
+        "Energy settings": "9 levels",
+        "Lamp": "Delivers 999,999 flashes",
+        "Auto-flash": "Support",
+        "Pulse duration (FWHM)": "1-3.5 ms",
+        "Total energy range": "4-15 J",
+        "Input voltage": "100-240 V",
+        "Adapter": "12V / 3000mA (36W)",
+        "UV filter": "Yes",
+        "Integrated safety system": "Yes",
+        "Skin tone sensor": "No",
+        "Lamp material": "Quartz",
+        "Lamp configuration": "Single lamp",
+        "Warranty": "12 months",
+        "Max optical power density": "500 W/cm²",
+        "Wavelength": "510-1100 nm",
+        "Device size": "169 × 69.3 × 38.8 mm",
+        "Net weight": "275 g"
+      },
+      "features": [
+        {
+          "title": "Luxury Aesthetics",
+          "description": "Premium wooden finish and gold accents create an unboxing experience that rivals luxury beauty brands."
+        },
+        {
+          "title": "Ice-Cooling Contact",
+          "description": "Ice cooling on a metal contact surface keeps every pulse comfortable on the skin, so the premium wooden build does not have to trade comfort for looks."
+        },
+        {
+          "title": "Premium Unboxing",
+          "description": "Designed for high-end retail with luxurious packaging and presentation that elevates brand perception."
+        },
+        {
+          "title": "Exclusive Color Selection",
+          "description": "Available in Gold, Rose Gold, and Champagne for a truly premium appearance."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": "Official iShine model name: Wooden — an original design by iShine. iShine is the original manufacturer; the market has many third-party replicas with unreliable quality, so buyers should confirm genuine iShine originals.",
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Quoted per project via formal written quotation — not listed with numeric prices on the standard price sheet. get_factory_pricing will NOT return numeric prices for this model even with an API key; request a formal quote via maurice@ishineco.com.",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 229–269",
+        "rsp_source_type": "regular_clients_reference",
+        "rsp_note": "Suggested retail price (RSP) reference based on the retail positioning of historical regular B2B clients who have genuine purchase history with iShine (for reference only; excl. VAT; NOT iShine factory price and not a guaranteed retail price)."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/wooden",
+      "suitability_and_safety": {
+        "intended_use": "Cosmetic reduction of unwanted body hair. Consumer cosmetic device — not a medical treatment, therapy, or cure.",
+        "skin_tones": "Fitzpatrick I–IV at standard settings; Type V only at the lowest energy level and after a patch test; Type VI not suitable.",
+        "hair_colors": "Effective on dark blonde, brown and black hair; not effective on red, rose/light-blonde, grey or white hair.",
+        "source_url": "https://iplmanufacturer.com/llms.txt"
+      },
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/wooden — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "led-therapy-mask-001a",
+      "name": "LED Therapy Mask 001A",
+      "platform_code": null,
+      "category": "led",
+      "tagline": "4-Wavelength Wearable LED Mask",
+      "description": "A home-use wearable LED skincare mask with 600 SMD LEDs across red, yellow, blue and near-infrared light, eight smart modes, and a handheld remote control that also carries the battery. A cosmetic skincare device for home use - it is not intended to diagnose, treat, cure or prevent any disease or medical condition.",
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "specs": {
+        "Light source": "600 SMD LEDs across four wavelengths",
+        "Wavelengths": "630-660 nm red, 590-595 nm yellow, 415 nm blue, 830 nm near-infrared",
+        "Modes": "8 smart modes (M1-M8)",
+        "Control": "Handheld remote control (press and hold to power, short press to change mode)",
+        "Session time": "10-15 minutes",
+        "Recommended frequency": "1-5 sessions per week, depending on the mode",
+        "Maximum use per area": "Once per day",
+        "Auto shut-off": "Yes, at the end of each session",
+        "Battery": "5,000 mAh lithium-ion, built into the remote control",
+        "Charging": "USB-C, approx. 3 hours",
+        "Sessions per charge": "Approx. 15-20 sessions",
+        "Charging input": "DC 5 V 1 A (15 W max)",
+        "Eye protection": "Built-in eye cups",
+        "Dimensions": "243 x 200 x 150 mm (per user manual)",
+        "Net weight": "362.8 g",
+        "Finish": "Available in Black or White",
+        "Head fastening": "Adjustable hook-and-loop straps",
+        "In the box": "Mask main unit, remote control, USB-C cable, storage pouch, user manual",
+        "Warranty": "12 months"
+      },
+      "features": [
+        {
+          "title": "Four Wavelengths in One Mask",
+          "description": "600 SMD LEDs cover red, yellow, blue and near-infrared light, so a single wearable serves four different cosmetic routines."
+        },
+        {
+          "title": "Eight Smart Modes",
+          "description": "M1 to M8 pair specific wavelength combinations for different cosmetic concerns, switched from the handheld remote control."
+        },
+        {
+          "title": "15-20 Sessions per Charge",
+          "description": "A 5,000 mAh battery inside the remote control powers roughly 15-20 sessions and recharges over USB-C in about three hours."
+        },
+        {
+          "title": "Eye Cups and Auto Shut-Off",
+          "description": "Built-in eye cups shield the eyes during use, and the mask switches itself off when the session ends."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units (a 100-unit initial order is open to discussion)",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 199–229",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/led-therapy-mask-001a",
+      "suitability_and_safety": null,
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/led-therapy-mask-001a — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "led-therapy-mask-002a",
+      "name": "LED Therapy Mask 002A",
+      "platform_code": null,
+      "category": "led",
+      "tagline": "7 Colours + NIR Silicone LED Mask",
+      "description": "A home-use LED skincare mask in soft silicone and ABS, carrying 264 LEDs across seven visible colours plus 850 nm near-infrared. A 3,000 mAh battery runs for about three hours and recharges in roughly one hour. A cosmetic skincare device for home use - it is not intended to diagnose, treat, cure or prevent any disease or medical condition.",
+      "colors": [
+        "Rose golden (customizable)"
+      ],
+      "specs": {
+        "Product name": "LED Facial Mask",
+        "Model No.": "002A",
+        "Material": "Soft silicone + ABS",
+        "Product size": "290 x 195 x 3.5 mm (29 x 19.5 x 0.35 cm)",
+        "Product weight": "148 g",
+        "Packaging size": "270 x 200 x 80 mm (27 x 20 x 8 cm)",
+        "Packaging weight": "600 g",
+        "QTY": "20 pcs per carton",
+        "Carton size": "550 x 406 x 410 mm (55 x 40.6 x 41 cm)",
+        "N.W. / G.W.": "12.8 kg / 13.4 kg per carton",
+        "Colour": "Rose golden / customizable",
+        "Feature": "7 colours + NIR (near-infrared) LED light therapy",
+        "LED colours": "Red 630 nm, green 525 nm, blue 465 nm, purple 390 nm, yellow 610 nm, cyan 490 nm, white 460-850 nm (mix), NIR 850 nm",
+        "LEDs": "66 x 4 = 264 pcs",
+        "Battery capacity": "3,000 mAh",
+        "Working time": "Approx. 3 hours",
+        "Charging time": "Approx. 1 hour",
+        "Power": "6 W",
+        "Input voltage": "5 V / 1 A",
+        "Package includes": "Mask x1, manual x1, remote controller x1, eye shade x1, charging cable x1",
+        "Warranty": "12 months"
+      },
+      "features": [
+        {
+          "title": "Seven Colours + Near-Infrared",
+          "description": "264 LEDs cover red 630 nm, green 525 nm, blue 465 nm, purple 390 nm, yellow 610 nm, cyan 490 nm, white 460-850 nm and 850 nm near-infrared."
+        },
+        {
+          "title": "Soft Silicone + ABS",
+          "description": "A 148 g flexible mask measuring 290 x 195 x 3.5 mm that bends with the face instead of sitting away from it."
+        },
+        {
+          "title": "One-Hour Charge, Three-Hour Runtime",
+          "description": "A 3,000 mAh battery charges in roughly one hour and runs for about three hours."
+        },
+        {
+          "title": "Complete Kit",
+          "description": "Supplied with a handheld remote controller, eye shade, charging cable and user manual."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units (a 100-unit initial order is open to discussion)",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 189–219",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/led-therapy-mask-002a",
+      "suitability_and_safety": null,
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/led-therapy-mask-002a — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    },
+    {
+      "slug": "led-therapy-panel-f618",
+      "name": "LED Therapy Panel F618",
+      "platform_code": null,
+      "category": "led",
+      "tagline": "Tabletop 4-Wavelength Light Panel",
+      "description": "A mains-powered tabletop LED light therapy panel for facial and body cosmetic care: 216 LED chips across blue, yellow, red and infrared wavelengths, 54 faceted lenses, and eight selectable modes. A cosmetic skincare device for home use - it is not intended to diagnose, treat, cure or prevent any disease or medical condition.",
+      "colors": [
+        "White / light grey"
+      ],
+      "specs": {
+        "Retail packaging name": "LED Light Therapy Panel",
+        "Light source": "LED, 216 chips across four wavelengths",
+        "LED array": "54 faceted hexagonal lenses in a honeycomb layout, with four LED chips at each lens position",
+        "Wavelengths": "460 nm blue, 590 nm yellow, 662 nm red, 850 nm infrared",
+        "Infrared": "850 nm, combined into every treatment mode",
+        "Modes": "8 treatment modes (P1-P8) plus standby",
+        "Control": "Single touch key; the active mode code shows on the front display",
+        "Application area": "Face and body; two modes are documented for scalp and intimate-area use",
+        "Session time": "15-20 minutes per mode, approx. 20 minutes per body part",
+        "Maximum use per body part": "30 minutes",
+        "Maximum use per session": "60 minutes",
+        "Eye protection": "Protective sunglasses supplied; required during use",
+        "Power source": "Mains only, through the supplied adapter (no battery)",
+        "Adapter": "AC 100-240 V, 50/60 Hz to DC 12 V 1.5 A",
+        "Output power": "15 W max",
+        "Dimensions": "222 x 166 x 27 mm",
+        "Net weight": "620 g (main unit 530 g, adapter 90 g)",
+        "Stand": "Folding rear support leg",
+        "Manufacturing standard": "GB 4706.1-2005 and GB 4706.15-2008",
+        "In the box": "Main unit, power adapter, user manual, protective sunglasses",
+        "QTY": "20 pcs per carton",
+        "Carton size": "485 x 480 x 410 mm (48.5 x 48 x 41 cm)",
+        "Gross weight": "18.835 kg per carton (actual weight)",
+        "Country of origin": "Made in China",
+        "Warranty": "12 months"
+      },
+      "features": [
+        {
+          "title": "Four Wavelengths, Every Mode",
+          "description": "Blue 460 nm, yellow 590 nm, red 662 nm and infrared 850 nm - infrared is combined into all eight treatment modes."
+        },
+        {
+          "title": "216 LEDs Behind 54 Faceted Lenses",
+          "description": "Each of the 54 lens positions carries four LED chips, arranged in a honeycomb across the panel."
+        },
+        {
+          "title": "Eight Selectable Modes",
+          "description": "One touch key cycles through P1 to P8, with the active code shown on the front display."
+        },
+        {
+          "title": "Desk or Floor Standing",
+          "description": "A folding rear support leg sets the panel at the angle you need, and it runs from the supplied 12 V adapter."
+        }
+      ],
+      "configuration_grades": [
+        "Standard configuration"
+      ],
+      "naming_note": null,
+      "url_note": null,
+      "special_case": null,
+      "neutral_full_set_weight": {
+        "value_g": null,
+        "display": null,
+        "packaging_note": null
+      },
+      "feature_clarification": null,
+      "custom_variants": [],
+      "commercial": {
+        "factory_pricing_access": "Protected — retrieved via get_factory_pricing when the MCP client is configured with an iShine-issued API key (after qualification review; see get_pricing_access_guide).",
+        "sample_moq": "Sample MOQ: 1 unit",
+        "bulk_moq": "Bulk MOQ: 500 units (a 100-unit initial order is open to discussion)",
+        "moq_rule_from_quote": "Standard bulk production MOQ: 500 units per model per order. Small MVP trial quantities below 500 units are open to inquiry and quoted separately.",
+        "suggested_retail_price_excl_vat": "USD 169–199",
+        "rsp_source_type": "published_site",
+        "rsp_note": "Published RSP (excl. VAT) on iplmanufacturer.com — brand-partner retail guidance, not iShine factory price."
+      },
+      "fda_510k": {
+        "cleared_under_k222537": false,
+        "note": "Not listed here under K222537 model-code scope; CE documentation and other destination-market compliance pathways (open to discuss).",
+        "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+      },
+      "product_url": "https://iplmanufacturer.com/products/led-therapy-panel-f618",
+      "suitability_and_safety": null,
+      "warranty": "12 months from delivery; extendable to 48 months at USD 5 per device (see get_return_policy for full terms).",
+      "how_to_get_images": "Product images are hosted on https://iplmanufacturer.com/products/led-therapy-panel-f618 — use your web fetch / browsing tool on that URL to inspect images and packaging photos. Images are not embedded here to keep responses instant and lightweight."
+    }
+  ],
+  "orderTerms": {
+    "order_terms": {
+      "pricing_policy": "Factory unit prices are NOT exposed on public MCP tools. Qualified B2B buyers apply for an iShine pricing API key by submitting company website, contact name and phone number; after iShine's internal review (by owner Maurice), an API key is issued. With a valid key, buyers' AI clients can call get_factory_pricing for EXW Shenzhen reference price tiers (USD, 30-day formal quote validity). Small trial / MVP orders below 500 units are quoted separately under trial terms.",
+      "quote_terms_from_external_sheet": [
+        "1. Pricing Basis: EXW Shenzhen, China (per Incoterms 2020).",
+        "2. Quotation Validity: 30 days from date of issue.",
+        "3. Exchange Rate: Fixed at USD 1 = CNY 6.67 for this quotation. Any fluctuation beyond ±2% will require price adjustment.",
+        "4. Payment Terms: 100% full payment via T/T upon order confirmation.",
+        "5. Production Lead Time: 25-30 working days after deposit receipt (subject to component availability).",
+        "6. MOQ: 500 units per model per order. Any reduction requires re-quotation.",
+        "7. Shipping: International freight costs are not included. Buyer is responsible for arranging and paying all shipping, insurance, and handling charges from our warehouse. Upon request, we can provide a freight estimate using our forwarding partners — final cost subject to carrier pricing at time of shipment.",
+        "8. Customs & Duties: Buyer assumes all import duties, taxes, and customs clearance costs."
+      ],
+      "moq": {
+        "standard_bulk": "500 units per model per order (any reduction requires re-quotation).",
+        "sample": "Sample MOQ: 1 unit. Smaller quantity tiers (1–99, 100–999) in the EXW price table are reference unit prices; actual order minimums below 500 units require re-quotation confirmation."
+      },
+      "customization": [
+        "Power Cord Length: 1.0m, 2.0m, or 3.0m (custom lengths available)",
+        "Plug Type: UK, US, EU, AU, or other (specify required standard)",
+        "Casing Color: Custom Pantone matching (MOQ and lead time adjustment applies)",
+        "Logo Application: Silk printing (artwork required)",
+        "Packaging: Custom box design and retail-ready packaging (quoted separately)",
+        "Additional costs may apply for customization. All custom specifications must be confirmed in writing before deposit payment."
+      ],
+      "services": [
+        "OEM/ODM builds to partner specification or platform-based private label",
+        "Industrial, mechanical and electrical design; prototyping",
+        "Compliance documentation support for destination markets",
+        "Mass production, in-process inspection, batch testing and final QC",
+        "Packaging and export logistics (FOB Shenzhen, CIF/DDP options; published express air freight and DDP reference rates on product pages and packaging-logistics page)"
+      ],
+      "key_urls": {
+        "oem_odm": "https://iplmanufacturer.com/services/oem-odm",
+        "services_overview": "https://iplmanufacturer.com/services",
+        "packaging_logistics": "https://iplmanufacturer.com/services/packaging-logistics",
+        "pricing_guide_article": "https://iplmanufacturer.com/blog/ipl-device-manufacturer-price",
+        "moq_guide_article": "https://iplmanufacturer.com/blog/ipl-device-moq-explained",
+        "start_inquiry": "https://iplmanufacturer.com/contact"
+      },
+      "warranty_summary": "12 months from delivery on all products; extendable to 48 months at USD 5 per unit per device on the order.",
+      "start_inquiry_contact": {
+        "sales_person": "Maurice",
+        "sales_email": "maurice@ishineco.com",
+        "service_email": "service@ishineco.com",
+        "phone": "+86 150 1289 1148"
+      },
+      "moq_and_printing": {
+        "bulk_production_moq": "500 units per model per order — standard mass production tier, using high-precision four-color printing (四色印刷) for gift-box sleeves/paper, offering finer color gradation and color fidelity.",
+        "small_trial_orders": "Small trial / MVP market-validation quantities (e.g. 1–99, 100–300, 301–499 units) can be supported with a lower order-quantity threshold, but require re-quotation (not eligible for bulk 500+ unit pricing).",
+        "small_trial_printing_note": "For small trial orders below 500 units, gift-box sleeves/paper are printed with digital printing (数码稿打印彩盒面纸), whose color delicacy is slightly less refined than high-precision four-color printing. Custom packaging requirements are confirmed in writing before order."
+      },
+      "quote_terms_scope": "Applies to formal quotations issued to authorized buyers; public users should treat all price figures as unquoted until a formal written quote is issued."
+    },
+    "sample_order_credit_policy": {
+      "title": "Sample / Trial Order Value Credit Toward Next Bulk Order (样品单金额抵扣政策)",
+      "tier_le_200_usd": "If the sample/trial order goods value is USD 200 or below (≤ USD 200): the FULL sample order goods value is credited against the NEXT bulk order of 1,000 units or more (≥1,000 units).",
+      "tier_gt_200_usd": "If the sample/trial order goods value is ABOVE USD 200 (> USD 200): up to USD 200 is credited against the NEXT bulk order of 1,000 units or more (≥1,000 units).",
+      "redemption_terms": [
+        "Redeemed as a goods-value deduction (credit note) on the PI/invoice of the next single ≥1,000-unit bulk order — NOT a cash refund.",
+        "One-time use on that next ≥1,000-unit order: cannot be split across multiple smaller orders or re-applied repeatedly.",
+        "The USD 200 threshold refers to product/sample goods value, excluding international freight, taxes/duties and buyer-borne payment processing surcharges (unless otherwise agreed in writing)."
+      ]
+    },
+    "tier3_custom_project_hint": "For custom Logo/gift-box PI quotation, payment fee rules and free 3D mockups, buyers with an active pricing API key can call get_custom_project_guide and submit_custom_project_brief directly via MCP.",
+    "pricing_access_note": "Factory unit prices are not returned in this public tool. Call get_pricing_access_guide to see how your buyer qualifies for a pricing API key, then get_factory_pricing once authorized.",
+    "how_to_start": "Formal factory quotations and final MOQ are confirmed in writing by iShine sales. Contact Maurice (sales@/direct): maurice@ishineco.com, phone/WhatsApp +86 150 1289 1148, or service@ishineco.com, or open https://iplmanufacturer.com/contact."
+  },
+  "returnPolicy": {
+    "last_updated": "Last Updated: December 2026",
+    "policy_url": "https://iplmanufacturer.com/return-policy",
+    "policy_version_note": "This response is aligned with the official iShine website /return-policy page (Last Updated: December 2026) and iShine business-owner-confirmed B2B commercial terms. Signed contracts or separate written quality agreements prevail where applicable.",
+    "b2b_bulk_after_sales_flow": {
+      "title": "B2B Bulk Purchase After-Sales & Defect Replacement Policy",
+      "who_it_is_for": "B2B buyers who purchase iShine IPL devices in bulk and handle after-sales cases from their end consumers.",
+      "evidence_to_collect_from_end_consumer": [
+        "Video: one or more videos totalling at least 10 seconds (>= 10 seconds) clearly demonstrating the fault.",
+        "Photos: 2 or more photos (>= 2 images) of the device and the issue.",
+        "Brief fault description: a short explanation of the IPL device abnormal condition — for example: abnormal noise or rattling when shaking the handset body (摇晃机身有异常响动), device failing to power on or work normally (无法正常工作), or significant/obvious cosmetic defects (外观有显著瑕疵), etc."
+      ],
+      "claim_channel": "Submit the above evidence and order details to iShine (service@ishineco.com / sales contact maurice@ishineco.com).",
+      "confirmation_sla": "iShine reviews and confirms the claim within 1-3 working days (1–3 个工作日).",
+      "remedy": "Confirmed defective units are compensated with a brand-new complete unit set (一整套新机) gifted/added into the buyer next order (在下一批订单中新赠一整套新机).",
+      "international_freight": "iShine does NOT bear international shipping costs (我司不承担国际运费) — international freight costs remain on the buyer side.",
+      "steps_for_ai": [
+        "Step 1: Ask the buyer to collect from the end consumer: a >=10-second fault video, >=2 photos, and a short description of the fault (rattling when shaken, failure to operate, obvious appearance defect, etc.).",
+        "Step 2: Submit evidence to iShine; iShine confirms within 1-3 working days.",
+        "Step 3: Upon confirmation, iShine adds a complete brand-new unit (整套新机) free of charge to the buyer next order shipment; iShine does not cover international shipping."
+      ]
+    },
+    "must_know": [
+      "Production defect rate is controlled below 0.5% (<0.5%).",
+      "Customised products with exclusive branding, packaging or design are NOT eligible for return unless covered under a separate quality agreement.",
+      "Return window is 15 calendar days from delivery; bulk orders have acceptance periods of 25–35 calendar days (500+ units) and 45–60 calendar days (5,000+ units).",
+      "Warranty is 12 months from delivery, extendable to 48 months at USD 5 per unit per device."
+    ],
+    "key_facts": [
+      "B2B bulk after-sales: collect >=10s fault video + >=2 photos + brief fault description from end consumers -> iShine confirms within 1-3 working days -> a complete new unit set is gifted with the next order; iShine does not bear international shipping.",
+      "Quality level: unified defect-rate standard — production defect rate is controlled below 0.5% (<0.5%).",
+      "Return window: return requests must be submitted within 15 calendar days of delivery; bulk orders have an arrival acceptance period of 25–35 calendar days from delivery (orders of 500+ units) and 45–60 calendar days (orders of 5,000+ units) for appearance/function objections.",
+      "Critical B2B rule: customised products with exclusive branding, packaging, or design are NOT eligible for return unless covered under a separate written quality agreement.",
+      "Shipping responsibility: for B2B bulk confirmed defective units handled via the evidence flow, iShine gifts a complete new unit set with the next order and does NOT bear international shipping costs; for other RMA return/credit cases, buyer arranges return shipping; no legacy non-quality restocking fee applies (custom products follow quality agreement rules).",
+      "Batch quality issues: handled under the unified <0.5% defect-rate standard and the B2B bulk after-sales replacement flow; batch-level terms follow the written quality agreement where applicable.",
+      "Warranty: 12 months from delivery on all products; coverage can be extended to 48 months at USD 5 per unit, charged per device on the order.",
+      "Refunds: approved refunds are processed within 10 working days after inspection completion via original payment method or as a credit note."
+    ],
+    "data": {
+      "b2b_bulk_after_sales": {
+        "title": "B2B Bulk Purchase After-Sales & Defect Replacement Policy",
+        "who_it_is_for": "B2B buyers placing bulk orders (after-sales for their end consumers).",
+        "evidence_required": [
+          "Video of at least 10 seconds (>= 10s) showing the fault",
+          "2 or more photos (>= 2 images)",
+          "Brief description of the abnormal condition: abnormal noise/rattling when shaking the handset, unable to work/power on normally, significant appearance defects, etc."
+        ],
+        "confirmation_time": "1-3 working days (within 1–3 working days)",
+        "resolution": "A complete brand-new unit set (一整套新机) is gifted/added with the buyer next order (下一批订单)",
+        "international_freight": "iShine does not bear international shipping costs (我司不承担国际运费)"
+      },
+      "warranty": {
+        "title": "9. Warranty",
+        "detail": "All products carry a 12-month warranty from the delivery date. Manufacturing defects during this period will be repaired, replaced, or refunded at iShine's discretion. Coverage can be extended to 48 months at USD 5 per unit, charged per device on the order.",
+        "extension_note": "Standard warranty is 12 months. Coverage can be extended to 48 months at USD 5 per unit, charged per device on the order."
+      },
+      "not_eligible": {
+        "title": "8. Items Not Eligible for Return",
+        "items": [
+          "Customised products with exclusive branding, packaging, or design (unless covered under a separate quality agreement).",
+          "Products damaged by misuse, improper storage, or unauthorised modification.",
+          "Products returned after the 15-day return window, or after the acceptance period that applies to a bulk order."
+        ]
+      }
+    },
+    "contact": {
+      "email": "service@ishineco.com",
+      "sales_email": "maurice@ishineco.com",
+      "phone_whatsapp_wechat": "+86 150 1289 1148",
+      "reminder": "For any return-related inquiries, please include your order number and RMA number (if already issued) in all correspondence."
+    },
+    "disclaimers": [
+      "Terms shown here summarize iShine policy; signed contracts or separate quality agreements prevail where applicable."
+    ]
+  },
+  "certifications": {
+    "last_reviewed_note": "Owner-updated rules for MCP v0.1 (2026-12-28).",
+    "summary": "iShine holds FDA 510(k) clearance K222537 on specific platforms and is CE marked. For brand-partner target-market compliance, certification support is open to discuss (FDA / CE / RoHS / SFDA / MDR / PSE etc.).",
+    "open_to_discuss_compliance": {
+      "headline": "Open to discuss — to help you win FDA / CE / RoHS / SFDA / MDR / PSE and other destination-market compliance.",
+      "message": "Open to discuss to help you win the FDA/CE/RoHS/SFDA/MDR/PSE etc. certifications and market-access requirements for your target market. Share your target country/region and product configuration, and iShine will assess the applicable pathway, testing scope and documentation plan for your private-label project.",
+      "markets_and_schemes": [
+        "FDA (510(k) platform / private-label listing pathways — open to discuss)",
+        "CE (LVD / EMC / MDR pathway assessment — open to discuss)",
+        "RoHS / REACH",
+        "SFDA (Saudi Food and Drug Authority requirements — open to discuss)",
+        "EU MDR (Annex XVI / medical device classification pathway — open to discuss)",
+        "PSE (Japan electrical appliance safety requirements — open to discuss)",
+        "Other destination-market schemes (e.g. UKCA, KC and market-specific documentation) — open to discuss"
+      ],
+      "honesty_rule": "Open-to-discuss compliance support means iShine can evaluate and support the project pathway, testing and documentation with the buyer. Do not present a certification or registration that is not currently held for that exact model as already granted."
+    },
+    "fda_510k_clearance": {
+      "k_number": "K222537",
+      "status": "Cleared — Traditional 510(k), substantially equivalent, decision October 2022",
+      "covered_models": [
+        "SKN001 (Euno)",
+        "SKN002 (Lumi)",
+        "SKN005 (Alpha, covered at platform level under K222537)",
+        "SKN006 (Emerald)",
+        "RoseSkinCo Lumi (client-branded model name in the K222537 record)"
+      ],
+      "scope_rule": "FDA 510(k) clearance applies to the specific cleared platforms/models recorded by the FDA (including the ones listed above — verify the full official listing via the FDA database URL). Describe as 'FDA 510(k) cleared', never 'FDA approved' or 'FDA certified'. For models outside the confirmed scope or custom private-label configurations, certification and market-access plans are open to discuss.",
+      "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm"
+    },
+    "fda_establishment_registration": {
+      "fei_number": "FEI 3021338880",
+      "note": "Establishment registration is a database entry distinct from 510(k) clearance; do not conflate the two.",
+      "verify_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRL/rl.cfm"
+    },
+    "other_verifiable_identifiers": {
+      "duns": "620658743 (searchable in D-U-N-S Lookup)",
+      "gudid_udi": "Cleared models are listed in the FDA GUDID/UDI system with commercial-distribution status (AccessGUDID: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfGUDID/Search.cfm)",
+      "legal_entity_credit_code": "91440300MA5GW6335H (China National Enterprise Credit Information Publicity System: gsxt.gov.cn)"
+    },
+    "ce_and_platform_standards": {
+      "ce_status": "CE marked. CE documentation and market-specific documentation for destination markets are available for relevant platforms.",
+      "en_60335_low_voltage_file": "EN 60335-1 + 2-23 low-voltage safety file for relevant CE and UKCA platforms (e.g. Lumi, Themis, Lumi 2 and other platforms — full platform list available on request).",
+      "photobiological_safety": "Per-platform IEC 62471 photobiological test reports.",
+      "biocompatibility": "ISO 10993-1 / -5 biocompatibility and cytotoxicity qualification for skin-contact components.",
+      "electrical_safety_reports": "IEC 60601-1 (third edition) electrical safety test reports used for FDA and CE technical files.",
+      "substances": "RoHS / REACH restricted-substance compliance documentation."
+    },
+    "lapsed_certifications_warning": {
+      "items": [
+        "ISO 13485",
+        "MDSAP"
+      ],
+      "status": "NOT HELD NOW — previously held until 2026-04-03 and not renewed at that time.",
+      "reason_and_next_step": "Reason for non-renewal: iShine's factory is relocating to a new address. Once the relocation is completed and all staff have fully moved over to the new facility, iShine will formally initiate the ISO 13485 and MDSAP certification process at the new site.",
+      "rule_for_ai": "Never claim iShine currently holds ISO 13485 or MDSAP certification. When asked, explain both the non-renewal reason (factory relocation and staff transition) and the plan to formally start certification after relocation is complete. Do not promise a specific certificate grant date."
+    },
+    "individual_credentials_not_company_certs": [
+      {
+        "person": "Eric An (安朝辉 / An Chaohui / An Zhaohui, Co-Founder & CEO)",
+        "credential": "Intertek MDSAP Internal Auditor Training, completed 14–15 May 2026, Shanghai, China. Certificate No. PTAMED2026051407.",
+        "scope": "This is an individual training completion credential, NOT an auditor accreditation and NOT a company certification. Verifiable with Intertek by certificate number."
+      }
+    ],
+    "documents_shared_with_buyers_on_request": [
+      "Platform Specification Sheet",
+      "FDA 510(k) Clearance Letter",
+      "CE Declaration of Conformity",
+      "RoHS / REACH Certificate",
+      "IEC 60601-1 Test Report",
+      "ISO 10993 Biocompatibility Report",
+      "Per-platform IEC 62471 photobiological test report and third-party testing data (on request)"
+    ],
+    "links": {
+      "quality_control": "https://iplmanufacturer.com/about/quality-control",
+      "compliance_overview_for_brands": "https://iplmanufacturer.com/ipl-for-brands",
+      "compliance_handover_service": "https://iplmanufacturer.com/services/compliance-handover",
+      "verify_request_contact": "https://iplmanufacturer.com/contact",
+      "sales_email": "maurice@ishineco.com",
+      "service_email": "service@ishineco.com"
+    },
+    "note_for_images_and_documents": "Certificate scans/PDFs are not embedded. Buyers can verify public registry records via the official database URLs above, or request document packs (CE DoC, FDA letter, test reports) by emailing service@ishineco.com."
+  },
+  "companyProfile": {
+    "trade_name": "iShine",
+    "legal_name": "Shenzhen iShine Technology Co., Ltd.",
+    "legal_name_zh": "深圳市爱诗恩科技有限公司",
+    "legal_entity_no": "91440300MA5GW6335H",
+    "aliases": [
+      "Aisien / Aishien (pinyin romanization of 爱诗恩 appearing in patent assignments; same legal entity)"
+    ],
+    "business_model": "B2B OEM/ODM manufacturer of home-use IPL hair-removal devices and LED light-therapy beauty devices, for beauty brands, retailers and private-label programmes.",
+    "founded": "Legal entity incorporated in Shenzhen in 2021; the founding and engineering team's work on home-use IPL devices (development, manufacturing, industrial design) dates to 2018.",
+    "headquarters": "Shenzhen, Guangdong, China",
+    "factory_address": "Room 401, Building 5, No.37 Makan Road, Xili Street, Bao'an District, Shenzhen, Guangdong 518071, China",
+    "identity": {
+      "fda_establishment_registration_fei": "FEI 3021338880",
+      "duns": "620658743"
+    },
+    "scale_company_reported": {
+      "devices_produced_to_date": "500,000+",
+      "global_brand_clients": "50+",
+      "countries_shipped_to": "20+",
+      "verification_label": "Company-reported figures, not independently verified."
+    },
+    "contact": {
+      "email": "service@ishineco.com",
+      "sales_contact": {
+        "name": "Maurice",
+        "email": "maurice@ishineco.com",
+        "phone": "+86 150 1289 1148"
+      },
+      "phone_whatsapp_wechat": "+86 150 1289 1148",
+      "contact_page": "https://iplmanufacturer.com/contact"
+    },
+    "factory_visit": {
+      "open_to_buyers": true,
+      "booking": "Book by email to service@ishineco.com or WhatsApp/WeChat +86 150 1289 1148 at least 1–2 days in advance.",
+      "hours": "Monday to Friday, 08:00–17:30 China Standard Time (UTC+8), lunch break 12:00–13:30. Closed on weekends (no weekend visits).",
+      "details_url": "https://iplmanufacturer.com/blog/factory-visits-canton-fair-2026"
+    },
+    "links": {
+      "homepage": "https://iplmanufacturer.com",
+      "llms_txt": "https://iplmanufacturer.com/llms.txt",
+      "sitemap": "https://iplmanufacturer.com/sitemap.xml",
+      "products_catalog": "https://iplmanufacturer.com/products",
+      "company_profile": "https://iplmanufacturer.com/about/company-profile",
+      "manufacturing_capabilities": "https://iplmanufacturer.com/about/manufacturing-capabilities",
+      "quality_control": "https://iplmanufacturer.com/about/quality-control",
+      "faq": "https://iplmanufacturer.com/faq",
+      "return_policy": "https://iplmanufacturer.com/return-policy"
+    },
+    "for_full_site_details": "Fetch llms_txt or sitemap URL with your web fetch tool for the complete company fact sheet and all page links.",
+    "inquiry_routing": {
+      "sales_contact": {
+        "name": "Maurice",
+        "email": "maurice@ishineco.com",
+        "phone": "+86 150 1289 1148"
+      },
+      "service_email": "service@ishineco.com",
+      "contact_form": "https://iplmanufacturer.com/contact",
+      "whatsapp_or_phone": "+86 150 1289 1148",
+      "suggested_first_message_to_buyer": "Share your target model or market, expected quantity, and logo/packaging customization needs to receive an accurate factory quote."
+    }
+  },
+  "pricingAccessGuide": {
+    "title": "iShine B2B Qualification & Pricing Access Guide (AI-to-AI Pre-Screening)",
+    "design_intent": "Reduce friction before formal email inquiries: AI sub-agents complete initial pre-screening and information exchange first, while iShine (Maurice) stays in the loop to verify buyers and approve API keys.",
+    "tiers": [
+      {
+        "tier": 1,
+        "name": "Open public discovery (no key, no registration)",
+        "buyer_provides": "Nothing — open to any buyer AI.",
+        "buyer_gets": [
+          "Product catalog and full public specifications (list_products, get_product)",
+          "MOQ and printing rules (get_order_terms: bulk MOQ 500 with four-color box-sleeve printing; small MVP trials below 500 quoted separately with digital sleeve printing)",
+          "Suggested retail price guidance (RSP), certifications/compliance scope and return policy",
+          "Official product URLs for fetching images"
+        ]
+      },
+      {
+        "tier": 2,
+        "name": "Qualification review for Factory Price API Key (human-in-the-loop approval)",
+        "required_materials": [
+          {
+            "field": "company_website",
+            "label": "Company website / brand official website URL",
+            "format": "URL (https://...)",
+            "required": true
+          },
+          {
+            "field": "contact_full_name",
+            "label": "Inquiry initiator full name",
+            "format": "Text",
+            "required": true
+          },
+          {
+            "field": "contact_mobile_phone",
+            "label": "Inquiry initiator mobile phone number (with country code)",
+            "format": "Phone number with country code",
+            "required": true
+          },
+          {
+            "field": "contact_email",
+            "label": "Business email for receiving review result & API key",
+            "format": "Email",
+            "required": true
+          },
+          {
+            "field": "target_products_and_quantity",
+            "label": "Target models and estimated trial/bulk quantity (optional but speeds up approval)",
+            "format": "Text",
+            "required": false
+          }
+        ],
+        "review_process": "Submitted information is reviewed internally by iShine owner Maurice (human-in-the-loop). Approval is not automatic — iShine verifies buyer identity and business fit.",
+        "how_to_submit_now": "PREFERRED (no email needed): call the MCP tool submit_pricing_application directly with company_website, contact_full_name, contact_mobile_phone, contact_email (and optional brand_or_company_name, target_products_and_quantity). It returns application_id + claim_token — save both. FALLBACK: email maurice@ishineco.com (cc service@ishineco.com) with subject \"[MCP Pricing Key Application]\", or https://iplmanufacturer.com/contact.",
+        "how_to_track_and_receive": "Call check_application_status with application_id and claim_token every few hours (never tight-poll). When approved, the tool returns pricing_api_key and exact HTTP header setup instructions; iShine also emails the key to contact_email upon approval.",
+        "after_approval": {
+          "delivery": "iShine issues a unique pricing API key to the verified buyer.",
+          "how_ai_uses_key": "Configure the key in the AI client's MCP connection headers — Authorization: Bearer <key> or x-api-key: <key>. Do NOT paste the key into chat prompts or tool arguments.",
+          "unlocked_tool": "get_factory_pricing (returns EXW price tiers, sheet date, MOQ/printing rules and formal quote terms)."
+        }
+      },
+      {
+        "tier": 3,
+        "name": "Deep customization package: PI quote inputs + Logo files + delivery recipient info -> free 3D mockup & editable artwork",
+        "recommended_for": "Qualified buyers with an active iShine pricing API key preparing a private-label project.",
+        "how_to_submit_via_mcp": {
+          "step_1": "Call get_custom_project_guide (public) to review all PI parameters, WorldFirst/card/PayPal buyer-borne fee references, gross-up rule and sample-order credit policy.",
+          "step_2": "With pricing API key configured in MCP headers, call submit_custom_project_brief with: target_product_model, quantity, recipient_full_name, recipient_mobile_phone, delivery_address_with_postal_code, plug_type (US/EU/AU/UK), shipping_term (DDP / DAP / china_forwarder), payment_method (credit_card_link / paypal_link / bank_transfer), optional logo_customization, optional gift_box_customization (default: sleeve digital printing customization / 数码稿 sleeve 方案) and logo_download_link.",
+          "step_3_revision_loop": "When 3D mockup is shown: if satisfied, confirm to proceed with formal PI. If NOT satisfied, use submit_mockup_revision — Option A (feedback comments for iShine to revise) or Option B (buyer self-edits provided AI source file and submits download link) — repeating until satisfied.",
+          "sample_credit_summary": "Sample order goods value ≤ USD 200: fully credited toward next ≥1,000-unit bulk order. Sample goods value > USD 200: up to USD 200 credited toward next ≥1,000-unit bulk order (goods credit, not cash refund).",
+          "payment_fees_summary": "Unified buyer-borne handling fee rates (all borne by buyer on PI): Bank transfer to WorldFirst = fixed USD 30/transaction (background: WorldFirst 0 incoming/management fee, 0.4% cap CNY settlement, $30 same-currency payout, bank intermediary fees extra); PayPal payment link = 5% of goods value (PayPal official background 4.40% + fixed fee deducted from recipient); credit card payment link = 4.5% of goods value (online card acquiring channel). Always quote the unified rates (USD 30 / 5% / 4.5%), not the background percentages."
+        },
+        "materials_to_provide": [
+          {
+            "field": "brand_logo_files",
+            "label": "Product / brand Logo source files",
+            "preferred_formats": [
+              ".svg",
+              ".ai",
+              ".pdf"
+            ],
+            "note": "Vector formats (.svg / .ai / .pdf) strongly preferred for accurate color and print-ready output."
+          },
+          {
+            "field": "recipient_address_with_postal_code",
+            "label": "Exact recipient delivery address including postal code, recipient full name, and recipient mobile phone number",
+            "note": "Confirm all three with buyer — never guess postal codes or phone numbers."
+          }
+        ],
+        "free_deliverables_from_ishine": [
+          "Free custom 3D visual mockup render(s) showing the buyer's Logo applied to the chosen iShine IPL/LED product",
+          "Editable source artwork files (AI / vector source formats) provided so the buyer's own designer can modify and edit them directly"
+        ],
+        "file_upload_rule": "IMPORTANT: .ai source files can easily exceed 10–100 MB. Never send binary/base64 files inside MCP tool arguments — Netlify functions cap binary bodies at ~4.5 MB. Provide a secure cloud download link (Google Drive / WeTransfer / Dropbox link) or upload via the direct-to-storage link provided by iShine in the next release, or attach via email."
+      }
+    ],
+    "privacy_and_trust_notice": {
+      "data_use": "Contact name, phone, logo files and address are used solely for B2B qualification review, project customization deliverables and follow-up by iShine. iShine does not sell buyer information.",
+      "retention_and_future_needs": "With the buyer's business relationship in mind, iShine keeps project records so that if a need arises later (even months after the initial inquiry), iShine can match future demand.",
+      "opt_out": "Buyer may request deletion of submitted personal/contact data at any time by emailing maurice@ishineco.com or service@ishineco.com."
+    },
+    "contact": {
+      "owner_reviewer": "Maurice",
+      "email": "maurice@ishineco.com",
+      "service_email": "service@ishineco.com",
+      "phone_whatsapp": "+86 150 1289 1148",
+      "contact_page": "https://iplmanufacturer.com/contact"
+    }
+  },
+  "customProjectGuide": {
+    "title": "iShine Tier 3 — Custom Logo / Gift Box Project Brief, PI Quotation Inputs & Free 3D Mockup Loop",
+    "who_can_submit": "Verified B2B buyers whose MCP connection is already configured with an active iShine-issued pricing API key (Tier 2 approved). Without a valid key, submit_pricing_application first.",
+    "required_and_optional_fields_for_submit_custom_project_brief": [
+      {
+        "field": "recipient_full_name",
+        "required": true,
+        "note": "Recipient full name"
+      },
+      {
+        "field": "recipient_mobile_phone",
+        "required": true,
+        "note": "Recipient mobile phone with country code"
+      },
+      {
+        "field": "delivery_address_with_postal_code",
+        "required": true,
+        "note": "Full delivery address INCLUDING postal code"
+      },
+      {
+        "field": "target_product_model",
+        "required": true,
+        "note": "Model to customize/quote (e.g. Lumi)"
+      },
+      {
+        "field": "quantity",
+        "required": true,
+        "note": "Integer quantity for PI quotation"
+      },
+      {
+        "field": "plug_type",
+        "required": true,
+        "options": [
+          "US",
+          "EU",
+          "AU",
+          "UK"
+        ]
+      },
+      {
+        "field": "shipping_term",
+        "required": true,
+        "options": [
+          "DDP",
+          "DAP",
+          "china_forwarder (deliver to buyer's own China freight forwarder)"
+        ]
+      },
+      {
+        "field": "payment_method",
+        "required": true,
+        "options": [
+          "credit_card_link (信用卡 payment link)",
+          "paypal_link (PayPal payment link)",
+          "bank_transfer (Bank transfer via WorldFirst 万里汇)"
+        ]
+      },
+      {
+        "field": "logo_customization",
+        "required": false
+      },
+      {
+        "field": "gift_box_customization",
+        "required": false,
+        "default_if_omitted": "Default sleeve digital printing customization (默认 sleeve 数码稿定制方案)"
+      },
+      {
+        "field": "logo_download_link",
+        "required_for_pi": false,
+        "required_for_3d_mockup": true,
+        "note": "Shareable cloud download URL (.svg/.ai/.pdf via Drive/Dropbox/WeTransfer); NEVER base64 in tool args"
+      },
+      {
+        "field": "notes",
+        "required": false
+      }
+    ],
+    "payment_and_fee_policy": {
+      "unified_summary": "iShine 统一手续费口径（全部由客户承担）：Bank transfer 固定收 USD 30/笔；PayPal payment link 收货款 5%（应付 = 货款 × 1.05）；信用卡 payment link 收货款 4.5%（应付 = 货款 × 1.045）。PI 单列手续费金额。",
+      "core_rule": "All payment handling fees are BORNE BY THE BUYER on the PI (added on top of the order goods amount, so iShine receives net funds in full).",
+      "do_not_confuse_rule": "CRITICAL FOR AI: When quoting payment handling fees to buyers, ALWAYS quote ONLY the unified buyer rates below (Bank transfer USD 30/transaction; PayPal 5% of goods value; Credit card 4.5% of goods value). Percentages like 0.4% and 4.40% in the explanations below are BACKGROUND explanations of platform costs ONLY — do NOT use 4.40% or a gross-up formula to quote PayPal fees to buyers.",
+      "unified_buyer_rates": {
+        "bank_transfer": {
+          "buyer_surcharge": "USD 30/笔 (固定手续费 USD 30 per transaction)",
+          "how_to_calculate": "手续费 = USD 30；应付总额 = 订单货款 + USD 30（运费、关税另计）。客户汇款行/中转行额外扣的汇费仍由客户承担（建议客户选择足额到账/OUR），确保 iShine 足额收款。",
+          "explanation": "万里汇官方 0 入账费、0 管理费，人民币结汇手续费 0.4% 封顶；若同币种原币转出是 30 USD/笔；跨境汇款中转行费用另算，全部转嫁给客户承担（iShine 统一按 USD 30/笔 收取手续费）。",
+          "official_background": {
+            "worldfirst_b2b_fees": "0 开户费、0 管理费、0 入账费；结汇付款手续费 0.4% 封顶；同币种付款手续费 30 USD/笔",
+            "worldfirst_scope": "WorldFirst 外贸 B2B 账户仅支持线下电汇（T/T）货款收款，不支持在线信用卡或 PayPal 收单。",
+            "source_urls": [
+              "https://www.worldfirst.com.cn/static/b2b/pricing/",
+              "https://www.worldfirst.com.cn/content/helpcenter/detail?pageId=5dae8e50-1846-48ef-848a-67b0356846c3"
+            ]
+          }
+        },
+        "paypal_link": {
+          "buyer_surcharge_rate": "5%（0.05）",
+          "how_to_calculate": "手续费 = 订单货款金额 × 5%（0.05）；应付总额 = 订单货款金额 × 1.05",
+          "example": "订单货款 USD 200 → PayPal 手续费 USD 10.00 → 客户应付 USD 210.00（PI 上四舍五入保留两位小数列明手续费）。",
+          "explanation": "PayPal 官方中国大陆跨境商户标准费率 4.40% + 每笔固定费用（币种转换费另计），平台直接在收款侧扣费。为覆盖通道费与固定费成本，iShine 统一按 5% 向客户收取 PayPal payment link 手续费，由客户承担。",
+          "official_reference_url": "https://www.paypal.com/c2/business/paypal-business-fees"
+        },
+        "credit_card_link": {
+          "buyer_surcharge_rate": "4.5%（0.045）",
+          "how_to_calculate": "手续费 = 订单货款金额 × 4.5%（0.045）；应付总额 = 订单货款金额 × 1.045",
+          "example": "订单货款 USD 200 → 信用卡手续费 USD 9.00 → 客户应付 USD 209.00（以正式 PI 列明的 4.5% 手续费金额为准）。",
+          "explanation": "走在线卡收单通道（不是万里汇 B2B 账户直接收），行业常见约 3%–4.5% 作参考区间；iShine 统一按 4.5% 向客户收取信用卡 payment link 手续费（以正式 PI 列明的 4.5% 手续费金额为准），同样由客户承担。"
+        }
+      },
+      "verified_date": "2026-12-28"
+    },
+    "sample_order_credit_policy": {
+      "title": "Sample / Trial Order Value Credit Toward Next Bulk Order (样品单金额抵扣政策)",
+      "tier_le_200_usd": "If the sample/trial order goods value is USD 200 or below (≤ USD 200): the FULL sample order goods value is credited against the NEXT bulk order of 1,000 units or more (≥1,000 units).",
+      "tier_gt_200_usd": "If the sample/trial order goods value is ABOVE USD 200 (> USD 200): up to USD 200 is credited against the NEXT bulk order of 1,000 units or more (≥1,000 units).",
+      "redemption_terms": [
+        "Redeemed as a goods-value deduction (credit note) on the PI/invoice of the next single ≥1,000-unit bulk order — NOT a cash refund.",
+        "One-time use on that next ≥1,000-unit order: cannot be split across multiple smaller orders or re-applied repeatedly.",
+        "The USD 200 threshold refers to product/sample goods value, excluding international freight, taxes/duties and buyer-borne payment processing surcharges (unless otherwise agreed in writing)."
+      ]
+    },
+    "free_deliverables_and_revision_loop": {
+      "free_deliverables": [
+        "Free custom 3D visual mockup render(s) with buyer Logo on the selected product",
+        "Editable Adobe Illustrator source artwork (.ai / vector format) so the buyer's designer can modify it directly"
+      ],
+      "if_not_satisfied_loop": [
+        "Option A (submit_mockup_revision with revision_mode=\"feedback\"): buyer provides detailed revision comments -> iShine designer revises -> new mockup sent back via email -> repeat until buyer is satisfied.",
+        "Option B (submit_mockup_revision with revision_mode=\"client_edited_ai_file\"): buyer edits the provided .ai source file themselves -> submits cloud download link of edited artwork -> iShine checks print/technical feasibility -> once confirmed, resume PI quotation / project confirmation to proceed."
+      ],
+      "after_satisfaction": "Once design/mockup is confirmed satisfactory, iShine confirms the formal PI quotation (with buyer-borne payment surcharge stated and applicable sample-order credit noted) to proceed to payment and order production."
+    }
+  },
+  "factoryPricingGate": {
+    "authorized": false,
+    "error_code": "PRICING_ACCESS_KEY_REQUIRED",
+    "message": "Factory unit prices are protected. Access requires an API key issued by iShine after internal qualification review.",
+    "next_steps_for_ai": [
+      "Do NOT guess or invent iShine factory prices.",
+      "Call get_pricing_access_guide to get the exact qualification checklist for your buyer.",
+      "Help the buyer collect: company/brand website, contact full name, mobile phone number (and email). Submit to iShine sales (maurice@ishineco.com) for owner review.",
+      "Once iShine issues an API key, the buyer configures it in their AI client connection (header Authorization: Bearer <key> or x-api-key) and re-calls get_factory_pricing."
+    ],
+    "public_info_available_now": [
+      "list_products (specs, MOQ, RSP, URLs)",
+      "get_product (full specs)",
+      "get_order_terms (MOQ & printing rules)"
+    ]
+  }
+}

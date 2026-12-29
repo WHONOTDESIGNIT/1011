@@ -185,3 +185,21 @@ git -C <repo> diff --name-status HEAD origin/main
   拦住**本次改动新引入**的越界博客标题。它不设基线、不管存量。
 - 它覆盖不到 `messages/*.json` 与 `src/pages/**` 的标题改动 —— 这类改动推送前请跑完整构建。
 - **不要合并 deploy preview 为红的 PR**。棘轮是部署闸门，preview 红就说明合进去会挂线上。
+
+### AI 契约与发现层守卫（`check-llms-format.mjs` / `check-business-schema.mjs` / `check-agent-discovery.mjs`）
+
+三者均为纯 Node、零外部依赖守卫，前两个读 `dist/`，第三个同时查 `public/.well-known/` 与 `dist/` 一致性：
+
+```bash
+cd astro
+node scripts/check-llms-format.mjs        # 期望 exit 0
+node scripts/check-business-schema.mjs    # 期望 exit 0（需已构建 dist）
+node scripts/check-agent-discovery.mjs    # 期望 exit 0
+```
+
+处置原则（遵守本手册「不改守卫绕过」）：
+
+- 报「缺入口/缺工具/体量越界」：先查 `scripts/generate-llms.mjs`、`generate-llms-full.mjs` 或 `src/data/agent-contract.json` 是否过期，再查构建链是否先跑 `generate-llms`、`flatten-html` 后跑 `generate-llms-full`。
+- 报「`model` 与公开编码不一致」：检查是否只改了官网文案而没同步 MCP 公开编码裁定。当前公开编码为 8 个（含业主 2026-12-28 公开的 Alpha=`SKN005`、Venus=`SKN010`），其余型号应为 `null` 且 Schema 不带 `model`。
+- 报「`Golden` 出现在 JSON-LD」：多半是产品目录/徽标多语种翻译残留旧名；页面可见文案修正或 ItemList 名称用契约干净名回退，**不要放宽 JSON-LD 禁词正则**。
+- 官方规范校验（离线可选）：ARD 官方仓库 `conformance-test manifest <ard.json 路径>`；JSON Schema 校验注意官方 `mcpcard-schema.json` 与 `ard-entry.schema.json` 的主体在 `$defs` 下，AJV 校验时务必引用 `#/$defs/ServerCard` 等具体子 schema 并跑负向样本。

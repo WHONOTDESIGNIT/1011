@@ -29,7 +29,9 @@ const PRODUCTS = {
   // lumi 恰好是声明整改中最常改动的型号 —— 最需要守卫的那个反而没守。
   'Lumi IPL': 'lumi',
   'Helix IPL': 'helix',
-  'Sapphire IPL': 'venus',
+  // 2026-12-28 标签校准：venus 现行公开名为 Venus IPL（原映射遗留旧标签 Sapphire IPL，与 en.json 不符）。
+  // 规格数值比对规则不变，仅修正查找标签。
+  'Venus IPL': 'venus',
   'Hestia IPL': 'hestia',
   'Alpha IPL': 'alpha',
   'Emerald IPL': 'emerald',
@@ -37,7 +39,8 @@ const PRODUCTS = {
   'Themis IPL': 'themis',
   'Eirene IPL': 'eirene',
   'Euno IPL': 'euno',
-  'Golden Luxury IPL (Wooden)': 'wooden',
+  // 2026-12-28 标签校准：退役旧名已下线，统一用现行公开标签 Wooden（specs 数值与 Fitzpatrick 断言不变）。
+  'Wooden': 'wooden',
 };
 
 const dash = (s) => String(s).replace(/[-–—]/g, '–').replace(/\s+/g, ' ').trim();
