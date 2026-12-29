@@ -1,0 +1,494 @@
+---
+/**
+ * 产品页「电商主图」近全屏查看器（1688 式交互）。
+ *
+ * 为什么做这个：产品页的主图与缩略图是采购判断外观的核心入口（灯头、接触面、
+ * 包装、配色）。原来的实现只能点缩略图换主图，图片本身放不大 —— 采购想看细节
+ * 只能另开标签页。这里把主图和缩略图接进同一个查看器：
+ *   · 点主图或任意缩略图 → 近全屏浮层，当前图放大到视口高度；
+ *   · 浮层内可翻页（左右按钮 / 方向键 / 触屏横滑）、底部有缩略条、顶部有序号；
+ *   · ESC / 点遮罩 / 关闭按钮退出；退出后页面主图停在最后浏览的那一张。
+ *
+ * 无 JS 时页面照常可用：浮层保持 hidden，缩略图换主图那段脚本在 [slug].astro 内，
+ * 与本组件无关。
+ *
+ * 颜色一律走 --ishine-* 语义令牌（src/styles/tokens.css），不写死 hex、
+ * 不用 Tailwind 默认色族 —— check-theme-tokens.mjs R1/R3/R4 会拦。
+ * 样式写在 is:global 块里：缩略条按钮是 JS 运行时创建的，拿不到 Astro 的
+ * scoped 属性标记。
+ */
+interface ViewerImage {
+  /** 大图（webp）默认宽度 URL */
+  src: string;
+  /** 大图 webp srcset */
+  webp: string;
+  /** 大图 avif srcset */
+  avif: string;
+  /** 缩略条用的小图 URL */
+  thumb: string;
+  /** 无障碍文本（各语种 galleryAlt 文案） */
+  alt: string;
+}
+
+interface Props {
+  images: ViewerImage[];
+  labels: {
+    title: string;
+    close: string;
+    previous: string;
+    next: string;
+    counter: string;
+    hint: string;
+  };
+}
+
+const { images, labels } = Astro.props;
+
+// 载荷放进 <script type="application/json">：把 "<" 转义成 <，
+// 防止将来图片路径里出现 </script> 提前闭合标签。
+const payload = JSON.stringify(images).replace(/</g, '\\u003c');
+---
+
+<div class="product-viewer" data-image-viewer hidden>
+  <div class="product-viewer__backdrop" data-image-viewer-backdrop></div>
+  <div
+    class="product-viewer__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-label={labels.title}
+    data-image-viewer-dialog
+  >
+    <div class="product-viewer__bar">
+      {/* dir="ltr"：序号是纯数字，在 RTL 段落里 bidi 会把它重排成「5 / 2」，
+          读起来变成「总数 / 当前」。这里锁成 LTR，数字顺序才与语义一致。 */}
+      <p
+        class="product-viewer__counter"
+        data-image-viewer-counter
+        data-counter-template={labels.counter}
+        dir="ltr"
+        aria-live="polite"
+      >
+      </p>
+      <button
+        type="button"
+        class="product-viewer__icon-button"
+        data-image-viewer-close
+        aria-label={labels.close}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="product-viewer__nav product-viewer__nav--prev"
+      data-image-viewer-prev
+      aria-label={labels.previous}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <figure class="product-viewer__stage" data-image-viewer-stage>
+      <picture>
+        <source data-image-viewer-avif type="image/avif" />
+        <img
+          class="product-viewer__image"
+          data-image-viewer-image
+          sizes="(min-width: 1024px) 90vw, 100vw"
+          alt=""
+        />
+      </picture>
+    </figure>
+
+    <button
+      type="button"
+      class="product-viewer__nav product-viewer__nav--next"
+      data-image-viewer-next
+      aria-label={labels.next}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="product-viewer__strip" data-image-viewer-strip></div>
+  </div>
+</div>
+
+<script type="application/json" data-image-viewer-data set:html={payload}></script>
+
+<style is:global>
+  /* 产品页电商主图画廊（1688 式近全屏查看器）
+     颜色只引用 --ishine-* 语义令牌；新增令牌前先看 src/styles/tokens.css */
+  .product-viewer[hidden] {
+    display: none;
+  }
+  .product-viewer {
+    position: fixed;
+    inset: 0;
+    /* 10000：cookie 同意条 9999 / 联系浮栏 999 / 吸顶导航 110 ——
+       浮层打开时必须是最高层，否则会被这些固定层压住。 */
+    z-index: 10000;
+  }
+  .product-viewer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--ishine-surface-scrim-hover);
+    /* 背景页面内容不糊会透出来（价格表、CTA 按钮），看着不像全屏浮层。 */
+    backdrop-filter: blur(8px);
+  }
+  .product-viewer__dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+  .product-viewer__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+  }
+  .product-viewer__counter {
+    margin: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: var(--ishine-text-on-dark-muted);
+  }
+  .product-viewer__icon-button,
+  .product-viewer__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--ishine-surface-scrim);
+    color: var(--ishine-text-on-dark);
+    cursor: pointer;
+  }
+  .product-viewer__icon-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .product-viewer__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+  }
+  .product-viewer__icon-button:hover,
+  .product-viewer__nav:hover {
+    background: var(--ishine-surface-scrim-hover);
+  }
+  .product-viewer__icon-button:focus-visible,
+  .product-viewer__nav:focus-visible,
+  .product-viewer__thumb:focus-visible {
+    outline: 2px solid var(--ishine-text-on-dark);
+    outline-offset: 2px;
+  }
+  .product-viewer__icon-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .product-viewer__nav svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .product-viewer__nav--prev {
+    inset-inline-start: 1rem;
+  }
+  .product-viewer__nav--next {
+    inset-inline-end: 1rem;
+  }
+  .product-viewer__stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 4.5rem;
+  }
+  .product-viewer__image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .product-viewer__strip {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    overflow-x: auto;
+    padding: 0.75rem 1rem 1.25rem;
+  }
+  .product-viewer__thumb {
+    flex: 0 0 auto;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--ishine-surface-scrim);
+    cursor: pointer;
+    opacity: 0.6;
+  }
+  .product-viewer__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-viewer__thumb:hover {
+    opacity: 0.85;
+  }
+  .product-viewer__thumb[aria-current="true"] {
+    opacity: 1;
+    outline: 2px solid var(--ishine-text-on-dark);
+    outline-offset: 2px;
+  }
+  /* RTL（ar / he / fa）：上一张/下一张在物理位置上左右互换，箭头随之镜像 */
+  [dir="rtl"] .product-viewer__nav--prev svg,
+  [dir="rtl"] .product-viewer__nav--next svg {
+    transform: scaleX(-1);
+  }
+
+  /* 页面侧：主图变可点击（放大镜提示条 + zoom-in 光标） */
+  .product-gallery__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .product-gallery__trigger:focus-visible {
+    outline: 2px solid var(--ishine-text-brand);
+    outline-offset: -2px;
+  }
+  .product-gallery__hint {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 9999px;
+    background: var(--ishine-surface-scrim);
+    color: var(--ishine-text-on-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    pointer-events: none;
+  }
+  .product-gallery__hint svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* 当前主图对应的缩略图：加一道品牌色描边 */
+  .product-gallery__thumb[aria-current="true"] {
+    outline: 2px solid var(--ishine-surface-brand);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  type ViewerImage = { src: string; webp: string; avif: string; thumb: string; alt: string };
+
+  const viewer = document.querySelector<HTMLElement>('[data-image-viewer]');
+  const payloadEl = document.querySelector<HTMLScriptElement>('[data-image-viewer-data]');
+  const gallery = document.querySelector<HTMLElement>('[data-product-gallery]');
+
+  if (viewer && payloadEl && gallery) {
+    let images: ViewerImage[] = [];
+    try {
+      const parsed = JSON.parse(payloadEl.textContent ?? '[]');
+      if (Array.isArray(parsed)) images = parsed as ViewerImage[];
+    } catch (error) {
+      console.warn('[image-viewer] 载荷解析失败，查看器不启用', error);
+    }
+
+    const dialog = viewer.querySelector<HTMLElement>('[data-image-viewer-dialog]');
+    const stage = viewer.querySelector<HTMLElement>('[data-image-viewer-stage]');
+    const image = viewer.querySelector<HTMLImageElement>('[data-image-viewer-image]');
+    const avifSource = viewer.querySelector<HTMLSourceElement>('[data-image-viewer-avif]');
+    const counter = viewer.querySelector<HTMLElement>('[data-image-viewer-counter]');
+    const strip = viewer.querySelector<HTMLElement>('[data-image-viewer-strip]');
+    const closeButton = viewer.querySelector<HTMLButtonElement>('[data-image-viewer-close]');
+    const prevButton = viewer.querySelector<HTMLButtonElement>('[data-image-viewer-prev]');
+    const nextButton = viewer.querySelector<HTMLButtonElement>('[data-image-viewer-next]');
+    const backdrop = viewer.querySelector<HTMLElement>('[data-image-viewer-backdrop]');
+
+    if (images.length > 0 && dialog && stage && image && counter && strip && closeButton && prevButton && nextButton && backdrop) {
+      const counterTemplate = counter.getAttribute('data-counter-template') ?? '';
+      const isRtl = () => document.documentElement.dir === 'rtl';
+      let current = 0;
+      let lastFocused: HTMLElement | null = null;
+      let bodyOverflow = '';
+
+      // 缩略条：JS 运行时创建，因此样式走全局块。
+      const thumbButtons: HTMLButtonElement[] = images.map((item, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'product-viewer__thumb';
+        button.setAttribute('aria-label', item.alt);
+        button.dataset.index = String(index);
+        const thumb = document.createElement('img');
+        thumb.src = item.thumb;
+        thumb.alt = item.alt;
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        button.appendChild(thumb);
+        strip.appendChild(button);
+        return button;
+      });
+
+      /** 页面主图与页面缩略图同步到当前浏览的这一张 */
+      const applyHero = (index: number) => {
+        const thumb = gallery.querySelector<HTMLElement>('[data-gallery-index="' + index + '"]');
+        if (!thumb) return;
+        const src = thumb.getAttribute('data-img');
+        const srcSet = thumb.getAttribute('data-img-srcset');
+        const avifSrcSet = thumb.getAttribute('data-img-avif-srcset');
+        const heroImage = gallery.querySelector<HTMLImageElement>('#product-hero-image');
+        const heroAvif = gallery.querySelector<HTMLSourceElement>('#product-hero-image-avif');
+        const heroWebp = gallery.querySelector<HTMLSourceElement>('#product-hero-image-webp');
+        if (heroImage && src) heroImage.setAttribute('src', src);
+        if (heroImage && srcSet) heroImage.setAttribute('srcset', srcSet);
+        if (heroWebp && srcSet) heroWebp.setAttribute('srcset', srcSet);
+        if (heroAvif && avifSrcSet) heroAvif.setAttribute('srcset', avifSrcSet);
+        gallery.querySelectorAll<HTMLElement>('[data-gallery-index]').forEach((element) => {
+          element.setAttribute('aria-current', element === thumb ? 'true' : 'false');
+        });
+      };
+
+      const show = (index: number) => {
+        current = (index + images.length) % images.length;
+        const item = images[current];
+        image.setAttribute('src', item.src);
+        image.setAttribute('srcset', item.webp);
+        image.setAttribute('alt', item.alt);
+        if (avifSource) avifSource.setAttribute('srcset', item.avif);
+        counter.textContent = current + 1 + ' / ' + images.length;
+        counter.setAttribute(
+          'aria-label',
+          counterTemplate
+            .replace('{current}', String(current + 1))
+            .replace('{total}', String(images.length)),
+        );
+        thumbButtons.forEach((button, position) => {
+          button.setAttribute('aria-current', position === current ? 'true' : 'false');
+        });
+        applyHero(current);
+      };
+
+      const open = (index: number) => {
+        lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        show(index);
+        viewer.hidden = false;
+        bodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      };
+
+      const close = () => {
+        if (viewer.hidden) return;
+        viewer.hidden = true;
+        document.body.style.overflow = bodyOverflow;
+        applyHero(current);
+        if (lastFocused) lastFocused.focus();
+      };
+
+      gallery.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const trigger = target.closest<HTMLElement>('[data-image-viewer-open]');
+        if (trigger) {
+          open(Number(trigger.dataset.imageViewerOpen ?? 0));
+          return;
+        }
+        const thumb = target.closest<HTMLElement>('[data-gallery-index]');
+        if (thumb) open(Number(thumb.dataset.galleryIndex ?? 0));
+      });
+
+      closeButton.addEventListener('click', close);
+      backdrop.addEventListener('click', close);
+      prevButton.addEventListener('click', () => show(current - 1));
+      nextButton.addEventListener('click', () => show(current + 1));
+      strip.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest<HTMLElement>('[data-index]');
+        if (button) show(Number(button.dataset.index ?? 0));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (viewer.hidden) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          show(isRtl() ? current + 1 : current - 1);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(isRtl() ? current - 1 : current + 1);
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const items = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])')).filter(
+          (element) => element.getClientRects().length > 0,
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      // 触屏横滑翻页（只在图片区生效，避开底部缩略条的横向滚动）
+      let touchX = 0;
+      let touchY = 0;
+      stage.addEventListener(
+        'touchstart',
+        (event) => {
+          const touch = event.changedTouches[0];
+          touchX = touch.clientX;
+          touchY = touch.clientY;
+        },
+        { passive: true },
+      );
+      stage.addEventListener(
+        'touchend',
+        (event) => {
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - touchX;
+          const dy = touch.clientY - touchY;
+          if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy)) return;
+          const forward = isRtl() ? dx < 0 : dx > 0;
+          show(forward ? current + 1 : current - 1);
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
