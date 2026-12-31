@@ -1,0 +1,118 @@
+{
+  "_comment": "Blog certification-claim guard, rule B vocabulary. A sentence is flagged when it contains ISO 13485 or MDSAP AND a first-person token AND a hold verb, unless a skip token appears. Calibrated against the whole 22-locale blog corpus so that legitimate third-party statements do not fire.",
+  "en": {
+    "first": "\\b(we|our|ours|iShine)\\b",
+    "hold": "\\b(hold|holds|held|holding|have|has|possess|owns?|certified|certificate|certification)\\b",
+    "skip": "\\b(manufacturer|manufacturers|company|companies|brand|brands|buyer|buyers|client|clients|customer|customers|partner|partners|do not|does not|don't|doesn't|did not|never|no own|not yet|without|cannot|must|should|may|can|each|every|one|three|four)\\b"
+  },
+  "ar": {
+    "first": "\\b(نحن|ما|لدينا|لنا|أhaving)\\b|شركتنا|شركته",
+    "hold": "نحمل|نملك|تملك|تملك|لديها|عندنا|حاصل|حاصلة|شهادة|اعتماد",
+    "skip": "المصنعون|الشركات|العلامات|المشتريون|العملاء|لاي|لم|لن|بدون|يجب|يمكن|كل |أي |الذي"
+  },
+  "cs": {
+    "first": "\\b(my|nám|naše|náš|vlastními)\\b",
+    "hold": "držíme|máme|mají|drží|vlastní|certifikac|certifikát|prohlášení",
+    "skip": "výrobci|výrobců|firma|firmy|značky|marky|zákazníci|klienti|nebyl|nejsou|nemá|není|bez |musí|každý|kažá"
+  },
+  "de": {
+    "first": "\\b(wir|uns|unser|unsere|unserem|unseren|unseres)\\b",
+    "hold": "besitzen|besitzt|hält|hat\\b|haben|hatte|eigen|zertifiziert|zertifikat|zertifizierung",
+    "skip": "hersteller|firmen|marken|käufer|kunden|nicht\\b|kein\\b|ohne |muss|soll|kann|jeder|jede|alle"
+  },
+  "el": {
+    "first": "\\b(εμείς|μας|δικό μας)\\b",
+    "hold": "κατέχουμε|διαθέχουμε|έχουμε|είχαμε|κατέχει|ιδιοκτησιο|πιστοποίησι",
+    "skip": "κατασκευαγεί|εταιρειες|μάρκες|αγοραστέες|παραλειαβωδες|δεν|χωρίς|δυο|πρεπει|μπορεί|κάθε|οποι"
+  },
+  "es": {
+    "first": "\\b(nosotros|nos|nuestra|nuestro|nosotras)\\b",
+    "hold": "tenemos|poseemos|posee|tienen|cuenta con|disponemos|certificad|certificación|certificado",
+    "skip": "fabricantes|empresas|marcas|compradores|clientes|¿quién|¿qué|¿cómo|no tiene|no posee|sin |debe|puede|cada|todo|los |las "
+  },
+  "fa": {
+    "first": "\\b(ما|لنا|داریم|داریم)\\b|شرکت ما",
+    "hold": "داریم|دارایم|دارند|دارد|برخودار|گواهی|مجوز",
+    "skip": "تولیدهیدگان|شرکت‌ها|برند‌ها|خریداران|مشتریان|نداریم|ندارند|نمی|بدون|باید|میتواند|هر |هر ان|همه"
+  },
+  "fr": {
+    "first": "\\b(nous|notre|nos|notre)\\b",
+    "hold": "détenons|possédons|avons|ont|possède|certifi|certification|certificat",
+    "skip": "fabricants|entreprises|marques|acheteurs|clients|ne |pas de|sans |doit|peut|chaque|tout|les |des "
+  },
+  "he": {
+    "first": "נחנן|שלנן|שלנשו|החברה שלנן",
+    "hold": "מחזקים|החזקנו|מחזקים|בעל|גרם|רשיון|אישור",
+    "skip": "יצרנים|חירות|מבברים|קוקקים|לקוקות|איש |אין |בלי|צריך|יכול|הריך הריס|אטל"
+  },
+  "hi": {
+    "first": "\\b(हम|हमारा|हमारी|हमें|हमारे)\\b",
+    "hold": "धारित|रखते|पास|स्वामित्व|प्रमाणपत्र|अनुमोदन|लाइसेंस",
+    "skip": "निर्माता|कंपनी|ब्रांड|खरीदार|ग्राहक|नहीं |नहीं|बिना|चाहिए|सकते|हर |प्रतेक"
+  },
+  "id": {
+    "first": "\\b(kami|kita|our)\\b|perusahaan kami",
+    "hold": "memiliki|memegang|persetujuan|sertifikat|sertifikasi|izin",
+    "skip": "produsen|perusahaan|merek|pembeli|pelanggan|tidak |tanpa |harus |bisa|setiap|tiap|adalah"
+  },
+  "it": {
+    "first": "\\b(noi|nostro|nostra|nostri)\\b",
+    "hold": "possediamo|deteniamo|abbiamo|ha\\b|possiede|certificat|certificazione",
+    "skip": "produttori|aziende|marchi|acquirenti|clienti|non |senza |deve|può|ogni|tutti|sono"
+  },
+  "ja": {
+    "first": "私|私たち|今日|参素私人|今社|彼社",
+    "hold": "保持|保有|認定|認証|取得|誌明書|許可",
+    "skip": "メーカー|製連会社|ブランド|購入者|顧客|ありません|ない|代表的|必須|できます|すべて|各"
+  },
+  "ko": {
+    "first": "저햸|우리|당사|자사",
+    "hold": "보유|인가|취다|권짜서|허가",
+    "skip": "제조사|회사|브랜드|구매자|고개|다닶|없|상실|해시한|하나|모든|모든 각|각"
+  },
+  "nl": {
+    "first": "\\b(wij|ons|onze|onzen)\\b",
+    "hold": "bezitten|beschikken|hebben|heeft|gecertificeerd|certificaat|certificering",
+    "skip": "fabrikanten|bedrijven|merken|kopers|klanten|niet |geen |zonder |moet |kan |elke|elk|alle"
+  },
+  "pl": {
+    "first": "\\b(my|nasz|nasza|nasze|naszego)\\b",
+    "hold": "posiadamy|mamy|posiada|certyfikat|certyfikac|oświadczenie",
+    "skip": "producenci|firmy|marki|klienci|nabywcy|nie |bez |musi|może|każdy|wszystk"
+  },
+  "pt-BR": {
+    "first": "\\b(nós|nosso|nossa|nos)\\b",
+    "hold": "possuímos|temos|tem|possui|certificad|certificaç|certificado",
+    "skip": "fabricantes|empresas|marcas|compradores|clientes|não |sem |deve|pode|cada|todo|os |as "
+  },
+  "pt-PT": {
+    "first": "\\b(nós|nosso|nossa|nos)\\b",
+    "hold": "possímos|temos|tem|possui|certificad|certificaç|certificado",
+    "skip": "fabricantes|empresas|marcas|compradores|clientes|não |sem |deve|pode|cada|todo|os |as "
+  },
+  "ro": {
+    "first": "\\b(noi|noastră|al nostru|ale noastre)\\b",
+    "hold": "deține|avem|deține|posedă|certificat|certificare",
+    "skip": "producători|firme|mărci|cumpărători|clienți|nu |fără |trebuie|poate|fiecare|toate"
+  },
+  "ru": {
+    "first": "\\b(мы|наш|наша|наше|наши|нашим)\\b",
+    "hold": "владем|имеем|имеет|сертификат|сертификаци|декларац",
+    "skip": "производител|компани|бренд|покупател|клиент|не |без |нужно|может|каждый|все"
+  },
+  "th": {
+    "first": "เรา|ของเรา|บริษัทของเรา",
+    "hold": "มี|ถือครอง|ได้รับ|ใบร้สณานิ|ใบร้ออ",
+    "skip": "ผู้ท้ทตขหน้ข|บริษัท|แผนดำ|ผึ้งซ้ |ไม่มี|ไม่ |ไม่มี|และวจาะ|ทุก|แต่ละน"
+  },
+  "tr": {
+    "first": "\\b(biz|bizim|şirketimiz|firmamız)\\b",
+    "hold": "sahibiz|possederiyoruz|sertifika|belge|ruhsat|uygundur",
+    "skip": "üretici|firmalar|markalar|alıcı|müşteri|değil|olmadan|yapmanız|her |tüm|çoğu"
+  },
+  "vi": {
+    "first": "\\b(chúng tôi|của chúng tôi|công ty chúng tôi|chúng tôi)\\b",
+    "hold": "sở hửu|có |được cấp|chứng nhḛăn|giấy chứng nhḛăn|chứng chứ",
+    "skip": "nhà sản xuất|công ty|thương hiệu|ngườ mua|khách hàng|không |không có |phải|có thể|lấy mội|mội "
+  }
+}
