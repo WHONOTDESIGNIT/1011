@@ -79,6 +79,10 @@ function organizationJsonLd(lang: string) {
       // 挂上去等于把错误属地写进自己的实体标识。
       'https://www.gotosuppliers.com/supplier/ishineipl/profile.html',
       'https://www.suppliergo.com/supplier/ishineco.html',
+      // TradeWheel 的公司档案页：平台在档案补全后生成的公开页，
+      // 主体名、厂址、官网、成立年份与本站一致，账号类型为 Manufacturer；
+      // 该站 robots 的通配组是 Allow: /，AI 爬虫可直接抓取，因此可挂 sameAs。
+      'https://www.tradewheel.com/co/shenzhen-ishine-technology-1911475/',
     ],
     knowsAbout: [
       'IPL hair removal device manufacturing',
