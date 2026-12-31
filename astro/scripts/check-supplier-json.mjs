@@ -56,6 +56,31 @@ if (!ladder) {
   if (ladder.productionMoq !== afterPrefix(pd.bulkMoqLabel)) {
     fail('orderLadder.productionMoq「' + ladder.productionMoq + '」≠ 产品页「' + pd.bulkMoqLabel + '」');
   }
+
+  // 派生数据不得引入站点没有的数字：每一档的数值都要能在站点原文里找到出处。
+  // 2026-12-31：旧值 pilotProductionFrom = "100 units" 在站点英文包里出现 0 次，
+  // 与同文件 trialOrders.policy 的分级口径（1-99 / 100-300 / 301-499）自相矛盾。
+  const moqSiteText = [
+    pd.sampleMoq,
+    pd.bulkMoqLabel,
+    ((msg.servicesPage && msg.servicesPage.index && msg.servicesPage.index.faq &&
+      msg.servicesPage.index.faq.items && msg.servicesPage.index.faq.items[0] &&
+      msg.servicesPage.index.faq.items[0].answer) || ''),
+  ].join(' ');
+  for (const [k, v] of Object.entries(ladder)) {
+    if (typeof v !== 'string' || !v.trim()) continue;
+    if (!moqSiteText.includes(v)) {
+      fail('orderLadder.' + k + '「' + v + '」在站点原文里没有出处（派生数据不得新增站点没有的门槛）');
+    }
+  }
+
+  // 试单三档必须都在政策句里：少一档就等于把 1-99 那档抹掉
+  const trialPolicy = ((profile.tradeTerms && profile.tradeTerms.trialOrders && profile.tradeTerms.trialOrders.policy) || '');
+  for (const tier of ['1-99', '100-300', '301-499']) {
+    if (!trialPolicy.includes(tier)) {
+      fail('tradeTerms.trialOrders.policy 缺试单档位「' + tier + '」');
+    }
+  }
 }
 
 // 2) 付款方式必须与产品页完全一致（含顺序）
