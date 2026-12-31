@@ -205,3 +205,22 @@
   看实际产出对不对 —— 这次干跑就抓出了「值不唯一」和「数字键对象」两个真 bug。
 - **替换器必须幂等**：若新文案以旧文案为前缀（`old` ⊂ `new`），第二遍替换会把后缀套两遍。
   判据用「新文案出现且旧文案已不存在」而不是「旧文案出现一次」。
+
+## 契约口径与站点口径（B / C 级裁定，2026-12-31 建立）
+
+- **翻译会把「娇嫩」悄悄升格成「敏感」。** 契约对 Eirene 的 UV 过滤写的是
+  “extra protection for **delicate skin** during treatment”，但 9 个语种把它译成了字面的「敏感肌」
+  （de 的 empfindlicher Haut、id 的 kulit sensitif、ko 的 민감한 피부 等）。
+  → 凡是「不得提」的定位，光看英文源不够，**每个语种都要单独扫**；
+  守卫词表要用词干（stem）而不是整句，才能挡住变格后的写法。
+- **同一句话在别的产品块里出现是正常的**：Emerald 真的定位敏感肌、
+  FAQ 里也确实有「IPL safety for sensitive skin」这类安全提示。
+  → 改文案必须**按 JSON 路径定位**，不能按文本全局替换，否则会把 Emerald 的定位一起改掉。
+- **守卫不接进 build 链等于没有。** `check-brand-facts-consistency.mjs` 写了 8 条规则却一直没进构建链，
+  所以「同一事实多种写法」才会漂移。2026-12-31 把它接进 build 链（error 才失败，warn 不失败），
+  并加了 3 条新规则。
+- **契约快照只能放稳定字段。** 线上 MCP 的 `current_status` / `current_date_china_utc8` /
+  `current_status_explanation` 是「今天的状态」，写进仓库就等于发布一个会过期的状态。
+  仓库副本只取日期与规则，状态类字段留在线上。
+- **改契约会公开到 llms.txt**：`generate-llms-full.mjs` 把 `contract.orderTerms` 整块写进 llms-full.txt，
+  所以契约一改，披露面就变了 —— 证据台账要同步补行。
