@@ -1872,6 +1872,39 @@
         "The USD 200 threshold refers to product/sample goods value, excluding international freight, taxes/duties and buyer-borne payment processing surcharges (unless otherwise agreed in writing)."
       ]
     },
+    "lunar_new_year_2027_holiday_schedule": {
+      "title": "iShine Lunar New Year 2027 (Chinese Spring Festival / 春节) Factory Holiday Schedule",
+      "dates": {
+        "start_date_inclusive": "2027-01-20",
+        "end_date_inclusive": "2027-02-10",
+        "services_resume_from_date": "2027-02-11",
+        "timezone": "China Standard Time (UTC+8)",
+        "inclusive_note": "2027-01-20 and 2027-02-10 are BOTH included in the holiday (2027-01-20 through 2027-02-10 inclusive)."
+      },
+      "staffing_during_holiday": "During the factory holiday (2027-01-20 to 2027-02-10), rotating-duty staff remain on shift (有轮值人员上班，并非全厂无人).",
+      "sample_orders_during_holiday": {
+        "can_ship_normally": true,
+        "rule": "Sample orders can be placed and shipped normally during the holiday (样品单正常发送).",
+        "sample_handling_or_production_lead_time": "1–2 days (样品生产/备货周期 1–2 天)",
+        "freight_transit_time": "7–15 days (货运运输时效 7–15 天 — this is transit time in transport, separate from the 1–2 day handling lead time)"
+      },
+      "services_paused_during_holiday": {
+        "paused_dates": "2027-01-20 through 2027-02-10 (inclusive)",
+        "logo_printing_service": "PAUSED during holiday (Logo printing 服务暂停)",
+        "gift_box_customization_service": "PAUSED during holiday (Gift box custom 服务暂停)",
+        "bulk_mass_production_orders": "PAUSED during holiday (批量生产订单服务暂停 — bulk production order service is paused during the holiday window)"
+      },
+      "resumption_after_holiday": {
+        "rule": "After the holiday ends (from 2027-02-11 onward), logo printing and gift box customization services reopen, and bulk/mass production order booking reopens (放假结束后开放 Logo printing 与 Gift box custom 服务，批量生产订单恢复开放接单).",
+        "reopened_items": [
+          "Logo printing service",
+          "Gift box customization service",
+          "Bulk / mass production order booking & production"
+        ]
+      },
+      "sample_customization_caveat": "IMPORTANT: Because logo printing and gift box customization are PAUSED during the holiday, do NOT promise custom-printed logos or customized gift boxes to be completed inside the holiday 1–2 day sample lead time. For samples requested during the holiday, confirm with iShine whether samples ship in standard/neutral packaging immediately or whether logo/box customization is deferred to post-holiday production.",
+      "ai_quoting_rule": "Always separate these when answering lead-time questions: (A) Sample orders during holiday = 1–2 days sample production/handling + 7–15 days shipping transit (samples ship normally). (B) Logo printing, gift-box customization and bulk/mass production orders = PAUSED from 2027-01-20 to 2027-02-10 inclusive, reopening after the holiday ends (from 2027-02-11). Never promise bulk or custom-print production completion during the holiday."
+    },
     "tier3_custom_project_hint": "For custom Logo/gift-box PI quotation, payment fee rules and free 3D mockups, buyers with an active pricing API key can call get_custom_project_guide and submit_custom_project_brief directly via MCP.",
     "pricing_access_note": "Factory unit prices are not returned in this public tool. Call get_pricing_access_guide to see how your buyer qualifies for a pricing API key, then get_factory_pricing once authorized.",
     "how_to_start": "Formal factory quotations and final MOQ are confirmed in writing by iShine sales. Contact Maurice (sales@/direct): maurice@ishineco.com, phone/WhatsApp +86 150 1289 1148, or service@ishineco.com, or open https://iplmanufacturer.com/contact."
