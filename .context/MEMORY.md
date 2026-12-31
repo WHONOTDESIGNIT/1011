@@ -161,3 +161,22 @@
 4. **页脚认证文案可能在语言包里有两处同值键**：teamPage.footer.certInfo 与 develoCore.clone.footer.certLine1 共用同一字符串。改页脚旧认证口径时按字符串值全局定位所有键；替换后跑 check-cert-claim-parity.mjs 与 check-fda-wording.mjs。
 5. **check-llms-specs.mjs 在基线里残留过时型号标签**：遇到「找不到 [label]( 行」先看标签本身是否已退役/过时，按 RUNBOOK 只校准标签映射，不删规格比对断言。
 6. **与 supplier.json 守卫共存**：llms.txt 必须含小写短语 indicative unit-price range、全部 10 种付款方式、3 个主体标识符、中文法定名及 directoryProfiles 全部 URL；同时禁裸 URL，所以付款方式放进 supplier.json 链接后的 note 文本、目录外链单列分节即可双过。
+---
+
+## 认证声明（2026-12-31 建立）
+
+站点页面、机器可读档案和契约三者对「我们持有什么认证」必须说同一句话。
+
+- **认证现状的唯一事实源是契约与已上线的机器可读档案**，不是页面文案。
+  页面与契约矛盾时，改页面。
+- **改认证声明必须 23 语种同轮改**。只改 `en.json` 会让其余 22 个语种继续对外声称持有，
+  而且这类漂移不会被任何现有守卫抓到（守卫以英文源为基准，英文源改了它跟着走）。
+- **不要用 `JSON.stringify(obj, null, 2)` 重写语言包**：各语言包的历史格式并不统一
+  （缩进、行尾、个别内联对象都不同），整体重排会造出几千行噪声 diff，且会把 CRLF 变成 LF。
+  要按 JSON 路径做行级替换，保 CRLF 与原缩进。
+- **判定一个声明是否致命，要同时证明三件事**：JSON 路径存在、模板真实引用它、
+  它的意思与契约相反。只存在于 JSON 里的死键是清理项，不是致命冲突。
+- **新增的 fail-closed 守卫**：`astro/scripts/check-cert-status-parity.mjs`
+  （状态句 × 23 语种 × 模板徽章 × `supplier.json` × `llms.txt`）。
+  标记短语登记在 `astro/scripts/cert-status-markers.json`，取自各语种自己的
+  `teamPage.footer.certInfo`，所以它既能守住口径，又不会写死任何一句英文。

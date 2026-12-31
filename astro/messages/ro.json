@@ -175,10 +175,6 @@
         "title": "Soluții personalizate",
         "description": "Dispozitive IPL complet personalizabile, adaptate identității brandului dumneavoastră și nevoilor pieței."
       },
-      "certifiedExcellence": {
-        "title": "Excelență certificată",
-        "description": "Produse cu autorizare FDA și certificate CE, cu asistență completă pentru conformitate."
-      },
       "globalPartnership": {
         "title": "Parteneriat global",
         "description": "De încredere pentru branduri lideri din întreaga lume, inclusiv Costco, ROSESKINCO și KU-2."
@@ -398,31 +394,20 @@
     },
     "qualitySection": {
       "kicker": "Calitate",
-      "title": "Asigurarea calității și certificări globale",
-      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre deschid porți către piețele globale.",
+      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Fiecare certificare de mai jos este prezentată cu starea sa actuală, inclusiv cele care nu sunt deținute în prezent.",
       "items": [
         {
-          "title": "Dispozitive autorizate FDA",
-          "description": "Suport complet pentru procesul de aprobare FDA și conformitate continuă."
+          "title": "Dispozitive autorizate FDA"
         },
         {
-          "title": "Marcaj CE",
-          "description": "Conformitate cu piața europeană pentru o distribuție fără întreruperi."
+          "title": "Marcaj CE"
         },
         {
-          "title": "ISO 13485",
-          "description": "Certificarea sistemului de management al calității pentru dispozitive medicale."
+          "title": "ISO 13485"
         },
         {
-          "title": "MDSAP",
-          "description": "Medical Device Single Audit Program pentru mai multe piețe."
+          "title": "MDSAP"
         }
-      ],
-      "stats": [
-        "Acoperire de testare 100%",
-        "Produse autorizate FDA",
-        "Certificat CE",
-        "Rapoarte IEC 62471"
       ],
       "cta": "Aflați despre procesul nostru de calitate"
     },
@@ -753,14 +738,15 @@
     },
     "quality": {
       "kicker": "Conformitate globală",
-      "heading": "Certificări globale pentru o producție de încredere",
+      "heading": "Domeniul certificării și starea actuală pentru o producție de încredere",
       "item1Desc": "Suport complet pentru procesul de autorizare FDA și documentația de conformitate permanentă.",
       "item2Desc": "Conformitate cu piața europeană pentru distribuție fără întreruperi în statele membre UE.",
-      "item3Desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă.",
-      "item4Desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
+      "item3Desc": "Nu sunt deținute în prezent: certificarea ISO 13485 a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
+      "item4Desc": "Nu sunt deținute în prezent: certificarea MDSAP a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
       "cta": "Descoperiți procesul nostru de conformitate",
       "badgeCertified": "Certificat",
       "badgeCeMarked": "Marcat CE",
+      "badgeNotHeld": "Nu sunt deținute în prezent",
       "badgeIso": "ISO 13485",
       "badgeCompliant": "Conform",
       "badgeMdsap": "MDSAP"
@@ -1081,7 +1067,8 @@
         "iec60601": "Certificat IEC 60601",
         "mdr": "Fără certificat MDR UE — marcaj CE",
         "ce": "Marcaj CE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă"
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă"
       }
     },
     "visuals": {
@@ -1204,63 +1191,6 @@
       "titleForBrands": "Opțiuni de personalizare pentru branduri",
       "description": "Acest dispozitiv poate fi complet personalizat pentru a se potrivi brandului dumneavoastră, de la ajustări de design până la ambalaj și suport de conformitate.",
       "ctaExplore": "Explorați soluțiile personalizate"
-    }
-  },
-  "productsPage": {
-    "breadcrumb": {
-      "products": "Produse"
-    },
-    "hero": {
-      "title": "Dispozitive IPL profesionale",
-      "description": "Explorați gama noastră completă de dispozitive de epilare IPL personalizabile. De la răcirea premium cu safir până la control inteligent prin aplicație, găsiți soluția perfectă pentru brandul dumneavoastră.",
-      "cta": "Solicitați mostre"
-    },
-    "keyFeatures": {
-      "fda": {
-        "title": "Certificat FDA și CE",
-        "description": ""
-      },
-      "technology": {
-        "title": "Tehnologie IPL avansată",
-        "description": ""
-      },
-      "customizable": {
-        "title": "Complet personalizabil",
-        "description": ""
-      },
-      "manufacturing": {
-        "title": "Producție profesională",
-        "description": ""
-      }
-    },
-    "categories": {
-      "title": "Categorii de produse",
-      "description": "Alegeți dintre liniile noastre de produse selectate cu grijă, proiectate pentru diferite segmente de piață și nevoi ale utilizatorilor.",
-      "premium": {
-        "name": "Seria Premium",
-        "description": "Dispozitive de înaltă calitate cu caracteristici avansate"
-      },
-      "smart": {
-        "name": "Seria Smart",
-        "description": "Dispozitive conectate la aplicație cu control inteligent"
-      },
-      "essential": {
-        "name": "Seria Essential",
-        "description": "Funcționalitate esențială la prețuri competitive"
-      },
-      "count": "{count} produse disponibile"
-    },
-    "list": {
-      "title": "Toate produsele",
-      "countText": "{count} dispozitive IPL disponibile pentru personalizare"
-    },
-    "controls": {
-      "filter": "Filtru"
-    },
-    "cta": {
-      "title": "Pregătit să lansați brandul dumneavoastră IPL?",
-      "description": "Vorbiți cu experții noștri despre cerințele dumneavoastră și primiți o ofertă personalizată.",
-      "button": "Contactați-ne"
     }
   },
   "languageSwitcher": {
@@ -1550,7 +1480,8 @@
       "paragraph": "Filtrele noastre sunt proiectate și fabricate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE pentru piața UE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
         "fda": "Suport pentru autorizarea FDA",
         "iec60601": "Siguranță electrică IEC 60601",
         "mdr": "Proces de conformitate MDR"
@@ -1730,7 +1661,8 @@
       "paragraph": "Proiectate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
         "fda": "Suport pentru autorizarea FDA",
         "iec60601": "IEC 60601",
         "mdr": "Conformitate MDR"
@@ -2755,7 +2687,7 @@
             "description": "Sisteme cuprinzătoare de control al calității care asigură că produsele respectă standardele internaționale.",
             "details": [
               "Autorizare FDA",
-              "Certificare CE",
+              "Marcat CE",
               "Standarde ISO",
               "Testare de siguranță"
             ]
@@ -3112,7 +3044,7 @@
             "title": "Asigurarea calității",
             "description": "Sisteme cuprinzătoare de control al calității care asigură că fiecare produs respectă standardele și reglementările internaționale.",
             "features": [
-              "Certificare ISO 13485",
+              "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
               "Proces de autorizare FDA",
               "Conformitate cu marcajul CE",
               "Testare 100 % a produselor"
@@ -3200,12 +3132,6 @@
         "scopeLabel": "Domeniu de aplicare:",
         "items": [
           {
-            "standard": "ISO 13485",
-            "title": "Managementul calității pentru dispozitive medicale",
-            "description": "Sistem cuprinzător de management al calității, conceput special pentru producția de dispozitive medicale.",
-            "scope": "Proiectare, dezvoltare, producție și supraveghere după punerea pe piață"
-          },
-          {
             "standard": "FDA 510(k)",
             "title": "Procesul de autorizare FDA",
             "description": "Cale de reglementare pentru dispozitivele medicale substanțial echivalente cu dispozitivele deja comercializate legal.",
@@ -3214,7 +3140,7 @@
           {
             "standard": "Marcaj CE",
             "title": "Conformitate europeană",
-            "description": "Certificare care indică conformitatea cu standardele de sănătate, siguranță și protecție a mediului.",
+            "description": "Marcaj care indică conformitatea cu standardele de sănătate, siguranță și protecție a mediului.",
             "scope": "Acces pe piața Spațiului Economic European"
           },
           {
@@ -4131,7 +4057,7 @@
       "certStatus": {
         "title": "Starea certificării (la data de 25 decembrie 2026)",
         "item1": "Autorizația FDA 510(k) K222537 — acordată în 2022 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. Nu toate modelele: SKN003PRO se află în afara scopului acestei autorizații.",
-        "item2": "ISO 13485 și MDSAP — certificarea sistemului de management al calității pentru dispozitive medicale și Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
+        "item2": "ISO 13485 și MDSAP — certificarea sistemului de management al calității pentru dispozitive medicale și Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe. Ambele nu sunt deținute în prezent: au expirat la 2026-04-03 în urma relocării fabricii, iar recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
         "item3": "EU MDR — nu deținem încă un certificat MDR propriu. Suntem pe drumul obținerii certificării MDR și putem sprijini documentația tehnică pe care organismul notificat (Notified Body) al dumneavoastră va solicita."
       },
       "supplyChain": {
@@ -4153,7 +4079,7 @@
         "headquartersLabel": "Sediu central:",
         "headquartersValue": "Shenzhen, China.",
         "certificationsLabel": "Certificări:",
-        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP.",
+        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP nu sunt deținute în prezent: ambele au expirat la 2026-04-03 în urma relocării fabricii, iar recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
         "whatDoesLabel": "Ce face iShine:",
         "whatDoesValue": "Colaborează cu retaileri globali, branduri de frumusețe și profesioniști în achiziții pentru a proiecta, certifica, produce și livra dispozitive de epilare IPL cu marcă proprie. Acționează atât ca producător OEM (producție conform specificațiilor), cât și ca producător ODM (proiectare și producție).",
         "keyPartnersLabel": "Parteneri principali:",
@@ -4286,7 +4212,7 @@
         },
         "card4": {
           "title": "Standarde globale",
-          "description": "Produse cu autorizare FDA și certificare CE, care respectă standardele internaționale."
+          "description": "Produse cu autorizare FDA și marcaj CE, care respectă standardele internaționale."
         }
       }
     },
@@ -4358,7 +4284,7 @@
       "certificationsTitle": "Certificări",
       "certificationsParagraph": "Sistemul nostru de management al calității este susținut de certificări-cheie:",
       "qcCerts": [
-        "Certificare CE pentru piețele europene",
+        "Marcaj CE pentru piețele europene",
         "Aprobare FDA pentru accesul pe piața din SUA",
         "Fără certificat MDR; fără cerere la un organism notificat"
       ],
@@ -4467,7 +4393,7 @@
       ],
       "certificationsTitle": "Certificări",
       "certifications": [
-        "Certificare CE pentru piețele europene",
+        "Marcaj CE pentru piețele europene",
         "Aprobare FDA pentru accesul pe piața din SUA",
         "Fără certificat MDR; fără cerere la un organism notificat"
       ],
@@ -5814,7 +5740,7 @@
         "lumi2": "Țintire de precizie, analiză a pielii în timp real cu conectivitate prin aplicație",
         "lumi": "Control inteligent prin aplicație, design modern, confort zilnic",
         "venus": "Răcire fără durere, zone sensibile, utilizatori axați pe confort",
-        "eirene": "Piele hipersensibilă, filtru anti-UV, creștere graduală a intensității",
+        "eirene": "IPL de acasă cu baterie, filtru anti-UV îmbunătățit, caz de dezvoltare internă",
         "wooden": "Estetică premium, unboxing de lux, branding de ultimă generație",
         "hebe": "Intensitate automată, blocare de siguranță, răcire prin contact cu senzație de gheață",
         "hestia": "Urmărire prin aplicație, programarea tratamentelor, utilizatori orientați pe date",
@@ -7084,34 +7010,6 @@
         "ariaPrev": "Cardurile anterioare",
         "ariaNext": "Cardurile următoare"
       },
-      "quality": {
-        "label": "Asigurarea calității",
-        "heading": "Certificări globale pentru o producție de încredere",
-        "desc": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre ne deschid porțile către piețele globale.",
-        "item1": {
-          "title": "Dispozitive cu aviz FDA",
-          "desc": "Asistență completă pentru procesul de avizare FDA și documentația continuă de conformitate."
-        },
-        "item2": {
-          "title": "Marcaj CE",
-          "desc": "Conformitate cu piața europeană pentru distribuție fără probleme în statele membre UE."
-        },
-        "item3": {
-          "title": "ISO 13485",
-          "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
-        },
-        "item4": {
-          "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
-        },
-        "cta": "Aflați despre procesul de calitate",
-        "certified": "Certificat",
-        "compliant": "Conform",
-        "badgeFdaCleared": "Autorizat FDA 510(k)",
-        "badgeCeMarked": "Marcat CE",
-        "badgeIso": "ISO 13485",
-        "badgeMdsap": "MDSAP"
-      },
       "expertise": {
         "label": "Capabilități de producție",
         "heading": "Producător full-stack de dispozitive IPL în Shenzhen",
@@ -8306,8 +8204,8 @@
     },
     "quality": {
       "smallTitle": "Asigurarea calității",
-      "heading": "Certificări globale pentru o producție de încredere",
-      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre deschid porțile către piețele globale.",
+      "heading": "Domeniul certificării și starea actuală pentru o producție de încredere",
+      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Fiecare certificare de mai jos este prezentată cu starea sa actuală, inclusiv cele care nu sunt deținute în prezent.",
       "items": {
         "fdaCleared": {
           "title": "Dispozitive autorizate FDA 510(k)",
@@ -8319,11 +8217,11 @@
         },
         "iso13485": {
           "title": "ISO 13485",
-          "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
+          "desc": "Nu sunt deținute în prezent: certificarea ISO 13485 a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată."
         },
         "mdsap": {
           "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
+          "desc": "Nu sunt deținute în prezent: certificarea MDSAP a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată."
         }
       },
       "cta": "Aflați mai multe despre procesul de calitate",
@@ -8331,6 +8229,7 @@
         "certified": "Certificat",
         "fdaCleared": "Autorizat FDA 510(k)",
         "ceMarked": "Marcat CE",
+        "notHeld": "Nu sunt deținute în prezent",
         "iso13485": "ISO 13485",
         "compliant": "Conform",
         "mdsap": "MDSAP"
@@ -9629,15 +9528,15 @@
     "eirene": {
       "name": "Eirene IPL",
       "meta": {
-        "title": "Aparat IPL de epilare pentru piele hipersensibilă | Eirene",
-        "description": "Eirene adaugă filtrare UV îmbunătățită pentru pielea hipersensibilă, cu suport OEM/ODM pentru deținătorii de brand."
+        "title": "Aparat IPL de epilare cu baterie pentru acasă | Eirene",
+        "description": "Eirene este aparatul IPL de acasă cu baterie, dezvoltat intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie, cu filtru anti-UV îmbunătățit și un profil de energie blând de 5-7 J/cm²."
       },
-      "tagline": "Îngrijire blândă pentru piele sensibilă",
-      "description": "Eirene IPL este conceput special pentru pielea hipersensibilă, cu un profil de energie blând și protecție UV îmbunătățită.",
+      "tagline": "IPL de acasă cu baterie — caz de dezvoltare internă iShine",
+      "description": "Eirene este aparatul IPL de acasă cu baterie, dezvoltat intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie. Combină un filtru anti-UV îmbunătățit cu un profil de energie blând de 5-7 J/cm² pe o lungime de undă de 570-1200 nm și este deschis programelor OEM/ODM.",
       "specs": {
         "type": {
           "label": "Tip",
-          "value": "Piele hipersensibilă"
+          "value": "Aparat IPL de acasă cu baterie"
         },
         "cooling": {
           "label": "Răcire",
@@ -9669,9 +9568,9 @@
         }
       },
       "features": {
-        "hypersensitiveSkinFocus": {
-          "title": "Concentrat pe pielea hipersensibilă",
-          "description": "Conceput special pentru persoanele cu piele reactivă sau sensibilă, cu creștere graduală a intensității pentru confort."
+        "batteryPoweredDesign": {
+          "title": "Design de IPL de acasă cu baterie",
+          "description": "Arhitectură de IPL de acasă cu baterie, dezvoltată intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie."
         },
         "enhancedUvProtection": {
           "title": "Protecție UV îmbunătățită",

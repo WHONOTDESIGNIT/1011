@@ -175,10 +175,6 @@
         "title": "Solutions sur mesure",
         "description": "Des appareils IPL entièrement personnalisables, adaptés à l'identité de votre marque et aux besoins de votre marché."
       },
-      "certifiedExcellence": {
-        "title": "Excellence certifiée",
-        "description": "Des produits avec autorisation FDA et certifiés CE, avec un accompagnement complet en matière de conformité."
-      },
       "globalPartnership": {
         "title": "Partenariat mondial",
         "description": "La confiance des plus grandes marques du monde entier, notamment Costco, ROSESKINCO et KU-2."
@@ -398,31 +394,20 @@
     },
     "qualitySection": {
       "kicker": "Qualité",
-      "title": "Assurance qualité et certifications internationales",
-      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
+      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Chacune des certifications ci-dessous est indiquée avec son statut actuel, y compris celles que nous ne détenons pas actuellement.",
       "items": [
         {
-          "title": "Appareils homologués FDA",
-          "description": "Accompagnement complet du processus d'homologation FDA et de la conformité continue."
+          "title": "Appareils homologués FDA"
         },
         {
-          "title": "Marquage CE",
-          "description": "Conformité au marché européen pour une distribution sans encombre."
+          "title": "Marquage CE"
         },
         {
-          "title": "ISO 13485",
-          "description": "Certification du système de management de la qualité des dispositifs médicaux."
+          "title": "ISO 13485"
         },
         {
-          "title": "MDSAP",
-          "description": "Medical Device Single Audit Program pour plusieurs marchés."
+          "title": "MDSAP"
         }
-      ],
-      "stats": [
-        "Couverture des tests à 100 %",
-        "Produits homologués FDA",
-        "Certifié CE",
-        "Rapports IEC 62471"
       ],
       "cta": "Découvrez notre processus qualité"
     },
@@ -753,14 +738,15 @@
     },
     "quality": {
       "kicker": "Conformité mondiale",
-      "heading": "Certifications mondiales pour une fabrication de confiance",
+      "heading": "Périmètre des certifications et statut actuel pour une fabrication de confiance",
       "item1Desc": "Accompagnement complet pour le processus d'autorisation FDA et la documentation de conformité continue.",
       "item2Desc": "Conformité au marché européen pour une distribution fluide dans les États membres de l'UE.",
-      "item3Desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante.",
-      "item4Desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés.",
+      "item3Desc": "Pas détenues actuellement : ISO 13485 a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
+      "item4Desc": "Pas détenues actuellement : MDSAP a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
       "cta": "Découvrez notre processus de conformité",
       "badgeCertified": "Certifié",
       "badgeCeMarked": "Marquage CE",
+      "badgeNotHeld": "Pas détenues actuellement",
       "badgeIso": "ISO 13485",
       "badgeCompliant": "Conforme",
       "badgeMdsap": "MDSAP"
@@ -1081,7 +1067,8 @@
         "iec60601": "Certifié IEC 60601",
         "mdr": "Pas de certificat MDR UE — marquage CE",
         "ce": "Marquage CE",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme"
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme"
       }
     },
     "visuals": {
@@ -1204,63 +1191,6 @@
       "titleForBrands": "Options de personnalisation pour les marques",
       "description": "Cet appareil peut être entièrement personnalisé pour correspondre à votre marque, des ajustements de design à l'emballage et à l'accompagnement réglementaire.",
       "ctaExplore": "Découvrir les solutions personnalisées"
-    }
-  },
-  "productsPage": {
-    "breadcrumb": {
-      "products": "Produits"
-    },
-    "hero": {
-      "title": "Appareils IPL professionnels",
-      "description": "Découvrez notre gamme complète d'appareils IPL d'épilation personnalisables. Du refroidissement saphir premium au contrôle par application intelligente, trouvez la solution parfaite pour votre marque.",
-      "cta": "Demander des échantillons"
-    },
-    "keyFeatures": {
-      "fda": {
-        "title": "Certifié FDA et CE",
-        "description": ""
-      },
-      "technology": {
-        "title": "Technologie IPL avancée",
-        "description": ""
-      },
-      "customizable": {
-        "title": "Entièrement personnalisable",
-        "description": ""
-      },
-      "manufacturing": {
-        "title": "Fabrication professionnelle",
-        "description": ""
-      }
-    },
-    "categories": {
-      "title": "Catégories de produits",
-      "description": "Choisissez parmi nos gammes de produits sélectionnées, conçues pour différents segments de marché et besoins des utilisateurs.",
-      "premium": {
-        "name": "Série Premium",
-        "description": "Appareils haut de gamme dotés de fonctionnalités avancées"
-      },
-      "smart": {
-        "name": "Série Smart",
-        "description": "Appareils connectés à une application avec contrôle intelligent"
-      },
-      "essential": {
-        "name": "Série Essential",
-        "description": "Fonctionnalités essentielles à un prix compétitif"
-      },
-      "count": "{count} produits disponibles"
-    },
-    "list": {
-      "title": "Tous les produits",
-      "countText": "{count} appareils IPL personnalisables"
-    },
-    "controls": {
-      "filter": "Filtrer"
-    },
-    "cta": {
-      "title": "Prêt à lancer votre marque IPL ?",
-      "description": "Discutez avec nos experts de vos besoins et obtenez un devis personnalisé.",
-      "button": "Contactez-nous"
     }
   },
   "languageSwitcher": {
@@ -1550,7 +1480,8 @@
       "paragraph": "Nos filtres sont conçus et fabriqués pour répondre aux normes mondiales de sécurité et de performance :",
       "items": {
         "ce": "Marquage CE pour le marché européen",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme",
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme",
         "fda": "Accompagnement pour l'autorisation FDA",
         "iec60601": "Sécurité électrique IEC 60601",
         "mdr": "Processus de conformité MDR"
@@ -1730,7 +1661,8 @@
       "paragraph": "Conçue pour répondre aux normes mondiales de sécurité et de performance :",
       "items": {
         "ce": "Marquage CE",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme",
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme",
         "fda": "Accompagnement pour l'autorisation FDA",
         "iec60601": "IEC 60601",
         "mdr": "Conformité MDR"
@@ -2778,7 +2710,7 @@
             "description": "Des systèmes complets de contrôle qualité garantissant que les produits répondent aux normes internationales.",
             "details": [
               "Homologation FDA",
-              "Certification CE",
+              "Marquage CE",
               "Normes ISO",
               "Tests de sécurité"
             ]
@@ -3135,7 +3067,7 @@
             "title": "Assurance qualité",
             "description": "Des systèmes complets de contrôle qualité garantissant que chaque produit répond aux normes et réglementations internationales.",
             "features": [
-              "Certification ISO 13485",
+              "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
               "Processus d'homologation FDA",
               "Conformité au marquage CE",
               "Test de 100 % des produits"
@@ -3223,12 +3155,6 @@
         "scopeLabel": "Périmètre :",
         "items": [
           {
-            "standard": "ISO 13485",
-            "title": "Gestion de la qualité des dispositifs médicaux",
-            "description": "Un système complet de gestion de la qualité spécifiquement conçu pour la fabrication de dispositifs médicaux.",
-            "scope": "Conception, développement, production et surveillance après commercialisation"
-          },
-          {
             "standard": "FDA 510(k)",
             "title": "Processus d'homologation FDA",
             "description": "Voie réglementaire pour les dispositifs médicaux substantiellement équivalents à des dispositifs déjà légalement commercialisés.",
@@ -3237,7 +3163,7 @@
           {
             "standard": "Marquage CE",
             "title": "Conformité européenne",
-            "description": "Une certification attestant de la conformité aux normes de santé, de sécurité et de protection de l'environnement.",
+            "description": "Marquage attestant de la conformité aux normes de santé, de sécurité et de protection de l'environnement.",
             "scope": "Accès au marché de l'Espace économique européen"
           },
           {
@@ -4131,7 +4057,7 @@
       "certStatus": {
         "title": "Statut de certification, à la date du 25 décembre 2026",
         "item1": "FDA 510(k) K222537 — autorisation accordée en 2022 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi. Pas tous les modèles : SKN003PRO est hors du périmètre de cette autorisation.",
-        "item2": "ISO 13485 et MDSAP — certification du système de management de la qualité des dispositifs médicaux et le Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés.",
+        "item2": "ISO 13485 et MDSAP — certification du système de management de la qualité des dispositifs médicaux et le Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés. ISO 13485 et MDSAP ne sont pas détenues actuellement : les deux ont expiré le 2026-04-03 après le déménagement de l'usine ; la recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
         "item3": "EU MDR — pas encore de certificat en propre. Nous sommes en voie d'obtenir la certification MDR et pouvons accompagner la documentation technique que votre organisme notifié demandera."
       },
       "supplyChain": {
@@ -4153,7 +4079,7 @@
         "headquartersLabel": "Siège social :",
         "headquartersValue": "Shenzhen, Chine.",
         "certificationsLabel": "Certifications :",
-        "certificationsValue": "FDA 510(k) K222537 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi ; marquage CE pour les plateformes CE ; rapports photobiologiques IEC 62471 par plateforme. ISO 13485 et MDSAP.",
+        "certificationsValue": "FDA 510(k) K222537 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi ; marquage CE pour les plateformes CE ; rapports photobiologiques IEC 62471 par plateforme. ISO 13485 et MDSAP ne sont pas détenues actuellement : les deux ont expiré le 2026-04-03 après le déménagement de l'usine ; la recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
         "whatDoesLabel": "Ce que fait iShine :",
         "whatDoesValue": "S'associe à des distributeurs internationaux, des marques de beauté et des professionnels de l'approvisionnement pour concevoir, certifier, produire et livrer des épilateurs à lumière pulsée de marque privée. Intervient à la fois comme fabricant OEM (fabrication selon cahier des charges) et ODM (conception et fabrication).",
         "keyPartnersLabel": "Partenaires clés :",
@@ -4286,7 +4212,7 @@
         },
         "card4": {
           "title": "Normes internationales",
-          "description": "Produits avec autorisation FDA et certifiés CE, conformes aux normes internationales."
+          "description": "Produits avec autorisation FDA et marqués CE, conformes aux normes internationales."
         }
       }
     },
@@ -4358,7 +4284,7 @@
       "certificationsTitle": "Certifications",
       "certificationsParagraph": "Notre système de management de la qualité s'appuie sur des certifications clés :",
       "qcCerts": [
-        "Certification CE pour les marchés européens",
+        "Marquage CE pour les marchés européens",
         "Homologation FDA pour l'accès au marché américain",
         "Pas de certificat MDR ; aucune demande auprès d'un organisme notifié"
       ],
@@ -4467,7 +4393,7 @@
       ],
       "certificationsTitle": "Certifications",
       "certifications": [
-        "Certification CE pour les marchés européens",
+        "Marquage CE pour les marchés européens",
         "Homologation FDA pour l'accès au marché américain",
         "Pas de certificat MDR ; aucune demande auprès d'un organisme notifié"
       ],
@@ -5814,7 +5740,7 @@
         "lumi2": "Ciblage de précision, analyse de la peau en temps réel avec connectivité par application",
         "lumi": "Contrôle intelligent par application, design moderne, praticité au quotidien",
         "venus": "Refroidissement indolore, zones sensibles, utilisateurs privilégiant le confort",
-        "eirene": "Peau hypersensible, filtre anti-UV, montée en puissance progressive",
+        "eirene": "IPL à usage domestique sur batterie, filtre anti-UV renforcé, cas de développement interne",
         "wooden": "Esthétique premium, déballage de luxe, image de marque haut de gamme",
         "hebe": "Intensité automatique, verrouillage de sécurité, refroidissement par contact au froid",
         "hestia": "Suivi par application, planification des séances, utilisateurs orientés données",
@@ -7084,34 +7010,6 @@
         "ariaPrev": "Cartes précédentes",
         "ariaNext": "Cartes suivantes"
       },
-      "quality": {
-        "label": "Assurance qualité",
-        "heading": "Certifications mondiales pour une fabrication de confiance",
-        "desc": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de satisfaire aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
-        "item1": {
-          "title": "Appareils avec autorisation FDA",
-          "desc": "Accompagnement complet pour le processus d'autorisation FDA et la documentation de conformité en continu."
-        },
-        "item2": {
-          "title": "Marquage CE",
-          "desc": "Conformité au marché européen pour une distribution sans accroc dans les États membres de l'UE."
-        },
-        "item3": {
-          "title": "ISO 13485",
-          "desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante."
-        },
-        "item4": {
-          "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés."
-        },
-        "cta": "En savoir plus sur le processus qualité",
-        "certified": "Certifié",
-        "compliant": "Conforme",
-        "badgeFdaCleared": "Autorisé FDA",
-        "badgeCeMarked": "Marquage CE",
-        "badgeIso": "ISO 13485",
-        "badgeMdsap": "MDSAP"
-      },
       "expertise": {
         "label": "Capacités de fabrication",
         "heading": "Fabricant intégré d'appareils IPL à Shenzhen",
@@ -8306,8 +8204,8 @@
     },
     "quality": {
       "smallTitle": "Assurance qualité",
-      "heading": "Certifications mondiales pour une fabrication de confiance",
-      "description": "Chaque appareil est soumis à des tests rigoureux et à des processus de contrôle qualité afin de répondre aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
+      "heading": "Périmètre des certifications et statut actuel pour une fabrication de confiance",
+      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Chacune des certifications ci-dessous est indiquée avec son statut actuel, y compris celles que nous ne détenons pas actuellement.",
       "items": {
         "fdaCleared": {
           "title": "Appareils avec autorisation FDA",
@@ -8319,11 +8217,11 @@
         },
         "iso13485": {
           "title": "ISO 13485",
-          "desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante."
+          "desc": "Pas détenues actuellement : ISO 13485 a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie."
         },
         "mdsap": {
           "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés."
+          "desc": "Pas détenues actuellement : MDSAP a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie."
         }
       },
       "cta": "En savoir plus sur le processus qualité",
@@ -8331,6 +8229,7 @@
         "certified": "Certifié",
         "fdaCleared": "Autorisé FDA",
         "ceMarked": "Marqué CE",
+        "notHeld": "Pas détenues actuellement",
         "iso13485": "ISO 13485",
         "compliant": "Conforme",
         "mdsap": "MDSAP"
@@ -9629,15 +9528,15 @@
     "eirene": {
       "name": "Eirene IPL",
       "meta": {
-        "title": "Épilateur IPL pour peau hypersensible | Eirene",
-        "description": "Eirene ajoute un filtrage UV renforcé pour la peau hypersensible, avec un accompagnement OEM/ODM pour les propriétaires de marque."
+        "title": "Épilateur IPL à usage domestique sur batterie | Eirene",
+        "description": "Eirene est l'appareil IPL à usage domestique sur batterie d'iShine, développé en interne comme un premier cas de développement interne d'IPL sur batterie, avec un filtre anti-UV renforcé et un profil d'énergie doux de 5-7 J/cm²."
       },
-      "tagline": "Soin doux pour peaux sensibles",
-      "description": "L'appareil Eirene IPL est spécialement conçu pour les peaux hypersensibles, avec un profil d'énergie doux et une protection UV renforcée.",
+      "tagline": "IPL à usage domestique sur batterie — cas de développement interne iShine",
+      "description": "Eirene est l'appareil IPL à usage domestique sur batterie d'iShine, développé en interne comme un premier cas de développement interne d'IPL sur batterie. Il associe un filtre anti-UV renforcé à un profil d'énergie doux de 5-7 J/cm² sur une plage de longueur d'onde de 570-1200 nm, et il est ouvert aux programmes OEM/ODM.",
       "specs": {
         "type": {
           "label": "Type",
-          "value": "Peau hypersensible"
+          "value": "Appareil IPL à usage domestique sur batterie"
         },
         "cooling": {
           "label": "Refroidissement",
@@ -9669,9 +9568,9 @@
         }
       },
       "features": {
-        "hypersensitiveSkinFocus": {
-          "title": "Conçu pour les peaux hypersensibles",
-          "description": "Spécialement conçu pour les peaux réactives ou sensibles, avec une montée progressive de l'intensité pour un confort optimal."
+        "batteryPoweredDesign": {
+          "title": "Conception d'un IPL à usage domestique sur batterie",
+          "description": "Architecture d'IPL à usage domestique sur batterie, développée en interne par iShine comme un premier cas de développement interne d'IPL sur batterie."
         },
         "enhancedUvProtection": {
           "title": "Protection UV renforcée",
