@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getLocalizedPath } from '../lib/breadcrumbs';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import CountryHint from '../components/CountryHint.astro';
 import SeoHead from '../components/SeoHead.astro';
 import BlogRecommendations from '../components/BlogRecommendations.astro';
 import BeforeAfterResults from '../components/BeforeAfterResults.astro';
@@ -975,6 +976,7 @@ a{text-decoration:none;color:inherit}
   <div class="mobile-menu-cta">
     <a class="btn-cta" href={loc("/contact")}>{t(locale, 'homepage.nav.getInTouch')} <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 4H12V10.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
+  <CountryHint lang={locale} />
   <LanguageSwitcher lang={locale} variant="mobile" />
 </div>
 
