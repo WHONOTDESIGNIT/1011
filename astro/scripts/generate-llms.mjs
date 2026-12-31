@@ -108,6 +108,7 @@ section('Machine Interfaces & Full-Text Sources', [
   item('ARD catalog (ard.json)', `${ORIGIN}/.well-known/ard.json`, 'ARD 1.0 agent resource catalog pointing to the MCP Server Card'),
   item('AI Catalog (ai-catalog.json)', `${ORIGIN}/.well-known/ai-catalog.json`, 'same ARD manifest served at the AI Catalog well-known path'),
   item('MCP Server Card', `${ORIGIN}/.well-known/mcp/server-card.json`, 'SEP-2127 server card (experimental extension) with remote streamable-http endpoint and version'),
+  item('MCP registry server.json', `${ORIGIN}/.well-known/mcp/server.json`, 'official MCP Server JSON (schema 2025-12-11) for the same streamable-http endpoint, used for MCP Registry publication'),
   item('MCP HTTP OpenAPI specification', `${ORIGIN}/.well-known/mcp-openapi.json`, 'OpenAPI 3.1 description of the JSON-RPC MCP endpoint used by agents.json'),
   item('agents.json (Wildcard OpenAPI-flow wrapper)', `${ORIGIN}/.well-known/agents.json`, 'Wildcard v0.1.0 flow wrapper around MCP HTTP calls, including consented pricing-key application and status-check flows; live MCP tools/list is authoritative'),
   item('Live iShine MCP endpoint (JSON-RPC over HTTP)', MCP_ENDPOINT, 'verified MCP streamable-http endpoint; run initialize and tools/list before calling; respect anonymous rate limits (avoid bursts above 8 calls per 5 seconds)'),

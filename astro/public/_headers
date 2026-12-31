@@ -29,6 +29,16 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
 
+/.well-known/mcp/server.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 /*
   Link: </.well-known/ard.json>; rel="ard"
   Link: </.well-known/ai-catalog.json>; rel="ai-catalog"

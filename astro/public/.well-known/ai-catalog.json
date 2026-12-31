@@ -12,7 +12,7 @@
       "type": "application/mcp-server-card+json",
       "url": "https://iplmanufacturer.com/.well-known/mcp/server-card.json",
       "displayName": "iShine B2B Manufacturing & Product Contract MCP",
-      "description": "Official MCP server (v0.2.0, 13 tools) for iShine OEM/ODM IPL and LED sourcing. 8 public read-only tools return catalog specs, MOQ/printing rules, RSP guidance (never factory price), order/return/warranty terms, certification scope, pricing-key instructions and the Tier 3 project guide. submit_pricing_application is a public side-effecting intake tool (writes persistent lead records and emails owner Maurice; explicit buyer consent required), check_application_status checks status with application_id + claim_token, get_factory_pricing requires a pricing API key in an HTTP header, and 2 key-protected write tools (submit_custom_project_brief, submit_mockup_revision) require an active pricing key header plus explicit buyer instruction and email the iShine team.",
+      "description": "Official MCP server (v0.2.0, 14 tools) for iShine OEM/ODM IPL and LED sourcing. 9 public read-only tools return catalog specs, MOQ/printing rules, RSP guidance (never factory price), order/return/warranty terms, certification scope, pricing-key instructions and the Tier 3 project guide. submit_pricing_application is a public side-effecting intake tool (writes persistent lead records and emails owner Maurice; explicit buyer consent required), check_application_status checks status with application_id + claim_token, get_factory_pricing requires a pricing API key in an HTTP header, and 2 key-protected write tools (submit_custom_project_brief, submit_mockup_revision) require an active pricing key header plus explicit buyer instruction and email the iShine team.",
       "version": "0.2.0",
       "capabilities": [
         "list_products",
@@ -27,6 +27,7 @@
         "get_custom_project_guide",
         "submit_custom_project_brief",
         "submit_mockup_revision",
+        "submit_agent_feedback",
         "get_factory_pricing"
       ],
       "representativeQueries": [
@@ -56,7 +57,7 @@
         "serverCardUrl": "https://iplmanufacturer.com/.well-known/mcp/server-card.json",
         "llmsTxt": "https://iplmanufacturer.com/llms.txt",
         "llmsFullTxt": "https://iplmanufacturer.com/llms-full.txt",
-        "publicReadOnlyToolCount": 8,
+        "publicReadOnlyToolCount": 9,
         "publicIntakeWriteToolCount": 1,
         "publicStatusToolCount": 1,
         "protectedPricingToolCount": 1,
@@ -64,7 +65,7 @@
         "pricingKeyHeaderOnly": true,
         "factoryPricesInPublicTools": false,
         "leadIntakePersistsRecords": true,
-        "contractSyncedAt": "2026-12-29T05:42:34.669Z"
+        "contractSyncedAt": "2026-12-31T00:35:35.286Z"
       }
     }
   ]

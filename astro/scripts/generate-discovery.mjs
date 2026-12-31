@@ -5,6 +5,8 @@
  * 产物（写入 public/.well-known/，由 Astro 原样复制到 dist）：
  *  - ard.json 与 ai-catalog.json：同一份 ARD 1.0 ArdManifest（消费端按 §5.1 两个路径都会抓）
  *  - mcp/server-card.json：SEP-2127 MCP Server Card（Experimental，只声明身份、版本、remote 与 transport）
+ *  - mcp/server.json：官方 MCP Registry 的 ServerJSON（schema 2025-12-11），与 Server Card 同名同版本同 remote，
+ *    供向官方 Registry 发布使用。其 $schema URI 与 Server Card 的 v1 URI 不同，两者并存互不替代（SEP-2127 card 保持 v1）。
  *  - mcp-openapi.json：只描述真实存在的 HTTP 操作（Server Card GET、MCP JSON-RPC POST）
  *  - agents.json：Wildcard agents-json v0.1.0 OpenAPI-flow 兼容包装；MCP 实时工具以 tools/list 为准
  *
@@ -56,6 +58,19 @@ const serverCard = {
   ],
 };
 if (serverCard.description.length > 100) throw new Error('Server Card description exceeds 100 characters');
+
+// 官方 MCP Registry 的 ServerJSON（schema 2025-12-11）。Registry 的 validate 端点拒收 Server Card 的 v1 $schema URI，
+// 因此 Registry 载荷单独成文件：同名同版本同 remote，仅 $schema URI 不同。
+const serverJson = {
+  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+  name: serverCard.name,
+  title: serverCard.title,
+  version: serverCard.version,
+  description: serverCard.description,
+  websiteUrl: serverCard.websiteUrl,
+  icons: [{ src: `${ORIGIN}/images/logos/ishine-logo.webp`, mimeType: 'image/webp' }],
+  remotes: serverCard.remotes,
+};
 
 const ardManifest = {
   specVersion: '1.0',
@@ -415,6 +430,7 @@ const aiCatalogBody = writeJson('ai-catalog.json', ardManifest);
 if (ardBody !== aiCatalogBody) throw new Error('ard.json and ai-catalog.json must be byte-identical');
 
 writeJson(join('mcp', 'server-card.json'), serverCard);
+writeJson(join('mcp', 'server.json'), serverJson);
 writeJson('mcp-openapi.json', mcpOpenApi);
 writeJson('agents.json', agentsJson);
 
