@@ -161,3 +161,13 @@
 4. **页脚认证文案可能在语言包里有两处同值键**：teamPage.footer.certInfo 与 develoCore.clone.footer.certLine1 共用同一字符串。改页脚旧认证口径时按字符串值全局定位所有键；替换后跑 check-cert-claim-parity.mjs 与 check-fda-wording.mjs。
 5. **check-llms-specs.mjs 在基线里残留过时型号标签**：遇到「找不到 [label]( 行」先看标签本身是否已退役/过时，按 RUNBOOK 只校准标签映射，不删规格比对断言。
 6. **与 supplier.json 守卫共存**：llms.txt 必须含小写短语 indicative unit-price range、全部 10 种付款方式、3 个主体标识符、中文法定名及 directoryProfiles 全部 URL；同时禁裸 URL，所以付款方式放进 supplier.json 链接后的 note 文本、目录外链单列分节即可双过。
+
+## MCP 目录收录与官方 Registry（2026-12-31 建立）
+
+- **官方 Registry 的 publish 载荷不是 SEP-2127 card**：Registry 的 validate 端点拒收 v1 的 server-card.schema.json（invalid schema URL format），要的是日期版本 URI（如 2025-12-11/server.schema.json）。两种文件并存、各司其职，别互相替换。
+- **仓库守卫钉死 card 的 $schema 时，解法是新增文件而不是改守卫**：check-agent-discovery.mjs 要求 card 的 $schema 必须是 v1 URI。改守卫等于放松 fail-closed；新增一份 Registry 载荷文件才是正解。
+- **域名归属证明有两条通道**：DNS TXT（放根域名，像 SPF，别放 _mcp 选择器）或 HTTP（Registry 抓 https://域名/.well-known/mcp-registry-auth）。DNS 通道不依赖网站上线，HTTP 通道依赖部署 —— 赶时间就选 DNS。
+- **发布密钥私钥不入库**：只把公钥证明记录提交进仓库，私钥放仓库外的机器状态目录；私钥丢了就只能轮换两处证明或换命名空间。
+- **目录的「免费」要实测**：mcp.so 提交是一次性付费 69 美元；Smithery 的 API、账号、CLI 已于 2026-10-31 停用；mcp.directory 会自动发现官方 Registry 的条目，但它的人工提交强制要求 GitHub 仓库 URL。
+- **官网侧快照会落后线上 MCP**：合同快照（agent-contract.json）是离线快照，线上加工具后要跑 sync:agent-contract 再 generate:discovery，否则 ARD 与 llms 里的工具数是旧数。
+

@@ -217,6 +217,7 @@ if (agents) {
 const headersText = existsSync(join(ASTRO, 'public', '_headers')) ? readFileSync(join(ASTRO, 'public', '_headers'), 'utf8') : '';
 for (const needle of [
   '/.well-known/ard.json', 'application/ai-catalog+json', '/.well-known/mcp/server-card.json',
+  '/.well-known/mcp/server.json', '/.well-known/mcp-registry-auth',
   'application/mcp-server-card+json', 'Access-Control-Allow-Origin: *', 'rel="ard"', 'rel="ai-catalog"',
 ]) {
   if (!headersText.includes(needle)) problems.push(`public/_headers missing expected rule content: ${needle}`);
@@ -231,7 +232,8 @@ if (!seoHead.includes('rel="ard"') || !seoHead.includes('rel="ai-catalog"')) pro
 if (existsSync(DIST)) {
   for (const rel of [
     '.well-known/ard.json', '.well-known/ai-catalog.json', '.well-known/mcp/server-card.json',
-    '.well-known/mcp-openapi.json', '.well-known/agents.json', '_headers',
+    '.well-known/mcp/server.json', '.well-known/mcp-openapi.json', '.well-known/agents.json',
+    '.well-known/mcp-registry-auth', '_headers',
   ]) {
     if (!existsSync(join(DIST, rel))) problems.push(`dist missing ${rel}`);
   }

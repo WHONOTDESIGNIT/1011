@@ -3,7 +3,7 @@
   "info": {
     "title": "iShine Official MCP JSON-RPC over Streamable HTTP",
     "version": "0.2.0",
-    "description": "Thin OpenAPI description of the actual MCP HTTP transport and static Server Card. JSON-RPC envelope, not per-tool REST routes. Call POST on the MCP endpoint with method \"tools/call\" and params { name, arguments }. 8 public read-only tools require no key and never return factory prices. submit_pricing_application is a side-effecting write tool: it persists an application to lead storage and emails iShine owner Maurice — invoke ONLY after explicit human buyer consent with real data (anonymous limit: 4 new applications per IP per hour). check_application_status requires application_id + claim_token (poll sparingly, e.g. every 6+ hours). get_factory_pricing requires an iShine-issued key in HTTP header Authorization (Bearer) or x-api-key — never in tool arguments. submit_custom_project_brief and submit_mockup_revision are API-key-protected WRITE tools (active pricing key in HTTP header required; they persist PI/project or mockup revision records and email the iShine team — only call on explicit buyer instruction). Anonymous tool calls are rate-limited (burst 8 per 5s, 30 per 60s); respect 429 Retry-After. Max HTTP body 32 KB and single string arg 200 chars."
+    "description": "Thin OpenAPI description of the actual MCP HTTP transport and static Server Card. JSON-RPC envelope, not per-tool REST routes. Call POST on the MCP endpoint with method \"tools/call\" and params { name, arguments }. 9 public read-only tools require no key and never return factory prices. submit_pricing_application is a side-effecting write tool: it persists an application to lead storage and emails iShine owner Maurice — invoke ONLY after explicit human buyer consent with real data (anonymous limit: 4 new applications per IP per hour). check_application_status requires application_id + claim_token (poll sparingly, e.g. every 6+ hours). get_factory_pricing requires an iShine-issued key in HTTP header Authorization (Bearer) or x-api-key — never in tool arguments. submit_custom_project_brief and submit_mockup_revision are API-key-protected WRITE tools (active pricing key in HTTP header required; they persist PI/project or mockup revision records and email the iShine team — only call on explicit buyer instruction). Anonymous tool calls are rate-limited (burst 8 per 5s, 30 per 60s); respect 429 Retry-After. Max HTTP body 32 KB and single string arg 200 chars."
   },
   "servers": [
     {
@@ -120,6 +120,7 @@
                           "get_custom_project_guide",
                           "submit_custom_project_brief",
                           "submit_mockup_revision",
+                          "submit_agent_feedback",
                           "get_factory_pricing"
                         ]
                       },
