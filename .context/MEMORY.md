@@ -161,3 +161,11 @@
 4. **页脚认证文案可能在语言包里有两处同值键**：teamPage.footer.certInfo 与 develoCore.clone.footer.certLine1 共用同一字符串。改页脚旧认证口径时按字符串值全局定位所有键；替换后跑 check-cert-claim-parity.mjs 与 check-fda-wording.mjs。
 5. **check-llms-specs.mjs 在基线里残留过时型号标签**：遇到「找不到 [label]( 行」先看标签本身是否已退役/过时，按 RUNBOOK 只校准标签映射，不删规格比对断言。
 6. **与 supplier.json 守卫共存**：llms.txt 必须含小写短语 indicative unit-price range、全部 10 种付款方式、3 个主体标识符、中文法定名及 directoryProfiles 全部 URL；同时禁裸 URL，所以付款方式放进 supplier.json 链接后的 note 文本、目录外链单列分节即可双过。
+---
+
+## 移动端 UI 与多语言工程教训（2026-12-30）
+
+1. **业主澄清 UI 形态时，先给真实构建的移动端截图 + 坐标证据，再动手**：本轮我先按「国家选择控件（触发行 + 23 国面板）」实现，业主澄清后要的是「一行文案」，两次返工的根因是我用设计图代替了真实构建预览。正确顺序：先把改动做出来 → 用 375px 无头浏览器截真实图 → 把关键元素的 `getBoundingClientRect().top` 一起报出来（「CTA=341 / 文案=403 / 语言栏=450」）→ 再让业主拍板。
+2. **`Intl.DisplayNames.of()` 要求大写区域码**：`LANGUAGE_CONFIG.countryCode` 是小写（CSS 旗面规则用的就是小写），直接把小写传进去会**静默回退成两字母代码**（实测 `us / tr / il`），不报错、构建也绿。国名这类「看起来自动」的本地化，必须在产物里抽查实际输出。本机 Node 是 full ICU（`icu_small=false`），所以不是 ICU 缺失问题。
+3. **国名/语言名不必人工翻译**：`Intl.DisplayNames` 按当前语言返回 CLDR 规范名（de→Vereinigte Staaten、ar→الولايات المتحدة、hi→संयुक्त राज्य），新增多语言控件时国名一律走它，翻译成本从 N×23 降到 0。
+4. **同一份「当前语种」推导链条在仓库里可能有三份拷贝**：本轮发现 LanguageSwitcher、SiteHeader 各内联一份，且 `SiteHeader` 那份用大写 `'/pt-BR'`、`'/pt-PT'` 去匹配实际的小写路由（`pt-br` / `pt-pt`）→ 永远命不中，静默回落成英文。改这类判定前先把三处找齐，抽成共享 helper。
