@@ -175,10 +175,6 @@
         "title": "Solutions sur mesure",
         "description": "Des appareils IPL entièrement personnalisables, adaptés à l'identité de votre marque et aux besoins de votre marché."
       },
-      "certifiedExcellence": {
-        "title": "Excellence certifiée",
-        "description": "Des produits avec autorisation FDA et certifiés CE, avec un accompagnement complet en matière de conformité."
-      },
       "globalPartnership": {
         "title": "Partenariat mondial",
         "description": "La confiance des plus grandes marques du monde entier, notamment Costco, ROSESKINCO et KU-2."
@@ -398,31 +394,20 @@
     },
     "qualitySection": {
       "kicker": "Qualité",
-      "title": "Assurance qualité et certifications internationales",
-      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
+      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Chacune des certifications ci-dessous est indiquée avec son statut actuel, y compris celles que nous ne détenons pas actuellement.",
       "items": [
         {
-          "title": "Appareils homologués FDA",
-          "description": "Accompagnement complet du processus d'homologation FDA et de la conformité continue."
+          "title": "Appareils homologués FDA"
         },
         {
-          "title": "Marquage CE",
-          "description": "Conformité au marché européen pour une distribution sans encombre."
+          "title": "Marquage CE"
         },
         {
-          "title": "ISO 13485",
-          "description": "Certification du système de management de la qualité des dispositifs médicaux."
+          "title": "ISO 13485"
         },
         {
-          "title": "MDSAP",
-          "description": "Medical Device Single Audit Program pour plusieurs marchés."
+          "title": "MDSAP"
         }
-      ],
-      "stats": [
-        "Couverture des tests à 100 %",
-        "Produits homologués FDA",
-        "Certifié CE",
-        "Rapports IEC 62471"
       ],
       "cta": "Découvrez notre processus qualité"
     },
@@ -753,14 +738,15 @@
     },
     "quality": {
       "kicker": "Conformité mondiale",
-      "heading": "Certifications mondiales pour une fabrication de confiance",
+      "heading": "Périmètre des certifications et statut actuel pour une fabrication de confiance",
       "item1Desc": "Accompagnement complet pour le processus d'autorisation FDA et la documentation de conformité continue.",
       "item2Desc": "Conformité au marché européen pour une distribution fluide dans les États membres de l'UE.",
-      "item3Desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante.",
-      "item4Desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés.",
+      "item3Desc": "Pas détenues actuellement : ISO 13485 a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
+      "item4Desc": "Pas détenues actuellement : MDSAP a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
       "cta": "Découvrez notre processus de conformité",
       "badgeCertified": "Certifié",
       "badgeCeMarked": "Marquage CE",
+      "badgeNotHeld": "Pas détenues actuellement",
       "badgeIso": "ISO 13485",
       "badgeCompliant": "Conforme",
       "badgeMdsap": "MDSAP"
@@ -1081,7 +1067,8 @@
         "iec60601": "Certifié IEC 60601",
         "mdr": "Pas de certificat MDR UE — marquage CE",
         "ce": "Marquage CE",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme"
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme"
       }
     },
     "visuals": {
@@ -1204,63 +1191,6 @@
       "titleForBrands": "Options de personnalisation pour les marques",
       "description": "Cet appareil peut être entièrement personnalisé pour correspondre à votre marque, des ajustements de design à l'emballage et à l'accompagnement réglementaire.",
       "ctaExplore": "Découvrir les solutions personnalisées"
-    }
-  },
-  "productsPage": {
-    "breadcrumb": {
-      "products": "Produits"
-    },
-    "hero": {
-      "title": "Appareils IPL professionnels",
-      "description": "Découvrez notre gamme complète d'appareils IPL d'épilation personnalisables. Du refroidissement saphir premium au contrôle par application intelligente, trouvez la solution parfaite pour votre marque.",
-      "cta": "Demander des échantillons"
-    },
-    "keyFeatures": {
-      "fda": {
-        "title": "Certifié FDA et CE",
-        "description": ""
-      },
-      "technology": {
-        "title": "Technologie IPL avancée",
-        "description": ""
-      },
-      "customizable": {
-        "title": "Entièrement personnalisable",
-        "description": ""
-      },
-      "manufacturing": {
-        "title": "Fabrication professionnelle",
-        "description": ""
-      }
-    },
-    "categories": {
-      "title": "Catégories de produits",
-      "description": "Choisissez parmi nos gammes de produits sélectionnées, conçues pour différents segments de marché et besoins des utilisateurs.",
-      "premium": {
-        "name": "Série Premium",
-        "description": "Appareils haut de gamme dotés de fonctionnalités avancées"
-      },
-      "smart": {
-        "name": "Série Smart",
-        "description": "Appareils connectés à une application avec contrôle intelligent"
-      },
-      "essential": {
-        "name": "Série Essential",
-        "description": "Fonctionnalités essentielles à un prix compétitif"
-      },
-      "count": "{count} produits disponibles"
-    },
-    "list": {
-      "title": "Tous les produits",
-      "countText": "{count} appareils IPL personnalisables"
-    },
-    "controls": {
-      "filter": "Filtrer"
-    },
-    "cta": {
-      "title": "Prêt à lancer votre marque IPL ?",
-      "description": "Discutez avec nos experts de vos besoins et obtenez un devis personnalisé.",
-      "button": "Contactez-nous"
     }
   },
   "languageSwitcher": {
@@ -1550,7 +1480,8 @@
       "paragraph": "Nos filtres sont conçus et fabriqués pour répondre aux normes mondiales de sécurité et de performance :",
       "items": {
         "ce": "Marquage CE pour le marché européen",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme",
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme",
         "fda": "Accompagnement pour l'autorisation FDA",
         "iec60601": "Sécurité électrique IEC 60601",
         "mdr": "Processus de conformité MDR"
@@ -1730,7 +1661,8 @@
       "paragraph": "Conçue pour répondre aux normes mondiales de sécurité et de performance :",
       "items": {
         "ce": "Marquage CE",
-        "iso13485": "Rapport photobiologique IEC 62471 par plateforme",
+        "iso13485": "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
+        "iec62471": "Rapport photobiologique IEC 62471 par plateforme",
         "fda": "Accompagnement pour l'autorisation FDA",
         "iec60601": "IEC 60601",
         "mdr": "Conformité MDR"
@@ -1986,7 +1918,7 @@
       },
       "citable": {
         "heading": "Comment une grande marque entre-t-elle pour la première fois dans la catégorie de l'épilation IPL à domicile ?",
-        "body": "Entrer dans l'épilation IPL à domicile en tant que marque établie est un projet différent de la conception d'un appareil. La catégorie a trois contraintes qui ne se négocient pas et contre lesquelles une marque extérieure à la catégorie se heurte généralement tard : l'appareil agit sur la peau, donc le segment que vous servez détermine la plateforme qui se vend et celle qui génère des retours ; l'allégation de performance est un chiffre mesuré, donc la densité d'énergie à la fenêtre de traitement doit être comparée de la même manière d'un fournisseur à l'autre ; et l'appareil est branché sur secteur et en contact avec la peau, donc chaque marché de lancement apporte ses obligations de prise, de tension, d'étiquetage et d'enregistrement. Une grande marque qui vend déjà des appareils électroménagers ou des produits de soin apporte les deux choses dont ce projet a réellement besoin — un canal de distribution et une organisation de conformité — et devrait consacrer son effort aux six décisions ci-dessous plutôt qu'à réapprendre la mécanique de fabrication. Le MOQ de production est de 500 unités par modèle, avec une commande d'échantillon à partir d'une unité pour évaluer l'appareil et une première commande d'essai à partir de 100 unités étudiée au cas par cas."
+        "body": "Entrer dans l'épilation IPL à domicile en tant que marque établie est un projet différent de la conception d'un appareil. La catégorie a trois contraintes qui ne se négocient pas et contre lesquelles une marque extérieure à la catégorie se heurte généralement tard : l'appareil agit sur la peau, donc le segment que vous servez détermine la plateforme qui se vend et celle qui génère des retours ; l'allégation de performance est un chiffre mesuré, donc la densité d'énergie à la fenêtre de traitement doit être comparée de la même manière d'un fournisseur à l'autre ; et l'appareil est branché sur secteur et en contact avec la peau, donc chaque marché de lancement apporte ses obligations de prise, de tension, d'étiquetage et d'enregistrement. Une grande marque qui vend déjà des appareils électroménagers ou des produits de soin apporte les deux choses dont ce projet a réellement besoin — un canal de distribution et une organisation de conformité — et devrait consacrer son effort aux six décisions ci-dessous plutôt qu'à réapprendre la mécanique de fabrication. Le MOQ de production est de 500 unités par modèle, avec une commande d'échantillon à partir d'une unité pour évaluer l'appareil et des commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) étudiées au cas par cas et faisant l'objet d'un devis séparé selon les conditions d'essai."
       },
       "decisions": {
         "heading": "Six décisions à arrêter avant de choisir une plateforme",
@@ -2469,7 +2401,7 @@
         "items": [
           {
             "question": "Quelles sont les quantités minimales de commande pour la personnalisation du logo et du coffret cadeau ?",
-            "answer": "Le marquage du logo sur l'appareil démarre à 1 unité, l'impression du logo en gros à 500 unités, un coffret cadeau personnalisé à 500 unités et la personnalisation de la couleur du boîtier en gros à 500 unités. Les programmes peuvent ainsi démarrer petit et valider leur positionnement avant de passer à l'échelle.",
+            "answer": "Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités. Les programmes peuvent ainsi démarrer petit et valider leur positionnement avant de passer à l'échelle.",
             "links": [
               "Commencer par un échantillon"
             ]
@@ -2778,7 +2710,7 @@
             "description": "Des systèmes complets de contrôle qualité garantissant que les produits répondent aux normes internationales.",
             "details": [
               "Homologation FDA",
-              "Certification CE",
+              "Marquage CE",
               "Normes ISO",
               "Tests de sécurité"
             ]
@@ -3135,7 +3067,7 @@
             "title": "Assurance qualité",
             "description": "Des systèmes complets de contrôle qualité garantissant que chaque produit répond aux normes et réglementations internationales.",
             "features": [
-              "Certification ISO 13485",
+              "ISO 13485 — pas détenues actuellement (expiré le 2026-04-03 après le déménagement de l'usine)",
               "Processus d'homologation FDA",
               "Conformité au marquage CE",
               "Test de 100 % des produits"
@@ -3223,12 +3155,6 @@
         "scopeLabel": "Périmètre :",
         "items": [
           {
-            "standard": "ISO 13485",
-            "title": "Gestion de la qualité des dispositifs médicaux",
-            "description": "Un système complet de gestion de la qualité spécifiquement conçu pour la fabrication de dispositifs médicaux.",
-            "scope": "Conception, développement, production et surveillance après commercialisation"
-          },
-          {
             "standard": "FDA 510(k)",
             "title": "Processus d'homologation FDA",
             "description": "Voie réglementaire pour les dispositifs médicaux substantiellement équivalents à des dispositifs déjà légalement commercialisés.",
@@ -3237,7 +3163,7 @@
           {
             "standard": "Marquage CE",
             "title": "Conformité européenne",
-            "description": "Une certification attestant de la conformité aux normes de santé, de sécurité et de protection de l'environnement.",
+            "description": "Marquage attestant de la conformité aux normes de santé, de sécurité et de protection de l'environnement.",
             "scope": "Accès au marché de l'Espace économique européen"
           },
           {
@@ -3694,23 +3620,23 @@
     "noMoq": {
       "meta": {
         "title": "Logo et emballage personnalisés dès 1 échantillon | iShine",
-        "description": "Logo et coffret couleur personnalisés pour votre IPL dès 1 échantillon. Personnalisation en série dès 500 unités. Commencez petit, puis passez à l'échelle."
+        "description": "Logo et coffret couleur personnalisés pour votre IPL dès 1 échantillon. La personnalisation en série démarre à 500 unités, et les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être étudiées et font l'objet d'un devis séparé selon les conditions d'essai. Commencez petit, puis passez à l'échelle."
       },
       "hero": {
         "title1": "Logo et emballage personnalisés",
         "title2": "dès votre première commande d’échantillon",
-        "description": "Lancez votre appareil IPL de marque sans vous engager sur de gros stocks. Commencez par un petit lot pilote, apprenez vite, puis passez à l'échelle avec un flux de réapprovisionnement stable.",
+        "description": "Lancez votre appareil IPL de marque sans vous engager sur de gros stocks. Commencez par un petit lot pilote, apprenez vite, puis passez à l'échelle avec un flux de réapprovisionnement stable. La personnalisation en série démarre à 500 unités, et les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être étudiées et font l'objet d'un devis séparé selon les conditions d'essai.",
         "cta1": "Parler à un spécialiste",
         "cta2": "Retour aux services"
       },
       "citable": {
         "heading": "Comment fonctionne le branding personnalisé pour un lancement IPL en marque privée ?",
-        "body": "L'impression du logo et un coffret couleur sont disponibles dès un seul échantillon (1 unité), ce qui vous permet de valider votre canal et votre message avant de vous engager sur un volume. La personnalisation en série démarre à 500 unités. Une configuration pratique axée sur l'échantillon comprend des exigences de branding claires, un contenu d'emballage et de manuel défini, un contrôle stable de la nomenclature et un plan de réapprovisionnement qui garantit des délais prévisibles à mesure que le volume augmente. L'objectif est de réduire le risque de lancement tout en préservant une présentation de marque professionnelle."
+        "body": "L'impression du logo et un coffret couleur sont disponibles dès un seul échantillon (1 unité), ce qui vous permet de valider votre canal et votre message avant de vous engager sur un volume. La personnalisation en série démarre à 500 unités, et les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être étudiées pour une série pilote et font l'objet d'un devis séparé selon les conditions d'essai. Une configuration pratique axée sur l'échantillon comprend des exigences de branding claires, un contenu d'emballage et de manuel défini, un contrôle stable de la nomenclature et un plan de réapprovisionnement qui garantit des délais prévisibles à mesure que le volume augmente. L'objectif est de réduire le risque de lancement tout en préservant une présentation de marque professionnelle."
       },
       "customisation": {
         "eyebrow": "Ce que vous pouvez changer",
         "heading": "Quatre éléments que vous pouvez changer, et voir sur une seule unité",
-        "sub": "Une commande d'échantillon (1 unité) suffit pour mettre votre logo sur l'appareil, votre couleur sur la boîte et votre manuel à l'intérieur. Les séries de production démarrent à 500 unités par modèle, et une première commande d'essai à partir de 100 unités peut être étudiée.",
+        "sub": "Une commande d'échantillon (1 unité) suffit pour mettre votre logo sur l'appareil, votre couleur sur la boîte et votre manuel à l'intérieur. Les séries de production démarrent à 500 unités par modèle, et les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être étudiées et font l'objet d'un devis séparé selon les conditions d'essai.",
         "items": {
           "0": {
             "title": "Impression de logo",
@@ -4130,8 +4056,8 @@
     "overview": {
       "certStatus": {
         "title": "Statut de certification, à la date du 25 décembre 2026",
-        "item1": "FDA 510(k) K222537 — autorisation accordée en 2022 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi. Pas tous les modèles : SKN003PRO est hors du périmètre de cette autorisation.",
-        "item2": "ISO 13485 et MDSAP — certification du système de management de la qualité des dispositifs médicaux et le Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés.",
+        "item1": "FDA 510(k) K222537 — autorisation accordée en 2022 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi. Pas tous les modèles : Helix est hors du périmètre de cette autorisation.",
+        "item2": "ISO 13485 et MDSAP — certification du système de management de la qualité des dispositifs médicaux et le Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés. ISO 13485 et MDSAP ne sont pas détenues actuellement : les deux ont expiré le 2026-04-03 après le déménagement de l'usine ; la recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
         "item3": "EU MDR — pas encore de certificat en propre. Nous sommes en voie d'obtenir la certification MDR et pouvons accompagner la documentation technique que votre organisme notifié demandera."
       },
       "supplyChain": {
@@ -4153,7 +4079,7 @@
         "headquartersLabel": "Siège social :",
         "headquartersValue": "Shenzhen, Chine.",
         "certificationsLabel": "Certifications :",
-        "certificationsValue": "FDA 510(k) K222537 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi ; marquage CE pour les plateformes CE ; rapports photobiologiques IEC 62471 par plateforme. ISO 13485 et MDSAP.",
+        "certificationsValue": "FDA 510(k) K222537 pour SKN001, SKN002, SKN005, SKN006 et le RoseSkinCo Lumi ; marquage CE pour les plateformes CE ; rapports photobiologiques IEC 62471 par plateforme. ISO 13485 et MDSAP ne sont pas détenues actuellement : les deux ont expiré le 2026-04-03 après le déménagement de l'usine ; la recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie.",
         "whatDoesLabel": "Ce que fait iShine :",
         "whatDoesValue": "S'associe à des distributeurs internationaux, des marques de beauté et des professionnels de l'approvisionnement pour concevoir, certifier, produire et livrer des épilateurs à lumière pulsée de marque privée. Intervient à la fois comme fabricant OEM (fabrication selon cahier des charges) et ODM (conception et fabrication).",
         "keyPartnersLabel": "Partenaires clés :",
@@ -4286,7 +4212,7 @@
         },
         "card4": {
           "title": "Normes internationales",
-          "description": "Produits avec autorisation FDA et certifiés CE, conformes aux normes internationales."
+          "description": "Produits avec autorisation FDA et marqués CE, conformes aux normes internationales."
         }
       }
     },
@@ -4358,7 +4284,7 @@
       "certificationsTitle": "Certifications",
       "certificationsParagraph": "Notre système de management de la qualité s'appuie sur des certifications clés :",
       "qcCerts": [
-        "Certification CE pour les marchés européens",
+        "Marquage CE pour les marchés européens",
         "Homologation FDA pour l'accès au marché américain",
         "Pas de certificat MDR ; aucune demande auprès d'un organisme notifié"
       ],
@@ -4467,7 +4393,7 @@
       ],
       "certificationsTitle": "Certifications",
       "certifications": [
-        "Certification CE pour les marchés européens",
+        "Marquage CE pour les marchés européens",
         "Homologation FDA pour l'accès au marché américain",
         "Pas de certificat MDR ; aucune demande auprès d'un organisme notifié"
       ],
@@ -4945,7 +4871,7 @@
             },
             "minimumOrderQuantity": {
               "question": "Quelle est la quantité minimale de commande (MOQ) ?",
-              "answer": "Notre MOQ standard commence à 500 unités pour la plupart des produits. Pour les marques en démarrage ou les programmes pilotes, nous pouvons discuter de commandes d'échantillons, de séries de validation ou d'un plan de lancement par phases en fonction de l'ampleur du projet."
+              "answer": "Notre MOQ standard commence à 500 unités pour la plupart des produits. Une commande d'échantillon (1 unité) est disponible pour évaluer l'appareil, et les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être étudiées au cas par cas et font l'objet d'un devis séparé selon les conditions d'essai — envoyez-nous la plateforme et la quantité que vous avez en tête."
             },
             "customizeDesignAndFeatures": {
               "question": "Pouvez-vous personnaliser la conception et les fonctionnalités de l'appareil ?",
@@ -5093,7 +5019,19 @@
             },
             "productionLeadTime": {
               "question": "Quel est le délai de production typique pour les commandes en gros ?",
-              "answer": "Le délai de production dépend de la taille de la commande, de la nomenclature, de la complexité de l'emballage et du statut de certification. Les séries standard sont souvent plus rapides, tandis que les projets personnalisés nécessitent du temps supplémentaire pour la validation, l'approvisionnement et les approbations."
+              "answer": "Le délai de production est de 25 à 30 jours ouvrés après réception de l'acompte, couvre uniquement la production et dépend de la disponibilité des composants. Les séries standard sont souvent plus rapides, tandis que les projets personnalisés nécessitent du temps supplémentaire pour la validation, l'approvisionnement et les approbations."
+            },
+            "paymentHandlingFees": {
+              "question": "Quels frais de paiement s'appliquent à ma commande ?",
+              "answer": "Tous les frais de traitement du paiement sont à la charge de l'acheteur et sont indiqués séparément sur la facture proforma. Virement bancaire (virement à WorldFirst) : USD 30 par transaction, si bien que le montant total à payer est la valeur des marchandises plus USD 30 — le fret et les droits de douane sont facturés séparément, et les frais de la banque intermédiaire restent également à la charge de l'acheteur. Lien de paiement PayPal : 5% de la valeur des marchandises, si bien que le montant total à payer est la valeur des marchandises × 1.05. Lien de paiement par carte de crédit : 4.5% de la valeur des marchandises, si bien que le montant total à payer est la valeur des marchandises × 1.045. Ce sont les trois seuls taux que nous cotons pour l'acheteur."
+            },
+            "sampleOrderValueCredit": {
+              "question": "La valeur de la commande d'échantillon peut-elle être créditée sur ma prochaine commande en gros ?",
+              "answer": "Oui. Si la valeur des marchandises de la commande d'échantillon ou d'essai est inférieure ou égale à USD 200, la totalité de la valeur des marchandises est créditée sur votre prochaine commande en gros de 1 000 unités ou plus. Si elle est supérieure à USD 200, un montant pouvant aller jusqu'à USD 200 est crédité. Le crédit est appliqué sous forme de déduction sur la valeur des marchandises dans la facture proforma ou la facture de cette prochaine commande unique de 1 000 unités ou plus — il ne s'agit pas d'un remboursement en espèces, il ne peut pas être réparti sur plusieurs commandes plus petites, et il ne peut être utilisé qu'une seule fois. Le seuil de USD 200 porte sur la valeur des marchandises de l'échantillon, hors fret international, taxes et droits de douane, et hors frais de traitement du paiement à la charge de l'acheteur."
+            },
+            "newYearHoliday2027": {
+              "question": "Les fêtes du Nouvel An chinois 2027 affecteront-elles ma commande ?",
+              "answer": "Les vacances de l'usine s'étendent du 20 janvier 2027 au 10 février 2027 inclus (heure de Chine, UTC+8). Pendant cette période, l'impression de logo, la personnalisation des coffrets cadeaux et les commandes de production en masse sont en pause, et les trois reprennent à partir du 2027-02-11. Les commandes d'échantillon ne sont pas affectées : le personnel d'astreinte reste en poste, le traitement des échantillons prend 1-2 jours et le transport de la marchandise 7-15 jours, si bien que les échantillons continuent d'être expédiés normalement. Si vous avez besoin de logos imprimés sur mesure ou de coffrets cadeaux personnalisés, planifiez leur production après le 2027-02-11."
             },
             "customizePackagingManuals": {
               "question": "Pouvez-vous personnaliser l'emballage, les manuels et les accessoires ?",
@@ -5495,7 +5433,7 @@
           },
           "2": {
             "title": "Un MOQ praticable",
-            "body": "Marquage du logo à partir de 1 unité, impression du logo en gros à partir de 20 unités, coffret cadeau personnalisé à partir de 100 unités et couleur du boîtier personnalisée en gros à partir de 50 — vous pouvez donc lancer une série pilote sous votre marque et monter en échelle sans surcharger votre stock dès la première commande."
+            "body": "Les commandes démarrent à 500 unités, les commandes d'essai plus petites (par exemple 1–99, 100–300 ou 301–499 unités) font l'objet d'un devis séparé selon les conditions d'essai — vous pouvez donc lancer une série pilote sous votre marque et monter en échelle sans surcharger votre stock dès la première commande."
           },
           "3": {
             "title": "OEM / marque privée",
@@ -5531,7 +5469,7 @@
         "badges": {
           "0": {
             "title": "EN 60335-1 + 2-23",
-            "body": "Dossier de sécurité basse tension pour les plateformes CE et UKCA : SKN002 Lumi, SKN003 Pro, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
+            "body": "Dossier de sécurité basse tension pour les plateformes CE et UKCA : SKN002 Lumi, Helix, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
           },
           "1": {
             "title": "ISO 10993-1/-5",
@@ -5686,7 +5624,7 @@
         "items": {
           "0": {
             "q": "Puis-je lancer ma propre marque à partir d'une seule unité ?",
-            "a": "Oui — le marquage du logo sur l'appareil démarre à 1 unité, l'impression du logo en gros à 500 unités, un coffret cadeau personnalisé à 500 unités et la personnalisation de la couleur du boîtier en gros à 500 unités. Vous validez donc l'échantillon avant de vous engager sur un volume."
+            "a": "Oui — Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités. Vous validez donc l'échantillon avant de vous engager sur un volume."
           },
           "1": {
             "q": "En combien de temps puis-je mettre sur le marché un appareil en marque privée ?",
@@ -5814,7 +5752,7 @@
         "lumi2": "Ciblage de précision, analyse de la peau en temps réel avec connectivité par application",
         "lumi": "Contrôle intelligent par application, design moderne, praticité au quotidien",
         "venus": "Refroidissement indolore, zones sensibles, utilisateurs privilégiant le confort",
-        "eirene": "Peau hypersensible, filtre anti-UV, montée en puissance progressive",
+        "eirene": "IPL à usage domestique sur batterie, filtre anti-UV renforcé, cas de développement interne",
         "wooden": "Esthétique premium, déballage de luxe, image de marque haut de gamme",
         "hebe": "Intensité automatique, verrouillage de sécurité, refroidissement par contact au froid",
         "hestia": "Suivi par application, planification des séances, utilisateurs orientés données",
@@ -6180,7 +6118,7 @@
           },
           {
             "title": "Séries pilotes à faible MOQ",
-            "description": "Marquage du logo à partir de 1 unité, impression du logo en volume à partir de 20 unités et coffret cadeau personnalisé à partir de 100 unités, pour tester le marché avant une production à grande échelle."
+            "description": "Les commandes démarrent à 500 unités, avec une première commande d'essai dans le palier de 100–300 unités pour tester le marché avant une production à grande échelle."
           },
           {
             "title": "Expédition mondiale",
@@ -6305,7 +6243,7 @@
           },
           {
             "title": "Séries pilotes à faible MOQ",
-            "description": "Marquage du logo à partir de 1 unité, impression du logo en volume à partir de 20 unités, coffret cadeau personnalisé à partir de 100 unités — tester le marché avant une production à grande échelle."
+            "description": "Les commandes démarrent à 500 unités, avec une première commande d'essai dans le palier de 100–300 unités — tester le marché avant une production à grande échelle."
           },
           {
             "title": "Réseau d'expédition mondial",
@@ -6955,7 +6893,7 @@
         },
         "item2": {
           "question": "Quelles sont vos quantités minimales de commande ?",
-          "answer": "Le marquage du logo sur l'appareil démarre à 1 unité, l'impression du logo en gros à 500 unités, un coffret cadeau personnalisé à 500 unités et la personnalisation de la couleur du boîtier en gros à 500 unités. Cela vous permet de tester le marché en premier et limite le risque de stock initial."
+          "answer": "Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités. Cela vous permet de tester le marché en premier et limite le risque de stock initial."
         },
         "item3": {
           "question": "Combien de temps faut-il pour recevoir un échantillon ?",
@@ -7083,34 +7021,6 @@
         },
         "ariaPrev": "Cartes précédentes",
         "ariaNext": "Cartes suivantes"
-      },
-      "quality": {
-        "label": "Assurance qualité",
-        "heading": "Certifications mondiales pour une fabrication de confiance",
-        "desc": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de satisfaire aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
-        "item1": {
-          "title": "Appareils avec autorisation FDA",
-          "desc": "Accompagnement complet pour le processus d'autorisation FDA et la documentation de conformité en continu."
-        },
-        "item2": {
-          "title": "Marquage CE",
-          "desc": "Conformité au marché européen pour une distribution sans accroc dans les États membres de l'UE."
-        },
-        "item3": {
-          "title": "ISO 13485",
-          "desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante."
-        },
-        "item4": {
-          "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés."
-        },
-        "cta": "En savoir plus sur le processus qualité",
-        "certified": "Certifié",
-        "compliant": "Conforme",
-        "badgeFdaCleared": "Autorisé FDA",
-        "badgeCeMarked": "Marquage CE",
-        "badgeIso": "ISO 13485",
-        "badgeMdsap": "MDSAP"
       },
       "expertise": {
         "label": "Capacités de fabrication",
@@ -8306,8 +8216,8 @@
     },
     "quality": {
       "smallTitle": "Assurance qualité",
-      "heading": "Certifications mondiales pour une fabrication de confiance",
-      "description": "Chaque appareil est soumis à des tests rigoureux et à des processus de contrôle qualité afin de répondre aux normes internationales les plus élevées. Nos certifications ouvrent les portes des marchés mondiaux.",
+      "heading": "Périmètre des certifications et statut actuel pour une fabrication de confiance",
+      "description": "Chaque appareil est soumis à des processus rigoureux de test et de contrôle qualité afin de répondre aux normes internationales les plus élevées. Chacune des certifications ci-dessous est indiquée avec son statut actuel, y compris celles que nous ne détenons pas actuellement.",
       "items": {
         "fdaCleared": {
           "title": "Appareils avec autorisation FDA",
@@ -8319,11 +8229,11 @@
         },
         "iso13485": {
           "title": "ISO 13485",
-          "desc": "Certification du système de management de la qualité des dispositifs médicaux pour une qualité de fabrication constante."
+          "desc": "Pas détenues actuellement : ISO 13485 a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie."
         },
         "mdsap": {
           "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pour l'acceptation réglementaire sur plusieurs marchés."
+          "desc": "Pas détenues actuellement : MDSAP a expiré le 2026-04-03 après le déménagement de l'usine. La recertification débutera sur le nouveau site après la fin du transfert du personnel, sans date garantie."
         }
       },
       "cta": "En savoir plus sur le processus qualité",
@@ -8331,6 +8241,7 @@
         "certified": "Certifié",
         "fdaCleared": "Autorisé FDA",
         "ceMarked": "Marqué CE",
+        "notHeld": "Pas détenues actuellement",
         "iso13485": "ISO 13485",
         "compliant": "Conforme",
         "mdsap": "MDSAP"
@@ -9629,15 +9540,15 @@
     "eirene": {
       "name": "Eirene IPL",
       "meta": {
-        "title": "Épilateur IPL pour peau hypersensible | Eirene",
-        "description": "Eirene ajoute un filtrage UV renforcé pour la peau hypersensible, avec un accompagnement OEM/ODM pour les propriétaires de marque."
+        "title": "Épilateur IPL à usage domestique sur batterie | Eirene",
+        "description": "Eirene est l'appareil IPL à usage domestique sur batterie d'iShine, développé en interne comme un premier cas de développement interne d'IPL sur batterie, avec un filtre anti-UV renforcé et un profil d'énergie doux de 5-7 J/cm²."
       },
-      "tagline": "Soin doux pour peaux sensibles",
-      "description": "L'appareil Eirene IPL est spécialement conçu pour les peaux hypersensibles, avec un profil d'énergie doux et une protection UV renforcée.",
+      "tagline": "IPL à usage domestique sur batterie — cas de développement interne iShine",
+      "description": "Eirene est l'appareil IPL à usage domestique sur batterie d'iShine, développé en interne comme un premier cas de développement interne d'IPL sur batterie. Il associe un filtre anti-UV renforcé à un profil d'énergie doux de 5-7 J/cm² sur une plage de longueur d'onde de 570-1200 nm, et il est ouvert aux programmes OEM/ODM.",
       "specs": {
         "type": {
           "label": "Type",
-          "value": "Peau hypersensible"
+          "value": "Appareil IPL à usage domestique sur batterie"
         },
         "cooling": {
           "label": "Refroidissement",
@@ -9669,9 +9580,9 @@
         }
       },
       "features": {
-        "hypersensitiveSkinFocus": {
-          "title": "Conçu pour les peaux hypersensibles",
-          "description": "Spécialement conçu pour les peaux réactives ou sensibles, avec une montée progressive de l'intensité pour un confort optimal."
+        "batteryPoweredDesign": {
+          "title": "Conception d'un IPL à usage domestique sur batterie",
+          "description": "Architecture d'IPL à usage domestique sur batterie, développée en interne par iShine comme un premier cas de développement interne d'IPL sur batterie."
         },
         "enhancedUvProtection": {
           "title": "Protection UV renforcée",
@@ -10082,7 +9993,7 @@
           },
           {
             "question": "Pouvons-nous commencer par une petite commande pilote ?",
-            "answer": "Oui. Marquage du logo sur l'appareil à partir de 1 unité, impression du logo en volume à partir de 500 unités, coffret cadeau personnalisé à partir de 500 unités et personnalisation de la couleur du boîtier en volume à partir de 500 unités. Commencez par un échantillon, puis passez à plus grande échelle.",
+            "answer": "Oui. Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités. Commencez par un échantillon, puis passez à plus grande échelle.",
             "links": [
               "Commencer par un échantillon"
             ]
@@ -10104,7 +10015,7 @@
           },
           {
             "question": "Pouvons-nous commercialiser en marque privée une plateforme d'épilateur à lumière pulsée existante ?",
-            "answer": "Oui — chaque plateforme prend en charge l'impression du logo, les manuels personnalisés et les encarts de boîte. Marquage du logo sur l'appareil à partir de 1 unité, impression du logo en volume à partir de 500 unités, coffret cadeau personnalisé à partir de 500 unités et personnalisation de la couleur du boîtier en volume à partir de 500 unités. Commencez par un échantillon, puis passez à plus grande échelle.",
+            "answer": "Oui — chaque plateforme prend en charge l'impression du logo, les manuels personnalisés et les encarts de boîte. Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités. Commencez par un échantillon, puis passez à plus grande échelle.",
             "links": [
               "Commencer par un échantillon"
             ]
@@ -10260,7 +10171,7 @@
         "facts": [
           {
             "title": "Échantillons à partir de 1 unité",
-            "body": "Marquage du logo sur l'appareil à partir de 1 unité, impression du logo en volume à partir de 500 unités, coffret cadeau personnalisé à partir de 500 unités et personnalisation de la couleur du boîtier en volume à partir de 500 unités."
+            "body": "Les échantillons commencent à 1 unité, et un coffret cadeau personnalisé peut être produit pour cette unité d'échantillon afin que vous voyiez le vrai produit. Les commandes d'essai pour tester le marché (par exemple 1–99, 100–300 ou 301–499 unités) peuvent être prises en charge à un seuil de quantité de commande plus bas et font l'objet d'un devis séparé selon les conditions d'essai, avec une impression numérique sur le fourreau du coffret cadeau ; l'impression du logo en gros, les coffrets cadeaux de production et la personnalisation de la couleur du boîtier démarrent à 500 unités."
           },
           {
             "title": "Tarification directe usine",
@@ -10421,7 +10332,7 @@
         },
         "finish": {
           "label": "Finition",
-          "value": "Coque blanche avec liseré doré"
+          "value": "Disponible en noir ou blanc"
         },
         "headstrap": {
           "label": "Fixation sur la tête",
@@ -10456,9 +10367,7 @@
       },
       "priceNote": "Les prix unitaires sont EXW, en USD par unité, pour les quantités indiquées. Impression de logo, manuels personnalisés et emballage de vente sont devisés séparément - contactez-nous pour un devis complet.",
       "badge": "4 longueurs d'onde",
-      "colors": [
-        "Blanc / Or"
-      ]
+      "colors": ["Noir","Blanc"]
     },
     "led-therapy-mask-002a": {
       "name": "Masque de photothérapie LED 002A",

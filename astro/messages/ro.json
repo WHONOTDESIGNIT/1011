@@ -175,10 +175,6 @@
         "title": "Soluții personalizate",
         "description": "Dispozitive IPL complet personalizabile, adaptate identității brandului dumneavoastră și nevoilor pieței."
       },
-      "certifiedExcellence": {
-        "title": "Excelență certificată",
-        "description": "Produse cu autorizare FDA și certificate CE, cu asistență completă pentru conformitate."
-      },
       "globalPartnership": {
         "title": "Parteneriat global",
         "description": "De încredere pentru branduri lideri din întreaga lume, inclusiv Costco, ROSESKINCO și KU-2."
@@ -398,31 +394,20 @@
     },
     "qualitySection": {
       "kicker": "Calitate",
-      "title": "Asigurarea calității și certificări globale",
-      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre deschid porți către piețele globale.",
+      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Fiecare certificare de mai jos este prezentată cu starea sa actuală, inclusiv cele care nu sunt deținute în prezent.",
       "items": [
         {
-          "title": "Dispozitive autorizate FDA",
-          "description": "Suport complet pentru procesul de aprobare FDA și conformitate continuă."
+          "title": "Dispozitive autorizate FDA"
         },
         {
-          "title": "Marcaj CE",
-          "description": "Conformitate cu piața europeană pentru o distribuție fără întreruperi."
+          "title": "Marcaj CE"
         },
         {
-          "title": "ISO 13485",
-          "description": "Certificarea sistemului de management al calității pentru dispozitive medicale."
+          "title": "ISO 13485"
         },
         {
-          "title": "MDSAP",
-          "description": "Medical Device Single Audit Program pentru mai multe piețe."
+          "title": "MDSAP"
         }
-      ],
-      "stats": [
-        "Acoperire de testare 100%",
-        "Produse autorizate FDA",
-        "Certificat CE",
-        "Rapoarte IEC 62471"
       ],
       "cta": "Aflați despre procesul nostru de calitate"
     },
@@ -753,14 +738,15 @@
     },
     "quality": {
       "kicker": "Conformitate globală",
-      "heading": "Certificări globale pentru o producție de încredere",
+      "heading": "Domeniul certificării și starea actuală pentru o producție de încredere",
       "item1Desc": "Suport complet pentru procesul de autorizare FDA și documentația de conformitate permanentă.",
       "item2Desc": "Conformitate cu piața europeană pentru distribuție fără întreruperi în statele membre UE.",
-      "item3Desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă.",
-      "item4Desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
+      "item3Desc": "Nu sunt deținute în prezent: certificarea ISO 13485 a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
+      "item4Desc": "Nu sunt deținute în prezent: certificarea MDSAP a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
       "cta": "Descoperiți procesul nostru de conformitate",
       "badgeCertified": "Certificat",
       "badgeCeMarked": "Marcat CE",
+      "badgeNotHeld": "Nu sunt deținute în prezent",
       "badgeIso": "ISO 13485",
       "badgeCompliant": "Conform",
       "badgeMdsap": "MDSAP"
@@ -1081,7 +1067,8 @@
         "iec60601": "Certificat IEC 60601",
         "mdr": "Fără certificat MDR UE — marcaj CE",
         "ce": "Marcaj CE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă"
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă"
       }
     },
     "visuals": {
@@ -1204,63 +1191,6 @@
       "titleForBrands": "Opțiuni de personalizare pentru branduri",
       "description": "Acest dispozitiv poate fi complet personalizat pentru a se potrivi brandului dumneavoastră, de la ajustări de design până la ambalaj și suport de conformitate.",
       "ctaExplore": "Explorați soluțiile personalizate"
-    }
-  },
-  "productsPage": {
-    "breadcrumb": {
-      "products": "Produse"
-    },
-    "hero": {
-      "title": "Dispozitive IPL profesionale",
-      "description": "Explorați gama noastră completă de dispozitive de epilare IPL personalizabile. De la răcirea premium cu safir până la control inteligent prin aplicație, găsiți soluția perfectă pentru brandul dumneavoastră.",
-      "cta": "Solicitați mostre"
-    },
-    "keyFeatures": {
-      "fda": {
-        "title": "Certificat FDA și CE",
-        "description": ""
-      },
-      "technology": {
-        "title": "Tehnologie IPL avansată",
-        "description": ""
-      },
-      "customizable": {
-        "title": "Complet personalizabil",
-        "description": ""
-      },
-      "manufacturing": {
-        "title": "Producție profesională",
-        "description": ""
-      }
-    },
-    "categories": {
-      "title": "Categorii de produse",
-      "description": "Alegeți dintre liniile noastre de produse selectate cu grijă, proiectate pentru diferite segmente de piață și nevoi ale utilizatorilor.",
-      "premium": {
-        "name": "Seria Premium",
-        "description": "Dispozitive de înaltă calitate cu caracteristici avansate"
-      },
-      "smart": {
-        "name": "Seria Smart",
-        "description": "Dispozitive conectate la aplicație cu control inteligent"
-      },
-      "essential": {
-        "name": "Seria Essential",
-        "description": "Funcționalitate esențială la prețuri competitive"
-      },
-      "count": "{count} produse disponibile"
-    },
-    "list": {
-      "title": "Toate produsele",
-      "countText": "{count} dispozitive IPL disponibile pentru personalizare"
-    },
-    "controls": {
-      "filter": "Filtru"
-    },
-    "cta": {
-      "title": "Pregătit să lansați brandul dumneavoastră IPL?",
-      "description": "Vorbiți cu experții noștri despre cerințele dumneavoastră și primiți o ofertă personalizată.",
-      "button": "Contactați-ne"
     }
   },
   "languageSwitcher": {
@@ -1550,7 +1480,8 @@
       "paragraph": "Filtrele noastre sunt proiectate și fabricate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE pentru piața UE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
         "fda": "Suport pentru autorizarea FDA",
         "iec60601": "Siguranță electrică IEC 60601",
         "mdr": "Proces de conformitate MDR"
@@ -1730,7 +1661,8 @@
       "paragraph": "Proiectate pentru a respecta standardele globale de siguranță și performanță:",
       "items": {
         "ce": "Marcaj CE",
-        "iso13485": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
+        "iso13485": "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
+        "iec62471": "Raport fotobiologic IEC 62471 pentru fiecare platformă",
         "fda": "Suport pentru autorizarea FDA",
         "iec60601": "IEC 60601",
         "mdr": "Conformitate MDR"
@@ -1986,7 +1918,7 @@
       },
       "citable": {
         "heading": "Cum intră un brand mare în categoria epilării la domiciliu pentru prima dată?",
-        "body": "Intrare în epilarea la domiciliu ca brand consolidat este un proiect diferit de construirea unui dispozitiv. Categoria are trei restricții care nu se negociază și de care un brand din afara categoriei se lovește de obicei târziu: dispozitivul acționează asupra pielii, așa că segmentul deservit decide ce platformă se vinde și ce platformă generează retururi; afirmația de performanță este un număr măsurat, așa că densitatea energetică la fereastra de tratament trebuie comparată la fel între furnizori; iar dispozitivul este alimentat de la rețea și atinge pielea, așa că fiecare piață de lansare aduce propriile obligații de ștecăr, tensiune, etichetare și înregistrare. Un brand mare care vinde deja electrocasnice sau produse de îngrijire aduce cele două lucruri de care acest proiect are într-adevăr nevoie — un canal și o organizație de conformitate — și ar trebui să își direcționeze efortul către cele șase decizii de mai jos, nu către reînvățarea mecanicii de producție. Cantitatea minimă de comandă pentru producție este de 500 de unități pe model, cu o comandă de mostră de la o singură unitate pentru evaluarea dispozitivului și o primă comandă-pilot de la 100 de unități, discutată de la caz la caz."
+        "body": "Intrare în epilarea la domiciliu ca brand consolidat este un proiect diferit de construirea unui dispozitiv. Categoria are trei restricții care nu se negociază și de care un brand din afara categoriei se lovește de obicei târziu: dispozitivul acționează asupra pielii, așa că segmentul deservit decide ce platformă se vinde și ce platformă generează retururi; afirmația de performanță este un număr măsurat, așa că densitatea energetică la fereastra de tratament trebuie comparată la fel între furnizori; iar dispozitivul este alimentat de la rețea și atinge pielea, așa că fiecare piață de lansare aduce propriile obligații de ștecăr, tensiune, etichetare și înregistrare. Un brand mare care vinde deja electrocasnice sau produse de îngrijire aduce cele două lucruri de care acest proiect are într-adevăr nevoie — un canal și o organizație de conformitate — și ar trebui să își direcționeze efortul către cele șase decizii de mai jos, nu către reînvățarea mecanicii de producție. Cantitatea minimă de comandă pentru producție este de 500 de unități pe model, cu o comandă de mostră de la o singură unitate pentru evaluarea dispozitivului și comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) discutate de la caz la caz și cotate separat conform condițiilor de comandă-pilot."
       },
       "decisions": {
         "heading": "Șase decizii de fixat înainte de a alege o platformă",
@@ -2446,7 +2378,7 @@
         "items": [
           {
             "question": "Care sunt cantitățile minime de comandă pentru personalizarea logo-ului și a cutiei cadou?",
-            "answer": "Marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități. Programele pot astfel porni la scară mică și pot valida poziționarea înainte de extindere.",
+            "answer": "Mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități. Programele pot astfel porni la scară mică și pot valida poziționarea înainte de extindere.",
             "links": [
               "Începeți cu o mostră"
             ]
@@ -2755,7 +2687,7 @@
             "description": "Sisteme cuprinzătoare de control al calității care asigură că produsele respectă standardele internaționale.",
             "details": [
               "Autorizare FDA",
-              "Certificare CE",
+              "Marcat CE",
               "Standarde ISO",
               "Testare de siguranță"
             ]
@@ -3112,7 +3044,7 @@
             "title": "Asigurarea calității",
             "description": "Sisteme cuprinzătoare de control al calității care asigură că fiecare produs respectă standardele și reglementările internaționale.",
             "features": [
-              "Certificare ISO 13485",
+              "ISO 13485 — nu sunt deținute în prezent (a expirat la 2026-04-03 în urma relocării fabricii)",
               "Proces de autorizare FDA",
               "Conformitate cu marcajul CE",
               "Testare 100 % a produselor"
@@ -3200,12 +3132,6 @@
         "scopeLabel": "Domeniu de aplicare:",
         "items": [
           {
-            "standard": "ISO 13485",
-            "title": "Managementul calității pentru dispozitive medicale",
-            "description": "Sistem cuprinzător de management al calității, conceput special pentru producția de dispozitive medicale.",
-            "scope": "Proiectare, dezvoltare, producție și supraveghere după punerea pe piață"
-          },
-          {
             "standard": "FDA 510(k)",
             "title": "Procesul de autorizare FDA",
             "description": "Cale de reglementare pentru dispozitivele medicale substanțial echivalente cu dispozitivele deja comercializate legal.",
@@ -3214,7 +3140,7 @@
           {
             "standard": "Marcaj CE",
             "title": "Conformitate europeană",
-            "description": "Certificare care indică conformitatea cu standardele de sănătate, siguranță și protecție a mediului.",
+            "description": "Marcaj care indică conformitatea cu standardele de sănătate, siguranță și protecție a mediului.",
             "scope": "Acces pe piața Spațiului Economic European"
           },
           {
@@ -3671,23 +3597,23 @@
     "noMoq": {
       "meta": {
         "title": "Logo și ambalaj personalizat de la prima mostră | iShine",
-        "description": "Logo personalizat și cutie colorată pentru dispozitivul IPL de la o singură mostră. Personalizarea în volum începe de la 500 de unități. Începeți cu o mostră."
+        "description": "Logo personalizat și cutie colorată pentru dispozitivul IPL de la o singură mostră. Personalizarea în volum începe de la 500 de unități, iar comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi discutate și cotate separat conform condițiilor de comandă-pilot. Începeți cu o mostră, apoi extindeți-vă."
       },
       "hero": {
         "title1": "Logo și ambalaj personalizate",
         "title2": "De la prima comandă de mostră",
-        "description": "Lansați-vă dispozitivul IPL cu brandul dumneavoastră, fără a fi nevoiți să faceți investiții mari în stocuri. Începeți cu un lot-pilot mic, învățați rapid, apoi extindeți-vă cu un flux stabil de reaprovizionare.",
+        "description": "Imprimarea logo-ului și o cutie colorată personalizată sunt disponibile de la o singură unitate de mostră, astfel încât să vă puteți valida dispozitivul IPL cu brandul dumneavoastră înainte de a vă angaja la volum. Personalizarea în volum începe de la 500 de unități, iar comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi discutate și cotate separat conform condițiilor de comandă-pilot.",
         "cta1": "Vorbiți cu un specialist",
         "cta2": "Înapoi la servicii"
       },
       "citable": {
         "heading": "Cum funcționează brandingul personalizat pentru o lansare IPL cu marcă proprie?",
-        "body": "Imprimarea logo-ului și o cutie colorată personalizată sunt disponibile de la o singură unitate de mostră (1 unitate), astfel încât să vă puteți valida canalul și mesajele înainte de a vă angaja la volum. Personalizarea în volum începe de la 500 de unități. O configurare practică bazată pe mostră include cerințe clare de branding, conținut definit pentru ambalaj și manual, control stabil al listei de materiale (BOM) și un plan de reaprovizionare care susține termene de livrare previzibile pe măsură ce volumul crește. Scopul este reducerea riscului de lansare, păstrând în același timp o prezentare profesională a brandului."
+        "body": "Imprimarea logo-ului și o cutie colorată personalizată sunt disponibile de la o singură unitate de mostră (1 unitate), astfel încât să vă puteți valida canalul și mesajele înainte de a vă angaja la volum. Personalizarea în volum începe de la 500 de unități, iar comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi discutate pentru o rundă pilot și cotate separat conform condițiilor de comandă-pilot. O configurare practică bazată pe mostră include cerințe clare de branding, conținut definit pentru ambalaj și manual, control stabil al listei de materiale (BOM) și un plan de reaprovizionare care susține termene de livrare previzibile pe măsură ce volumul crește. Scopul este reducerea riscului de lansare, păstrând în același timp o prezentare profesională a brandului."
       },
       "customisation": {
         "eyebrow": "Ce puteți schimba",
         "heading": "Patru lucruri pe care le puteți schimba și vedea pe o singură unitate",
-        "sub": "O comandă de mostră (1 unitate) este suficientă ca să puneți logo-ul dumneavoastră pe dispozitiv, culoarea pe cutie și manualul în interior. Seriile de producție încep de la 500 de unități pe model, iar o primă comandă-pilot de la 100 de unități poate fi discutată.",
+        "sub": "O comandă de mostră (1 unitate) este suficientă ca să puneți logo-ul dumneavoastră pe dispozitiv, culoarea pe cutie și manualul în interior. Seriile de producție încep de la 500 de unități pe model, iar comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi discutate și cotate separat conform condițiilor de comandă-pilot.",
         "items": {
           "0": {
             "title": "Imprimarea logo-ului",
@@ -4130,8 +4056,8 @@
     "overview": {
       "certStatus": {
         "title": "Starea certificării (la data de 25 decembrie 2026)",
-        "item1": "Autorizația FDA 510(k) K222537 — acordată în 2022 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. Nu toate modelele: SKN003PRO se află în afara scopului acestei autorizații.",
-        "item2": "ISO 13485 și MDSAP — certificarea sistemului de management al calității pentru dispozitive medicale și Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe.",
+        "item1": "Autorizația FDA 510(k) K222537 — acordată în 2022 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi. Nu toate modelele: Helix se află în afara scopului acestei autorizații.",
+        "item2": "ISO 13485 și MDSAP — certificarea sistemului de management al calității pentru dispozitive medicale și Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe. Ambele nu sunt deținute în prezent: au expirat la 2026-04-03 în urma relocării fabricii, iar recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
         "item3": "EU MDR — nu deținem încă un certificat MDR propriu. Suntem pe drumul obținerii certificării MDR și putem sprijini documentația tehnică pe care organismul notificat (Notified Body) al dumneavoastră va solicita."
       },
       "supplyChain": {
@@ -4153,7 +4079,7 @@
         "headquartersLabel": "Sediu central:",
         "headquartersValue": "Shenzhen, China.",
         "certificationsLabel": "Certificări:",
-        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP.",
+        "certificationsValue": "FDA 510(k) K222537 pentru SKN001, SKN002, SKN005, SKN006 și RoseSkinCo Lumi; marcaj CE pentru platformele CE; rapoarte fotobiologice IEC 62471 pentru fiecare platformă. ISO 13485 și MDSAP nu sunt deținute în prezent: ambele au expirat la 2026-04-03 în urma relocării fabricii, iar recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată.",
         "whatDoesLabel": "Ce face iShine:",
         "whatDoesValue": "Colaborează cu retaileri globali, branduri de frumusețe și profesioniști în achiziții pentru a proiecta, certifica, produce și livra dispozitive de epilare IPL cu marcă proprie. Acționează atât ca producător OEM (producție conform specificațiilor), cât și ca producător ODM (proiectare și producție).",
         "keyPartnersLabel": "Parteneri principali:",
@@ -4286,7 +4212,7 @@
         },
         "card4": {
           "title": "Standarde globale",
-          "description": "Produse cu autorizare FDA și certificare CE, care respectă standardele internaționale."
+          "description": "Produse cu autorizare FDA și marcaj CE, care respectă standardele internaționale."
         }
       }
     },
@@ -4358,7 +4284,7 @@
       "certificationsTitle": "Certificări",
       "certificationsParagraph": "Sistemul nostru de management al calității este susținut de certificări-cheie:",
       "qcCerts": [
-        "Certificare CE pentru piețele europene",
+        "Marcaj CE pentru piețele europene",
         "Aprobare FDA pentru accesul pe piața din SUA",
         "Fără certificat MDR; fără cerere la un organism notificat"
       ],
@@ -4467,7 +4393,7 @@
       ],
       "certificationsTitle": "Certificări",
       "certifications": [
-        "Certificare CE pentru piețele europene",
+        "Marcaj CE pentru piețele europene",
         "Aprobare FDA pentru accesul pe piața din SUA",
         "Fără certificat MDR; fără cerere la un organism notificat"
       ],
@@ -4945,7 +4871,7 @@
             },
             "minimumOrderQuantity": {
               "question": "Care este cantitatea minimă de comandă (MOQ)?",
-              "answer": "MOQ-ul nostru standard începe de la 500 de unități pentru majoritatea produselor. Pentru brandurile aflate la început de drum sau pentru programele pilot, putem discuta comenzi de mostre, serii de validare sau planificarea lansării pe etape, în funcție de domeniul proiectului."
+              "answer": "MOQ-ul nostru de producție începe de la 500 de unități pentru majoritatea produselor. Este disponibilă o comandă de mostră (1 unitate) pentru evaluarea dispozitivului, iar comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi discutate de la caz la caz și cotate separat conform condițiilor de comandă-pilot — trimiteți-ne platforma și cantitatea pe care le aveți în vedere."
             },
             "customizeDesignAndFeatures": {
               "question": "Puteți personaliza designul și funcțiile dispozitivului?",
@@ -5093,7 +5019,19 @@
             },
             "productionLeadTime": {
               "question": "Care este termenul tipic de producție pentru comenzile în cantități mari?",
-              "answer": "Termenul de producție depinde de dimensiunea comenzii, de lista de materiale, de complexitatea ambalării și de starea certificărilor. Seriile standard avansează adesea mai rapid, în timp ce proiectele personalizate necesită timp suplimentar pentru validare, aprovizionare și aprobări."
+              "answer": "Termenul de producție este de 25 până la 30 de zile lucrătoare de la primirea avansului, acoperă doar producția și depinde de disponibilitatea componentelor. Seriile standard avansează adesea mai rapid, în timp ce proiectele personalizate necesită timp suplimentar pentru validare, aprovizionare și aprobări."
+            },
+            "paymentHandlingFees": {
+              "question": "Ce comisioane de plată se aplică comenzii mele?",
+              "answer": "Toate comisioanele de procesare a plăților sunt suportate de cumpărător și sunt listate separat pe PI. Transfer bancar (virament către WorldFirst): USD 30 per tranzacție, astfel încât totalul de plată este valoarea mărfurilor plus USD 30 — transportul și taxele sunt separate, iar comisioanele băncilor intermediare rămân tot în sarcina cumpărătorului. Link de plată PayPal: 5% din valoarea mărfurilor, astfel încât totalul de plată este valoarea mărfurilor × 1.05. Link de plată cu cardul de credit: 4.5% din valoarea mărfurilor, astfel încât totalul de plată este valoarea mărfurilor × 1.045. Aceste trei sunt singurele tarife pe care le cotăm cumpărătorului."
+            },
+            "sampleOrderValueCredit": {
+              "question": "Poate fi creditată valoarea unei comenzi de mostră în raport cu următoarea mea comandă în volum?",
+              "answer": "Da. Dacă valoarea mărfurilor a unei comenzi de mostră sau de comandă-pilot este de cel mult USD 200, valoarea integrală a mărfurilor este creditată în următoarea comandă în volum de 1,000 de unități sau mai mult. Dacă depășește USD 200, se creditează până la USD 200. Creditul se aplică ca o reducere a valorii mărfurilor pe PI sau pe factura acelei următoare comenzi unice de 1,000 de unități sau mai mult — nu este o rambursare în numerar, nu poate fi împărțit între mai multe comenzi mai mici și poate fi folosit o singură dată. Pragul de USD 200 se referă la valoarea mărfurilor mostrei, fără transport internațional, taxe și taxe vamale, și fără suprataxele de procesare a plăților suportate de cumpărător."
+            },
+            "newYearHoliday2027": {
+              "question": "Vacanța de Anul Nou Chinezesc din 2027 va afecta comanda mea?",
+              "answer": "Vacanța fabricii durează de la 20 ianuarie 2027 până în 10 februarie 2027, inclusiv (ora standard din China, UTC+8). În această perioadă sunt în pauză imprimarea logourilor, personalizarea cutiilor cadou și comenzile de producție în masă, iar toate trei reiau de la 2027-02-11. Comenzile de mostre nu sunt afectate: personalul de tură rămâne în program, pregătirea și procesarea mostrelor durează 1-2 zile, iar transportul mărfurilor durează 7-15 zile, astfel că mostrele se trimit în continuare normal. Dacă aveți nevoie de logouri imprimate personalizat sau de cutii cadou personalizate, planificați producția după 2027-02-11."
             },
             "customizePackagingManuals": {
               "question": "Puteți personaliza ambalajele, manualele și accesoriile?",
@@ -5495,7 +5433,7 @@
           },
           "2": {
             "title": "MOQ fezabil",
-            "body": "Marcarea logo-ului de la 1 unitate, imprimarea logo-ului în volum de la 20 de unități, cutie personalizată de la 100 de unități, personalizarea culorii carcasei în volum de la 50 — astfel încât să puteți aplica marca pe o serie pilot și să scalați fără să vă angajați excesiv la prima comandă."
+            "body": "Comenzile încep de la 500 de unități, cu comenzile-pilot mai mici (de exemplu 1–99, 100–300 sau 301–499 de unități) cotate separat conform condițiilor de comandă-pilot — astfel încât să puteți aplica marca pe o serie pilot și să scalați fără să vă angajați excesiv la prima comandă."
           },
           "3": {
             "title": "OEM / marcă proprie",
@@ -5531,7 +5469,7 @@
         "badges": {
           "0": {
             "title": "EN 60335-1 + 2-23",
-            "body": "Dosar de siguranță la tensiune joasă pentru platformele CE și UKCA: SKN002 Lumi, SKN003 Pro, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
+            "body": "Dosar de siguranță la tensiune joasă pentru platformele CE și UKCA: SKN002 Lumi, Helix, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
           },
           "1": {
             "title": "ISO 10993-1/-5",
@@ -5686,7 +5624,7 @@
         "items": {
           "0": {
             "q": "Pot lansa propria marcă pornind de la o singură unitate?",
-            "a": "Da — marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități, astfel încât validați mostra înainte de a vă angaja la un volum."
+            "a": "Da — mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități. Astfel validați mostra înainte de a vă angaja la un volum."
           },
           "1": {
             "q": "Cât de repede pot aduce pe piață un dispozitiv cu marcă proprie?",
@@ -5814,7 +5752,7 @@
         "lumi2": "Țintire de precizie, analiză a pielii în timp real cu conectivitate prin aplicație",
         "lumi": "Control inteligent prin aplicație, design modern, confort zilnic",
         "venus": "Răcire fără durere, zone sensibile, utilizatori axați pe confort",
-        "eirene": "Piele hipersensibilă, filtru anti-UV, creștere graduală a intensității",
+        "eirene": "IPL de acasă cu baterie, filtru anti-UV îmbunătățit, caz de dezvoltare internă",
         "wooden": "Estetică premium, unboxing de lux, branding de ultimă generație",
         "hebe": "Intensitate automată, blocare de siguranță, răcire prin contact cu senzație de gheață",
         "hestia": "Urmărire prin aplicație, programarea tratamentelor, utilizatori orientați pe date",
@@ -6180,7 +6118,7 @@
           },
           {
             "title": "Serii-pilot cu MOQ redus",
-            "description": "Marcarea logo-ului de la 1 unitate, imprimarea logo-ului în volum de la 20 de unități și o cutie personalizată de la 100 de unități, pentru testarea pieței, înainte de angajarea în producție la scară completă."
+            "description": "Comenzile încep de la 500 de unități, cu o primă comandă-pilot în segmentul de 100–300 de unități pentru testarea pieței, înainte de angajarea în producție la scară completă."
           },
           {
             "title": "Livrare globală",
@@ -6305,7 +6243,7 @@
           },
           {
             "title": "Serii-pilot cu MOQ redus",
-            "description": "Marcarea logo-ului de la 1 unitate, imprimarea logo-ului în volum de la 20 de unități, o cutie personalizată de la 100 de unități — testarea pieței înainte de angajarea în producție la scară completă."
+            "description": "Comenzile încep de la 500 de unități, cu o primă comandă-pilot în segmentul de 100–300 de unități — testarea pieței înainte de angajarea în producție la scară completă."
           },
           {
             "title": "Rețea globală de livrare",
@@ -6955,7 +6893,7 @@
         },
         "item2": {
           "question": "Care sunt cantitățile minime de comandă?",
-          "answer": "Marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități. Astfel puteți testa mai întâi piața, iar riscul de stoc inițial rămâne scăzut."
+          "answer": "Mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități. Astfel puteți testa mai întâi piața, iar riscul de stoc inițial rămâne scăzut."
         },
         "item3": {
           "question": "Cât timp durează obținerea unei probe?",
@@ -7083,34 +7021,6 @@
         },
         "ariaPrev": "Cardurile anterioare",
         "ariaNext": "Cardurile următoare"
-      },
-      "quality": {
-        "label": "Asigurarea calității",
-        "heading": "Certificări globale pentru o producție de încredere",
-        "desc": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre ne deschid porțile către piețele globale.",
-        "item1": {
-          "title": "Dispozitive cu aviz FDA",
-          "desc": "Asistență completă pentru procesul de avizare FDA și documentația continuă de conformitate."
-        },
-        "item2": {
-          "title": "Marcaj CE",
-          "desc": "Conformitate cu piața europeană pentru distribuție fără probleme în statele membre UE."
-        },
-        "item3": {
-          "title": "ISO 13485",
-          "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
-        },
-        "item4": {
-          "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
-        },
-        "cta": "Aflați despre procesul de calitate",
-        "certified": "Certificat",
-        "compliant": "Conform",
-        "badgeFdaCleared": "Autorizat FDA 510(k)",
-        "badgeCeMarked": "Marcat CE",
-        "badgeIso": "ISO 13485",
-        "badgeMdsap": "MDSAP"
       },
       "expertise": {
         "label": "Capabilități de producție",
@@ -8306,8 +8216,8 @@
     },
     "quality": {
       "smallTitle": "Asigurarea calității",
-      "heading": "Certificări globale pentru o producție de încredere",
-      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Certificările noastre deschid porțile către piețele globale.",
+      "heading": "Domeniul certificării și starea actuală pentru o producție de încredere",
+      "description": "Fiecare dispozitiv trece prin procese riguroase de testare și control al calității pentru a îndeplini cele mai înalte standarde internaționale. Fiecare certificare de mai jos este prezentată cu starea sa actuală, inclusiv cele care nu sunt deținute în prezent.",
       "items": {
         "fdaCleared": {
           "title": "Dispozitive autorizate FDA 510(k)",
@@ -8319,11 +8229,11 @@
         },
         "iso13485": {
           "title": "ISO 13485",
-          "desc": "Certificarea sistemului de management al calității pentru dispozitive medicale, pentru o producție constantă."
+          "desc": "Nu sunt deținute în prezent: certificarea ISO 13485 a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată."
         },
         "mdsap": {
           "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program pentru acceptarea reglementată pe mai multe piețe."
+          "desc": "Nu sunt deținute în prezent: certificarea MDSAP a expirat la 2026-04-03 în urma relocării fabricii. Recertificarea va începe la noul sediu după finalizarea relocării personalului, fără dată garantată."
         }
       },
       "cta": "Aflați mai multe despre procesul de calitate",
@@ -8331,6 +8241,7 @@
         "certified": "Certificat",
         "fdaCleared": "Autorizat FDA 510(k)",
         "ceMarked": "Marcat CE",
+        "notHeld": "Nu sunt deținute în prezent",
         "iso13485": "ISO 13485",
         "compliant": "Conform",
         "mdsap": "MDSAP"
@@ -9629,15 +9540,15 @@
     "eirene": {
       "name": "Eirene IPL",
       "meta": {
-        "title": "Aparat IPL de epilare pentru piele hipersensibilă | Eirene",
-        "description": "Eirene adaugă filtrare UV îmbunătățită pentru pielea hipersensibilă, cu suport OEM/ODM pentru deținătorii de brand."
+        "title": "Aparat IPL de epilare cu baterie pentru acasă | Eirene",
+        "description": "Eirene este aparatul IPL de acasă cu baterie, dezvoltat intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie, cu filtru anti-UV îmbunătățit și un profil de energie blând de 5-7 J/cm²."
       },
-      "tagline": "Îngrijire blândă pentru piele sensibilă",
-      "description": "Eirene IPL este conceput special pentru pielea hipersensibilă, cu un profil de energie blând și protecție UV îmbunătățită.",
+      "tagline": "IPL de acasă cu baterie — caz de dezvoltare internă iShine",
+      "description": "Eirene este aparatul IPL de acasă cu baterie, dezvoltat intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie. Combină un filtru anti-UV îmbunătățit cu un profil de energie blând de 5-7 J/cm² pe o lungime de undă de 570-1200 nm și este deschis programelor OEM/ODM.",
       "specs": {
         "type": {
           "label": "Tip",
-          "value": "Piele hipersensibilă"
+          "value": "Aparat IPL de acasă cu baterie"
         },
         "cooling": {
           "label": "Răcire",
@@ -9669,9 +9580,9 @@
         }
       },
       "features": {
-        "hypersensitiveSkinFocus": {
-          "title": "Concentrat pe pielea hipersensibilă",
-          "description": "Conceput special pentru persoanele cu piele reactivă sau sensibilă, cu creștere graduală a intensității pentru confort."
+        "batteryPoweredDesign": {
+          "title": "Design de IPL de acasă cu baterie",
+          "description": "Arhitectură de IPL de acasă cu baterie, dezvoltată intern de iShine ca un prim caz de dezvoltare internă a IPL cu baterie."
         },
         "enhancedUvProtection": {
           "title": "Protecție UV îmbunătățită",
@@ -10082,7 +9993,7 @@
           },
           {
             "question": "Putem începe cu o comandă-pilot mică?",
-            "answer": "Da. Marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități. După validare, puteți trece la nivelurile de preț pentru volum.",
+            "answer": "Da. Mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități. După validare, puteți trece la nivelurile de preț pentru volum.",
             "links": [
               "Începeți cu o mostră"
             ]
@@ -10104,7 +10015,7 @@
           },
           {
             "question": "Putem crea o marcă proprie pornind de la o platformă existentă de dispozitive de epilare IPL?",
-            "answer": "Da — fiecare platformă acceptă imprimarea logo-ului, manuale personalizate și inserturi de cutie. Marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități. Începeți cu o mostră, apoi extindeți.",
+            "answer": "Da — fiecare platformă acceptă imprimarea logo-ului, manuale personalizate și inserturi de cutie. Mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități. Începeți cu o mostră, apoi extindeți.",
             "links": [
               "Începeți cu o mostră"
             ]
@@ -10260,7 +10171,7 @@
         "facts": [
           {
             "title": "Mostre de la 1 unitate",
-            "body": "Marcarea logo-ului pe dispozitiv începe de la 1 unitate, imprimarea logo-ului în volum de la 500 de unități, o cutie personalizată de la 500 de unități și personalizarea culorii carcasei în volum de la 500 de unități; apoi scalați la niveluri de volum odată ce SKU-ul dumneavoastră este validat."
+            "body": "Mostrele încep de la 1 unitate, iar pentru acea unitate de mostră se poate produce o cutie personalizată, astfel încât să vedeți produsul real. Comenzile-pilot pentru testarea pieței (de exemplu 1–99, 100–300 sau 301–499 de unități) pot fi acceptate la un prag de cantitate mai mic și sunt cotate separat conform condițiilor de comandă-pilot, cu imprimare digitală pe manșonul cutiei; imprimarea logo-ului în volum, cutiile de producție și personalizarea culorii carcasei în volum încep de la 500 de unități; apoi scalați la niveluri de volum odată ce SKU-ul dumneavoastră este validat."
           },
           {
             "title": "Prețuri direct din fabrică",
@@ -10421,7 +10332,7 @@
         },
         "finish": {
           "label": "Finisaj",
-          "value": "Carcasă albă cu accente de culoarea aurului"
+          "value": "Disponibil în Negru sau Alb"
         },
         "headstrap": {
           "label": "Fixare pe cap",
@@ -10456,9 +10367,7 @@
       },
       "priceNote": "Prețurile unitare sunt EXW, în USD per unitate, pentru cantitățile afișate. Imprimarea logo-ului, manualele personalizate și ambalajul de retail se cotizează separat - contactați-ne pentru o ofertă completă.",
       "badge": "4 lungimi de undă",
-      "colors": [
-        "Alb / Auriu"
-      ]
+      "colors": ["Negru","Alb"]
     },
     "led-therapy-mask-002a": {
       "name": "Mască de fototerapie LED 002A",

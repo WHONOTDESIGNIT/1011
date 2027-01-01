@@ -74,10 +74,15 @@ function organizationJsonLd(lang: string) {
       'https://twitter.com/ishinetech',
       'https://www.instagram.com/ishinetech',
       // 第三方 B2B 目录上的本公司档案页：sameAs 即「同一主体」，供 AI Agent 交叉核对。
-      // go4worldbusiness 的档案页目前把属地标成 Hong Kong、主体名也不符工商登记，
-      // 更正之前不挂 —— 挂上去等于把错误属地写进自己的实体标识。
+      // go4worldbusiness 的会员档案确属我方（主体名与工商登记一致，仅大小写与句点差异），
+      // 但页面把属地标成 Hong Kong；属地更正完成前不挂 ——
+      // 挂上去等于把错误属地写进自己的实体标识。
       'https://www.gotosuppliers.com/supplier/ishineipl/profile.html',
       'https://www.suppliergo.com/supplier/ishineco.html',
+      // TradeWheel 的公司档案页：平台在档案补全后生成的公开页，
+      // 主体名、厂址、官网、成立年份与本站一致，账号类型为 Manufacturer；
+      // 该站 robots 的通配组是 Allow: /，AI 爬虫可直接抓取，因此可挂 sameAs。
+      'https://www.tradewheel.com/co/shenzhen-ishine-technology-1911475/',
     ],
     knowsAbout: [
       'IPL hair removal device manufacturing',

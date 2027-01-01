@@ -175,10 +175,6 @@
         "title": "Custom Solutions",
         "description": "Fully customizable IPL devices tailored to your brand identity and market needs."
       },
-      "certifiedExcellence": {
-        "title": "Certified Excellence",
-        "description": "FDA cleared and CE certified products with comprehensive compliance support."
-      },
       "globalPartnership": {
         "title": "Global Partnership",
         "description": "Trusted by leading brands worldwide including Costco, ROSESKINCO, and KU-2."
@@ -398,31 +394,20 @@
     },
     "qualitySection": {
       "kicker": "Quality",
-      "title": "Quality Assurance and Global Certifications",
-      "description": "Every device undergoes rigorous testing and quality control processes to meet the highest international standards. Our certifications open doors to global markets.",
+      "description": "Every device undergoes rigorous testing and quality control processes to meet the highest international standards. Each certification below is listed with its current status, including the ones we do not currently hold.",
       "items": [
         {
-          "title": "FDA Cleared Devices",
-          "description": "Full support for FDA clearance process and ongoing compliance."
+          "title": "FDA Cleared Devices"
         },
         {
-          "title": "CE Marking",
-          "description": "European market compliance for seamless distribution."
+          "title": "CE Marking"
         },
         {
-          "title": "ISO 13485",
-          "description": "Medical device quality management system certification."
+          "title": "ISO 13485"
         },
         {
-          "title": "MDSAP",
-          "description": "Medical Device Single Audit Program for multiple markets."
+          "title": "MDSAP"
         }
-      ],
-      "stats": [
-        "100% Testing Coverage",
-        "FDA Cleared Products",
-        "CE Certified",
-        "IEC 62471 Reports"
       ],
       "cta": "Learn About Our Quality Process"
     },
@@ -753,14 +738,15 @@
     },
     "quality": {
       "kicker": "Global Compliance",
-      "heading": "Global Certifications for Trusted Manufacturing",
+      "heading": "Certification Scope and Current Status for Trusted Manufacturing",
       "item1Desc": "Full support for FDA clearance process and ongoing compliance documentation.",
       "item2Desc": "European market compliance for seamless distribution across EU member states.",
-      "item3Desc": "Medical device quality management system certification for consistent manufacturing.",
-      "item4Desc": "Medical Device Single Audit Program for multi-market regulatory acceptance.",
+      "item3Desc": "Not currently held: ISO 13485 lapsed on 2026-04-03 after the factory relocation. Re-certification restarts at the new site once staff complete the move, with no guaranteed date.",
+      "item4Desc": "Not currently held: MDSAP lapsed on 2026-04-03 after the factory relocation. Re-certification restarts at the new site once staff complete the move, with no guaranteed date.",
       "cta": "Explore Our Compliance Process",
       "badgeCertified": "Certified",
       "badgeCeMarked": "CE Marked",
+      "badgeNotHeld": "Not currently held",
       "badgeIso": "ISO 13485",
       "badgeCompliant": "Compliant",
       "badgeMdsap": "MDSAP"
@@ -1081,7 +1067,8 @@
         "iec60601": "IEC 60601 series tested (FDA platforms)",
         "mdr": "No EU MDR certificate — CE marked",
         "ce": "CE marked (CE platforms)",
-        "iso13485": "IEC 62471 photobiological report per platform"
+        "iso13485": "ISO 13485 — not currently held (lapsed on 2026-04-03 after the factory relocation)",
+        "iec62471": "IEC 62471 photobiological report per platform"
       }
     },
     "visuals": {
@@ -1204,63 +1191,6 @@
       "titleForBrands": "Customization Options for Brands",
       "description": "This device can be fully customized to match your brand, from design tweaks to packaging and compliance support.",
       "ctaExplore": "Explore custom solutions"
-    }
-  },
-  "productsPage": {
-    "breadcrumb": {
-      "products": "Products"
-    },
-    "hero": {
-      "title": "Professional IPL Devices",
-      "description": "Explore our complete range of customizable IPL hair removal devices. From premium sapphire cooling to smart app control, find the perfect solution for your brand.",
-      "cta": "Request Samples"
-    },
-    "keyFeatures": {
-      "fda": {
-        "title": "FDA & CE Certified",
-        "description": ""
-      },
-      "technology": {
-        "title": "Advanced IPL Technology",
-        "description": ""
-      },
-      "customizable": {
-        "title": "Fully Customizable",
-        "description": ""
-      },
-      "manufacturing": {
-        "title": "Professional Manufacturing",
-        "description": ""
-      }
-    },
-    "categories": {
-      "title": "Product Categories",
-      "description": "Choose from our curated product lines designed for different market segments and user needs.",
-      "premium": {
-        "name": "Premium Series",
-        "description": "High-end devices with advanced features"
-      },
-      "smart": {
-        "name": "Smart Series",
-        "description": "App-connected devices with intelligent control"
-      },
-      "essential": {
-        "name": "Essential Series",
-        "description": "Core functionality at competitive pricing"
-      },
-      "count": "{count} products available"
-    },
-    "list": {
-      "title": "All Products",
-      "countText": "{count} IPL devices available for customization"
-    },
-    "controls": {
-      "filter": "Filter"
-    },
-    "cta": {
-      "title": "Ready to launch your IPL brand?",
-      "description": "Talk to our experts about your requirements and get a tailored quote.",
-      "button": "Contact Us"
     }
   },
   "languageSwitcher": {
@@ -1550,7 +1480,8 @@
       "paragraph": "Our filters are designed and manufactured to meet global safety and performance standards:",
       "items": {
         "ce": "CE mark for EU market",
-        "iso13485": "IEC 62471 photobiological report per platform",
+        "iso13485": "ISO 13485 — not currently held (lapsed on 2026-04-03 after the factory relocation)",
+        "iec62471": "IEC 62471 photobiological report per platform",
         "fda": "FDA clearance support",
         "iec60601": "IEC 60601 electrical safety",
         "mdr": "MDR compliance process"
@@ -1730,7 +1661,8 @@
       "paragraph": "Designed to meet global safety and performance standards:",
       "items": {
         "ce": "CE mark",
-        "iso13485": "IEC 62471 photobiological report per platform",
+        "iso13485": "ISO 13485 — not currently held (lapsed on 2026-04-03 after the factory relocation)",
+        "iec62471": "IEC 62471 photobiological report per platform",
         "fda": "FDA clearance support",
         "iec60601": "IEC 60601",
         "mdr": "MDR compliance"
@@ -2247,7 +2179,7 @@
         "items": [
           {
             "question": "What are the minimum order quantities for logo and gift box customization?",
-            "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units. Programs can therefore start small and validate positioning before scaling.",
+            "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units. Programs can therefore start small and validate positioning before scaling.",
             "links": [
               "Start with a Sample"
             ]
@@ -2556,7 +2488,7 @@
             "description": "Comprehensive quality control systems ensuring products meet international standards.",
             "details": [
               "FDA Clearance",
-              "CE Certification",
+              "CE Marked",
               "ISO Standards",
               "Safety Testing"
             ]
@@ -2913,7 +2845,7 @@
             "title": "Quality Assurance",
             "description": "Comprehensive quality control systems ensuring every product meets international standards and regulations.",
             "features": [
-              "ISO 13485 Certification",
+              "ISO 13485 — not currently held (lapsed on 2026-04-03 after the factory relocation)",
               "FDA Clearance Process",
               "CE Marking Compliance",
               "100% Product Testing"
@@ -3001,12 +2933,6 @@
         "scopeLabel": "Scope:",
         "items": [
           {
-            "standard": "ISO 13485",
-            "title": "Medical Device Quality Management",
-            "description": "Comprehensive quality management system specifically designed for medical device manufacturing.",
-            "scope": "Design, development, production, and post-market surveillance"
-          },
-          {
             "standard": "FDA 510(k)",
             "title": "FDA Clearance Process",
             "description": "Regulatory pathway for medical devices that are substantially equivalent to existing legally marketed devices.",
@@ -3015,7 +2941,7 @@
           {
             "standard": "CE Marking",
             "title": "European Conformity",
-            "description": "Certification indicating conformity with health, safety, and environmental protection standards.",
+            "description": "Marking indicating conformity with health, safety, and environmental protection standards.",
             "scope": "European Economic Area market access"
           },
           {
@@ -3587,7 +3513,7 @@
       },
       "citable": {
         "heading": "How does a large brand enter the home hair-removal category for the first time?",
-        "body": "Entering home hair removal as an established brand is a different project from building a device. The category has three constraints that are not negotiable and that a brand outside the category usually meets late: the device acts on the skin, so the segment you serve decides which platform sells and which generates returns; the performance claim is a measured number, so energy density at the treatment window has to be compared the same way across suppliers; and the device is mains-powered and skin-contact, so each launch market brings its own plug, voltage, labelling and registration obligations. A large brand that already sells appliances or skincare brings the two things this project actually needs — a channel and a compliance organisation — and should spend its effort on the six decisions below rather than on re-learning the manufacturing mechanics. The production MOQ is 500 units per model, with a sample order from one unit to evaluate the device and a first trial order from 100 units discussed case by case."
+        "body": "Entering home hair removal as an established brand is a different project from building a device. The category has three constraints that are not negotiable and that a brand outside the category usually meets late: the device acts on the skin, so the segment you serve decides which platform sells and which generates returns; the performance claim is a measured number, so energy density at the treatment window has to be compared the same way across suppliers; and the device is mains-powered and skin-contact, so each launch market brings its own plug, voltage, labelling and registration obligations. A large brand that already sells appliances or skincare brings the two things this project actually needs — a channel and a compliance organisation — and should spend its effort on the six decisions below rather than on re-learning the manufacturing mechanics. The production MOQ is 500 units per model, with a sample order from one unit to evaluate the device and smaller trial orders (for example 1–99, 100–300 or 301–499 units) discussed case by case and quoted separately under trial terms."
       },
       "decisions": {
         "heading": "Six decisions to fix before you choose a platform",
@@ -3671,23 +3597,23 @@
     "noMoq": {
       "meta": {
         "title": "Custom Logo and Packaging From Your First Sample | iShine",
-        "description": "Custom logo and a custom color box for your IPL device from a single sample unit. Bulk customization starts at 500 units, and a first trial order from 100 units can be discussed. Start with one sample, then scale."
+        "description": "Custom logo and a custom color box for your IPL device from a single sample unit. Bulk customization starts at 500 units, and smaller trial orders (for example 1–99, 100–300 or 301–499 units) can be discussed and are quoted separately under trial terms. Start with one sample, then scale."
       },
       "hero": {
         "title1": "Custom Logo & Packaging",
         "title2": "From Your First Sample Order",
-        "description": "Logo printing and a custom color box are available from a single sample unit, so you can validate your branded IPL device before committing to volume. Bulk customization starts at 500 units, and a first trial order from 100 units can be discussed.",
+        "description": "Logo printing and a custom color box are available from a single sample unit, so you can validate your branded IPL device before committing to volume. Bulk customization starts at 500 units, and smaller trial orders (for example 1–99, 100–300 or 301–499 units) can be discussed and are quoted separately under trial terms.",
         "cta1": "Talk to a Specialist",
         "cta2": "Back to Services"
       },
       "citable": {
         "heading": "How does custom branding work for a private-label IPL launch?",
-        "body": "Logo printing and a custom color box are available from a single sample unit (1 unit), so you can validate your channel and messaging before committing to volume. Bulk customization starts at 500 units, and a first trial order from 100 units can be discussed for a pilot run. A practical sample-first setup includes clear branding requirements, defined packaging and manual content, stable bill of materials control, and a replenishment plan that supports predictable lead times as volume grows. The goal is to reduce launch risk while preserving a professional brand presentation."
+        "body": "Logo printing and a custom color box are available from a single sample unit (1 unit), so you can validate your channel and messaging before committing to volume. Bulk customization starts at 500 units, and smaller trial orders (for example 1–99, 100–300 or 301–499 units) can be discussed for a pilot run and are quoted separately under trial terms. A practical sample-first setup includes clear branding requirements, defined packaging and manual content, stable bill of materials control, and a replenishment plan that supports predictable lead times as volume grows. The goal is to reduce launch risk while preserving a professional brand presentation."
       },
       "customisation": {
       "eyebrow": "What you can change",
       "heading": "Four things you can change, and see on a single unit",
-      "sub": "A sample order (1 unit) is enough to put your logo on the device, your colour on the box and your manual inside it. Production runs start at 500 units per model, and a first trial order from 100 units can be discussed.",
+      "sub": "A sample order (1 unit) is enough to put your logo on the device, your colour on the box and your manual inside it. Production runs start at 500 units per model, and smaller trial orders (for example 1–99, 100–300 or 301–499 units) can be discussed and are quoted separately under trial terms.",
       "items": {
         "0": {
           "title": "Logo printing",
@@ -4130,8 +4056,8 @@
     "overview": {
       "certStatus": {
         "title": "Certification status, stated as of 25 December 2026",
-        "item1": "FDA 510(k) K222537 — cleared in 2022 for SKN001, SKN002, SKN005, SKN006 and the RoseSkinCo Lumi. Not every model: SKN003PRO sits outside its scope.",
-        "item2": "ISO 13485 and MDSAP — medical device quality management system certification and the Medical Device Single Audit Program for multi-market regulatory acceptance.",
+        "item1": "FDA 510(k) K222537 — cleared in 2022 for SKN001, SKN002, SKN005, SKN006 and the RoseSkinCo Lumi. Not every model: Helix sits outside its scope.",
+        "item2": "ISO 13485 and MDSAP — medical device quality management system certification and the Medical Device Single Audit Program for multi-market regulatory acceptance. Both are not currently held: they lapsed on 2026-04-03 after the factory relocation, and re-certification restarts at the new site once staff complete the move, with no guaranteed date.",
         "item3": "EU MDR — no own certificate yet. We are heading the way to get MDR certification and can support the technical documentation your Notified Body will request."
       },
       "supplyChain": {
@@ -4153,7 +4079,7 @@
         "headquartersLabel": "Headquarters:",
         "headquartersValue": "Shenzhen, China.",
         "certificationsLabel": "Certifications:",
-        "certificationsValue": "FDA 510(k) K222537 for SKN001, SKN002, SKN005, SKN006 and the RoseSkinCo Lumi; CE marking for the CE platforms; per-platform IEC 62471 photobiological reports. ISO 13485 and MDSAP.",
+        "certificationsValue": "FDA 510(k) K222537 for SKN001, SKN002, SKN005, SKN006 and the RoseSkinCo Lumi; CE marking for the CE platforms; per-platform IEC 62471 photobiological reports. ISO 13485 and MDSAP are not currently held: both lapsed on 2026-04-03 after the factory relocation, and re-certification restarts at the new site once staff complete the move, with no guaranteed date.",
         "whatDoesLabel": "What iShine does:",
         "whatDoesValue": "Partners with global retailers, beauty brands, and sourcing professionals to design, certify, produce, and deliver private-label IPL hair removal devices. Serves as both OEM (build to spec) and ODM (design and build) manufacturer.",
         "keyPartnersLabel": "Key partners:",
@@ -4286,7 +4212,7 @@
         },
         "card4": {
           "title": "Global Standards",
-          "description": "FDA cleared and CE certified products meeting international standards."
+          "description": "FDA cleared and CE marked products meeting international standards."
         }
       }
     },
@@ -4358,7 +4284,7 @@
       "certificationsTitle": "Certifications",
       "certificationsParagraph": "Our quality management system is backed by key certifications:",
       "qcCerts": [
-        "CE Certification for European markets",
+        "CE marking for European markets",
         "FDA Clearance for US market access",
         "No MDR certificate held; no notified-body application in place"
       ],
@@ -4467,7 +4393,7 @@
       ],
       "certificationsTitle": "Certifications",
       "certifications": [
-        "CE Certification for European markets",
+        "CE marking for European markets",
         "FDA Clearance for US market access",
         "No MDR certificate held; no notified-body application in place"
       ],
@@ -4945,7 +4871,7 @@
             },
             "minimumOrderQuantity": {
               "question": "What is the minimum order quantity (MOQ)?",
-              "answer": "Our production MOQ starts at 500 units for most products. A sample order (1 unit) is available to evaluate the device, and a first trial order from 100 units can be discussed case by case — send us the platform and quantity you have in mind."
+              "answer": "Our production MOQ starts at 500 units for most products. A sample order (1 unit) is available to evaluate the device, and smaller trial orders (for example 1–99, 100–300 or 301–499 units) can be discussed case by case and are quoted separately under trial terms — send us the platform and quantity you have in mind."
             },
             "customizeDesignAndFeatures": {
               "question": "Can you customize the device design and features?",
@@ -5093,7 +5019,19 @@
             },
             "productionLeadTime": {
               "question": "What is the typical production lead time for bulk orders?",
-              "answer": "Production lead time depends on order size, bill of materials, packaging complexity, and certification status. Standard runs often move faster, while custom projects need additional time for validation, sourcing, and approvals."
+              "answer": "Production lead time is 25–30 working days after deposit receipt, covering production only and subject to component availability. Standard runs often move faster, while custom projects need additional time for validation, sourcing, and approvals."
+            },
+            "paymentHandlingFees": {
+              "question": "What payment fees apply to my order?",
+              "answer": "All payment handling fees are borne by the buyer and are listed separately on the PI. Bank transfer (wire to WorldFirst): USD 30 per transaction, so the total payable is the goods value plus USD 30 — freight and duties are separate, and intermediary bank charges also stay with the buyer. PayPal payment link: 5% of the goods value, so the total payable is the goods value × 1.05. Credit card payment link: 4.5% of the goods value, so the total payable is the goods value × 1.045. These three are the only buyer rates we quote."
+            },
+            "sampleOrderValueCredit": {
+              "question": "Can the sample order value be credited against my next bulk order?",
+              "answer": "Yes. If the sample or trial order goods value is USD 200 or below, the full goods value is credited against your next bulk order of 1,000 units or more. If it is above USD 200, up to USD 200 is credited. The credit is applied as a goods-value deduction on the PI or invoice of that next single order of 1,000 units or more — it is not a cash refund, it cannot be split across several smaller orders, and it can only be used once. The USD 200 threshold refers to the sample goods value, excluding international freight, taxes and duties, and buyer-borne payment processing surcharges."
+            },
+            "newYearHoliday2027": {
+              "question": "Will the 2027 Chinese New Year holiday affect my order?",
+              "answer": "The factory holiday runs from 2027-01-20 to 2027-02-10 inclusive (China Standard Time). Logo printing, gift box customisation and bulk mass-production orders are paused during that window, and all three reopen from 2027-02-11. Sample orders are not affected: rotating-duty staff stay on shift, sample handling takes 1-2 days and freight transit is 7-15 days, so samples still ship normally. If you need custom-printed logos or customised gift boxes, please plan for them to be produced after 2027-02-11."
             },
             "customizePackagingManuals": {
               "question": "Can you customize packaging, manuals, and accessories?",
@@ -5495,7 +5433,7 @@
           },
           "2": {
             "title": "Workable MOQ",
-            "body": "Orders start at 500 units, with a first trial order from 100 units — so you can brand a pilot run and scale without over-committing inventory on order one."
+            "body": "Orders start at 500 units, with smaller trial orders (for example 1–99, 100–300 or 301–499 units) quoted separately under trial terms — so you can brand a pilot run and scale without over-committing inventory on order one."
           },
           "3": {
             "title": "OEM / private label",
@@ -5531,7 +5469,7 @@
         "badges": {
           "0": {
             "title": "EN 60335-1 + 2-23",
-            "body": "Low-voltage safety file for the CE and UKCA platforms: SKN002 Lumi, SKN003 Pro, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
+            "body": "Low-voltage safety file for the CE and UKCA platforms: SKN002 Lumi, Helix, SKN004 Themis, SKN010 Venus, SKN011 Lumi2."
           },
           "1": {
             "title": "ISO 10993-1/-5",
@@ -5686,7 +5624,7 @@
         "items": {
           "0": {
             "q": "Can I launch my own brand from one unit?",
-            "a": "Yes — Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units. So you validate the sample before committing volume."
+            "a": "Yes — Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units. So you validate the sample before committing volume."
           },
           "1": {
             "q": "How fast can I get a private-label device to market?",
@@ -5815,7 +5753,7 @@
         "lumi2": "Real-time skin-sensor detection with sapphire cooling precision",
         "lumi": "Proven performance, best value, everyday convenience",
         "venus": "Painless cooling, sensitive areas, comfort-first users",
-        "eirene": "Hypersensitive skin, UV-cut filter, gradual ramp-up",
+        "eirene": "Battery-powered home IPL, enhanced UV-cut filter, in-house development case",
         "wooden": "Premium aesthetics, luxury unboxing, high-end branding",
         "hebe": "Auto intensity, safety lock, ice-cooling contact",
         "hestia": "App tracking, treatment scheduling, data-driven users",
@@ -6179,7 +6117,7 @@
           },
           {
             "title": "Low MOQ Pilot Runs",
-            "description": "Orders start at 500 units, with a first trial order from 100 unitsfor market testing before full-scale production."
+            "description": "Orders start at 500 units, with a first trial order in the 100–300 unit tier for market testing before full-scale production."
           },
           {
             "title": "Global Shipping",
@@ -6304,7 +6242,7 @@
           },
           {
             "title": "Low MOQ Pilot Runs",
-            "description": "Orders start at 500 units, with a first trial order from 100 units— market testing before full-scale production."
+            "description": "Orders start at 500 units, with a first trial order in the 100–300 unit tier — market testing before full-scale production."
           },
           {
             "title": "Global Shipping Network",
@@ -6954,7 +6892,7 @@
         },
         "item2": {
           "question": "What are your minimum order quantities?",
-          "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units. That lets you test the market first and keeps upfront inventory risk low."
+          "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units. That lets you test the market first and keeps upfront inventory risk low."
         },
         "item3": {
           "question": "How long does it take to get a sample?",
@@ -7082,34 +7020,6 @@
         },
         "ariaPrev": "Previous cards",
         "ariaNext": "Next cards"
-      },
-      "quality": {
-        "label": "Quality Assurance",
-        "heading": "Global Certifications for Trusted Manufacturing",
-        "desc": "Every device undergoes rigorous testing and quality control processes to meet the highest international standards. Our certifications open doors to global markets.",
-        "item1": {
-          "title": "FDA Cleared Devices",
-          "desc": "Full support for FDA clearance process and ongoing compliance documentation."
-        },
-        "item2": {
-          "title": "CE Marking",
-          "desc": "European market compliance for seamless distribution across EU member states."
-        },
-        "item3": {
-          "title": "ISO 13485",
-          "desc": "Medical device quality management system certification for consistent manufacturing."
-        },
-        "item4": {
-          "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program for multi-market regulatory acceptance."
-        },
-        "cta": "Learn About Quality Process",
-        "certified": "Certified",
-        "compliant": "Compliant",
-        "badgeFdaCleared": "FDA Cleared",
-        "badgeCeMarked": "CE Marked",
-        "badgeIso": "ISO 13485",
-        "badgeMdsap": "MDSAP"
       },
       "expertise": {
         "label": "Manufacturing Capabilities",
@@ -8305,8 +8215,8 @@
     },
     "quality": {
       "smallTitle": "Quality Assurance",
-      "heading": "Global Certifications for Trusted Manufacturing",
-      "description": "Every device undergoes rigorous testing and quality control processes to meet the highest international standards. Our certifications open doors to global markets.",
+      "heading": "Certification Scope and Current Status for Trusted Manufacturing",
+      "description": "Every device undergoes rigorous testing and quality control processes to meet the highest international standards. Each certification below is listed with its current status, including the ones we do not currently hold.",
       "items": {
         "fdaCleared": {
           "title": "FDA Cleared Devices",
@@ -8318,11 +8228,11 @@
         },
         "iso13485": {
           "title": "ISO 13485",
-          "desc": "Medical device quality management system certification for consistent manufacturing."
+          "desc": "Not currently held: ISO 13485 lapsed on 2026-04-03 after the factory relocation. Re-certification restarts at the new site once staff complete the move, with no guaranteed date."
         },
         "mdsap": {
           "title": "MDSAP",
-          "desc": "Medical Device Single Audit Program for multi-market regulatory acceptance."
+          "desc": "Not currently held: MDSAP lapsed on 2026-04-03 after the factory relocation. Re-certification restarts at the new site once staff complete the move, with no guaranteed date."
         }
       },
       "cta": "Learn About Quality Process",
@@ -8330,6 +8240,7 @@
         "certified": "Certified",
         "fdaCleared": "FDA Cleared",
         "ceMarked": "CE Marked",
+        "notHeld": "Not currently held",
         "iso13485": "ISO 13485",
         "compliant": "Compliant",
         "mdsap": "MDSAP"
@@ -9617,11 +9528,11 @@
     "eirene": {
       "name": "Eirene IPL",
       "meta": {
-        "title": "Hypersensitive Skin IPL Hair Removal Device | Eirene",
-        "description": "Eirene adds enhanced UV-cut filtering for hypersensitive skin positioning, with OEM/ODM support for brand owners."
+        "title": "Battery-Powered Home IPL Hair Removal Device | Eirene",
+        "description": "Eirene is iShine's battery-powered home IPL device, developed in-house as an early in-house battery-IPL development case, with an enhanced UV-cut filter and a gentle 5-7 J/cm² energy profile."
       },
-      "tagline": "Gentle Care for Sensitive Skin",
-      "description": "Eirene IPL is purpose-built for hypersensitive skin with a gentle energy profile and enhanced UV protection.",
+      "tagline": "Battery-powered Home IPL — iShine In-House Development Case",
+      "description": "Eirene is iShine's battery-powered home IPL device, developed in-house as an early in-house battery-IPL development case. It pairs an enhanced UV-cut filter with a gentle 5-7 J/cm² energy profile across a 570-1200 nm wavelength range, and it is open for OEM/ODM programmes.",
       "specs": {
         "warranty": {
           "label": "Warranty",
@@ -9629,7 +9540,7 @@
         },
         "type": {
           "label": "Type",
-          "value": "Hypersensitive skin"
+          "value": "Battery-powered home IPL device"
         },
         "cooling": {
           "label": "Cooling",
@@ -9657,9 +9568,9 @@
         }
       },
       "features": {
-        "hypersensitiveSkinFocus": {
-          "title": "Hypersensitive Skin Focus",
-          "description": "Purpose-built for those with reactive or sensitive skin, with gradual intensity ramp-up for comfort."
+        "batteryPoweredDesign": {
+          "title": "Battery-Powered Home IPL Design",
+          "description": "Battery-operated home IPL architecture developed in-house by iShine as an early in-house battery-IPL development case."
         },
         "enhancedUvProtection": {
           "title": "Enhanced UV Protection",
@@ -9885,7 +9796,7 @@
         },
         "finish": {
           "label": "Finish",
-          "value": "White shell with gold-tone trim"
+          "value": "Available in Black or White"
         },
         "headstrap": {
           "label": "Head fastening",
@@ -9920,9 +9831,7 @@
       },
       "priceNote": "Logo printing, custom manuals and retail packaging are quoted separately - contact us for a full quotation.",
       "badge": "4 Wavelengths",
-      "colors": [
-        "White / Gold"
-      ]
+      "colors": ["Black","White"]
     },
     "led-therapy-mask-002a": {
       "name": "LED Therapy Mask 002A",
@@ -10446,7 +10355,7 @@
         "facts": [
           {
             "title": "Samples from 1 unit",
-            "body": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units."
+            "body": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units."
           },
           {
             "title": "Factory-direct pricing",
@@ -10659,7 +10568,7 @@
           },
           {
             "question": "Can we start with a small pilot order?",
-            "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units. Start with a sample, then scale.",
+            "answer": "Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units. Start with a sample, then scale.",
             "links": [
               "Start with a Sample"
             ]
@@ -10681,7 +10590,7 @@
           },
           {
             "question": "Can we private-label an existing IPL hair removal device platform?",
-            "answer": "Yes — every platform supports logo printing, custom manuals and box inserts. Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Pilot production runs start at 100 units; bulk logo printing, production gift boxes and housing color customization start at 500 units. Start with a sample, then scale.",
+            "answer": "Yes — every platform supports logo printing, custom manuals and box inserts. Samples start at 1 unit, and a custom gift box can be produced for that sample unit so you can see the real thing. Trial orders to test the market (for example 1–99, 100–300 or 301–499 units) can be supported at a lower order-quantity threshold and are quoted separately under trial terms, with digital printing on the gift-box sleeve; bulk logo printing, production gift boxes and housing color customization start at 500 units. Start with a sample, then scale.",
             "links": [
               "Start with a Sample"
             ]

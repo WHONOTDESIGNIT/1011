@@ -9,7 +9,8 @@
  *   - 法律实体：Shenzhen iShine Technology Co., Ltd.
  *   - 厂房面积：1,500 m²
  *   - 成立：2021（法律实体）；团队 home-use IPL 工作可回溯到 2018
- *   - MOQ：500 units；首阶段试单 100 units
+ *   - MOQ：500 units（批量）；试单分级 1-99 / 100-300 / 301-499，按试单条款单独报价，
+ *     礼盒数码印刷；批量 logo 印刷、量产礼盒与外壳配色定制从 500 units 起，四色印刷
  *   - 认证：ISO 13485 / MDSAP 按业主 2026-12-25 裁定以陈述式口径对外表述；
  *     认证状态与有效期记录在仓库外的机器状态目录，跨语种对齐由 check-cert-claim-parity.mjs 负责
  *   - MDR：无自有证书，正在推进，不得写「持有」或「唯一」
@@ -68,7 +69,25 @@ const RULES = [
   {
     id: 'moq-200-trial',
     re: /200[\s-]?unit\s+(first\s+)?trial|trial\s+order\s+of\s+200/i,
-    why: '试单基线已改为 100 units',
+    why: '试单按分级口径（1-99 / 100-300 / 301-499），不得把单一台数写成试单门槛',
+    level: 'error',
+  },
+  {
+    id: 'moq-trial-floor-100',
+    re: /a\s+first\s+trial\s+order\s+from\s+100\s+units/i,
+    why: '试单是分级口径，旧表述「首次试单 100 台起」已废止',
+    level: 'error',
+  },
+  {
+    id: 'lead-time-20-35',
+    re: /20\s*(?:to|-|\u2013|\u2014)\s*35\s*(?:working\s+days?|business\s+days?|work\s+days?)/i,
+    why: '生产交期口径为 25-30 个工作日（自收到定金起，只含生产）',
+    level: 'error',
+  },
+  {
+    id: 'payment-rate-channel',
+    re: /(?<![\d.])4\.40?%(?![\d])/,
+    why: '4.4% / 4.40% 是通道背景费率，契约禁止作为买家费率引用（买家侧只公布电汇 USD 30/笔、PayPal 5%、信用卡 4.5%）',
     level: 'error',
   },
   {
