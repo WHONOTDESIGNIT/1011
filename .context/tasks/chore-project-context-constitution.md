@@ -6,6 +6,9 @@
 > 文件头自述「本文件是本任务的唯一状态源」。按业主指令「属于其它任务就绝对不要覆盖，也不要带进本次 commit」，
 > 本任务状态改写在本文件；待业主决定是否把本项目提升为唯一任务后，再由业主显式指派迁移。
 > `.context/MEMORY.md` 按其自身规则**只追加**，本轮已追加一条。
+> **后续更新（2026-12-29）**：PR #190 已合并入 main（merge `7b40685d`）；本文件的状态更新由分支
+> `chore/context-state-update` 补交（基于合并后的 main）。同期 main 还合入了另一路 agent 的 AI 契约与发现层工作
+> （PR #191 / #192），宪法 `.context/principles.md` 已追加 §5，研究目录新增 2026-12-28 一份发现层报告。
 
 ## Goal
 
@@ -102,6 +105,10 @@
       Requstory 认领已发起（登录链接已发至公司公开联系邮箱（收件域名 `ishineco.com`，完整地址公示于 `astro/public/llms.txt`））。
 - [x] 文件：`.context/principles.md`、`.context/research/2026-12-29-free-b2b-listing-channels.md`、本文件、
       `README.md` 更新、`.context/MEMORY.md` 追加一条。
+- [x] 提交与验证：分支 `chore/project-context-constitution`，提交 `722b1995`，**PR #190 已合并入 main**（merge `7b40685d`）；
+      `clean_check.py --staged` 合计命中 0；`npm run build` → ✅ all checks passed（htmlTotal 4693，与基线一致）；
+      `git ls-remote` 核对远端 SHA 与本地 HEAD 一致。
+      守卫首次命中 10 处（R1 盘符路径 7、R5 邮箱 3）时按 RUNBOOK「改文档、不动守卫」处理（D6）。
 
 ### Remaining & blockers
 
@@ -112,6 +119,15 @@
 - **Pilot 待跑**：P1 档案页可读性矩阵（12 平台各抓 1 个真实供应商页）、P3 提交一致性抽检、P4 买家命中复测。
 - **未实测**：TradeKey / Gulfyp / CoolTrade 的 robots `*` 组（本机 WAF 拦截）；各平台档案页是否服务端渲染。
 - **未建追踪**：目录页→询盘转化、买家 Agent 真实查询词分布（当前用自拟 6 词）。
+- **PR 状态（2026-12-29 核实）**：#186（Hebe 冰触冷）、#187（产品页画廊）、#189（B2B 站点侧 supplier.json + 实体标识）、
+  #190（本任务）**均已合并入 main**；main 已前进到 `65123ea6`（含 #191 / #192）。
+- **下一轮新增战场（2026-12-29 实测）**：自家 MCP 已上线 `https://ishine-mcp.netlify.app/mcp`，
+  现场 `tools/list` 返回 **14 个工具**（含 `submit_agent_feedback`），而 main 上那份发现层报告写的是 13
+  → 工具数会随另一路 agent 推进而变，**任何时候都要现场 tools/list，不采信上一轮摘要**。
+  配套发现层（`.well-known/agents.json`、`ard.json`、`ai-catalog.json`、`mcp-openapi.json`、
+  `mcp/server-card.json`、`llms-full.txt`）已随 #192 入库。
+  新动作候选：把自家 MCP 提交到 MCP 目录（mcp.so / smithery / glama / pulsemcp 等），
+  让买家 Agent 除了「在 B2B 目录查供应商」之外，多一条「从 MCP 注册表直接拿到 iShine」的路 —— **本轮未实测，等业主拍板**。
 
 ### Blockers
 
@@ -127,3 +143,4 @@
 | 沿用前五轮结论「ishineco.com 邮箱已失效」 | MX 实测正常（腾讯企业邮在收信），打不开的是网站 → 报告 §0 三处更正之一 |
 | 试图用「该平台有 MCP」当作收录理由 | 欧美/印平台的 MCP 全部 401/402（Apify token / 付费） → 改为「档案页可被 agent 读到」+「自有索引免 key MCP」两条腿 |
 | 直接覆盖 `.context/task.md` 写本任务状态 | 该文件属色彩主题 v2 任务 → 改为 `.context/tasks/<分支名>.md`（D1） |
+| 构建在宿主机内存不足时反复 OOM | 机器 20:42 重启后桌面应用自动重启，提交额度占到 21–22 / 23.88 GB；站点 Astro 构建实测需 >2.5 GB 堆（1536 / 2048 / 2560 MB 三次全部 heap OOM），业主释放约 4 GB 后以 4 GB 堆跑绿 → 开工前先看内存，构建失败可能是宿主资源而非代码 |
